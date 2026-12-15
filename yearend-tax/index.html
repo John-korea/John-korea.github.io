@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13월의 월급, 12월 31일에 만료됩니다 — 2026 연말정산 환급 계산기</title>
+<meta name="description" content="13월의 월급, 가만히 있으면 12월 31일에 만료됩니다. 총급여와 연금저축·IRP, 고향사랑기부금, 카드, 월세를 넣으면 12월 31일 전에 채웠을 때 늘어나는 환급액을 지방소득세까지 원 단위로 계산합니다.">
+<link rel="canonical" href="https://john-korea.github.io/yearend-tax/">
+<meta property="og:title" content="13월의 월급, 12월 31일에 만료됩니다 — 2026 연말정산 환급 계산기">
+<meta property="og:description" content="연금저축·IRP 900만원, 고향사랑 40%, 카드 25% 문턱, 월세 1,000만원 — 12월 31일 전에 채우면 얼마가 더 돌아오는지 3분이면 나옵니다.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.14em;color:var(--gray)}
+  h1{font:800 38px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 10px;letter-spacing:-.035em}
+  .kicker{font-size:15px;font-weight:700;color:#7d3a26;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:720px;margin:0 0 22px}
+  .dl{display:inline-flex;flex-direction:column;gap:3px;border:1px solid var(--ink);background:var(--ink);
+    color:#fff;padding:12px 18px;text-decoration:none;margin:4px 0 6px}
+  .dl b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .dl span{font-size:11.5px;font-weight:400;color:#d9d5cc}
+  .dl:hover{background:#2c2c30}
+  .deadline{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--accent-l);
+    background:#fdf7f4;padding:8px 12px;font-size:13px;color:#7d3a26;margin-bottom:26px}
+  .deadline b{font-weight:600}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px}
+  h2{font:700 22px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 12px;letter-spacing:-.02em}
+  h2.sect{margin:46px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .grp{border-top:1px solid var(--hair);padding-top:18px;margin-top:20px}
+  .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .grp .ttl{display:flex;gap:10px;align-items:baseline;margin-bottom:14px}
+  .grp .no{font:400 12px/1 "Georgia",serif;letter-spacing:.16em;color:var(--accent)}
+  .grp .nm{font-size:14px;font-weight:600}
+  .grp .sm{font-size:11.5px;color:var(--gray)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr 1fr} h1{font-size:26px}}
+  @media (max-width:480px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--gray);margin-bottom:6px}
+  select,input[type=number]{
+    width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums
+  }
+  input[type=number]{text-align:right}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.5}
+  .result{margin-top:26px;border-top:2px solid var(--ink);padding-top:22px}
+  .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .big .num{font:400 46px/1 "Georgia","Times New Roman",serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .big .unit{font-size:16px;color:var(--gray);padding-bottom:6px}
+  .big .note{font-size:13px;color:var(--ink-soft);padding-bottom:7px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;color:var(--gray)}
+  .fact .v{font:400 21px/1.3 "Georgia","Times New Roman",serif;font-variant-numeric:tabular-nums;margin-top:2px}
+  .fact .v small{font:400 11px/1 inherit;color:var(--gray);margin-left:4px}
+  table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:13.5px}
+  th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--hair);vertical-align:top}
+  th{font-size:10.5px;letter-spacing:.08em;color:var(--gray);font-weight:500}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.sum td{border-top:1px solid var(--ink);border-bottom:0;font-weight:600;color:var(--ink)}
+  .warn{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;
+    color:#7d3a26;font-size:13.5px;line-height:1.6}
+  .warn ul{margin:6px 0 0;padding-left:18px}
+  .ok{margin-top:16px;padding:12px 14px;border:1px solid #cfdcc9;background:#f4f8f2;color:var(--ok);font-size:13.5px}
+  .plan{margin-top:16px;padding:16px;background:#fdfaf6;border:1px solid var(--hair);font-size:13.5px;line-height:1.7}
+  .plan b{color:var(--ink)}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.7}
+  ol.check{list-style:none;counter-reset:c;padding:0;margin:18px 0 0}
+  ol.check li{counter-increment:c;position:relative;padding:13px 0 13px 42px;border-bottom:1px solid var(--hair);font-size:14px}
+  ol.check li:before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:13px;
+    font:400 12px/1 "Georgia",serif;letter-spacing:.12em;color:var(--accent)}
+  ol.check b{color:var(--ink);font-weight:600}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">무료 · 회원가입 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
+  </header>
+
+  <h1>13월의 월급,<br>12월 31일에 만료됩니다</h1>
+  <p class="kicker">지나면 내 돈을 국세청 인심에 맡기는 셈입니다</p>
+  <p class="lede">연금저축·IRP 추가 납입, 고향사랑기부, 카드 결제, 월세. 2026년 귀속 연말정산에서 12월 31일에 닫히는 항목만 골라 “지금 상태”와 “채운 뒤”의 결정세액을 각각 계산해, 늘어나는 환급액을 지방소득세까지 원 단위로 보여 줍니다.</p>
+  <div class="deadline"><b>마감</b> 2026년 12월 31일 입금·결제·지급분까지 2026년 귀속 · 2027년 1~2월 연말정산에 반영</div>
+
+  <main>
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">입력</h2>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">01</span><span class="nm">내 소득과 가족</span><span class="sm">공제율·한도가 갈리는 기준</span></div>
+        <div class="grid">
+          <div>
+            <label for="pay">총급여 (만원)</label>
+            <input id="pay" type="number" value="5000" min="0" step="100">
+            <div class="hint">비과세(식대 등)를 뺀 근로소득 원천징수영수증의 총급여. 5,500만원이 공제율 경계입니다.</div>
+          </div>
+          <div>
+            <label for="dependents">부양가족 수 (본인 제외)</label>
+            <select id="dependents">
+              <option value="0">0명</option>
+              <option value="1">1명</option>
+              <option value="2" selected>2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+              <option value="5">5명</option>
+            </select>
+            <div class="hint">기본공제 1인당 150만원. 배우자·자녀·부모 중 소득 요건을 채운 사람.</div>
+          </div>
+          <div>
+            <label for="children">부양자녀 수 (20세 이하)</label>
+            <select id="children">
+              <option value="0">없음</option>
+              <option value="1" selected>1명</option>
+              <option value="2">2명 이상</option>
+            </select>
+            <div class="hint">2026년 사용분부터 카드 소득공제 기본한도가 자녀 1명당 50만원(총급여 7천만원 초과 25만원) 늘어납니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">02</span><span class="nm">올해 이미 넣은 돈 · 쓴 돈</span><span class="sm">영수증·간소화 자료 기준 누계</span></div>
+        <div class="grid">
+          <div>
+            <label for="pension">연금저축 납입액 (만원)</label>
+            <input id="pension" type="number" value="300" min="0" step="50">
+            <div class="hint">연금저축 단독 한도 600만원.</div>
+          </div>
+          <div>
+            <label for="irp">IRP · DC 본인 추가납입 (만원)</label>
+            <input id="irp" type="number" value="0" min="0" step="50">
+            <div class="hint">회사 부담금은 제외. 연금저축과 합쳐 900만원까지.</div>
+          </div>
+          <div>
+            <label for="hometown">고향사랑기부금 (만원)</label>
+            <input id="hometown" type="number" value="10" min="0" step="1">
+            <div class="hint">주소지 지자체 제외, 연 2,000만원까지.</div>
+          </div>
+          <div>
+            <label for="credit">신용카드 사용액 (만원)</label>
+            <input id="credit" type="number" value="1500" min="0" step="100">
+            <div class="hint">전통시장·대중교통 사용분은 빼고.</div>
+          </div>
+          <div>
+            <label for="debit">체크카드 · 현금영수증 (만원)</label>
+            <input id="debit" type="number" value="500" min="0" step="100">
+            <div class="hint">공제율 30%로 신용카드의 두 배.</div>
+          </div>
+          <div>
+            <label for="market">전통시장 사용액 (만원)</label>
+            <input id="market" type="number" value="0" min="0" step="10">
+            <div class="hint">공제율 40%, 한도와 별도로 추가공제.</div>
+          </div>
+          <div>
+            <label for="transit">대중교통 사용액 (만원)</label>
+            <input id="transit" type="number" value="0" min="0" step="10">
+            <div class="hint">버스·지하철·기차(일부). 공제율 40%.</div>
+          </div>
+          <div>
+            <label for="rent">월세 (만원/월)</label>
+            <input id="rent" type="number" value="0" min="0" step="5">
+            <div class="hint">무주택 세대주·계좌이체 증빙. 연 1,000만원까지 공제.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">03</span><span class="nm">12월 31일까지 더 할 금액</span><span class="sm">추가 환급액을 만드는 부분</span></div>
+        <div class="grid">
+          <div>
+            <label for="addPension">연금계좌 추가 납입 (만원)</label>
+            <input id="addPension" type="number" value="300" min="0" step="50">
+            <div class="hint">연금저축 잔여 한도 → IRP 순서로 자동 배분합니다.</div>
+          </div>
+          <div>
+            <label for="addHometown">고향사랑기부 추가 (만원)</label>
+            <input id="addHometown" type="number" value="0" min="0" step="1">
+            <div class="hint">10만원까지는 지방세 포함 전액 환급.</div>
+          </div>
+          <div>
+            <label for="addCard">추가 카드 결제 (만원)</label>
+            <input id="addCard" type="number" value="100" min="0" step="10">
+            <div class="hint">총급여 25% 문턱을 넘은 뒤부터 공제가 늘어납니다.</div>
+          </div>
+          <div>
+            <label for="addCardType">추가 결제 수단</label>
+            <select id="addCardType">
+              <option value="debit" selected>체크카드 · 현금영수증 (30%)</option>
+              <option value="credit">신용카드 (15%)</option>
+            </select>
+            <div class="hint">문턱을 넘긴 뒤라면 체크카드가 두 배 유리합니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result">
+        <h2 class="sr">결과</h2>
+        <div class="big">
+          <div class="num" id="outAdd">—</div>
+          <div class="unit">원 더 돌려받음</div>
+          <div class="note">지방소득세 포함 · 2027년 2월 급여 정산 기준</div>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">현재 예상 결정세액</div><div class="v"><span id="outTaxNow">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">추가 반영 후</div><div class="v"><span id="outTaxAfter">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">내 과세표준 한계세율</div><div class="v"><span id="outMarginal">—</span><small>%</small></div></div>
+          <div class="fact"><div class="k">과세표준</div><div class="v"><span id="outBase">—</span><small>원</small></div></div>
+        </div>
+
+        <h3>어디서 늘었나 (원)</h3>
+        <table>
+          <thead><tr><th>항목</th><th class="n">세금 감소 효과</th><th>계산</th></tr></thead>
+          <tbody id="outBreak"></tbody>
+        </table>
+        <p class="src" id="outBreakNote"></p>
+
+        <h3>남은 한도</h3>
+        <table>
+          <thead><tr><th>항목</th><th class="n">남은 금액</th><th>기준</th></tr></thead>
+          <tbody id="outLimits"></tbody>
+        </table>
+
+        <div class="plan" id="outPlan"></div>
+        <div class="warn" id="outWarn" hidden></div>
+      </div>
+    </section>
+
+    <!-- AdSense 슬롯 1 — <head>에 로더를 붙이고, 여기에 data-ad-client / data-ad-slot 을 지정합니다. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2 class="sect">13월의 월급을 지키는 7가지</h2>
+      <p>아래 항목은 모두 <b>2026년 12월 31일까지 입금·결제·지급이 끝난 금액</b>만 2026년 귀속으로 인정됩니다. 1월에 넣으면 내년 연말정산으로 넘어갑니다.</p>
+      <ol class="check">
+        <li><b>연금저축 900만원, 그중 300만원은 헛걸음입니다</b> — 총급여 5,500만원 이하면 16.5%, 넘으면 13.2%가 세금에서 빠집니다. 900만원을 채우면 148만5,000원 / 118만8,000원. 연금저축 단독 한도는 600만원이라, 남은 300만원은 IRP로 넣어야 인정됩니다.</li>
+        <li><b>고향에 20만원, 14만 4,000원은 돌아옵니다</b> — 10만원까지는 지방소득세 포함 전액(100/110). 2026년부터는 10만원 초과 20만원 이하 구간이 40%로 올라, 20만원을 기부하면 14만4,000원이 돌아옵니다. 답례품은 덤. 20만원 초과분은 15%, 연 2,000만원까지.</li>
+        <li><b>카드 25% 못 넘으면 그 결제는 봉사입니다</b> — 신용카드·체크카드·현금영수증 합계가 총급여의 25%를 넘어야 소득공제가 시작됩니다. 넘겼다면 그다음 결제는 체크카드(30%)가 신용카드(15%)보다 두 배 유리합니다.</li>
+        <li><b>애 둘 키우면 카드 공제 100만원이 붙습니다</b> — 기본한도는 총급여 7,000만원 이하 300만원, 초과 250만원. 2026년 사용분부터 부양자녀 1명 50만원, 2명 이상 100만원이 더 붙습니다(7,000만원 초과는 25만·50만원).</li>
+        <li><b>한도 다 찼어도 시장·버스엔 300만원이 남습니다</b> — 전통시장·대중교통은 기본한도와 별도로 연 300만원(총급여 7,000만원 초과 200만원)까지 40% 추가 공제됩니다. 기본한도를 이미 채운 사람에게 남은 유일한 카드 공제입니다.</li>
+        <li><b>현금으로 낸 월세는 세금에서 조용히 사라집니다</b> — 무주택 세대주, 총급여 8,000만원 이하. 월세액의 17%(총급여 5,500만원 이하) 또는 15%, 연 1,000만원 한도. 계좌이체·무통장입금 증빙이 있어야 하고, 12월 31일까지 낸 월세가 대상입니다.</li>
+        <li><b>간소화가 빠뜨린 영수증은 본인이 챙겨야 합니다</b> — 의료비는 총급여 3%를 넘는 금액의 15%(한도 700만원, 안경·콘택트렌즈는 1인 50만원), 기부금은 15%(1,000만원 초과분 30%). 12월에 결제한 병원비·기부금도 올해분입니다. 간소화 서비스에서 빠진 건 영수증을 직접 챙기세요.</li>
+      </ol>
+
+      <h2 class="sect">작년과 달라진 숫자 4개</h2>
+      <table>
+        <thead><tr><th>항목</th><th>2025년 귀속</th><th>2026년 귀속</th></tr></thead>
+        <tbody>
+          <tr><td>고향사랑기부금 10만~20만원 구간</td><td class="n">15%</td><td class="n">40%</td></tr>
+          <tr><td>카드 소득공제 기본한도</td><td class="n">300만 / 250만원</td><td class="n">자녀 1명당 +50만 / +25만원</td></tr>
+          <tr><td>월세 세액공제 배우자</td><td>세대주만</td><td>주소가 다른 배우자도(부부 합산 1,000만원)</td></tr>
+          <tr><td>월세 세액공제 주택 면적</td><td>85㎡ 이하</td><td>자녀 3명 이상이면 100㎡ 이하</td></tr>
+          <tr><td>연금계좌 · 근로소득공제 · 세율</td><td colspan="2">변경 없음 (600만 / 900만원, 12% · 15%, 6~45%)</td></tr>
+        </tbody>
+      </table>
+      <p class="src">2027년 1월 1일 이후 낸 월세부터는 월세 세액공제 한도가 연 1,400만원으로 늘어납니다(2026년 12월 2일 국회 통과). 지금 받는 2026년 귀속 정산에는 아직 1,000만원이 적용됩니다.</p>
+      <p style="margin-top:18px"><a class="dl" href="yearend-2026-checklist.pdf" download><b>체크리스트 PDF 받기 (무료)</b><span>7가지 체크박스 · A4 1페이지 · 인쇄·저장 모두 무료, 회원가입 없음</span></a></p>
+
+      <h2 class="sect">계산기보다 적게 들어오는 이유</h2>
+      <p>이 계산기는 <b>12월 31일 전에 무엇을 더 하면 세금이 얼마나 줄어드는가</b>를 보여 줍니다. 실제 통장에 들어오는 금액은 여기에 이미 떼인 세금(기납부세액)과 다른 공제·감면이 더해져 결정되므로 다음 네 가지에서 달라질 수 있습니다.</p>
+      <ul>
+        <li><b>표준세액공제 13만원과의 교차</b> — 기부금·월세 세액공제가 13만원을 넘으면 표준세액공제는 사라집니다. 그래서 고향사랑기부 10만원의 실제 효과는 11만원이 아니라 11만원에서 표준세액공제 13만원을 뺀 만큼이 될 수 있습니다. 이 계산기는 그 상쇄를 그대로 반영합니다.</li>
+        <li><b>근로소득세액공제 연동</b> — 카드 소득공제로 산출세액이 줄면 근로소득세액공제(산출세액의 55% 또는 30%, 총급여별 한도 74만~20만원)도 함께 줄어듭니다. 소득이 적을수록 카드 결제의 실제 효과가 작아지는 이유입니다.</li>
+        <li><b>소득공제 종합한도</b> — 신용카드·주택자금 등 소득공제는 합쳐서 연 2,500만원이 한도입니다. 카드 공제가 큰 고소득자는 실제 공제액이 이 계산보다 줄 수 있습니다.</li>
+        <li><b>이미 낼 세금이 없는 경우</b> — 세액공제는 산출세액까지만 깎습니다. 결정세액이 0원이면 아무리 넣어도 환급은 늘지 않습니다(이 화면은 그 경우를 경고로 표시합니다).</li>
+      </ul>
+
+      <h2 class="sect">계산에 쓴 숫자와 근거</h2>
+      <table>
+        <thead><tr><th>항목</th><th>2026년 귀속 기준</th></tr></thead>
+        <tbody>
+          <tr><td>근로소득공제</td><td>500만원 이하 70% · 1,500만원 이하 350만+40% · 4,500만원 이하 750만+15% · 1억원 이하 1,200만+5% · 초과 1,475만+2% (한도 2,000만원)</td></tr>
+          <tr><td>기본공제</td><td>1인당 150만원</td></tr>
+          <tr><td>연금보험료·고용보험료 소득공제</td><td>국민연금 근로자 4.75%(기준소득월액 상한 637만→659만원), 고용보험 0.9%</td></tr>
+          <tr><td>신용카드 등 소득공제</td><td>총급여 25% 초과분에 신용 15% · 체크·현금영수증 30% · 전통시장·대중교통 40% (기본한도 300만/250만원, 추가한도 300만/200만원)</td></tr>
+          <tr><td>세율</td><td>6% · 15% · 24% · 35% · 38% · 40% · 42% · 45% (과세표준 1,400만원부터 10억원 초과까지)</td></tr>
+          <tr><td>근로소득세액공제</td><td>산출세액 130만원 이하 55%, 초과분 30% · 한도 74만~20만원</td></tr>
+          <tr><td>연금계좌 세액공제</td><td>연금저축 600만 + IRP 합산 900만원 · 총급여 5,500만원 이하 15%, 초과 12%</td></tr>
+          <tr><td>고향사랑기부금</td><td>10만원 이하 100/110 · 10만~20만원 40% · 20만원 초과 15% (연 2,000만원)</td></tr>
+          <tr><td>월세 세액공제</td><td>총급여 5,500만원 이하 17% · 8,000만원 이하 15% · 연 1,000만원 한도</td></tr>
+          <tr><td>표준세액공제</td><td>13만원 (특별세액공제가 이보다 적을 때)</td></tr>
+          <tr><td>지방소득세</td><td>결정세액의 10%</td></tr>
+        </tbody>
+      </table>
+      <p class="src">기준일 2026년 12월 15일. 근거: 소득세법 제47조(근로소득공제)·제59조(근로소득세액공제)·제59조의3(연금계좌)·조세특례제한법 제58조(고향사랑기부금)·제95조의2(월세)·제126조의2(신용카드), 국세청 2026년 귀속 연말정산 안내. 반영하지 않은 것: 의료비·교육비·보험료·자녀세액공제, 주택자금공제, 국민성장펀드 소득공제, 소득공제 종합한도, ISA 만기 전환 추가한도, 중소기업 취업자 감면.</p>
+
+      <h2 class="sect">자주 묻는 질문</h2>
+      <details><summary>입력한 급여·납입액이 서버로 전송되나요?</summary>
+        <p>아니요. 이 페이지는 외부 요청을 한 건도 만들지 않습니다. 계산은 브라우저 안에서 끝나고, 새로고침하면 입력값은 사라집니다. 광고 슬롯 두 곳만 나중에 AdSense가 켜질 자리입니다.</p></details>
+      <details><summary>12월 31일에 넣으면 정말 올해로 인정되나요?</summary>
+        <p>금융회사의 입금 처리 기준으로 12월 31일까지 들어간 금액이 인정됩니다. 연금계좌는 은행·증권사 마감 시간이 앞당겨질 수 있어 12월 중순까지 넣는 편이 안전하고, 카드는 승인일(매출일) 기준입니다.</p></details>
+      <details><summary>연금저축에 900만원을 넣었는데 왜 600만원만 계산되나요?</summary>
+        <p>연금저축 단독 한도가 600만원이기 때문입니다. 합산 900만원을 채우려면 300만원은 IRP나 DC형 퇴직연금 본인 추가납입으로 넣어야 합니다. IRP만으로 900만원을 채우는 것도 가능합니다.</p></details>
+      <details><summary>고향사랑기부금은 연말정산에 자동으로 들어가나요?</summary>
+        <p>기부 내역이 국세청 연말정산 간소화 서비스에 자동으로 올라옵니다. 다만 회사에 공제신고서를 낼 때 해당 항목을 확인해야 하고, 간소화에 보이지 않으면 고향사랑e음에서 영수증을 발급받아 첨부합니다.</p></details>
+      <details><summary>카드를 얼마나 더 써야 하나요?</summary>
+        <p>총급여의 25%를 넘긴 금액에만 공제가 붙습니다. 총급여 5,000만원이면 1,250만원까지는 결제해도 공제가 0원이고, 그 뒤로 체크카드 30%·신용카드 15%가 붙습니다. 위 계산기의 ‘남은 한도’ 표에 문턱까지 남은 금액이 나옵니다.</p></details>
+      <details><summary>환급이 아니라 추가로 낼 세금이 나올 것 같습니다.</summary>
+        <p>그래도 이 계산기의 숫자만큼 덜 내게 됩니다. 추가 납부액에서 같은 금액이 빠지므로, 12월 31일 전에 채우는 판단은 동일합니다.</p></details>
+      <details><summary>중도에 깨면 어떻게 되나요?</summary>
+        <p>세액공제받은 납입액과 운용수익에 기타소득세 15%(지방소득세 포함 16.5%)가 부과됩니다. 가까운 시일 안에 쓸 돈은 연금계좌에 넣지 않는 것이 원칙입니다.</p></details>
+    </section>
+
+    <!-- AdSense 슬롯 2 — 두 번째이자 마지막 슬롯입니다. 세 번째는 넣지 않습니다. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+  </main>
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · 연말정산 추가환급 계산기 v1.0 · <a href="../" style="color:inherit">← 도구 전체 보기</a></div>
+    <div>입력값 저장·전송 없음 · 광고는 Google이 게재합니다</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (순수 함수 · Python 검증 대상) =====
+  var CORE = {
+    // 2026년 귀속 기준값 (원)
+    LIMITS: {
+      PERSONAL: 1500000,          // 기본공제 1인
+      STD_CREDIT: 130000,         // 표준세액공제
+      PENSION_PEN_CAP: 6000000,   // 연금저축 단독 한도
+      PENSION_ALL_CAP: 9000000,   // 연금저축 + IRP 합산 한도
+      PENSION_PAY_CAP: 18000000,  // 연금계좌 납입한도(공제와 별개)
+      HOMETOWN_YEAR_CAP: 20000000,
+      RENT_CAP: 10000000,
+      NPS_RATE: 0.0475,           // 2026년 국민연금 근로자 부담률
+      NPS_CAP_H1: 6370000,        // 2026.1~6 기준소득월액 상한
+      NPS_CAP_H2: 6590000,        // 2026.7~ 기준소득월액 상한
+      EI_RATE: 0.009,             // 고용보험 근로자 부담률
+      CARD_MIN_RATE: 0.25,        // 최저사용금액 = 총급여 25%
+      CARD_CREDIT: 0.15, CARD_DEBIT: 0.30, CARD_MARKET: 0.40, CARD_TRANSIT: 0.40,
+      CARD_BASE_LOW: 3000000, CARD_BASE_HIGH: 2500000,
+      CARD_CHILD_LOW: 500000, CARD_CHILD_HIGH: 250000,
+      CARD_EXTRA_LOW: 3000000, CARD_EXTRA_HIGH: 2000000,
+      PAY_CARD_SPLIT: 70000000,   // 카드 한도 갈림 (총급여)
+      PAY_PENSION_SPLIT: 55000000,// 연금·월세 우대 공제율 갈림
+      PAY_RENT_CAP: 80000000,     // 월세 세액공제 소득 상한
+      WORTH_CAP: 740000, WORTH_MIN2: 660000, WORTH_MIN3: 500000, WORTH_MIN4: 200000
+    },
+    // 소득세 기본세율 (과세표준 상한, 세율, 누진공제)
+    BRACKETS: [
+      [14000000, 0.06, 0],
+      [50000000, 0.15, 1260000],
+      [88000000, 0.24, 5760000],
+      [150000000, 0.35, 15440000],
+      [300000000, 0.38, 19940000],
+      [500000000, 0.40, 25940000],
+      [1000000000, 0.42, 35940000],
+      [Infinity, 0.45, 65940000]
+    ],
+    nz: function(v){ v = Number(v); return isFinite(v) && v > 0 ? v : 0; },
+
+    // 근로소득공제 (한도 2,000만원)
+    earnedDeduction: function(pay){
+      pay = CORE.nz(pay);
+      if (!pay) return 0;
+      var d;
+      if (pay <= 5000000) d = pay * 0.70;
+      else if (pay <= 15000000) d = 3500000 + (pay - 5000000) * 0.40;
+      else if (pay <= 45000000) d = 7500000 + (pay - 15000000) * 0.15;
+      else if (pay <= 100000000) d = 12000000 + (pay - 45000000) * 0.05;
+      else d = 14750000 + (pay - 100000000) * 0.02;
+      d = Math.floor(d);
+      if (d > 20000000) d = 20000000;
+      return Math.min(d, pay);
+    },
+    // 기본공제 (본인 + 부양가족)
+    personalDeduction: function(dependents){
+      var n = Math.max(0, Math.min(10, Math.floor(Number(dependents) || 0)));
+      return CORE.LIMITS.PERSONAL * (1 + n);
+    },
+    // 국민연금 근로자 부담분 소득공제 (상한 반영)
+    pensionPremium: function(pay){
+      pay = CORE.nz(pay);
+      var m = pay / 12;
+      var h1 = Math.min(m, CORE.LIMITS.NPS_CAP_H1);
+      var h2 = Math.min(m, CORE.LIMITS.NPS_CAP_H2);
+      return Math.floor((h1 * 6 + h2 * 6) * CORE.LIMITS.NPS_RATE);
+    },
+    // 고용보험 근로자 부담분 소득공제
+    employmentInsurance: function(pay){
+      return Math.floor(CORE.nz(pay) * CORE.LIMITS.EI_RATE);
+    },
+    // 카드 기본한도 (2026년 사용분부터 자녀 수 가산)
+    cardBaseLimit: function(pay, children){
+      pay = CORE.nz(pay);
+      var low = pay <= CORE.LIMITS.PAY_CARD_SPLIT;
+      var base = low ? CORE.LIMITS.CARD_BASE_LOW : CORE.LIMITS.CARD_BASE_HIGH;
+      var per = low ? CORE.LIMITS.CARD_CHILD_LOW : CORE.LIMITS.CARD_CHILD_HIGH;
+      var n = Math.min(2, Math.max(0, Math.floor(Number(children) || 0)));
+      return base + per * n;
+    },
+    cardExtraLimit: function(pay){
+      return CORE.nz(pay) <= CORE.LIMITS.PAY_CARD_SPLIT ? CORE.LIMITS.CARD_EXTRA_LOW : CORE.LIMITS.CARD_EXTRA_HIGH;
+    },
+    // 신용카드 등 소득공제: 최저사용금액(총급여 25%)은 공제율이 낮은 신용카드부터 채운 것으로 본다.
+    cardDeduction: function(pay, children, credit, debit, market, transit){
+      pay = CORE.nz(pay); credit = CORE.nz(credit); debit = CORE.nz(debit);
+      market = CORE.nz(market); transit = CORE.nz(transit);
+      var threshold = pay * CORE.LIMITS.CARD_MIN_RATE;
+      var avail = credit * CORE.LIMITS.CARD_CREDIT + debit * CORE.LIMITS.CARD_DEBIT +
+                  market * CORE.LIMITS.CARD_MARKET + transit * CORE.LIMITS.CARD_TRANSIT;
+      var used;
+      if (threshold <= credit) used = threshold * CORE.LIMITS.CARD_CREDIT;
+      else if (threshold <= credit + debit) used = credit * CORE.LIMITS.CARD_CREDIT + (threshold - credit) * CORE.LIMITS.CARD_DEBIT;
+      else used = credit * CORE.LIMITS.CARD_CREDIT + debit * CORE.LIMITS.CARD_DEBIT +
+                  (threshold - credit - debit) * CORE.LIMITS.CARD_MARKET;
+      var net = Math.floor(avail - used);
+      if (net < 0) net = 0;
+      var baseLimit = CORE.cardBaseLimit(pay, children);
+      var general = Math.min(net, baseLimit);
+      var over = net - general;
+      var marketPart = Math.floor(market * CORE.LIMITS.CARD_MARKET + transit * CORE.LIMITS.CARD_TRANSIT);
+      var extraLimit = CORE.cardExtraLimit(pay);
+      var extra = Math.min(over, extraLimit, marketPart);
+      return {
+        total: general + extra, general: general, extra: extra, net: net,
+        threshold: threshold, used: Math.floor(used),
+        baseLimit: baseLimit, extraLimit: extraLimit, marketPart: marketPart,
+        totalSpend: credit + debit + market + transit
+      };
+    },
+    // 과세표준
+    taxBaseOf: function(pay, dependents, children, credit, debit, market, transit){
+      pay = CORE.nz(pay);
+      var earned = CORE.earnedDeduction(pay);
+      var personal = CORE.personalDeduction(dependents);
+      var prem = CORE.pensionPremium(pay);
+      var ei = CORE.employmentInsurance(pay);
+      var card = CORE.cardDeduction(pay, children, credit, debit, market, transit);
+      var total = earned + personal + prem + ei + card.total;
+      var base = Math.floor(pay - total);
+      if (base < 0) base = 0;
+      base = Math.floor(base / 1000) * 1000;   // 과세표준 1천원 미만 절사
+      return { earned: earned, personal: personal, premium: prem, ei: ei, card: card,
+               dedTotal: total, base: base };
+    },
+    incomeTax: function(base){
+      base = CORE.nz(base);
+      if (!base) return 0;
+      for (var i = 0; i < CORE.BRACKETS.length; i++){
+        if (base <= CORE.BRACKETS[i][0]) return Math.floor(base * CORE.BRACKETS[i][1] - CORE.BRACKETS[i][2]);
+      }
+      return 0;
+    },
+    marginalRate: function(base){
+      base = CORE.nz(base);
+      for (var i = 0; i < CORE.BRACKETS.length; i++){
+        if (base <= CORE.BRACKETS[i][0]) return CORE.BRACKETS[i][1];
+      }
+      return 0.45;
+    },
+    // 근로소득세액공제: 계산액은 산출세액, 한도는 총급여
+    workCreditLimit: function(pay){
+      pay = CORE.nz(pay);
+      if (pay <= 33000000) return CORE.LIMITS.WORTH_CAP;
+      if (pay <= 70000000) return Math.max(Math.floor(740000 - (pay - 33000000) * 0.008), CORE.LIMITS.WORTH_MIN2);
+      if (pay <= 120000000) return Math.max(Math.floor(660000 - (pay - 70000000) * 0.5), CORE.LIMITS.WORTH_MIN3);
+      return Math.max(Math.floor(500000 - (pay - 120000000) * 0.5), CORE.LIMITS.WORTH_MIN4);
+    },
+    workCredit: function(tax, pay){
+      tax = CORE.nz(tax);
+      var c = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.30;
+      c = Math.floor(c);
+      return Math.min(c, CORE.workCreditLimit(pay));
+    },
+    // 연금계좌: 연금저축 600만 한도, IRP 합산 900만 한도
+    pensionBase: function(pension, irp){
+      var pen = Math.min(CORE.nz(pension), CORE.LIMITS.PENSION_PEN_CAP);
+      var room = CORE.LIMITS.PENSION_ALL_CAP - pen;
+      if (room < 0) room = 0;
+      var ir = Math.min(CORE.nz(irp), room);
+      return pen + ir;
+    },
+    pensionRate: function(pay){
+      return CORE.nz(pay) <= CORE.LIMITS.PAY_PENSION_SPLIT ? 0.15 : 0.12;
+    },
+    pensionCredit: function(pay, pension, irp){
+      return Math.floor(CORE.pensionBase(pension, irp) * CORE.pensionRate(pay));
+    },
+    // 고향사랑기부금 세액공제 (2026년: 10만~20만원 구간 40%)
+    hometownCredit: function(h){
+      var x = Math.min(CORE.nz(h), CORE.LIMITS.HOMETOWN_YEAR_CAP);
+      if (!x) return 0;
+      if (x <= 100000) return Math.floor(x * 100 / 110);
+      if (x <= 200000) return Math.floor(100000 * 100 / 110 + (x - 100000) * 0.40);
+      return Math.floor(100000 * 100 / 110 + 100000 * 0.40 + (x - 200000) * 0.15);
+    },
+    rentRate: function(pay){
+      pay = CORE.nz(pay);
+      if (pay <= CORE.LIMITS.PAY_PENSION_SPLIT) return 0.17;
+      if (pay <= CORE.LIMITS.PAY_RENT_CAP) return 0.15;
+      return 0;
+    },
+    rentCredit: function(pay, rentAnnual){
+      var rate = CORE.rentRate(pay);
+      if (!rate) return 0;
+      return Math.floor(Math.min(CORE.nz(rentAnnual), CORE.LIMITS.RENT_CAP) * rate);
+    },
+    // 세액공제는 산출세액을 넘지 못한다. 적용 순서대로 잘라 실제로 줄어든 금액을 남긴다.
+    applyCredits: function(tax, parts){
+      var left = Math.max(0, CORE.nz(tax));
+      var out = { work:0, pension:0, hometown:0, rent:0, standard:0, total:0, decided:0 };
+      for (var i = 0; i < parts.length; i++){
+        var use = Math.min(CORE.nz(parts[i].v), left);
+        out[parts[i].k] = use;
+        left -= use;
+        out.total += use;
+      }
+      out.decided = left;
+      return out;
+    },
+    // 한 시나리오의 결정세액까지 한 번에
+    compute: function(p){
+      p = p || {};
+      var pay = CORE.nz(p.pay);
+      var tb = CORE.taxBaseOf(pay, p.dependents, p.children, p.credit, p.debit, p.market, p.transit);
+      var tax = CORE.incomeTax(tb.base);
+      var work = CORE.workCredit(tax, pay);
+      var penC = CORE.pensionCredit(pay, p.pension, p.irp);
+      var homeC = CORE.hometownCredit(p.hometown);
+      var rentC = CORE.rentCredit(pay, p.rentAnnual);
+      var special = homeC + rentC;
+      var std = special < CORE.LIMITS.STD_CREDIT ? CORE.LIMITS.STD_CREDIT : 0;
+      var creditTotal = work + penC + special + std;
+      var used = CORE.applyCredits(tax, [
+        {k:"work", v:work}, {k:"pension", v:penC}, {k:"hometown", v:homeC},
+        {k:"rent", v:rentC}, {k:"standard", v:std}
+      ]);
+      var decided = used.decided;
+      var local = Math.floor(decided * 0.10);
+      return {
+        pay: pay, ded: tb, base: tb.base, card: tb.card,
+        incomeTax: tax, workCredit: work, pensionCredit: penC,
+        hometownCredit: homeC, rentCredit: rentC, specialCredit: special,
+        standardCredit: std, creditTotal: creditTotal, used: used,
+        decidedTax: decided, localTax: local, totalTax: decided + local,
+        marginal: CORE.marginalRate(tb.base),
+        pensionBase: CORE.pensionBase(p.pension, p.irp),
+        pensionRate: CORE.pensionRate(pay),
+        rentRate: CORE.rentRate(pay)
+      };
+    },
+    // 추가 납입액 배분: 연금저축 잔여한도 우선 → IRP
+    allocatePension: function(pension, irp, add){
+      add = CORE.nz(add);
+      var nowBase = CORE.pensionBase(pension, irp);
+      var roomCredit = Math.max(0, CORE.LIMITS.PENSION_ALL_CAP - nowBase);
+      var roomPay = Math.max(0, CORE.LIMITS.PENSION_PAY_CAP - CORE.nz(pension) - CORE.nz(irp));
+      var usable = Math.min(add, roomCredit, roomPay);
+      var penRoom = Math.max(0, CORE.LIMITS.PENSION_PEN_CAP - Math.min(CORE.nz(pension), CORE.LIMITS.PENSION_PEN_CAP));
+      var toPen = Math.min(usable, penRoom);
+      var toIrp = usable - toPen;
+      var newBase = CORE.pensionBase(CORE.nz(pension) + toPen, CORE.nz(irp) + toIrp);
+      return {
+        toPen: toPen, toIrp: toIrp, usable: usable,
+        unused: add - usable, baseIncrease: newBase - nowBase,
+        roomCredit: roomCredit, roomPay: roomPay
+      };
+    },
+    // 12/31까지 추가분까지 반영한 시나리오
+    plan: function(p, extra){
+      p = p || {}; extra = extra || {};
+      var alloc = CORE.allocatePension(p.pension, p.irp, extra.pension);
+      var credit = CORE.nz(p.credit), debit = CORE.nz(p.debit);
+      if (extra.cardType === "credit") credit += CORE.nz(extra.card);
+      else debit += CORE.nz(extra.card);
+      var after = {
+        pay: p.pay,
+        dependents: p.dependents, children: p.children,
+        pension: CORE.nz(p.pension) + alloc.toPen,
+        irp: CORE.nz(p.irp) + alloc.toIrp,
+        hometown: CORE.nz(p.hometown) + CORE.nz(extra.hometown),
+        credit: credit, debit: debit,
+        market: p.market, transit: p.transit,
+        rentAnnual: p.rentAnnual
+      };
+      var now = CORE.compute(p);
+      var next = CORE.compute(after);
+      return {
+        now: now, after: next, alloc: alloc,
+        addTaxSave: now.totalTax - next.totalTax,
+        diff: {
+          incomeTax: now.incomeTax - next.incomeTax,
+          workCredit: next.used.work - now.used.work,
+          pension: next.used.pension - now.used.pension,
+          hometown: next.used.hometown - now.used.hometown,
+          rent: next.used.rent - now.used.rent,
+          standard: next.used.standard - now.used.standard,
+          decided: now.decidedTax - next.decidedTax,
+          local: now.localTax - next.localTax
+        }
+      };
+    }
+  };
+  // ===== CORE END =====
+
+  var MAN = 10000;
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){
+    var v = parseFloat($(id).value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+  function won(n){
+    n = Math.round(Number(n) || 0);
+    var s = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (n < 0 ? "-" : "") + s;
+  }
+  function man(n){
+    var v = Math.round(Math.abs(Number(n) || 0) / MAN * 10) / 10;
+    var i = Math.floor(v), f = Math.round((v - i) * 10);
+    var s = String(i).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    if (f) s += "." + f;
+    return ((Number(n) || 0) < 0 ? "-" : "") + s + "만원";
+  }
+  function pct(x){ return (Math.round(x * 1000) / 10).toString().replace(/\.0$/, "") + "%"; }
+
+  function readInputs(){
+    return {
+      pay: num("pay") * MAN,
+      dependents: parseInt($("dependents").value, 10) || 0,
+      children: parseInt($("children").value, 10) || 0,
+      pension: num("pension") * MAN,
+      irp: num("irp") * MAN,
+      hometown: num("hometown") * MAN,
+      credit: num("credit") * MAN,
+      debit: num("debit") * MAN,
+      market: num("market") * MAN,
+      transit: num("transit") * MAN,
+      rentAnnual: num("rent") * 12 * MAN
+    };
+  }
+  function readExtra(){
+    return {
+      pension: num("addPension") * MAN,
+      hometown: num("addHometown") * MAN,
+      card: num("addCard") * MAN,
+      cardType: $("addCardType").value || "debit"
+    };
+  }
+
+  function render(){
+    var p = readInputs();
+    var extra = readExtra();
+    var r = CORE.plan(p, extra);
+    var now = r.now, after = r.after, d = r.diff;
+
+    $("outAdd").textContent = "+" + won(r.addTaxSave);
+    $("outTaxNow").textContent = won(now.totalTax);
+    $("outTaxAfter").textContent = won(after.totalTax);
+    $("outMarginal").textContent = pct(now.marginal);
+    $("outBase").textContent = won(now.base);
+
+    // ── 항목별 증가분 ───────────────────────────────────────────────
+    var rows = [];
+    rows.push(["카드 소득공제 → 산출세액 감소", d.incomeTax,
+      "공제액 " + won(now.card.total) + "원 → " + won(after.card.total) + "원"]);
+    rows.push(["연금계좌 세액공제", d.pension,
+      "공제 대상 " + man(now.pensionBase) + " → " + man(after.pensionBase) + " · " + pct(now.pensionRate)]);
+    rows.push(["고향사랑기부금 세액공제", d.hometown,
+      "기부 " + won(CORE.nz(p.hometown)) + "원 → " + won(CORE.nz(p.hometown) + CORE.nz(extra.hometown)) +
+      "원 · 공제 " + won(now.hometownCredit) + "원 → " + won(after.hometownCredit) + "원"]);
+    if (d.rent) rows.push(["월세 세액공제", d.rent, "월세 공제액 변화"]);
+    rows.push(["표준세액공제 조정", d.standard,
+      d.standard < 0 ? "특별세액공제가 13만원을 넘어 표준세액공제 소멸" : "변동 없음"]);
+    rows.push(["근로소득세액공제 조정", d.workCredit,
+      "산출세액 감소에 따라 함께 감소"]);
+    var html = "";
+    for (var i = 0; i < rows.length; i++){
+      var v = rows[i][1];
+      html += "<tr><td>" + rows[i][0] + "</td><td class=\"n\">" +
+        (v > 0 ? "+" : (v < 0 ? "−" : "")) + won(Math.abs(v)) +
+        "</td><td class=\"src\">" + rows[i][2] + "</td></tr>";
+    }
+    html += "<tr class=\"sum\"><td>결정세액 감소 (소득세)</td><td class=\"n\">" + won(d.decided) + "</td><td class=\"src\">" + won(now.decidedTax) + "원 → " + won(after.decidedTax) + "원</td></tr>";
+    html += "<tr class=\"sum\"><td>지방소득세 10% 포함</td><td class=\"n\">+" + won(r.addTaxSave) + "</td><td class=\"src\">" + won(now.totalTax) + "원 → " + won(after.totalTax) + "원</td></tr>";
+    $("outBreak").innerHTML = html;
+    $("outBreakNote").textContent = "세액공제는 산출세액을 넘지 못하므로, 각 항목은 한도와 잔여 세액을 적용한 뒤 실제로 줄어든 금액입니다(합계 = 결정세액 차이). 표준세액공제나 근로소득세액공제가 줄면 세금이 늘어나는 효과라 마이너스로 표시됩니다.";
+
+    // ── 남은 한도 ───────────────────────────────────────────────────
+    var lim = [];
+    var penRoom = Math.max(0, CORE.LIMITS.PENSION_ALL_CAP - now.pensionBase);
+    lim.push(["연금계좌 세액공제 한도", penRoom,
+      "연금저축 600만 · 합산 900만원 (연금저축 잔여 " + man(Math.max(0, 6000000 - CORE.nz(p.pension))) + ")"]);
+    var cardBaseRoom = Math.max(0, now.card.baseLimit - now.card.general);
+    lim.push(["카드 기본한도", cardBaseRoom, "한도 " + man(now.card.baseLimit) + " · 사용 " + man(now.card.general)]);
+    var cardExtraRoom = now.card.extraLimit - now.card.extra;
+    lim.push(["전통시장·대중교통 추가한도", Math.max(0, cardExtraRoom), "추가한도 " + man(now.card.extraLimit) + " · 사용 " + man(now.card.extra)]);
+    var thrRoom = Math.max(0, now.card.threshold - now.card.totalSpend);
+    lim.push(["카드 25% 문턱까지", thrRoom, "총급여의 25% = " + won(now.card.threshold) + "원"]);
+    lim.push(["고향사랑기부 연 한도", Math.max(0, CORE.LIMITS.HOMETOWN_YEAR_CAP - CORE.nz(p.hometown)), "연 2,000만원"]);
+    lim.push(["월세 세액공제 한도", Math.max(0, CORE.LIMITS.RENT_CAP - CORE.nz(p.rentAnnual)), "연 1,000만원 · 공제율 " + pct(now.rentRate)]);
+    var lhtml = "";
+    for (var j = 0; j < lim.length; j++){
+      lhtml += "<tr><td>" + lim[j][0] + "</td><td class=\"n\">" + won(lim[j][1]) + "원</td><td class=\"src\">" + lim[j][2] + "</td></tr>";
+    }
+    $("outLimits").innerHTML = lhtml;
+
+    // ── 추천 배분 문장 ──────────────────────────────────────────────
+    var parts = [];
+    if (penRoom > 0) {
+      parts.push("연금계좌에 <b>" + man(penRoom) + "</b>을 더 넣을 수 있고, 이 중 <b>" +
+        man(Math.min(penRoom, Math.max(0, 6000000 - CORE.nz(p.pension)))) + "</b>은 연금저축, 나머지는 IRP로 넣습니다. 세액공제율은 " + pct(now.pensionRate) + "입니다");
+    } else {
+      parts.push("연금계좌 900만원 한도는 이미 다 찼습니다");
+    }
+    var homeRoom = Math.max(0, CORE.LIMITS.HOMETOWN_YEAR_CAP - CORE.nz(p.hometown));
+    if (homeRoom > 0 && CORE.nz(p.hometown) < 200000) {
+      parts.push("고향사랑기부는 <b>" + man(Math.min(homeRoom, 200000 - CORE.nz(p.hometown))) + "</b>을 더 넣으면 10만~20만원 구간 40%가 적용됩니다");
+    }
+    if (thrRoom > 0) {
+      parts.push("카드는 <b>" + man(thrRoom) + "</b>을 더 써야 총급여 25% 문턱을 넘어 소득공제가 시작됩니다(그 전까지는 결제해도 공제 0원)");
+    } else if (cardBaseRoom > 0) {
+      parts.push("카드 기본한도가 <b>" + man(cardBaseRoom) + "</b> 남아 있어, 추가 결제는 체크카드(30%)로 하는 편이 신용카드(15%)보다 두 배 유리합니다");
+    } else {
+      parts.push("카드 기본한도는 이미 찼고, 남은 건 전통시장·대중교통 40%(추가한도)뿐입니다");
+    }
+    if (now.rentRate && CORE.nz(p.rentAnnual) > 0 && Math.max(0, CORE.LIMITS.RENT_CAP - CORE.nz(p.rentAnnual)) > 0) {
+      parts.push("월세는 연 1,000만원까지 공제되므로 12월치까지 계좌이체로 내고 증빙을 남깁니다");
+    }
+    $("outPlan").innerHTML = "지금 상태에서 가장 먼저 채울 순서: " + parts.join(". ") + ".";
+
+    // ── 경고 ────────────────────────────────────────────────────────
+    var warns = [];
+    if (now.totalTax === 0) {
+      warns.push("지금도 결정세액이 0원이라, 더 넣어도 환급은 늘지 않습니다(세액공제는 산출세액까지만).");
+    }
+    if (r.alloc.unused > 0) {
+      warns.push("연금계좌에 넣으려는 금액 중 <b>" + won(r.alloc.unused) + "원</b>은 세액공제 한도(합산 900만원)나 납입한도(1,800만원)를 넘어 공제되지 않습니다.");
+    }
+    if (thrRoom > 0 && CORE.nz(extra.card) > 0) {
+      warns.push("카드 사용액이 총급여 25%(" + won(now.card.threshold) + "원)에 " + won(thrRoom) + "원 모자랍니다. 문턱을 넘기 전까지는 결제해도 소득공제가 늘지 않습니다.");
+    }
+    if (CORE.nz(p.hometown) > CORE.LIMITS.HOMETOWN_YEAR_CAP) {
+      warns.push("고향사랑기부금은 연 2,000만원까지만 세액공제 대상입니다(초과분 제외).");
+    }
+    if (CORE.nz(p.rentAnnual) > CORE.LIMITS.RENT_CAP) {
+      warns.push("월세 세액공제는 연 1,000만원까지만 인정됩니다. 2027년 지급분부터는 1,400만원으로 늘어납니다.");
+    }
+    if (CORE.nz(p.pay) > 80000000 && CORE.nz(p.rentAnnual) > 0) {
+      warns.push("총급여 8,000만원을 넘으면 월세 세액공제 대상이 아닙니다(이 화면은 0원으로 계산).");
+    }
+    if (Number($("credit").value) > 0 || Number($("debit").value) > 0) {
+      var tot = now.card.totalSpend;
+      if (now.card.threshold - tot <= 0 && now.card.general >= now.card.baseLimit) {
+        warns.push("카드 기본한도(" + man(now.card.baseLimit) + ")를 모두 채웠습니다. 이제는 전통시장·대중교통(40%)만 추가로 공제됩니다.");
+      }
+    }
+    if (warns.length) {
+      $("outWarn").hidden = false;
+      $("outWarn").innerHTML = "<b>확인할 것</b><ul><li>" + warns.join("</li><li>") + "</li></ul>";
+    } else {
+      $("outWarn").hidden = true;
+      $("outWarn").innerHTML = "";
+    }
+  }
+
+  // 검증 하네스용 훅 (사용자 기능에는 영향 없음)
+  if (typeof window !== "undefined") {
+    window.__yearend = { render: render, CORE: CORE, read: readInputs, readExtra: readExtra };
+  }
+
+  var ids = ["pay","dependents","children","pension","irp","hometown","credit","debit",
+             "market","transit","rent","addPension","addHometown","addCard","addCardType"];
+  for (var i = 0; i < ids.length; i++){
+    var el = $(ids[i]);
+    if (el) {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    }
+  }
+  render();
+})();
+</script>
+
+<!--
+  AdSense: 로더는 <head> 안에서 한 번만 부르고, 위의 .ad 슬롯 두 곳에
+  data-ad-client / data-ad-slot 을 지정합니다. 슬롯은 두 개에서 멈춥니다.
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
+          crossorigin="anonymous"></script>
+-->
+</body>
+</html>

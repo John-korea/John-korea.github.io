@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Scale Calculator — A4 ↔ US Letter (exact %)</title>
+<meta name="description" content="Free print scaling calculator. Get the exact percentage to print an A4 PDF on US Letter paper (or Letter on A4), including printer margins, so nothing gets clipped.">
+<link rel="canonical" href="https://john-korea.github.io/print-scale/">
+<meta property="og:title" content="Print Scale Calculator — A4 ↔ US Letter">
+<meta property="og:description" content="The exact scale percentage for printing A4 on Letter or Letter on A4, with your printer's real margins.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+  h1{font:400 34px/1.2 "Georgia","Times New Roman",serif;margin:0 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:640px;margin:0 0 28px}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:680px){.grid{grid-template-columns:1fr} h1{font-size:27px}}
+  label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin-bottom:7px}
+  select,input[type=number]{
+    width:100%;padding:11px 12px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none
+  }
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .row{margin-bottom:18px}
+  .seg{display:flex;border:1px solid var(--hair-d)}
+  .seg button{flex:1;padding:10px 6px;background:#fff;border:0;font-size:13px;color:var(--ink-soft);cursor:pointer}
+  .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .result{margin-top:26px;border-top:1px solid var(--hair);padding-top:22px}
+  .scale{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .scale .num{font:400 60px/1 "Georgia","Times New Roman",serif;letter-spacing:-.02em}
+  .scale .unit{font-size:20px;color:var(--gray);padding-bottom:8px}
+  .scale .note{font-size:13px;color:var(--ink-soft);padding-bottom:8px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+  @media (max-width:680px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+  .fact .v{font-size:15px;margin-top:3px}
+  .steps{margin:22px 0 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+  .steps li{margin-bottom:6px}
+  .warn{margin-top:18px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;
+    color:#7d3a26;font-size:14px}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+  h2{font:400 24px/1.3 "Georgia","Times New Roman",serif;margin:44px 0 10px}
+  h3{font-size:15px;margin:22px 0 6px;letter-spacing:.02em}
+  p,li{color:var(--ink-soft)}
+  table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:14px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--hair)}
+  th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);font-weight:500}
+  td.num{font-variant-numeric:tabular-nums}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{margin-top:56px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .copy{margin-top:16px;background:var(--ink);color:#fff;border:0;padding:11px 18px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .copy:active{transform:translateY(1px)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">Free · No sign-up · Runs in your browser</div>
+  </header>
+
+  <h1>Print scale calculator: A4 ↔ US Letter</h1>
+  <p class="lede">Find the exact percentage to print an A4 document on US Letter paper — or a Letter document on A4 — including the margins your printer actually refuses to print on. No clipping, no guessing.</p>
+
+  <main>
+    <section class="card" aria-labelledby="calc-h">
+      <h2 id="calc-h" class="sr">Calculator</h2>
+
+      <div class="grid">
+        <div class="row">
+          <label for="from">Your document is</label>
+          <select id="from">
+            <option value="a4" selected>A4 — 210 × 297 mm</option>
+            <option value="letter">US Letter — 8.5 × 11 in</option>
+            <option value="legal">US Legal — 8.5 × 14 in</option>
+            <option value="a5">A5 — 148 × 210 mm</option>
+            <option value="tabloid">Tabloid — 11 × 17 in</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="to">You are printing on</label>
+          <select id="to">
+            <option value="a4">A4 — 210 × 297 mm</option>
+            <option value="letter" selected>US Letter — 8.5 × 11 in</option>
+            <option value="legal">US Legal — 8.5 × 14 in</option>
+            <option value="a5">A5 — 148 × 210 mm</option>
+            <option value="tabloid">Tabloid — 11 × 17 in</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="orient">Document orientation</label>
+          <div class="seg" id="orient" role="group" aria-label="Document orientation">
+            <button type="button" data-v="portrait" aria-pressed="true">Portrait</button>
+            <button type="button" data-v="landscape" aria-pressed="false">Landscape</button>
+          </div>
+        </div>
+        <div class="row">
+          <label for="margin">Printer margin (each edge, mm)</label>
+          <input id="margin" type="number" value="5" min="0" max="20" step="0.5">
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="scale">
+          <div class="num" id="pct">91%</div>
+          <div class="unit" id="pctdir">to fit</div>
+          <div class="note" id="pctnote"></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">Printed size</div><div class="v" id="outsize">—</div></div>
+          <div class="fact"><div class="k">Usable area</div><div class="v" id="area">—</div></div>
+          <div class="fact"><div class="k">Verdict</div><div class="v" id="verdict">—</div></div>
+        </div>
+        <ol class="steps" id="steps"></ol>
+        <div class="warn" id="warn" hidden></div>
+        <button class="copy" id="copy" type="button">Copy print settings</button>
+      </div>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2>Why the number is not a round 100%</h2>
+      <p>Paper sizes are close but not equal. A4 is 210 × 297 mm; US Letter is 215.9 × 279.4 mm. Letter is wider and shorter, so a page designed for A4 loses height first — that is why the fit is decided by the height ratio (279.4 ÷ 297 = 94.1%), not the width. Printing A4 at 100% on Letter therefore cuts roughly 18 mm off the bottom, which is where footers, page numbers and “sign here” lines tend to live.</p>
+
+      <p>Printer margins make it smaller again. Almost no desktop printer can put ink within about 5 mm of the edge, so the area you can actually use is the paper minus the margins on both sides. This calculator subtracts that first and then computes the scale, which is why its answer is 3–4% lower than the simple paper-to-paper ratio (A4 → Letter: 94.1% becomes 90.7% at a 5 mm margin).</p>
+      <h2>Common conversions</h2>
+      <table>
+        <thead><tr><th>From → To</th><th>Fit (5 mm margin)</th><th>Fit (no margin)</th><th>What happens at 100%</th></tr></thead>
+        <tbody>
+          <tr><td>A4 → US Letter</td><td class="num" data-row="a4-letter">91%</td><td class="num">94.1%</td><td>Bottom ~18 mm clipped</td></tr>
+          <tr><td>US Letter → A4</td><td class="num" data-row="letter-a4">93%</td><td class="num">97.3%</td><td>Fits, with wider top/bottom margins</td></tr>
+          <tr><td>A4 → A4</td><td class="num" data-row="a4-a4">95%</td><td class="num">100%</td><td>Clipped only if the design is edge-to-edge</td></tr>
+          <tr><td>US Legal → A4</td><td class="num" data-row="legal-a4">81%</td><td class="num">83.5%</td><td>Bottom fifth clipped — scale instead</td></tr>
+          <tr><td>A5 → A4</td><td class="num" data-row="a5-a4">135%</td><td class="num">141.4%</td><td>Enlarges; two A5 pages fit on one A4 if rotated</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Printing a planner or workbook</h2>
+      <p>Digital planners, workbooks and hyperlinked PDFs are usually built on A4 with 15–20 mm of white space, so they survive a 94% reduction with room to spare. Two things still break:</p>
+      <ul>
+        <li><strong>Internal links and tabs.</strong> Scaling keeps link targets, but a tab printed at the very edge can fall into the margin and disappear. Print one page first and tap the tab with a finger — if it is unreachable, add 2 mm to the margin value above and re-check.</li>
+        <li><strong>Dot grids and ruling.</strong> A 5 mm dot grid at 94% becomes 4.7 mm. For handwriting that is invisible; for a printed habit tracker read at a glance it can make the last column look cramped. Print at 100% on the correct paper if the design allows it.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <details><summary>Does “fit to page” in the print dialog do the same thing?</summary>
+        <p>Mostly, but it fits the page to the printable area the driver reports, which is often larger than what the printer can physically reach. That is the usual reason a fitted page still loses its last 3 mm. Using the percentage above gives you a number you can type in and repeat.</p></details>
+      <details><summary>Can I print A4 on Letter at 100% by rotating the page?</summary>
+        <p>Only if the content is landscape. Rotating a portrait A4 page 90° gives you 297 mm of width on 279.4 mm of paper — worse. For portrait pages, scale is the only option.</p></details>
+      <details><summary>Why does my PDF print smaller than the percentage says?</summary>
+        <p>Two common causes: the PDF page already contains a margin (the “paper” is bigger than the content), or the printer driver applies “shrink to fit” on top of your scale. Turn driver scaling off (choose “Actual size” or “100%” in the driver, then apply this percentage inside the PDF reader’s scale box).</p></details>
+      <details><summary>Does this work for photos and posters?</summary>
+        <p>Yes — the geometry is the same. For posters, set the printer margin to 0 and choose a large target size; the calculator will tell you the scale and the final printed size.</p></details>
+
+      <h2>Paper sizes used here</h2>
+      <p>A4 210 × 297 mm · A5 148 × 210 mm · US Letter 215.9 × 279.4 mm (8.5 × 11 in) · US Legal 215.9 × 355.6 mm · Tabloid 279.4 × 431.8 mm. Millimetres are exact sizes; inches are converted at 25.4 mm.</p>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+  </main>
+
+  <footer class="site">
+    <div>© 2027 MonoCraft Studio · Measurements are exact; your printer's real margins may differ by ±1 mm.</div>
+    <div>No cookies · no tracking · nothing you type leaves this page</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // Paper sizes in millimetres.
+  var PAPER = {
+    a4:      {w:210,   h:297,   name:"A4"},
+    letter:  {w:215.9, h:279.4, name:"US Letter"},
+    legal:   {w:215.9, h:355.6, name:"US Legal"},
+    a5:      {w:148,   h:210,   name:"A5"},
+    tabloid: {w:279.4, h:431.8, name:"Tabloid"}
+  };
+
+  var el = {
+    from:  document.getElementById("from"),
+    to:    document.getElementById("to"),
+    margin:document.getElementById("margin"),
+    pct:   document.getElementById("pct"),
+    dir:   document.getElementById("pctdir"),
+    note:  document.getElementById("pctnote"),
+    size:  document.getElementById("outsize"),
+    area:  document.getElementById("area"),
+    verdict:document.getElementById("verdict"),
+    steps: document.getElementById("steps"),
+    warn:  document.getElementById("warn"),
+    copy:  document.getElementById("copy"),
+    orient:document.getElementById("orient")
+  };
+
+  var orientation = "portrait";
+
+  function fmt(n){ return (Math.round(n * 10) / 10).toString(); }
+
+  function compute(){
+    var src = PAPER[el.from.value];
+    var dst = PAPER[el.to.value];
+    var m = Math.max(0, Math.min(20, parseFloat(el.margin.value) || 0));
+
+    var sw = src.w, sh = src.h;
+    if (orientation === "landscape"){ sw = src.h; sh = src.w; }
+
+    // Usable area of the destination sheet (margins on all four edges).
+    var uw = dst.w - 2 * m;
+    var uh = dst.h - 2 * m;
+    if (uw <= 10 || uh <= 10){
+      el.warn.hidden = false;
+      el.warn.textContent = "A " + fmt(m) + " mm margin is too large for " + dst.name + ". Lower the margin to keep a usable area.";
+      el.pct.textContent = "—";
+      el.dir.textContent = "";
+      el.note.textContent = "";
+      el.size.textContent = el.area.textContent = el.verdict.textContent = "—";
+      el.steps.innerHTML = "";
+      return;
+    }
+
+    var fit = Math.min(uw / sw, uh / sh);
+    var pct = fit * 100;
+    var enlarge = fit >= 1;
+    var shown = enlarge ? 100 : pct;
+    var shrink = pct < 99.95;
+    var limit = (uw / sw) < (uh / sh) ? "width" : "height";
+
+    el.pct.textContent = fmt(shown) + "%";
+    el.dir.textContent = enlarge ? "(actual size)" : "to fit";
+    el.note.textContent = src.name + (orientation === "landscape" ? " landscape" : "") +
+      " on " + dst.name + (enlarge ? " — the page is smaller than the sheet" : " — limited by " + limit);
+
+    var s = enlarge ? 1 : fit;
+    el.size.textContent = fmt(sw * s) + " × " + fmt(sh * s) + " mm";
+    el.area.textContent = fmt(uw) + " × " + fmt(uh) + " mm";
+    el.verdict.textContent = enlarge
+      ? "Fits — use 100%"
+      : (pct >= 90 ? "Fits with a small reduction" : "Heavy reduction — use different paper");
+
+    el.warn.hidden = !(pct < 70);
+    if (pct < 70){
+      el.warn.textContent = "Below 70% the page becomes hard to read. Consider changing the PDF's page size instead of shrinking it this far.";
+    }
+
+    var readAt = enlarge ? "100%" : fmt(pct) + "%";
+    el.steps.innerHTML = "";
+    [
+      "Open the print dialog and turn OFF any “Fit to page” / “Shrink to fit” option in the printer driver.",
+      "Set paper size to " + dst.name + " and set scale to " + readAt + ".",
+      "Choose “Actual size” for page handling if your reader has both options.",
+      "Print page 1 only and check the bottom edge and any tabs before printing the rest."
+    ].forEach(function(t){
+      var li = document.createElement("li");
+      li.textContent = t;
+      el.steps.appendChild(li);
+    });
+
+    el.copy.dataset.text = "Paper: " + dst.name + " | Margin: " + fmt(m) + " mm per edge | Scale: " + readAt +
+      " | Content size: " + el.size.textContent;
+  }
+
+  function updateTable(){
+    var rows = document.querySelectorAll("[data-row]");
+    Array.prototype.forEach.call(rows, function(cell){
+      var key = cell.getAttribute("data-row").split("-");
+      var src = PAPER[key[0]], dst = PAPER[key[1]];
+      var m = 5;
+      var fit = Math.min((dst.w - 2 * m) / src.w, (dst.h - 2 * m) / src.h);
+      cell.textContent = Math.round(fit * 100) + "%";
+    });
+  }
+
+  el.from.addEventListener("change", compute);
+  el.to.addEventListener("change", compute);
+  el.margin.addEventListener("input", compute);
+
+  Array.prototype.forEach.call(el.orient.querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      orientation = b.getAttribute("data-v");
+      Array.prototype.forEach.call(el.orient.querySelectorAll("button"), function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      compute();
+    });
+  });
+
+  el.copy.addEventListener("click", function(){
+    var text = el.copy.dataset.text || "";
+    var done = function(){ el.copy.textContent = "Copied"; setTimeout(function(){ el.copy.textContent = "Copy print settings"; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){});
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  updateTable();
+  compute();
+})();
+</script>
+
+<!--
+  AdSense: paste the loader once, before the closing </head> tag, and give each
+  .ad slot a data-ad-client / data-ad-slot. Keep two slots on the page and stop
+  there; more slots than content is what gets a new site rejected.
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
+          crossorigin="anonymous"></script>
+-->
+</body>
+</html>

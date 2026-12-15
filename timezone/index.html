@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Zone Meeting Planner — find the best overlap across cities</title>
+<meta name="description" content="Pick your city and time, add the other attendees' cities, and see every local time plus the best overlapping working hours for a 30–90 minute meeting. Handles daylight saving automatically, in your browser.">
+<link rel="canonical" href="https://john-korea.github.io/timezone/">
+<meta property="og:title" content="Time Zone Meeting Planner">
+<meta property="og:description" content="Local time for every attendee, day shift warnings, and the three best overlap windows for a meeting. DST handled automatically.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+    --work:#eef3ec; --edge:#fbf3e6; --off:#f6edeb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+  h1{font:400 33px/1.22 "Georgia","Times New Roman",serif;margin:0 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:700px;margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px;margin-bottom:22px}
+  h2{font:400 23px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px}
+  h2.sect{margin:44px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr 1fr} h1{font-size:26px}}
+  @media (max-width:480px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);margin-bottom:7px}
+  select,input[type=date],input[type=time]{
+    width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.45}
+  .cities{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  @media (max-width:640px){.cities{grid-template-columns:1fr}}
+  .city{border:1px solid var(--hair);padding:13px 14px}
+  .city .row1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .city .nm{font-size:14px;font-weight:600}
+  .city .off{font-size:11px;color:var(--gray);letter-spacing:.08em}
+  .city .tm{font:400 27px/1.2 "Georgia","Times New Roman",serif;margin-top:6px;font-variant-numeric:tabular-nums}
+  .city .tm small{font:400 12px/1 inherit;color:var(--gray);letter-spacing:.06em;margin-left:6px}
+  .city .day{font-size:11px;color:var(--accent);letter-spacing:.06em}
+  .city.work{background:var(--work);border-color:#cfdcc9}
+  .city.edge{background:var(--edge);border-color:#e7d3ad}
+  .city.off{background:var(--off);border-color:#e3c9c3}
+  .city select{margin-top:9px;font-size:13px;padding:6px 8px}
+  .best{margin-top:26px;border-top:2px solid var(--ink);padding-top:18px}
+  .slot{display:grid;grid-template-columns:120px 78px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+  @media (max-width:640px){.slot{grid-template-columns:90px 1fr;gap:8px}.slot .zonelist{grid-column:1/-1}}
+  .slot .when{font:400 21px/1.2 "Georgia","Times New Roman",serif;font-variant-numeric:tabular-nums}
+  .slot .sc{font-size:12px;color:var(--gray);letter-spacing:.08em;text-transform:uppercase}
+  .slot .zonelist{font-size:12.5px;color:var(--ink-soft)}
+  .slot .zonelist span{margin-right:10px;white-space:nowrap}
+  .slot.best{background:#fdfaf6}
+  .legend{font-size:11.5px;color:var(--gray);margin-top:14px}
+  .sw{display:inline-block;width:11px;height:11px;border:1px solid var(--hair-d);margin:0 4px -1px 0}
+  .warn{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;color:#7d3a26;font-size:13.5px}
+  table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:13.5px}
+  th,td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--hair);vertical-align:top}
+  th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:500}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.6}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">Free · No sign-up · Works offline after load</div>
+  </header>
+
+  <h1>Time zone meeting planner</h1>
+  <p class="lede">Set the date and time in your city, add the cities of everyone joining, and see every attendee's local time — then pick the window that is inside working hours for the most people. Daylight saving is handled automatically.</p>
+
+  <main>
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">Your meeting</h2>
+      <div class="grid">
+        <div>
+          <label for="baseZone">Your city</label>
+          <select id="baseZone"></select>
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input id="date" type="date">
+        </div>
+        <div>
+          <label for="time">Start time (your local)</label>
+          <input id="time" type="time" value="09:00">
+        </div>
+        <div>
+          <label for="duration">Duration</label>
+          <select id="duration">
+            <option value="30">30 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60" selected>60 minutes</option>
+            <option value="90">90 minutes</option>
+          </select>
+        </div>
+        <div>
+          <label for="workStart">Working hours start</label>
+          <input id="workStart" type="time" value="09:00">
+        </div>
+        <div>
+          <label for="workEnd">Working hours end</label>
+          <input id="workEnd" type="time" value="18:00">
+        </div>
+      </div>
+
+      <h3>Attendees' cities</h3>
+      <div class="cities" id="cities"></div>
+      <div class="hint" style="margin-top:10px">Your own city is included automatically. Change any row to add a colleague's location — no accounts, no saving, nothing sent anywhere.</div>
+
+      <div class="best">
+        <div class="bestHead" style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap">
+          <div class="when" style="font:400 34px/1 'Georgia','Times New Roman',serif" id="baseLocal">—</div>
+          <div class="sc" style="font-size:12px;color:var(--gray);letter-spacing:.08em;text-transform:uppercase;padding-bottom:6px" id="baseOffset">—</div>
+        </div>
+        <div class="hint" id="dstNote" style="margin-top:6px"></div>
+
+        <h3>Best overlapping windows on this date</h3>
+        <div id="slots"></div>
+        <div class="legend">
+          <span class="sw" style="background:var(--work)"></span>inside working hours
+          <span class="sw" style="background:var(--edge);margin-left:12px"></span>1 hour outside
+          <span class="sw" style="background:var(--off);margin-left:12px"></span>outside / night
+        </div>
+      </div>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2>How the overlap is scored</h2>
+      <p>For every 30-minute slot on the selected date, each attendee is scored against the working hours you set (9:00–18:00 by default): inside is worth 2 points, within one hour of the edges is worth 1, and anything else is worth 0. The planner lists the three slots with the highest total, then breaks ties by the earliest slot that is comfortable for the person who set the meeting. Change the working hours and the ranking changes — a team in Seoul and a team in San Francisco has almost no 9-to-5 overlap, but a 07:00 start in Seoul lands at 17:00 the previous day in California.</p>
+
+      <h2>The three time-zone mistakes that ruin scheduling</h2>
+      <h3>1. Forgetting that the date changes</h3>
+      <p>A Monday 09:00 meeting in Seoul is Sunday 17:00 in Los Angeles and Monday 01:00 in Berlin's winter time. The planner marks the day shift next to each local time (+1 / −1) so nobody agrees to a date you cannot attend.</p>
+      <h3>2. Assuming daylight saving moves on the same day everywhere</h3>
+      <p>The United States switches on the second Sunday in March and the first Sunday in November. The European Union switches on the last Sunday in March and the last Sunday in October. Australia is inverted: Sydney moves forward in early October and back in early April. For two to three weeks each spring and autumn, the usual gap between two cities is one hour wider or narrower than the rest of the year. February and July are the safe months to compare; if your meeting falls in a transition week, check the local times on the exact date, not the ones you remember.</p>
+      <h3>3. Splitting the pain unevenly</h3>
+      <p>The mathematically best slot is not always the fairest one. Rotate the awkward hour between offices across recurring meetings, and write the rotation into the invite — otherwise the same team is on a 22:00 call every month.</p>
+
+      <h2>Reference: offsets you will meet most often</h2>
+      <table>
+        <thead><tr><th>City</th><th>Zone</th><th>Winter</th><th>Summer</th></tr></thead>
+        <tbody>
+          <tr><td>Seoul / Tokyo</td><td>Asia/Seoul · Asia/Tokyo</td><td class="n">UTC+9</td><td class="n">UTC+9</td></tr>
+          <tr><td>Singapore / Hong Kong</td><td>Asia/Singapore · Asia/Hong_Kong</td><td class="n">UTC+8</td><td class="n">UTC+8</td></tr>
+          <tr><td>London</td><td>Europe/London</td><td class="n">UTC+0</td><td class="n">UTC+1</td></tr>
+          <tr><td>Berlin / Paris</td><td>Europe/Berlin · Europe/Paris</td><td class="n">UTC+1</td><td class="n">UTC+2</td></tr>
+          <tr><td>New York</td><td>America/New_York</td><td class="n">UTC−5</td><td class="n">UTC−4</td></tr>
+          <tr><td>Chicago</td><td>America/Chicago</td><td class="n">UTC−6</td><td class="n">UTC−5</td></tr>
+          <tr><td>Los Angeles</td><td>America/Los_Angeles</td><td class="n">UTC−8</td><td class="n">UTC−7</td></tr>
+          <tr><td>Sydney</td><td>Australia/Sydney</td><td class="n">UTC+11</td><td class="n">UTC+10</td></tr>
+          <tr><td>Dubai</td><td>Asia/Dubai</td><td class="n">UTC+4</td><td class="n">UTC+4</td></tr>
+          <tr><td>Mumbai / New Delhi</td><td>Asia/Kolkata</td><td class="n">UTC+5:30</td><td class="n">UTC+5:30</td></tr>
+        </tbody>
+      </table>
+      <p class="src">Offsets shown are the standard (winter) and daylight-saving (summer) values; the planner itself reads the browser's IANA time zone database for the exact date you pick, including historical and unusual rules.</p>
+
+      <h2>Questions</h2>
+      <details><summary>Is the meeting saved or sent anywhere?</summary>
+        <p>No. Everything runs in the page: no server call, no cookie, no analytics. You can also save the page and open it offline.</p></details>
+      <details><summary>Why does my city show an offset I did not expect?</summary>
+        <p>Because the offset depends on the date, not just the city. Places that use daylight saving shift by an hour in March, April, September, October or November. Pick a different date and the offset changes with it.</p></details>
+      <details><summary>What about half-hour and 45-minute offsets?</summary>
+        <p>India is UTC+5:30, Nepal UTC+5:45, parts of Australia UTC+8:45 and UTC+9:30, and the Chatham Islands UTC+12:45. The planner displays the real offset for each city, so a "9:00" in Mumbai is 12:30 in Seoul — not 12:00.</p></details>
+      <details><summary>Can I plan a recurring meeting across a DST change?</summary>
+        <p>Yes, one occurrence at a time: check the date of the first session and the date after each DST change. Calendars usually keep the meeting fixed in the organiser's zone, which is why a 09:00 Seoul standup quietly becomes 10:00 for the Berlin team in April.</p></details>
+
+      <p class="src" style="margin-top:22px">Time zone data comes from your browser's built-in IANA database through the Intl API — no lookup service, no tracking. Daylight saving rules for 2027 and later are applied as published by the IANA tz database, which can change with government decisions.</p>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+  </main>
+
+  <footer class="site">
+    <div>© 2027 MonoCraft Studio · Time zone planner v1.0 · <a href="../" style="color:inherit">← all MonoCraft tools</a></div>
+    <div>No cookies · no tracking · nothing you type leaves this page</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (pure functions · verified with Python) =====
+  var CORE = {
+    ZONES: [
+      {id:"Asia/Seoul", city:"Seoul", off:"UTC+9"},
+      {id:"Asia/Tokyo", city:"Tokyo", off:"UTC+9"},
+      {id:"Asia/Shanghai", city:"Shanghai", off:"UTC+8"},
+      {id:"Asia/Hong_Kong", city:"Hong Kong", off:"UTC+8"},
+      {id:"Asia/Singapore", city:"Singapore", off:"UTC+8"},
+      {id:"Asia/Taipei", city:"Taipei", off:"UTC+8"},
+      {id:"Asia/Bangkok", city:"Bangkok", off:"UTC+7"},
+      {id:"Asia/Jakarta", city:"Jakarta", off:"UTC+7"},
+      {id:"Asia/Ho_Chi_Minh", city:"Ho Chi Minh City", off:"UTC+7"},
+      {id:"Asia/Manila", city:"Manila", off:"UTC+8"},
+      {id:"Asia/Kolkata", city:"Mumbai / New Delhi", off:"UTC+5:30"},
+      {id:"Asia/Dubai", city:"Dubai", off:"UTC+4"},
+      {id:"Europe/Istanbul", city:"Istanbul", off:"UTC+3"},
+      {id:"Europe/Moscow", city:"Moscow", off:"UTC+3"},
+      {id:"Africa/Nairobi", city:"Nairobi", off:"UTC+3"},
+      {id:"Europe/Berlin", city:"Berlin", off:"UTC+1"},
+      {id:"Europe/Paris", city:"Paris", off:"UTC+1"},
+      {id:"Europe/Amsterdam", city:"Amsterdam", off:"UTC+1"},
+      {id:"Europe/Madrid", city:"Madrid", off:"UTC+1"},
+      {id:"Europe/Rome", city:"Rome", off:"UTC+1"},
+      {id:"Europe/Stockholm", city:"Stockholm", off:"UTC+1"},
+      {id:"Europe/Warsaw", city:"Warsaw", off:"UTC+1"},
+      {id:"Africa/Lagos", city:"Lagos", off:"UTC+1"},
+      {id:"Europe/London", city:"London", off:"UTC+0"},
+      {id:"Africa/Cairo", city:"Cairo", off:"UTC+2"},
+      {id:"Africa/Johannesburg", city:"Johannesburg", off:"UTC+2"},
+      {id:"America/Sao_Paulo", city:"Sao Paulo", off:"UTC−3"},
+      {id:"America/Bogota", city:"Bogota", off:"UTC−5"},
+      {id:"America/New_York", city:"New York", off:"UTC−5"},
+      {id:"America/Toronto", city:"Toronto", off:"UTC−5"},
+      {id:"America/Chicago", city:"Chicago", off:"UTC−6"},
+      {id:"America/Mexico_City", city:"Mexico City", off:"UTC−6"},
+      {id:"America/Denver", city:"Denver", off:"UTC−7"},
+      {id:"America/Los_Angeles", city:"Los Angeles", off:"UTC−8"},
+      {id:"America/Vancouver", city:"Vancouver", off:"UTC−8"},
+      {id:"Pacific/Honolulu", city:"Honolulu", off:"UTC−10"},
+      {id:"Australia/Perth", city:"Perth", off:"UTC+8"},
+      {id:"Australia/Sydney", city:"Sydney", off:"UTC+10"},
+      {id:"Australia/Melbourne", city:"Melbourne", off:"UTC+10"},
+      {id:"Pacific/Auckland", city:"Auckland", off:"UTC+12"},
+      {id:"UTC", city:"UTC", off:"UTC+0"}
+    ],
+    pad: function(n){ return (n < 10 ? "0" : "") + n; },
+    // 로컬 벽시계 = UTC + 오프셋(분)
+    localFromOffset: function(utcMs, offMin){
+      var d = new Date(utcMs + offMin * 60000);
+      return {
+        y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(),
+        hh: d.getUTCHours(), mm: d.getUTCMinutes(), dow: d.getUTCDay()
+      };
+    },
+    fmtTime: function(p){ return CORE.pad(p.hh) + ":" + CORE.pad(p.mm); },
+    fmtDate: function(p){ return p.y + "-" + CORE.pad(p.m) + "-" + CORE.pad(p.d); },
+    weekday: function(dow){
+      return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dow];
+    },
+    // 날짜 차이(일). 기준 날짜와 대상 날짜를 비교
+    dayShift: function(baseParts, zoneParts){
+      var a = Date.UTC(baseParts.y, baseParts.m - 1, baseParts.d);
+      var b = Date.UTC(zoneParts.y, zoneParts.m - 1, zoneParts.d);
+      return Math.round((b - a) / 86400000);
+    },
+    // 근무시간 판정: 2 = 안쪽, 1 = 경계 1시간, 0 = 밖
+    hourScore: function(hh, mm, startH, endH){
+      var t = hh * 60 + mm, s = startH * 60, e = endH * 60;
+      if (t >= s && t < e) return 2;
+      if ((t >= s - 60 && t < s) || (t >= e && t < e + 60)) return 1;
+      return 0;
+    },
+    statusOf: function(score){ return score === 2 ? "work" : (score === 1 ? "edge" : "off"); },
+    // 30분 간격 슬롯 탐색. offsetFn(zoneId, utcMs) → 그 시각의 오프셋(분)
+    // 반환: [{startUtc, total, perZone:[{zone, parts, score}]}] 점수 내림차순, 동점은 이른 시간
+    bestWindows: function(dayUtcStart, zones, offsetFn, durMin, startH, endH, step, limit){
+      step = step || 30;
+      limit = limit || 3;
+      var slots = [];
+      for (var t = 0; t < 24 * 60; t += step){
+        var utc = dayUtcStart + t * 60000;
+        var per = [], total = 0, ok = 0;
+        for (var i = 0; i < zones.length; i++){
+          var z = zones[i];
+          var off = offsetFn(z, utc);
+          var parts = CORE.localFromOffset(utc, off);
+          var sc = CORE.hourScore(parts.hh, parts.mm, startH, endH);
+          total += sc;
+          if (sc === 2) ok++;
+          per.push({zone: z, parts: parts, score: sc});
+        }
+        slots.push({offsetMin: t, startUtc: utc, total: total, inWork: ok, perZone: per});
+      }
+      slots.sort(function(a, b){ return (b.total - a.total) || (a.offsetMin - b.offsetMin); });
+      // 서로 너무 가까운 슬롯은 중복이므로 걸러 낸다
+      var chosen = [];
+      for (var k = 0; k < slots.length && chosen.length < limit; k++){
+        var s = slots[k];
+        var far = true;
+        for (var j = 0; j < chosen.length; j++){
+          if (Math.abs(chosen[j].offsetMin - s.offsetMin) < durMin) { far = false; break; }
+        }
+        if (far) chosen.push(s);
+      }
+      return chosen;
+    }
+  };
+  // ===== CORE END =====
+
+  // ---- Intl adapter: the only browser-dependent part ----
+  var fmtCache = {};
+  function zoneOffset(zoneId, utcMs){
+    if (zoneId === "UTC") return 0;
+    var fmt = fmtCache[zoneId];
+    if (!fmt){
+      fmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: zoneId, hourCycle: "h23",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+      fmtCache[zoneId] = fmt;
+    }
+    var parts = fmt.formatToParts(new Date(utcMs));
+    var o = {};
+    for (var i = 0; i < parts.length; i++){
+      if (parts[i].type !== "literal") o[parts[i].type] = parts[i].value;
+    }
+    var asUtc = Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour, +o.minute, +o.second);
+    return Math.round((asUtc - utcMs) / 60000);
+  }
+  function wallToUtc(zoneId, y, m, d, hh, mm){
+    var guess = Date.UTC(y, m - 1, d, hh, mm) - zoneOffset(zoneId, Date.UTC(y, m - 1, d, hh, mm)) * 60000;
+    var off2 = zoneOffset(zoneId, guess);
+    var utc = Date.UTC(y, m - 1, d, hh, mm) - off2 * 60000;
+    // 존재하지 않는 시각(DST 건너뛰기) 감지
+    var back = CORE.localFromOffset(utc, zoneOffset(zoneId, utc));
+    var gap = !(back.y === y && back.m === m && back.d === d && back.hh === hh && back.mm === mm);
+    return {utc: utc, gap: gap};
+  }
+  function offsetLabel(offMin){
+    var sign = offMin < 0 ? "−" : "+";
+    var abs = Math.abs(offMin), h = Math.floor(abs / 60), m = abs % 60;
+    return "UTC" + sign + h + (m ? ":" + CORE.pad(m) : "");
+  }
+
+  // ---- UI state ----
+  var el = {};
+  ["baseZone","date","time","duration","workStart","workEnd","cities","baseLocal","baseOffset",
+   "dstNote","slots"].forEach(function(id){ el[id] = document.getElementById(id); });
+
+  var DEFAULTS = ["Europe/London","America/New_York","America/Los_Angeles","Asia/Singapore"];
+  var rows = [];   // select elements
+
+  function buildSelect(selected){
+    var sel = document.createElement("select");
+    for (var i = 0; i < CORE.ZONES.length; i++){
+      var o = document.createElement("option");
+      o.value = CORE.ZONES[i].id;
+      o.textContent = CORE.ZONES[i].city;
+      if (CORE.ZONES[i].id === selected) o.selected = true;
+      sel.appendChild(o);
+    }
+    return sel;
+  }
+
+  function initSelects(){
+    // base zone: 오프라인에서도 안전한 기본값
+    for (var i = 0; i < CORE.ZONES.length; i++){
+      var o = document.createElement("option");
+      o.value = CORE.ZONES[i].id;
+      o.textContent = CORE.ZONES[i].city + " — " + CORE.ZONES[i].off;
+      if (CORE.ZONES[i].id === "Asia/Seoul") o.selected = true;
+      el.baseZone.appendChild(o);
+    }
+    for (var d = 0; d < DEFAULTS.length; d++){
+      var card = document.createElement("div");
+      card.className = "city";
+      var row1 = document.createElement("div");
+      row1.className = "row1";
+      var nm = document.createElement("div");
+      nm.className = "nm";
+      var off = document.createElement("div");
+      off.className = "off";
+      row1.appendChild(nm); row1.appendChild(off);
+      var tm = document.createElement("div");
+      tm.className = "tm";
+      var day = document.createElement("div");
+      day.className = "day";
+      var sel = buildSelect(DEFAULTS[d]);
+      card.appendChild(row1); card.appendChild(tm); card.appendChild(day); card.appendChild(sel);
+      el.cities.appendChild(card);
+      sel.addEventListener("change", render);
+      rows.push({card: card, nm: nm, off: off, tm: tm, day: day, sel: sel});
+    }
+  }
+
+  function todayLocal(){
+    var now = new Date();
+    return {y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate()};
+  }
+
+  function render(){
+    var zoneList = [el.baseZone.value].concat(rows.map(function(r){ return r.sel.value; }));
+    // 중복 제거
+    var uniq = [];
+    for (var i = 0; i < zoneList.length; i++){
+      if (uniq.indexOf(zoneList[i]) < 0) uniq.push(zoneList[i]);
+    }
+
+    var dv = el.date.value || "";
+    var parts = dv.split("-");
+    var y = parts[0] ? parseInt(parts[0], 10) : todayLocal().y;
+    var mo = parts[1] ? parseInt(parts[1], 10) : todayLocal().m;
+    var da = parts[2] ? parseInt(parts[2], 10) : todayLocal().d;
+
+    var tv = el.time.value || "09:00";
+    var tb = tv.split(":");
+    var hh = parseInt(tb[0], 10) || 0, mi = parseInt(tb[1], 10) || 0;
+
+    var w1 = (el.workStart.value || "09:00").split(":");
+    var w2 = (el.workEnd.value || "18:00").split(":");
+    var startH = parseInt(w1[0], 10) || 0, endH = parseInt(w2[0], 10) || 18;
+    if (endH <= startH) endH = startH + 8;
+
+    var base = wallToUtc(el.baseZone.value, y, mo, da, hh, mi);
+    var baseParts = CORE.localFromOffset(base.utc, zoneOffset(el.baseZone.value, base.utc));
+
+    el.baseLocal.textContent = CORE.weekday(baseParts.dow) + " " + CORE.fmtDate(baseParts) + " " + CORE.fmtTime(baseParts);
+    el.baseOffset.textContent = offsetLabel(zoneOffset(el.baseZone.value, base.utc));
+    el.dstNote.textContent = base.gap
+      ? "That clock time does not exist on this date in your city (daylight saving jump). The nearest valid time is shown."
+      : "";
+
+    // attendee cards
+    for (var r = 0; r < rows.length; r++){
+      var zid = rows[r].sel.value;
+      var off = zoneOffset(zid, base.utc);
+      var p = CORE.localFromOffset(base.utc, off);
+      var shift = CORE.dayShift(baseParts, p);
+      var score = CORE.hourScore(p.hh, p.mm, startH, endH);
+      var zinfo = null;
+      for (var q = 0; q < CORE.ZONES.length; q++){ if (CORE.ZONES[q].id === zid) zinfo = CORE.ZONES[q]; }
+      rows[r].nm.textContent = zinfo ? zinfo.city : zid;
+      rows[r].off.textContent = offsetLabel(off);
+      rows[r].tm.innerHTML = CORE.fmtTime(p) + "<small>" + CORE.weekday(p.dow) + "</small>";
+      rows[r].day.textContent = shift === 1 ? "next day (+1)" : (shift === -1 ? "previous day (−1)" : (shift === 0 ? "same day" : (shift > 0 ? "+" + shift + " days" : shift + " days")));
+      rows[r].card.className = "city " + CORE.statusOf(score);
+    }
+
+    // best windows
+    var dayUtcStart = base.utc - (hh * 60 + mi) * 60000;   // 그날 00:00 (기준 도시)
+    var dur = parseInt(el.duration.value, 10) || 60;
+    var wins = CORE.bestWindows(dayUtcStart, uniq, zoneOffset, dur, startH, endH, 30, 3);
+
+    if (!wins.length){
+      el.slots.innerHTML = '<div class="hint">No windows computed — check the city list.</div>';
+      return;
+    }
+    var maxScore = wins[0].total;
+    var html = "";
+    for (var w = 0; w < wins.length; w++){
+      var win = wins[w];
+      var bp = CORE.localFromOffset(win.startUtc, zoneOffset(el.baseZone.value, win.startUtc));
+      var zonesHtml = win.perZone.map(function(pz){
+        var zn = null;
+        for (var q2 = 0; q2 < CORE.ZONES.length; q2++){ if (CORE.ZONES[q2].id === pz.zone) zn = CORE.ZONES[q2]; }
+        var label = (zn ? zn.city : pz.zone) + " " + CORE.fmtTime(pz.parts);
+        return "<span>" + label + "</span>";
+      }).join("");
+      html += '<div class="slot' + (win.total === maxScore ? " best" : "") + '">' +
+        '<div class="when">' + CORE.fmtTime(bp) + "</div>" +
+        '<div class="sc">' + win.inWork + " in hours<br>" + win.total + " pts</div>" +
+        '<div class="zonelist">' + zonesHtml + "</div></div>";
+    }
+    el.slots.innerHTML = html;
+  }
+
+  // test hook: lets an automated check drive the planner with a fixed date
+  if (typeof window !== "undefined") window.__planner = {render: render, CORE: CORE,
+    zoneOffset: zoneOffset, wallToUtc: wallToUtc};
+
+  initSelects();
+  var t0 = todayLocal();
+  el.date.value = t0.y + "-" + CORE.pad(t0.m) + "-" + CORE.pad(t0.d);
+  ["baseZone","date","time","duration","workStart","workEnd"].forEach(function(id){
+    el[id].addEventListener("input", render);
+    el[id].addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+
+<!--
+  AdSense: paste the loader once, before the closing </head> tag, and give each
+  .ad slot a data-ad-client / data-ad-slot. Keep two slots on the page and stop
+  there; more slots than content is what gets a new site rejected.
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
+          crossorigin="anonymous"></script>
+-->
+</body>
+</html>

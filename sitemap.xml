@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MonoCraft Tools sitemap.
+     Replace john-korea.github.io with the live domain (e.g. monocraft-tools.pages.dev)
+     in this file, in robots.txt and in each page's <link rel="canonical">.
+     Deploy layout: run  python3 build_site.py  — it assembles site/ with the hub at / and each
+     utility-N/ folder copied to the slug the page itself declares in <link rel="canonical">
+     (print-scale, dsr, pdf, tax, resume-check, timezone, yearend-tax), then checks every <loc> below
+     resolves to a real file. Do not hand-rename folders without updating both. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://john-korea.github.io/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/print-scale/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/dsr/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/pdf/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/tax/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/resume-check/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/timezone/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/yearend-tax/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>

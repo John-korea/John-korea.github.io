@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume &amp; Cover Letter Checker — ATS keywords, readability, word count</title>
+<meta name="description" content="Paste a resume and a job description: get word count, bullets, quantified achievements, action verbs, Flesch readability, and ATS keyword coverage — with the exact keywords you are missing. Nothing leaves your browser.">
+<link rel="canonical" href="https://john-korea.github.io/resume-check/">
+<meta property="og:title" content="Resume &amp; Cover Letter Checker — ATS keywords and readability">
+<meta property="og:description" content="Word count, readability grade, action verbs, quantified bullets, and the ATS keywords your resume is missing. Runs entirely in your browser.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+  h1{font:400 33px/1.22 "Georgia","Times New Roman",serif;margin:0 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:700px;margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px;margin-bottom:22px}
+  h2{font:400 23px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px}
+  h2.sect{margin:44px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr} h1{font-size:26px}}
+  label{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);margin-bottom:7px}
+  textarea{width:100%;min-height:230px;padding:12px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border-radius:0;resize:vertical}
+  textarea:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  button{border:1px solid var(--hair-d);background:#fff;color:var(--ink-soft);padding:8px 13px;font-size:12px;
+    letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  button:hover{border-color:var(--accent-l);color:var(--accent)}
+  button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .counter{font-size:12px;color:var(--gray);margin-left:auto;font-variant-numeric:tabular-nums}
+  .result{margin-top:26px;border-top:2px solid var(--ink);padding-top:20px}
+  .head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .score{font:400 54px/1 "Georgia","Times New Roman",serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .score small{font:400 16px/1 inherit;color:var(--gray);letter-spacing:0}
+  .verdict{font-size:14px;color:var(--ink-soft);padding-bottom:9px;max-width:520px}
+  .bar{height:6px;background:#eeeae3;margin-top:14px;position:relative}
+  .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--accent);width:0}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+  .fact .v{font-size:17px;margin-top:3px;font-variant-numeric:tabular-nums}
+  .fact .s{font-size:11.5px;color:var(--gray);margin-top:2px}
+  .fact.bad{border-left-color:var(--warn)}
+  .fact.good{border-left-color:var(--ok)}
+  table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:13.5px}
+  th,td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--hair);vertical-align:top}
+  th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:500}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pill{display:inline-block;padding:3px 9px;border:1px solid var(--hair-d);font-size:12px;margin:3px 4px 0 0;color:var(--ink-soft)}
+  .pill.miss{border-color:var(--accent-l);color:var(--accent);background:#fdf7f4}
+  .warn{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;color:#7d3a26;font-size:13.5px}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.6}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">Free · No sign-up · Nothing you paste leaves this page</div>
+  </header>
+
+  <h1>Resume &amp; cover letter checker</h1>
+  <p class="lede">Paste your resume (and the job description if you have it). You get the numbers recruiters and applicant tracking systems actually look at: word count, bullet quality, quantified results, action verbs, reading grade — and the exact ATS keywords your resume never mentions.</p>
+
+  <main>
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">Input</h2>
+      <div class="grid2">
+        <div>
+          <label for="resume">Your resume or cover letter</label>
+          <textarea id="resume" spellcheck="false">ALEX MORGAN
+Seoul, South Korea · alex.morgan@example.com · +82 10 0000 0000
+
+SUMMARY
+Product analyst with 6 years in B2B SaaS. I am responsible for reporting and dashboards for a 40-person sales team.
+
+EXPERIENCE
+Senior Product Analyst — Northwind Data, 2021–2026
+• Built a churn dashboard used by 12 account managers, cutting weekly reporting time from 6 hours to 45 minutes.
+• Led analysis of 3 pricing tests that raised trial-to-paid conversion by 8.4%.
+• Worked with engineering on event tracking for 24 funnel steps.
+• Responsible for monthly board reporting.
+
+Product Analyst — Lumen Retail, 2019–2021
+• Automated 14 recurring Excel reports with Python, saving 9 hours per week.
+• Partnered with marketing to segment 120,000 customers into 5 cohorts.
+
+EDUCATION
+B.A. Economics, Korea University, 2019
+
+SKILLS
+SQL, Python, dbt, Looker, A/B testing, stakeholder communication</textarea>
+          <div class="tools">
+            <button type="button" id="clear">Clear</button>
+            <span class="counter" id="counter">—</span>
+          </div>
+        </div>
+        <div>
+          <label for="jd">Job description (optional, but this is what powers keyword matching)</label>
+          <textarea id="jd" spellcheck="false">We are hiring a Senior Product Analyst to own experimentation and reporting for our growth team.
+
+What you will do
+- Design and analyse A/B tests across acquisition and retention funnels
+- Build dashboards in Looker or Tableau for commercial stakeholders
+- Partner with data engineering on dbt models and event tracking
+- Communicate findings to non-technical stakeholders and senior leadership
+
+What we are looking for
+- 5+ years in product analytics or data analysis, ideally B2B SaaS
+- Advanced SQL and Python; experience with dbt and a modern warehouse
+- Strong experimentation and statistical knowledge
+- Experience with customer segmentation and lifecycle analysis
+- Excellent stakeholder communication and written English</textarea>
+          <div class="tools">
+            <button type="button" id="clearJd">Clear</button>
+            <span class="counter" id="jdCounter">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="res-h">
+      <h2 id="res-h" class="sr">Result</h2>
+      <div class="result" style="margin-top:0;border-top:0;padding-top:0">
+        <div class="head">
+          <div class="score"><span id="score">—</span><small>/100</small></div>
+          <div class="verdict" id="verdict"></div>
+        </div>
+        <div class="bar"><span id="scoreBar"></span></div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">Words</div><div class="v" id="words">—</div><div class="s" id="wordsSub"></div></div>
+          <div class="fact"><div class="k">Reading grade</div><div class="v" id="grade">—</div><div class="s" id="gradeSub"></div></div>
+          <div class="fact"><div class="k">Bullets</div><div class="v" id="bullets">—</div><div class="s" id="bulletsSub"></div></div>
+          <div class="fact"><div class="k">Quantified bullets</div><div class="v" id="quant">—</div><div class="s" id="quantSub"></div></div>
+          <div class="fact"><div class="k">Action-verb bullets</div><div class="v" id="verbs">—</div><div class="s" id="verbsSub"></div></div>
+          <div class="fact"><div class="k">Keywords matched</div><div class="v" id="kwHit">—</div><div class="s" id="kwSub"></div></div>
+          <div class="fact"><div class="k">Avg sentence</div><div class="v" id="sent">—</div><div class="s" id="sentSub"></div></div>
+          <div class="fact"><div class="k">Filler phrases</div><div class="v" id="filler">—</div><div class="s" id="fillerSub"></div></div>
+        </div>
+        <div class="warn" id="warn" hidden></div>
+
+        <h3>ATS keywords from the job description</h3>
+        <div id="kwMissWrap">
+          <div class="hint" style="font-size:12px;color:var(--gray);margin-bottom:8px">Missing — add these where they are true (never keyword-stuff a skill you do not have):</div>
+          <div id="kwMiss"></div>
+          <div class="hint" style="font-size:12px;color:var(--gray);margin:14px 0 8px">Already covered:</div>
+          <div id="kwHitList"></div>
+        </div>
+
+        <h3>Checks</h3>
+        <table id="checks">
+          <tbody id="checksBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2>What the numbers mean</h2>
+      <p><strong>ATS keyword coverage and density.</strong> Most large employers run resumes through an applicant tracking system before a person reads them. The system does not score you, but it does index your text, and recruiters search that index for skills from the job posting. If the posting says "dbt" and your resume says "data build tool", you may as well not have it. This tool pulls the meaningful terms out of the posting, checks which ones appear in your resume, and lists what is missing. Under the count you also see the most repeated term and its density — the share of your text one term occupies. One mention is enough for an ATS; a term above roughly 4–5% of the text reads as keyword stuffing to a human.</p>
+      <p><strong>Quantified bullets.</strong> A bullet that ends in a number is easier to trust: "cut weekly reporting from 6 hours to 45 minutes" beats "improved reporting". Aim for at least half of your bullets carrying a number, a percentage, or a currency amount. Bullets without any measurable outcome read as task descriptions.</p>
+      <p><strong>Action verbs.</strong> Bullets that start with a strong verb (built, led, reduced, automated) scan faster than bullets that start with "Responsible for" or a noun. The checker flags bullets that begin with weak openers.</p>
+      <p><strong>Reading grade.</strong> Flesch-Kincaid grade estimates the years of schooling needed to read the text. For a resume, 8–12 is the comfortable band: clear enough for a fast scan, not so simple that it reads like a children's book. Anything above 14 usually means long sentences full of nouns, not that you are impressive.</p>
+
+      <h2>Length: one page or two?</h2>
+      <p>Under 10 years of experience, one page is still the safest choice; two pages are normal for 10+ years, for academic CVs, and for roles where a project list is part of the evaluation. What matters more than page count is density: a resume with 300 words spread over two pages looks padded, and a one-pager with 900 words of dense bullets is skipped. 400–800 words is a practical target for a one- to two-page resume.</p>
+
+      <h2>Formatting rules that survive an ATS</h2>
+      <ul>
+        <li>Use a single column. Two-column layouts and text boxes are the most common cause of scrambled parsing.</li>
+        <li>Keep section headings literal: Experience, Education, Skills. Creative headings like "My Journey" are not mapped.</li>
+        <li>Put dates as month + year (Jan 2021 – Mar 2026). Standalone years confuse tenure calculations.</li>
+        <li>Submit as PDF unless the posting asks for .docx — and if a portal rejects the PDF, that is your signal to send the docx.</li>
+        <li>No tables for layout, no images of text, no headers/footers for contact details.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <details><summary>Is my text uploaded anywhere?</summary>
+        <p>No. The page runs entirely in your browser: there is no server call, no cookie, and no analytics. Closing the tab erases everything you pasted.</p></details>
+      <details><summary>How is the 100-point score built?</summary>
+        <p>Keyword coverage 30, quantified bullets 20, action verbs 15, length 10, readability 10, structure and contact details 15. It is a heuristic, not a hiring prediction — use it to find gaps, not to chase the last 5 points.</p></details>
+      <details><summary>Should I match the job description word for word?</summary>
+        <p>Match the nouns that are true (tools, methods, domain terms) and rephrase the rest in your own words. Exact-string matching raises ATS hits, but a resume that mirrors the posting reads as generated and interviewers notice it.</p></details>
+      <details><summary>Does this work for cover letters too?</summary>
+        <p>Yes — the same metrics apply, except bullets and action verbs matter less. For a cover letter, watch word count (250–400), reading grade, and how many posting keywords you manage to use naturally.</p></details>
+
+      <p class="src" style="margin-top:22px">Readability uses the Flesch Reading Ease and Flesch-Kincaid Grade formulas with a vowel-group syllable estimate; counts may differ by 1–2% from word processors. All analysis runs locally.</p>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+  </main>
+
+  <footer class="site">
+    <div>© 2027 MonoCraft Studio · Resume checker v1.0 · <a href="../" style="color:inherit">← all MonoCraft tools</a></div>
+    <div>No cookies · no tracking · nothing you paste leaves this page</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (pure functions · verified with Python) =====
+  var CORE = {
+    STOP: ("a an the and or but if then than that this these those to of in on at by for from with without into over under " +
+      "is are was were be been being am do does did have has had will would can could should may might must " +
+      "we you they he she it i our your their its my me us them as not no nor so such very more most other others " +
+      "about across after against among around before behind below beside between beyond during except inside near off out " +
+      "outside since through throughout till toward under until up upon within work working works role roles job jobs " +
+      "position positions candidate candidates ideal strong excellent good great ability able experience experienced " +
+      "years year including include includes plus etc team teams company companies business businesses help helps " +
+      "own owns using use used make makes made take takes new well also just who whom which what when where why how all any").split(" "),
+
+    // words = letters/digits/apostrophes/hyphens, keeping tech tokens like C++, C#, .NET, A/B
+    words: function(text){
+      var m = text.toLowerCase().match(/[a-z0-9][a-z0-9'’+#.\/-]*/g);
+      return m ? m : [];
+    },
+    sentences: function(text){
+      var t = text.replace(/\s+/g, " ").trim();
+      if (!t) return [];
+      var parts = t.split(/(?<=[.!?])\s+/);
+      return parts.filter(function(p){ return p.trim().length > 0; });
+    },
+    // syllable estimate: vowel groups, minus a silent trailing "e", minimum 1
+    syllables: function(word){
+      var w = word.toLowerCase().replace(/[^a-z]/g, "");
+      if (!w) return 0;
+      if (w.length <= 3) return 1;
+      w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "");
+      w = w.replace(/^y/, "");
+      var groups = w.match(/[aeiouy]{1,2}/g);
+      return groups ? groups.length : 1;
+    },
+    fleschEase: function(words, sentences, syllables){
+      if (!words || !sentences) return 0;
+      return 206.835 - 1.015 * (words / sentences) - 84.6 * (syllables / words);
+    },
+    fleschGrade: function(words, sentences, syllables){
+      if (!words || !sentences) return 0;
+      return 0.39 * (words / sentences) + 11.8 * (syllables / words) - 15.59;
+    },
+    metrics: function(text){
+      var w = CORE.words(text);
+      var s = CORE.sentences(text);
+      var syl = 0;
+      for (var i = 0; i < w.length; i++) syl += CORE.syllables(w[i]);
+      var chars = text.replace(/\s/g, "").length;
+      return {
+        words: w.length, sentences: s.length, syllables: syl,
+        chars: chars, charsAll: text.length,
+        avgSentence: s.length ? w.length / s.length : 0,
+        ease: CORE.fleschEase(w.length, s.length || 1, syl),
+        grade: CORE.fleschGrade(w.length, s.length || 1, syl),
+        readingMin: Math.max(1, Math.round(w.length / 220))
+      };
+    },
+    bullets: function(text){
+      var lines = text.split(/\r?\n/);
+      var out = [];
+      for (var i = 0; i < lines.length; i++){
+        var l = lines[i].trim();
+        if (!l) continue;
+        if (/^([•·▪◦*-]|\u2022|\d+[.)])\s+/.test(l)){
+          out.push(l.replace(/^([•·▪◦*-]|\u2022|\d+[.)])\s+/, ""));
+        }
+      }
+      return out;
+    },
+    hasNumber: function(s){
+      return /(\d|%|\$|€|£|₩)/.test(s);
+    },
+    WEAK: ["responsible for","worked on","helped","assisted with","involved in","duties included",
+           "participated in","tasked with","various","successfully","excellent", "team player"],
+    ACTION: ("built led led reduced increased cut launched designed automated created drove owned " +
+      "delivered managed migrated shipped scaled improved negotiated hired mentored analyzed analysed " +
+      "developed implemented established streamlined generated coordinated produced resolved " +
+      "achieved exceeded saved accelerated converted optimized optimised secured won grew " +
+      "introduced restructured standardized standardised forecast modeled modelled").split(" "),
+
+    bulletStats: function(text){
+      var b = CORE.bullets(text);
+      var quantified = 0, action = 0, weak = 0;
+      for (var i = 0; i < b.length; i++){
+        if (CORE.hasNumber(b[i])) quantified++;
+        var first = (b[i].match(/^[A-Za-z']+/) || [""])[0].toLowerCase();
+        if (CORE.ACTION.indexOf(first) >= 0) action++;
+        if (CORE.WEAK.some(function(w){ return b[i].toLowerCase().indexOf(w) === 0; })) weak++;
+      }
+      return {count: b.length, quantified: quantified, action: action, weak: weak,
+              quantPct: b.length ? quantified / b.length : 0,
+              actionPct: b.length ? action / b.length : 0};
+    },
+    // keyword candidates from the job description
+    keywords: function(jd, limit){
+      var w = CORE.words(jd);
+      var freq = {}, order = [];
+      for (var i = 0; i < w.length; i++){
+        var t = w[i];
+        if (t.length < 3) continue;
+        if (CORE.STOP.indexOf(t) >= 0) continue;
+        if (!isNaN(parseFloat(t)) && t.indexOf("/") < 0) continue;
+        if (freq[t] === undefined){ freq[t] = 0; order.push(t); }
+        freq[t]++;
+      }
+      // keep terms that appear at least once but rank by frequency then length
+      var arr = order.map(function(t){ return {term: t, n: freq[t]}; });
+      arr.sort(function(a, b){ return (b.n - a.n) || (b.term.length - a.term.length); });
+      return arr.slice(0, limit || 24).map(function(x){ return x.term; });
+    },
+    keywordCoverage: function(resumeText, jdText, limit){
+      var kws = CORE.keywords(jdText, limit);
+      var hay = resumeText.toLowerCase();
+      var hit = [], miss = [], counts = {}, occurrences = 0;
+      for (var i = 0; i < kws.length; i++){
+        var t = kws[i];
+        var pat = "(^|[^a-z0-9])" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)";
+        var m = hay.match(new RegExp(pat, "gi"));
+        var n = m ? m.length : 0;
+        counts[t] = n;
+        occurrences += n;
+        if (n > 0) hit.push(t); else miss.push(t);
+      }
+      return {hits: hit, misses: miss, total: kws.length, counts: counts,
+              occurrences: occurrences,
+              pct: kws.length ? hit.length / kws.length : 0};
+    },
+    structure: function(text){
+      var lower = text.toLowerCase();
+      return {
+        email: /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(text),
+        phone: /(\+\d{1,3}[\s-]?)?(\(?\d{2,4}\)?[\s.-]?)\d{3,4}[\s.-]?\d{4}/.test(text),
+        experience: /(experience|employment|work history)/i.test(lower),
+        education: /(education|academic)/i.test(lower),
+        skills: /(skills|technical skills|competenc)/i.test(lower),
+        dates: (text.match(/\b(19|20)\d{2}\b/g) || []).length,
+        cliche: /references available|team player|hard[- ]working|detail[- ]oriented/i.test(lower)
+      };
+    },
+    fillerCount: function(text){
+      var lower = " " + text.toLowerCase() + " ";
+      var n = 0;
+      for (var i = 0; i < CORE.WEAK.length; i++){
+        var w = CORE.WEAK[i];
+        var idx = 0;
+        while ((idx = lower.indexOf(w, idx)) >= 0){ n++; idx += w.length; }
+      }
+      return n;
+    },
+    // composite score, 100 points
+    score: function(m, b, kw, st, filler){
+      var s = 0, parts = {};
+      if (!m.words){
+        return {total: 0, parts: {keyword:0, quant:0, verbs:0, length:0, read:0, structure:0}};
+      }
+      parts.keyword = kw.total ? Math.min(30, Math.round(kw.pct * 30)) : 18; // no JD = neutral
+      var q = b.quantified === 0 && b.count > 0 ? 0 : Math.min(20, Math.round(b.quantPct * 26));
+      parts.quant = Math.min(20, q);
+      parts.verbs = b.count ? Math.min(15, Math.round(b.actionPct * 18)) : 8;
+      var len = m.words;
+      parts.length = len >= 350 && len <= 900 ? 10 : len >= 250 && len <= 1100 ? 7 : (len > 0 ? 4 : 0);
+      var g = m.grade;
+      parts.read = g >= 7 && g <= 13 ? 10 : g > 13 && g <= 16 ? 6 : (g > 0 ? 4 : 0);
+      parts.structure = (st.email ? 4 : 0) + (st.phone ? 3 : 0) + (st.experience ? 3 : 0) +
+                        (st.education ? 2 : 0) + (st.skills ? 3 : 0);
+      if (filler > 3) parts.structure = Math.max(0, parts.structure - 3);
+      for (var k in parts) s += parts[k];
+      return {total: Math.max(0, Math.min(100, s)), parts: parts};
+    }
+  };
+  // ===== CORE END =====
+
+  var el = {};
+  ["resume","jd","counter","jdCounter","score","verdict","scoreBar","words","wordsSub","grade","gradeSub",
+   "bullets","bulletsSub","quant","quantSub","verbs","verbsSub","kwHit","kwSub","sent","sentSub",
+   "filler","fillerSub","warn","kwMiss","kwHitList","checks","checksBody","clear","clearJd","kwMissWrap"
+  ].forEach(function(id){ el[id] = document.getElementById(id); });
+
+  function pctf(x, d){ return (x * 100).toFixed(d === undefined ? 0 : d) + "%"; }
+
+  function analyse(){
+    var resume = el.resume.value || "";
+    var jd = el.jd.value || "";
+    var m = CORE.metrics(resume);
+    var b = CORE.bulletStats(resume);
+    var kw = CORE.keywordCoverage(resume, jd, 24);
+    var st = CORE.structure(resume);
+    var filler = CORE.fillerCount(resume);
+    var sc = CORE.score(m, b, kw, st, filler);
+
+    // header
+    el.score.textContent = resume.trim() ? sc.total : "—";
+    el.scoreBar.style.width = (resume.trim() ? sc.total : 0) + "%";
+    var v;
+    if (!resume.trim()) v = "Paste a resume to start. The job description field is optional but unlocks keyword matching.";
+    else if (sc.total >= 80) v = "Strong: keywords, numbers and structure all land. Tighten wording, not content.";
+    else if (sc.total >= 60) v = "Solid base. The gaps below are specific enough to fix in one editing pass.";
+    else if (sc.total >= 40) v = "Readable but thin on evidence. Add numbers to bullets and cover the missing job keywords you can honestly claim.";
+    else v = "Needs work before sending: few quantified results, weak openers, or a missing structure that a parser needs.";
+    el.verdict.textContent = v;
+
+    // counts
+    el.counter.textContent = m.words + " words · " + m.charsAll + " characters";
+    el.jdCounter.textContent = jd.trim() ? CORE.metrics(jd).words + " words" : "no job description";
+
+    el.words.textContent = m.words;
+    el.wordsSub.textContent = m.chars + " chars without spaces · ~" + m.readingMin + " min read";
+    el.grade.textContent = m.grade > 0 ? m.grade.toFixed(1) : "—";
+    el.gradeSub.textContent = m.words ? "Flesch ease " + m.ease.toFixed(0) + " · grade " + m.grade.toFixed(1) : "—";
+    el.bullets.textContent = b.count;
+    el.bulletsSub.textContent = b.weak ? b.weak + " start with a weak phrase" : "all bullets use a marker";
+    el.quant.textContent = b.count ? pctf(b.quantPct) : "—";
+    el.quantSub.textContent = b.quantified + " of " + b.count + " bullets carry a number";
+    el.verbs.textContent = b.count ? pctf(b.actionPct) : "—";
+    el.verbsSub.textContent = b.action + " bullets open with a strong verb";
+    el.kwHit.textContent = kw.total ? kw.hits.length + "/" + kw.total : "—";
+    if (kw.total && kw.hits.length){
+      var topTerm = kw.hits[0], topN = 0;
+      kw.hits.forEach(function(t){ if ((kw.counts[t] || 0) > topN){ topN = kw.counts[t]; topTerm = t; } });
+      el.kwSub.textContent = pctf(kw.pct) + " of terms · top: " + topTerm + " ×" + topN +
+        (m.words ? " (" + (topN / m.words * 100).toFixed(1) + "% density)" : "");
+    } else {
+      el.kwSub.textContent = kw.total ? pctf(kw.pct) + " of job-description terms found" : "add a job description";
+    }
+    el.sent.textContent = m.sentences ? m.avgSentence.toFixed(1) + " w" : "—";
+    el.sentSub.textContent = m.sentences + " sentences · target 12–20 words";
+    el.filler.textContent = filler;
+    el.fillerSub.textContent = filler ? "filler / cliché phrases to cut" : "no filler phrases found";
+
+    // warnings
+    var w = [];
+    if (m.words && m.words < 300) w.push("Under 300 words: there is room for another two or three results-bearing bullets.");
+    if (m.words > 1100) w.push("Over 1,100 words: recruiters skim. Move older or unrelated roles to a one-line entry.");
+    if (b.count >= 4 && b.quantPct < 0.5) w.push("Fewer than half of your bullets include a number. Add scale, percentage, time saved, or money.");
+    if (b.weak > 0) w.push(b.weak + " bullet(s) open with a weak phrase (\"Responsible for\", \"Helped with\"). Rewrite them to start with the verb.");
+    if (m.words > 100 && m.avgSentence > 24) w.push("Average sentence is " + m.avgSentence.toFixed(1) + " words. Split anything over 25 — a scanned resume needs short lines.");
+    if (st.cliche) w.push("\"Team player\", \"hard-working\" or \"references available\" detected. These phrases cost space and add nothing.");
+    if (!st.email && !st.phone && m.words) w.push("No email or phone number found in the text. Put contact details in the body, not in a header or footer.");
+    el.warn.hidden = w.length === 0;
+    el.warn.innerHTML = w.join("<br>");
+
+    // keyword lists
+    if (kw.total){
+      el.kwMiss.innerHTML = kw.misses.length
+        ? kw.misses.map(function(t){ return '<span class="pill miss">' + t + "</span>"; }).join("")
+        : '<span class="pill">none — full coverage</span>';
+      el.kwHitList.innerHTML = kw.hits.length
+        ? kw.hits.map(function(t){
+            var n = kw.counts ? kw.counts[t] : 0;
+            return '<span class="pill">' + t + (n > 1 ? '<span style="color:var(--gray);font-size:11px"> ×' + n + "</span>" : "") + "</span>";
+          }).join("")
+        : '<span class="pill">nothing matched yet</span>';
+    } else {
+      el.kwMiss.innerHTML = '<span class="pill">Paste a job description to see the terms employers will search for.</span>';
+      el.kwHitList.innerHTML = "";
+    }
+
+    // checks table
+    var rows = [];
+    function row(label, ok, detail){
+      rows.push('<tr><td style="width:46%">' + label + '</td><td style="width:58px" class="n">' +
+        (ok ? '<span style="color:#3f6b4a">pass</span>' : '<span style="color:#8a3b28">fix</span>') +
+        '</td><td style="color:var(--gray);font-size:12.5px">' + detail + '</td></tr>');
+    }
+    row("Contact email in text", st.email, st.email ? "found" : "ATS passes contact blocks through only as text");
+    row("Phone number in text", st.phone, st.phone ? "found" : "add a number with country code");
+    row("Experience section", st.experience, st.experience ? "heading mapped" : "use the literal heading \"Experience\"");
+    row("Education section", st.education, st.education ? "heading mapped" : "use \"Education\"");
+    row("Skills section", st.skills, st.skills ? "heading mapped" : "add a \"Skills\" list of tools and methods");
+    row("Dates present", st.dates >= 2, st.dates + " year value(s) found; month+year reads best");
+    row("Bullet markers", b.count > 0, b.count + " bullet(s) detected");
+    row("Quantified results", b.count > 0 && b.quantPct >= 0.5,
+      b.quantified + "/" + b.count + (b.count ? " (" + pctf(b.quantPct) + ")" : ""));
+    row("Strong openers", b.count > 0 && b.actionPct >= 0.6, b.action + "/" + b.count + " bullets");
+    row("Length in range", m.words >= 300 && m.words <= 1100, m.words + " words (target 400–800)");
+    row("Readability 7–13", m.grade >= 7 && m.grade <= 13, "grade " + (m.grade ? m.grade.toFixed(1) : "—"));
+    row("No cliché phrases", !st.cliche, st.cliche ? "remove team player / hard-working / references available" : "clean");
+    el.checksBody.innerHTML = rows.join("");
+  }
+
+  el.resume.addEventListener("input", analyse);
+  el.jd.addEventListener("input", analyse);
+  el.clear.addEventListener("click", function(){ el.resume.value = ""; analyse(); el.resume.focus(); });
+  el.clearJd.addEventListener("click", function(){ el.jd.value = ""; analyse(); el.jd.focus(); });
+
+  analyse();
+})();
+</script>
+
+<!--
+  AdSense: paste the loader once, before the closing </head> tag, and give each
+  .ad slot a data-ad-client / data-ad-slot. Keep two slots on the page and stop
+  there; more slots than content is what gets a new site rejected.
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
+          crossorigin="anonymous"></script>
+-->
+</body>
+</html>

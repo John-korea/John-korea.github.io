@@ -1,0 +1,15 @@
+# MonoCraft Tools — crawl rules
+# Replace john-korea.github.io with the live domain in the Sitemap line below.
+
+User-agent: *
+Allow: /
+# Nothing here is private: every page is a public tool. No admin paths exist.
+
+# Google AdSense crawler must be able to read the pages the ads sit on.
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+Sitemap: https://john-korea.github.io/sitemap.xml

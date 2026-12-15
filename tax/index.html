@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부가세·종합소득세 간편 예측기 — 개인사업자·프리랜서 (2026년 기준)</title>
+<meta name="description" content="매출과 매입만 넣으면 부가세(일반·간이과세)와 종합소득세를 함께 예측합니다. 단순경비율·기준경비율·장부 방식을 비교하고, 8단계 누진세율과 지방소득세까지 한 화면에서 확인하세요. 서버 전송 없음.">
+<link rel="canonical" href="https://john-korea.github.io/tax/">
+<meta property="og:title" content="부가세·종합소득세 간편 예측기">
+<meta property="og:description" content="부가세와 종합소득세를 한 번에. 단순경비율 고시값 내장, 장부·기준경비율 비교, 지방소득세 포함.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.14em;color:var(--gray)}
+  h1{font:400 33px/1.25 "Georgia","Times New Roman",serif;margin:0 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:720px;margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px;margin-bottom:22px}
+  h2{font:400 23px/1.35 "Georgia","Times New Roman",serif;margin:0 0 4px}
+  h2 .no{color:var(--accent-l);margin-right:8px;font-size:18px}
+  .sub{font-size:13px;color:var(--gray);margin:0 0 18px}
+  h2.sect{margin:44px 0 10px}
+  h3{font-size:15px;margin:24px 0 6px;letter-spacing:.02em}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){.grid,.grid2{grid-template-columns:1fr 1fr}h1{font-size:26px}}
+  @media (max-width:480px){.grid,.grid2{grid-template-columns:1fr}}
+  label{display:block;font-size:11px;letter-spacing:.12em;color:var(--gray);margin-bottom:6px}
+  select,input[type=number]{width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums}
+  input[type=number]{text-align:right}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .check{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-soft);margin-top:22px}
+  .check input{width:16px;height:16px;accent-color:var(--accent)}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.45}
+  .result{margin-top:24px;border-top:2px solid var(--ink);padding-top:20px}
+  .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .big .num{font:400 44px/1 "Georgia","Times New Roman",serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .big .unit{font-size:16px;color:var(--gray);padding-bottom:6px}
+  .big .note{font-size:13px;color:var(--ink-soft);padding-bottom:7px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;color:var(--gray)}
+  .fact .v{font-size:16px;margin-top:3px;font-variant-numeric:tabular-nums}
+  .fact .s{font-size:11.5px;color:var(--gray);margin-top:2px}
+  .fact.zero{border-left-color:var(--ok)}
+  .warn{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;color:#7d3a26;font-size:13.5px}
+  table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:13.5px}
+  th,td{text-align:right;padding:8px 7px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:10.5px;letter-spacing:.1em;color:var(--gray);font-weight:500}
+  tr.total td{border-top:1.5px solid var(--ink);font-weight:600}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.65}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">무료 · 로그인 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
+  </header>
+
+  <h1>부가세 · 종합소득세 간편 예측기</h1>
+  <p class="lede">매출과 매입만 넣으면 <strong>부가세(일반·간이과세)</strong>와 <strong>종합소득세</strong>를 같이 계산합니다. 장부·단순경비율·기준경비율을 바꿔 보며 세 부담이 어떻게 달라지는지 비교해 보세요. 2025년 귀속 국세청 고시 경비율과 현행 8단계 세율을 그대로 넣었습니다.</p>
+
+  <main>
+    <!-- ============ 1. 부가세 ============ -->
+    <section class="card" aria-labelledby="vat-h">
+      <h2 id="vat-h"><span class="no">01</span>부가가치세</h2>
+      <p class="sub">과세기간(일반과세 6개월 / 간이과세 1년) 기준 금액을 넣으세요. 금액은 모두 <strong>부가세 포함(공급대가)</strong>입니다.</p>
+
+      <div class="grid">
+        <div>
+          <label for="vatType">과세 유형</label>
+          <select id="vatType">
+            <option value="general" selected>일반과세자</option>
+            <option value="simple">간이과세자 (직전연도 공급대가 1억 400만 원 미만)</option>
+          </select>
+        </div>
+        <div>
+          <label for="vatSales">매출 (만원, 부가세 포함)</label>
+          <input id="vatSales" type="number" value="6000" min="0" step="100">
+          <div class="hint" id="vatSalesHint">6,000만원</div>
+        </div>
+        <div>
+          <label for="vatPurchase">매입 (만원, 세금계산서·카드 수취)</label>
+          <input id="vatPurchase" type="number" value="1500" min="0" step="100">
+          <div class="hint">매입세액 공제 대상</div>
+        </div>
+        <div id="vatRateWrap" hidden>
+          <label for="vatRate">업종 부가율</label>
+          <select id="vatRate">
+            <option value="15" selected>소매업 · 음식점업 (15%)</option>
+            <option value="20">제조업 · 농림어업 (20%)</option>
+            <option value="25">숙박업 (25%)</option>
+            <option value="30">건설업 · 운수창고 · 정보통신 · 기타 서비스 (30%)</option>
+            <option value="40">금융보험 · 전문과학기술 · 부동산임대 (40%)</option>
+          </select>
+        </div>
+        <div id="vatCardWrap" hidden>
+          <label for="vatCardSales">카드·현금영수증 매출 (만원)</label>
+          <input id="vatCardSales" type="number" value="4000" min="0" step="100">
+          <div class="hint">세액공제 1.3% (연 1,000만 원 한도)</div>
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="big">
+          <div class="num" id="vatPay">—</div>
+          <div class="unit">원 납부</div>
+          <div class="note" id="vatNote"></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">매출세액 / 산출세액</div><div class="v" id="vatOut">—</div><div class="s" id="vatOutSub"></div></div>
+          <div class="fact"><div class="k">공제 합계</div><div class="v" id="vatIn">—</div><div class="s" id="vatInSub"></div></div>
+          <div class="fact"><div class="k">매출 대비 부담률</div><div class="v" id="vatEff">—</div><div class="s">부가세 ÷ 공급대가</div></div>
+          <div class="fact"><div class="k">신고 일정</div><div class="v" id="vatWhen" style="font-size:14px">—</div><div class="s" id="vatWhenSub"></div></div>
+        </div>
+        <div class="warn" id="vatWarn" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ 2. 종합소득세 ============ -->
+    <section class="card" aria-labelledby="it-h">
+      <h2 id="it-h"><span class="no">02</span>종합소득세</h2>
+      <p class="sub">사업소득 기준입니다. 근로소득이 함께 있으면 합산 과세되므로, 근로소득을 '기타 소득금액'에 더해 넣어 대략적으로 맞춰 볼 수 있습니다.</p>
+
+      <div class="grid">
+        <div>
+          <label for="income">연 수입금액 (만원)</label>
+          <input id="income" type="number" value="6000" min="0" step="100">
+          <div class="hint">부가세 제외 매출</div>
+        </div>
+        <div>
+          <label for="expMode">경비 계산 방식</label>
+          <select id="expMode">
+            <option value="simple" selected>단순경비율 (추계)</option>
+            <option value="book">장부 (실제 경비)</option>
+            <option value="standard">기준경비율 (추계)</option>
+          </select>
+        </div>
+        <div id="bookWrap" hidden>
+          <label for="bookExpense">필요경비 (만원)</label>
+          <input id="bookExpense" type="number" value="3000" min="0" step="100">
+          <div class="hint">증빙 있는 실제 비용 합계</div>
+        </div>
+        <div id="indWrap">
+          <label for="industry">업종 (경비율 고시 기준)</label>
+          <select id="industry">
+            <option value="940926" selected>940926 소프트웨어프리랜서 (인적용역)</option>
+            <option value="940100">940100 작가 (인적용역)</option>
+            <option value="722005">722005 컴퓨터 프로그래밍 서비스업</option>
+            <option value="749910">749910 시각 디자인업</option>
+            <option value="743004">743004 광고물 문안·도안·설계</option>
+            <option value="749902">749902 번역·통역 서비스업</option>
+            <option value="741400">741400 경영 컨설팅업</option>
+            <option value="809016">809016 온라인 교육학원</option>
+            <option value="749400">749400 인물사진·행사 영상 촬영</option>
+            <option value="552101">552101 한식 일반 음식점업</option>
+            <option value="552303">552303 커피 전문점</option>
+            <option value="523531">523531 컴퓨터·소프트웨어 소매업</option>
+            <option value="701101">701101 주거용 건물 임대업</option>
+            <option value="manual">직접 입력</option>
+          </select>
+          <div class="hint" id="rateHint">—</div>
+        </div>
+        <div id="manualWrap" hidden>
+          <label for="manualRate">경비율 (%)</label>
+          <input id="manualRate" type="number" value="70" min="0" max="100" step="0.1">
+          <div class="hint">고시표의 내 업종 값을 그대로</div>
+        </div>
+        <div id="mainCostWrap" hidden>
+          <label for="mainCost">주요경비 (만원)</label>
+          <input id="mainCost" type="number" value="1200" min="0" step="100">
+          <div class="hint">매입비용 + 임차료 + 인건비</div>
+        </div>
+        <div id="bookTypeWrap" hidden>
+          <label for="bookType">기장 형태</label>
+          <select id="bookType">
+            <option value="2.8" selected>간편장부 (배율 2.8)</option>
+            <option value="3.4">복식부기 의무자 (배율 3.4)</option>
+          </select>
+        </div>
+        <div id="ownWrap">
+          <label for="ownShop">사업장 임차 여부</label>
+          <select id="ownShop">
+            <option value="0" selected>임차 (일반율)</option>
+            <option value="1">자가 (자가율 −0.3%p)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:18px">
+        <div>
+          <label for="spouse">배우자 공제</label>
+          <select id="spouse">
+            <option value="0" selected>없음</option>
+            <option value="1">있음 (150만 원)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dependents">부양가족 수 (본인 제외)</label>
+          <input id="dependents" type="number" value="2" min="0" max="10" step="1">
+          <div class="hint">1명당 150만 원</div>
+        </div>
+        <div>
+          <label for="pension">연금보험료 납입액 (만원/년)</label>
+          <input id="pension" type="number" value="300" min="0" step="10">
+          <div class="hint">국민연금 등, 전액 공제</div>
+        </div>
+        <div>
+          <label for="otherDeduction">기타 소득공제 (만원)</label>
+          <input id="otherDeduction" type="number" value="0" min="0" step="10">
+          <div class="hint">노란우산·연금저축 등</div>
+        </div>
+        <div>
+          <label for="otherCredit">세액공제 (만원)</label>
+          <input id="otherCredit" type="number" value="0" min="0" step="1">
+          <div class="hint">자녀·연금계좌 세액공제 등</div>
+        </div>
+        <div>
+          <label for="prepaid">기납부세액 (만원)</label>
+          <input id="prepaid" type="number" value="0" min="0" step="10">
+          <div class="hint">중간예납·3.3% 원천징수 합계</div>
+        </div>
+      </div>
+
+      <div class="check">
+        <input id="stdCredit" type="checkbox" checked>
+        <label for="stdCredit" style="margin:0;letter-spacing:0;font-size:13.5px;color:var(--ink-soft)">표준세액공제 7만 원 적용</label>
+      </div>
+
+      <div class="result">
+        <div class="big">
+          <div class="num" id="itTotal">—</div>
+          <div class="unit">원 (소득세 + 지방소득세)</div>
+          <div class="note" id="itNote"></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">필요경비</div><div class="v" id="itExp">—</div><div class="s" id="itExpSub"></div></div>
+          <div class="fact"><div class="k">소득금액</div><div class="v" id="itIncome">—</div><div class="s">수입 − 필요경비</div></div>
+          <div class="fact"><div class="k">과세표준</div><div class="v" id="itBase">—</div><div class="s" id="itBaseSub"></div></div>
+          <div class="fact"><div class="k">산출세액</div><div class="v" id="itCalc">—</div><div class="s" id="itCalcSub"></div></div>
+          <div class="fact"><div class="k">결정세액 (소득세)</div><div class="v" id="itFinal">—</div><div class="s" id="itFinalSub"></div></div>
+          <div class="fact"><div class="k">지방소득세</div><div class="v" id="itLocal">—</div><div class="s">결정세액 × 10%</div></div>
+          <div class="fact"><div class="k">납부(환급) 예상</div><div class="v" id="itDue">—</div><div class="s" id="itDueSub"></div></div>
+          <div class="fact"><div class="k">실효세율</div><div class="v" id="itEff">—</div><div class="s">총부담 ÷ 수입금액</div></div>
+        </div>
+        <div class="warn" id="itWarn" hidden></div>
+
+        <h3>계산 내역</h3>
+        <table id="itTable">
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 3. 합계 ============ -->
+    <section class="card" aria-labelledby="sum-h">
+      <h2 id="sum-h"><span class="no">03</span>한 해 예상 세부담</h2>
+      <p class="sub">위 두 계산을 합친 금액입니다. 부가세는 판매 시점에 걷어 낸 돈이라 손익과 다르지만, 통장에서 실제로 나가는 세금으로는 함께 잡히는 편이 현실적입니다.</p>
+      <div class="facts" style="margin-top:8px">
+        <div class="fact"><div class="k">부가세</div><div class="v" id="sumVat">—</div><div class="s" id="sumVatSub"></div></div>
+        <div class="fact"><div class="k">소득세 + 지방소득세</div><div class="v" id="sumIt">—</div><div class="s" id="sumItSub"></div></div>
+        <div class="fact"><div class="k">합계</div><div class="v" id="sumAll">—</div><div class="s">연간</div></div>
+        <div class="fact"><div class="k">매출 대비</div><div class="v" id="sumEff">—</div><div class="s">세부담 ÷ 연 매출</div></div>
+      </div>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2>부가세, 어디서 갈리나</h2>
+      <p><strong>일반과세자</strong>는 매출세액(공급대가 ÷ 1.1 × 10%)에서 매입세액을 뺀 금액을 냅니다. 매출과 매입이 모두 크면 실질 부담은 '부가가치'에만 붙습니다. 반기마다 신고하며 1월·7월 25일이 기한입니다.</p>
+      <p><strong>간이과세자</strong>는 매출에 업종별 부가율을 곱하는 단순한 구조입니다. 소매·음식점 15%, 제조·농림어업 20%, 숙박 25%, 건설·운수·정보통신·기타 서비스 30%, 금융보험·전문과학기술·부동산임대 40%입니다. 여기에 10%를 곱해 세액을 구하고, 매입 공급대가의 0.5%와 카드·현금영수증 매출의 1.3%(연 1,000만 원 한도, 2026년 말까지)를 공제합니다. 연 공급대가 4,800만 원 미만이면 납부의무가 면제되지만 신고는 해야 합니다.</p>
+      <p>간이과세 기준은 직전 연도 공급대가 1억 400만 원 미만이고, 부동산임대업·과세유흥장소는 4,800만 원입니다. 광업, 도매업, 전문직(변호사·세무사·의사 등), 부동산매매업 등은 매출과 무관하게 간이과세가 배제됩니다.</p>
+
+      <h2>단순경비율과 기준경비율, 무엇이 유리한가</h2>
+      <p>장부를 쓰지 않는 소규모 사업자는 경비를 추계로 인정받습니다. <strong>단순경비율</strong>은 수입금액에 업종별 비율을 곱해 경비를 정하는 방식이라 계산이 단순하고, <strong>기준경비율</strong>은 주요경비(매입·임차료·인건비)를 실제로 빼고 나머지에 낮은 비율을 곱합니다. 매입이 큰 업종은 기준경비율이, 인건비 비중이 낮은 1인 서비스업은 단순경비율이 유리한 경우가 많습니다. 다만 기준경비율로 계산한 소득금액이 단순경비율 소득금액의 2.8배(간편장부) 또는 3.4배(복식부기)를 넘으면 그 배율까지만 인정되므로, 추계 결과가 지나치게 낮아지는 것을 막는 장치가 있습니다. 이 계산기도 그 상한을 적용합니다.</p>
+      <p>2025년 귀속 단순경비율은 인적용역(업종코드 94로 시작) 사업자에게 수입금액 4,000만 원까지는 기본율, 초과분에는 초과율을 적용합니다. 예를 들어 소프트웨어프리랜서(940926)는 4,000만 원까지 64.4%, 초과분은 50.2%입니다.</p>
+
+      <h2>세율표 (2026년 현행)</h2>
+      <table>
+        <thead><tr><th>과세표준</th><th>세율</th><th>누진공제</th></tr></thead>
+        <tbody>
+          <tr><td>1,400만 원 이하</td><td>6%</td><td>0</td></tr>
+          <tr><td>1,400만 ~ 5,000만 원</td><td>15%</td><td>126만 원</td></tr>
+          <tr><td>5,000만 ~ 8,800만 원</td><td>24%</td><td>576만 원</td></tr>
+          <tr><td>8,800만 ~ 1억 5,000만 원</td><td>35%</td><td>1,544만 원</td></tr>
+          <tr><td>1억 5,000만 ~ 3억 원</td><td>38%</td><td>1,994만 원</td></tr>
+          <tr><td>3억 ~ 5억 원</td><td>40%</td><td>2,594만 원</td></tr>
+          <tr><td>5억 ~ 10억 원</td><td>42%</td><td>3,594만 원</td></tr>
+          <tr><td>10억 원 초과</td><td>45%</td><td>6,594만 원</td></tr>
+        </tbody>
+      </table>
+      <p class="src">소득세법 제55조(시행 2026-07-01) 기준. 지방소득세는 소득세액의 10%가 별도로 붙습니다.</p>
+
+      <h2>자주 묻는 질문</h2>
+      <details><summary>3.3% 원천징수된 프리랜서도 종합소득세를 신고해야 하나요?</summary>
+        <p>네. 원천징수는 미리 낸 세금일 뿐이라, 다음 해 5월에 종합소득세를 신고하면서 정산합니다. 이 계산기의 '기납부세액'에 원천징수된 소득세를 넣으면 추가 납부 또는 환급액이 나옵니다. 지방소득세는 원천징수분에 포함되어 있으므로 소득세만 넣으세요.</p></details>
+      <details><summary>단순경비율을 적용할 수 있는 기준은?</summary>
+        <p>직전 연도 수입금액이 업종군별 기준(가군 6,000만·나군 3,600만·다군 2,400만 원)에 미달하는 무기장 사업자입니다. 전문직, 현금영수증 미가맹, 발급 거부 이력이 있는 경우 등은 제외됩니다. 해당 연도 수입금액이 복식부기 기준을 넘으면 단순경비율 대상에서 빠집니다.</p></details>
+      <details><summary>부가세와 소득세를 같은 돈으로 내나요?</summary>
+        <p>아닙니다. 부가세는 소비자에게 받은 세금을 대신 내는 것이고, 소득세는 남은 이익에 붙습니다. 그래서 매출이 같아도 매입 구조에 따라 둘의 비중이 크게 달라집니다.</p></details>
+      <details><summary>이 계산기 결과를 신고에 그대로 써도 되나요?</summary>
+        <p>참고용입니다. 실제 신고에서는 (1) 업종코드 판정, (2) 소득공제 종합한도(2,500만 원), (3) 세액공제 항목별 한도, (4) 결손금·이월액, (5) 근로소득 합산 여부가 결과를 바꿉니다. 홈택스 모의계산이나 세무사 확인을 거치세요.</p></details>
+
+      <p class="src" style="margin-top:22px">경비율 출처: 국세청고시 제2026-14호 「2025년 귀속 경비율 고시」(2026-03-30). 세율: 소득세법 제55조. 간이과세 부가율: 부가가치세법 시행령 제111조. 기준일 2026-12-15.<br>
+      세무 자문이 아닌 참고용 계산기입니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력값은 전송·저장되지 않습니다.</p>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+  </main>
+
+  <footer class="site">
+    <div>© 2027 MonoCraft Studio · 부가세·종합소득세 예측기 v1.0 · <a href="../" style="color:var(--ink-soft)">← MonoCraft Tools 전체 보기</a></div>
+    <div>무료 · 쿠키 없음 · 추적 없음 · 입력값 전송 없음</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (순수 함수 · Python 검증 대상) =====
+  // 금액 단위: 원.
+  var CORE = {
+    // 2025년 귀속 단순경비율(일반율) / 초과율(인적용역만) / 기준경비율 기본율
+    INDUSTRY: {
+      "940926": {name:"소프트웨어프리랜서", simple:64.4, over:50.2, base:20.9, personal:true,  noOwnRate:true},
+      "940100": {name:"작가",             simple:58.7, over:42.2, base:7.2,  personal:true,  noOwnRate:true},
+      "722005": {name:"컴퓨터 프로그래밍", simple:75.2, base:26.0, noOwnRate:false},
+      "749910": {name:"시각 디자인",       simple:78.8, base:19.1, noOwnRate:false},
+      "743004": {name:"광고물 문안·도안",  simple:81.4, base:20.8, noOwnRate:false},
+      "749902": {name:"번역·통역",         simple:77.5, base:26.3, noOwnRate:false},
+      "741400": {name:"경영 컨설팅",       simple:77.3, base:23.1, noOwnRate:false},
+      "809016": {name:"온라인 교육학원",   simple:83.2, base:32.1, noOwnRate:false},
+      "749400": {name:"인물사진·행사 촬영", simple:87.1, base:21.2, noOwnRate:false},
+      "552101": {name:"한식 음식점",       simple:89.7, base:9.7,  noOwnRate:false},
+      "552303": {name:"커피 전문점",       simple:87.5, base:15.1, noOwnRate:false},
+      "523531": {name:"컴퓨터·SW 소매",    simple:88.2, base:7.9,  noOwnRate:false},
+      "701101": {name:"주거용 건물 임대",  simple:37.4, base:9.5,  noOwnRate:true}
+    },
+    // 8단계 누진세율: [상한, 세율, 누진공제]
+    BRACKETS: [
+      [14000000, 0.06, 0],
+      [50000000, 0.15, 1260000],
+      [88000000, 0.24, 5760000],
+      [150000000, 0.35, 15440000],
+      [300000000, 0.38, 19940000],
+      [500000000, 0.40, 25940000],
+      [1000000000, 0.42, 35940000],
+      [Infinity, 0.45, 65940000]
+    ],
+    // 일반과세 매출세액: 공급대가 ÷ 1.1 × 10%
+    vatOutput: function(grossSales){
+      return grossSales / 1.1 * 0.1;
+    },
+    vatInput: function(grossPurchase){
+      return grossPurchase / 1.1 * 0.1;
+    },
+    vatGeneral: function(grossSales, grossPurchase){
+      var outTax = CORE.vatOutput(grossSales);
+      var inTax = CORE.vatInput(grossPurchase);
+      return {output: outTax, input: inTax, due: outTax - inTax};
+    },
+    // 간이과세: 공급대가 × 부가율 × 10% − 매입 0.5% − 카드 1.3%(한도 1,000만)
+    vatSimple: function(gross, ratePct, grossPurchase, cardGross){
+      var grossTax = gross * (ratePct / 100) * 0.1;
+      var purchaseCredit = grossPurchase * 0.005;
+      var cardCredit = Math.min(cardGross * 0.013, 10000000);
+      var tax = grossTax - purchaseCredit - cardCredit;
+      if (tax < 0) tax = 0;
+      var exempt = gross < 48000000;
+      return {
+        grossTax: grossTax, purchaseCredit: purchaseCredit, cardCredit: cardCredit,
+        due: exempt ? 0 : tax, exempt: exempt, calcTax: tax
+      };
+    },
+    // 단순경비율: 인적용역은 4,000만 원까지 기본율, 초과분은 초과율
+    simpleExpense: function(income, code, own){
+      var ind = CORE.INDUSTRY[code];
+      var rate = ind.simple;
+      if (own && !ind.noOwnRate) rate = rate - 0.3;
+      if (ind.personal && !own){
+        var cut = 40000000;
+        var overRate = (ind.over === undefined ? ind.simple : ind.over);
+        if (income <= cut) return {expense: income * rate / 100, rate: rate, split: false};
+        var exp = cut * rate / 100 + (income - cut) * overRate / 100;
+        return {expense: exp, rate: rate, overRate: overRate, split: true};
+      }
+      return {expense: income * rate / 100, rate: rate, split: false};
+    },
+    // 기준경비율: 소득 = 수입 − 주요경비 − (수입 × 기준경비율)
+    standardIncome: function(income, basePct, mainCost){
+      var inc = income - mainCost - income * (basePct / 100);
+      return inc < 0 ? 0 : inc;
+    },
+    // 추계 상한: 기준경비율 소득이 단순소득 × 배율을 넘으면 배율까지만
+    capBySimple: function(standardInc, simpleInc, multiplier){
+      var cap = simpleInc * multiplier;
+      return standardInc > cap ? {income: cap, capped: true} : {income: standardInc, capped: false};
+    },
+    // 인적공제: 본인 150만 + 배우자 150만 + 부양가족 150만
+    personalDeduction: function(spouse, dependents){
+      return (1 + (spouse ? 1 : 0) + dependents) * 1500000;
+    },
+    // 산출세액 = 과세표준 × 세율 − 누진공제
+    incomeTax: function(base){
+      if (base <= 0) return 0;
+      for (var k = 0; k < CORE.BRACKETS.length; k++){
+        if (base <= CORE.BRACKETS[k][0]){
+          return base * CORE.BRACKETS[k][1] - CORE.BRACKETS[k][2];
+        }
+      }
+      return 0;
+    },
+    marginalRate: function(base){
+      for (var k = 0; k < CORE.BRACKETS.length; k++){
+        if (base <= CORE.BRACKETS[k][0]) return CORE.BRACKETS[k][1];
+      }
+      return 0.45;
+    },
+    localTax: function(incomeTax){ return incomeTax * 0.1; }
+  };
+  // ===== CORE END =====
+
+  var el = {};
+  ["vatType","vatSales","vatPurchase","vatRate","vatCardSales","vatPay","vatNote","vatOut","vatOutSub",
+   "vatIn","vatInSub","vatEff","vatWhen","vatWhenSub","vatWarn","vatRateWrap","vatCardWrap","vatSalesHint",
+   "income","expMode","bookExpense","industry","manualRate","manualRateWrap","rateHint","mainCost",
+   "bookType","ownShop","spouse","dependents","pension","otherDeduction","otherCredit","prepaid",
+   "stdCredit","itTotal","itNote","itExp","itExpSub","itIncome","itBase","itBaseSub","itCalc","itCalcSub",
+   "itFinal","itFinalSub","itLocal","itDue","itDueSub","itEff","itWarn","itTable","bookWrap","indWrap",
+   "manualWrap","mainCostWrap","bookTypeWrap","ownWrap",
+   "sumVat","sumVatSub","sumIt","sumItSub","sumAll","sumEff"
+  ].forEach(function(id){ el[id] = document.getElementById(id); });
+
+  function num(id, dflt){
+    var v = parseFloat(el[id].value);
+    return isFinite(v) ? v : (dflt || 0);
+  }
+  function won(n){
+    if (!isFinite(n)) return "—";
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+  }
+  function pct(n, d){
+    if (!isFinite(n)) return "—";
+    return (n * 100).toFixed(d === undefined ? 1 : d) + "%";
+  }
+  var state = {vat: 0, it: 0, vatGross: 0};
+
+  // ---------- 부가세 ----------
+  function calcVat(){
+    var isSimple = el.vatType.value === "simple";
+    el.vatRateWrap.hidden = !isSimple;
+    el.vatCardWrap.hidden = !isSimple;
+
+    var gross = num("vatSales") * 10000;
+    var purchase = num("vatPurchase") * 10000;
+    state.vatGross = gross;
+
+    if (isSimple){
+      var rate = parseFloat(el.vatRate.value);
+      var res = CORE.vatSimple(gross, rate, purchase, num("vatCardSales") * 10000);
+      el.vatPay.textContent = won(res.due);
+      el.vatNote.textContent = res.exempt
+        ? "공급대가 4,800만 원 미만 — 납부의무 면제 (신고는 필요)"
+        : "연 1회 신고 (다음 해 1월 25일)";
+      el.vatOut.textContent = won(res.grossTax);
+      el.vatOutSub.textContent = "공급대가 × " + rate + "% × 10%";
+      el.vatIn.textContent = won(res.purchaseCredit + res.cardCredit);
+      el.vatInSub.textContent = "매입 0.5% " + won(res.purchaseCredit) + " · 카드 " + won(res.cardCredit);
+      el.vatWhen.textContent = "1월 25일";
+      el.vatWhenSub.textContent = "1~12월분 확정신고";
+      var w = [];
+      if (gross >= 104000000) w.push("공급대가가 1억 400만 원을 넘습니다. 간이과세 기준을 넘으면 다음 해 7월 1일부터 일반과세자로 전환됩니다(부가가치세법 제62조).");
+      if (gross >= 48000000 && gross < 104000000) w.push("공급대가 4,800만 원 이상이면 세금계산서 발급 의무가 생깁니다. B2B 거래처에는 발급 여부를 미리 확인하세요.");
+      el.vatWarn.hidden = w.length === 0;
+      el.vatWarn.innerHTML = w.join("<br>");
+      state.vat = res.due;
+      el.vatEff.textContent = gross > 0 ? pct(res.due / gross, 2) : "—";
+    } else {
+      var g = CORE.vatGeneral(gross, purchase);
+      el.vatPay.textContent = won(g.due);
+      el.vatNote.textContent = g.due < 0
+        ? "환급 또는 다음 과세기간 이월"
+        : "반기마다 신고 (1월·7월 25일)";
+      el.vatOut.textContent = won(g.output);
+      el.vatOutSub.textContent = "매출 공급대가 ÷ 1.1 × 10%";
+      el.vatIn.textContent = won(g.input);
+      el.vatInSub.textContent = "매입 공급대가 ÷ 1.1 × 10%";
+      el.vatWhen.textContent = "1월 · 7월 25일";
+      el.vatWhenSub.textContent = "반기 확정신고";
+      el.vatWarn.hidden = true;
+      state.vat = g.due > 0 ? g.due : 0;
+      el.vatEff.textContent = gross > 0 ? pct(Math.max(g.due, 0) / gross, 2) : "—";
+    }
+  }
+
+  // ---------- 종합소득세 ----------
+  function calcIncomeTax(){
+    var mode = el.expMode.value;
+    el.bookWrap.hidden = mode !== "book";
+    el.mainCostWrap.hidden = mode !== "standard";
+    el.bookTypeWrap.hidden = mode !== "standard";
+    el.indWrap.hidden = mode === "book";
+    el.ownWrap.hidden = mode === "book";
+
+    var income = num("income") * 10000;
+    if (income < 0) income = 0;
+
+    var isManual = el.industry.value === "manual" || el.industry.value === "";
+    el.manualWrap.hidden = !(isManual && mode !== "book");
+
+    var code = el.industry.value;
+    var ind = CORE.INDUSTRY[code];
+    var own = el.ownShop.value === "1";
+
+    var expResult, note = "", capped = false;
+    if (mode === "book"){
+      var be = Math.min(num("bookExpense") * 10000, income);
+      expResult = {expense: be, label: "장부 (실제 경비)"};
+    } else {
+      var ratePct, overRate;
+      if (isManual){
+        ratePct = Math.min(100, Math.max(0, num("manualRate")));
+      } else {
+        ratePct = ind.simple;
+      }
+      var ownRate = own && ind && !ind.noOwnRate ? ratePct - 0.3 : ratePct;
+      var isPersonal = ind && ind.personal && !isManual;
+      var exp;
+      if (isPersonal && income > 40000000 && !own){
+        overRate = (ind.over === undefined ? ind.simple : ind.over);
+        exp = 40000000 * ownRate / 100 + (income - 40000000) * overRate / 100;
+        note = "4,000만 원까지 " + ownRate + "% · 초과분 " + overRate + "%";
+      } else {
+        exp = income * ownRate / 100;
+        note = (isPersonal ? "인적용역 " : "") + ownRate + "% 적용" + (own && ind && !ind.noOwnRate ? " (자가율)" : "");
+      }
+      expResult = {expense: exp, label: "단순경비율"};
+
+      if (mode === "standard"){
+        var basePct = isManual ? Math.min(100, Math.max(0, num("manualRate"))) : (ind ? ind.base : 20);
+        var stdInc = CORE.standardIncome(income, basePct, num("mainCost") * 10000);
+        var simpleInc = income - exp;
+        if (simpleInc < 0) simpleInc = 0;
+        var mult = parseFloat(el.bookType.value);
+        var cappedRes = CORE.capBySimple(stdInc, simpleInc, mult);
+        expResult = {
+          expense: income - cappedRes.income,
+          label: "기준경비율 (주요경비 " + won(num("mainCost") * 10000) + " + " + basePct + "%)"
+        };
+        capped = cappedRes.capped;
+        note = capped
+          ? "단순경비율 소득 × " + mult + "배 상한 적용"
+          : "기준경비율 기본율 " + basePct + "%";
+      }
+    }
+
+    if (el.rateHint){
+      el.rateHint.textContent = ind
+        ? "단순 " + ind.simple + "% · 기준 " + ind.base + "%" + (ind.noOwnRate ? " · 자가율 미적용" : "")
+        : "직접 입력한 경비율을 사용합니다";
+    }
+
+    var expense = Math.min(expResult.expense, income);
+    var busIncome = Math.max(0, income - expense);
+
+    // 소득공제
+    var personal = CORE.personalDeduction(el.spouse.value === "1", Math.round(num("dependents")));
+    var pension = num("pension") * 10000;
+    var other = num("otherDeduction") * 10000;
+    var deduction = personal + pension + other;
+
+    var base = Math.max(0, busIncome - deduction);
+    var calcTax = CORE.incomeTax(base);
+    var credit = (el.stdCredit.checked ? 70000 : 0) + num("otherCredit") * 10000;
+    var finalTax = Math.max(0, calcTax - credit);
+    var localTax = CORE.localTax(finalTax);
+    var total = finalTax + localTax;
+    var prepaid = num("prepaid") * 10000;
+    var due = total - prepaid;
+
+    el.itTotal.textContent = won(total);
+    el.itNote.textContent = expResult.label + " · 과세표준 " + won(base);
+    el.itExp.textContent = won(expense);
+    el.itExpSub.textContent = note || expResult.label;
+    el.itIncome.textContent = won(busIncome);
+    el.itBase.textContent = won(base);
+    el.itBaseSub.textContent = "공제 " + won(deduction);
+    el.itCalc.textContent = won(calcTax);
+    el.itCalcSub.textContent = "한계세율 " + pct(CORE.marginalRate(base), 0);
+    el.itFinal.textContent = won(finalTax);
+    el.itFinalSub.textContent = "세액공제 " + won(credit);
+    el.itLocal.textContent = won(localTax);
+    el.itDue.textContent = won(Math.abs(due));
+    el.itDueSub.textContent = due < 0 ? "환급 예상 (기납부 " + won(prepaid) + ")" : "기납부 " + won(prepaid) + " 차감 후";
+    el.itEff.textContent = income > 0 ? pct(total / income, 2) : "—";
+    state.it = total;
+
+    // 경고
+    var w = [];
+    if (mode === "simple" && income > 0 && !isManual){
+      var gate = income < 60000000;
+      if (!gate) w.push("수입금액이 6,000만 원을 넘습니다. 업종에 따라 단순경비율 대상에서 제외될 수 있으니(가군 6,000만·나군 3,600만·다군 2,400만 원), 대상 여부를 먼저 확인하세요.");
+    }
+    if (capped) w.push("기준경비율 소득이 단순경비율 소득의 배율 상한에 걸렸습니다. 이 상한은 추계 결과가 과도하게 낮아지는 것을 막는 장치입니다.");
+    if (income > 0 && base > 25000000 && (pension > 0)) w.push("소득공제 종합한도(2,500만 원)는 특별소득공제 등 일부 항목에만 적용됩니다. 공제 항목이 많으면 실제 한도 적용 후 금액과 차이가 날 수 있습니다.");
+    el.itWarn.hidden = w.length === 0;
+    el.itWarn.innerHTML = w.join("<br>");
+
+    // 계산 내역 표
+    var rows = [
+      ["수입금액", won(income)],
+      ["필요경비 (" + expResult.label + ")", "− " + won(expense)],
+      ["소득금액", won(busIncome)],
+      ["인적공제 (본인·배우자·부양가족)", "− " + won(personal)],
+      ["연금보험료 공제", "− " + won(pension)],
+      ["기타 소득공제", "− " + won(other)],
+      ["과세표준", won(base)],
+      ["산출세액 (" + pct(CORE.marginalRate(base), 0) + " 구간)", won(calcTax)],
+      ["세액공제", "− " + won(credit)],
+      ["결정세액", won(finalTax)],
+      ["지방소득세 (10%)", won(localTax)]
+    ];
+    var html = rows.map(function(r){
+      return "<tr" + (r[0] === "결정세액" ? ' class="total"' : "") + "><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>";
+    }).join("");
+    html += '<tr class="total"><td>총 부담</td><td>' + won(total) + "</td></tr>";
+    el.itTable.querySelector("tbody").innerHTML = html;
+
+    // 합계
+    var all = state.vat + total;
+    el.sumVat.textContent = won(state.vat);
+    el.sumVatSub.textContent = el.vatType.value === "simple" ? "간이과세" : "일반과세";
+    el.sumIt.textContent = won(total);
+    el.sumItSub.textContent = "소득세 " + won(finalTax) + " + 지방 " + won(localTax);
+    el.sumAll.textContent = won(all);
+    el.sumEff.textContent = state.vatGross > 0 ? pct(all / state.vatGross, 2) : "—";
+  }
+
+  function recompute(){
+    calcVat();
+    calcIncomeTax();
+    var a = num("vatSales");
+    el.vatSalesHint.textContent = a.toLocaleString("ko-KR") + "만원";
+  }
+
+  ["vatType","vatSales","vatPurchase","vatRate","vatCardSales","income","expMode","bookExpense",
+   "industry","manualRate","mainCost","bookType","ownShop","spouse","dependents","pension",
+   "otherDeduction","otherCredit","prepaid","stdCredit"].forEach(function(id){
+    el[id].addEventListener("input", recompute);
+    el[id].addEventListener("change", recompute);
+  });
+
+  recompute();
+})();
+</script>
+
+<!--
+  AdSense: paste the loader once, before the closing </head> tag, and give each
+  .ad slot a data-ad-client / data-ad-slot. Keep two slots on the page and stop
+  there; more slots than content is what gets a new site rejected.
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
+          crossorigin="anonymous"></script>
+-->
+</body>
+</html>

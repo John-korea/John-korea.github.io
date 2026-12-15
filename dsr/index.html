@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSR·주담대 상환액 계산기 — 스트레스 DSR·경락잔금대출 한도 (2026년 기준)</title>
+<meta name="description" content="연소득·기존대출·금리·기간을 넣으면 원리금균등·원금균등·거치식 월 상환액과 총 이자, DSR 40% 한도, 스트레스 DSR 심사비율, LTV 기준 자기자금을 한 번에 계산합니다. 서버 전송 없이 브라우저에서만 계산.">
+<link rel="canonical" href="https://john-korea.github.io/dsr/">
+<meta property="og:title" content="DSR·주담대 상환액 계산기 (스트레스 DSR 반영)">
+<meta property="og:description" content="월 상환액·총 이자·DSR 한도·스트레스 심사비율·LTV 자기자금을 한 화면에서. 2026년 12월 기준 제도 반영.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.14em;color:var(--gray)}
+  h1{font:400 33px/1.25 "Georgia","Times New Roman",serif;margin:0 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:700px;margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px}
+  h2{font:400 23px/1.35 "Georgia","Times New Roman",serif;margin:0 0 12px}
+  h2.sect{margin:44px 0 10px}
+  h3{font-size:15px;margin:22px 0 6px;letter-spacing:.02em}
+  .grp{border-top:1px solid var(--hair);padding-top:16px;margin-top:18px}
+  .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .grp .ttl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){.grid,.grid2{grid-template-columns:1fr 1fr} h1{font-size:26px}}
+  @media (max-width:480px){.grid,.grid2{grid-template-columns:1fr}}
+  label{display:block;font-size:11px;letter-spacing:.12em;color:var(--gray);margin-bottom:6px}
+  select,input[type=number]{
+    width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums
+  }
+  input[type=number]{text-align:right}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.45}
+  .result{margin-top:24px;border-top:2px solid var(--ink);padding-top:20px}
+  .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .big .num{font:400 46px/1 "Georgia","Times New Roman",serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .big .unit{font-size:16px;color:var(--gray);padding-bottom:6px}
+  .big .note{font-size:13px;color:var(--ink-soft);padding-bottom:7px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;color:var(--gray)}
+  .fact .v{font-size:16px;margin-top:3px;font-variant-numeric:tabular-nums}
+  .fact .s{font-size:11.5px;color:var(--gray);margin-top:2px}
+  .fact.hi{border-left-color:var(--ink)}
+  .fact.bad{border-left-color:var(--warn)}
+  .fact.good{border-left-color:var(--ok)}
+  .warn{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;color:#7d3a26;font-size:13.5px}
+  table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:13.5px}
+  th,td{text-align:right;padding:8px 7px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:10.5px;letter-spacing:.1em;color:var(--gray);font-weight:500}
+  tbody tr:hover{background:#fdfbf7}
+  .scroll{max-height:330px;overflow:auto;border-top:1px solid var(--hair)}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  ul,ol{padding-left:20px}
+  li{margin-bottom:5px}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  .src{font-size:12px;color:var(--gray);line-height:1.6}
+  .src a{color:var(--ink-soft)}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">무료 · 로그인 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
+  </header>
+
+  <h1>DSR · 주담대 상환액 계산기</h1>
+  <p class="lede">대출금액·금리·기간·소득을 넣으면 <strong>월 상환액과 총 이자</strong>, <strong>DSR 40% 한도</strong>, <strong>스트레스 DSR 심사비율</strong>, <strong>LTV 기준 자기자금</strong>을 한 화면에서 계산합니다. 경락잔금대출(경매 낙찰)도 같은 구조로 확인할 수 있습니다.</p>
+
+  <main>
+    <section class="card" aria-labelledby="calc-h">
+      <h2 id="calc-h" class="sr">계산기</h2>
+
+      <div class="grp">
+        <div class="ttl">1 · 대출 조건</div>
+        <div class="grid">
+          <div>
+            <label for="amount">대출금액 (만원)</label>
+            <input id="amount" type="number" value="30000" min="0" step="100">
+            <div class="hint" id="amountHint">3억 원</div>
+          </div>
+          <div>
+            <label for="rate">연 금리 (%)</label>
+            <input id="rate" type="number" value="4.2" min="0" max="30" step="0.01">
+            <div class="hint">약정금리. 실제로 내는 이자 기준입니다.</div>
+          </div>
+          <div>
+            <label for="years">기간 (년)</label>
+            <input id="years" type="number" value="30" min="1" max="50" step="1">
+            <div class="hint">만기까지의 총 기간</div>
+          </div>
+          <div>
+            <label for="method">상환방식</label>
+            <select id="method">
+              <option value="equal" selected>원리금균등 (매월 같은 금액)</option>
+              <option value="principal">원금균등 (원금 같게, 이자 줄어듦)</option>
+              <option value="grace-equal">거치 후 원리금균등</option>
+              <option value="grace-principal">거치 후 원금균등</option>
+              <option value="bullet">만기일시 (이자만 내다가 만기에 원금)</option>
+            </select>
+          </div>
+          <div id="graceWrap" hidden>
+            <label for="grace">거치기간 (년)</label>
+            <input id="grace" type="number" value="2" min="0" max="20" step="1">
+            <div class="hint">이자만 내는 기간</div>
+          </div>
+          <div>
+            <label for="region">지역 구분</label>
+            <select id="region">
+              <option value="metro" selected>수도권 · 규제지역</option>
+              <option value="local">지방 (비규제)</option>
+            </select>
+          </div>
+          <div>
+            <label for="loanType">대출 종류</label>
+            <select id="loanType">
+              <option value="mortgage" selected>주택담보대출 · 오피스텔 담보</option>
+              <option value="credit">신용대출 · 기타</option>
+            </select>
+          </div>
+          <div>
+            <label for="rateType">금리 유형</label>
+            <select id="rateType">
+              <option value="variable" selected>변동형 (적용비율 100%)</option>
+              <option value="mix5">혼합형 5년 미만</option>
+              <option value="mix10">혼합형 5~9년</option>
+              <option value="cycle">주기형</option>
+              <option value="fixed">순수 고정형 (미적용)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl">2 · 소득과 기존 대출</div>
+        <div class="grid">
+          <div>
+            <label for="income">연소득 (만원, 세전)</label>
+            <input id="income" type="number" value="7000" min="0" step="100">
+            <div class="hint">근로소득 + 사업소득 합계</div>
+          </div>
+          <div>
+            <label for="existing">기존대출 연 원리금 (만원)</label>
+            <input id="existing" type="number" value="0" min="0" step="10">
+            <div class="hint">1년 동안 갚는 원금+이자. 없으면 0</div>
+          </div>
+          <div>
+            <label for="dsr">DSR 기준</label>
+            <select id="dsr">
+              <option value="0.4" selected>은행 40%</option>
+              <option value="0.5">제2금융권 50%</option>
+            </select>
+          </div>
+          <div>
+            <label for="stress">스트레스 가산금리 (%p)</label>
+            <input id="stress" type="number" value="3.0" min="0" max="6" step="0.05">
+            <div class="hint" id="stressHint">수도권·규제지역 주담대 3.0 (2025-10-16~)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl">3 · 담보 가격과 LTV (선택)</div>
+        <div class="grid">
+          <div>
+            <label for="price">담보 가격 (만원)</label>
+            <input id="price" type="number" value="60000" min="0" step="100">
+            <div class="hint">매매가, 또는 경매 낙찰가</div>
+          </div>
+          <div>
+            <label for="ltv">LTV (%)</label>
+            <input id="ltv" type="number" value="70" min="0" max="100" step="1">
+            <div class="hint">경락잔금대출은 보통 낙찰가의 70% 선</div>
+          </div>
+          <div>
+            <label for="own">현금 보유 (만원)</label>
+            <input id="own" type="number" value="25000" min="0" step="100">
+            <div class="hint">자기자금으로 쓸 수 있는 금액</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="big">
+          <div class="num" id="pay">—</div>
+          <div class="unit">원 / 월</div>
+          <div class="note" id="payNote"></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">총 이자</div><div class="v" id="totalInt">—</div><div class="s" id="intRatio"></div></div>
+          <div class="fact"><div class="k">총 상환액</div><div class="v" id="totalPay">—</div><div class="s">원금 + 이자</div></div>
+          <div class="fact" id="dsrFact"><div class="k">DSR (약정금리)</div><div class="v" id="dsrNow">—</div><div class="s" id="dsrCap"></div></div>
+          <div class="fact" id="stressFact"><div class="k">심사 DSR (스트레스)</div><div class="v" id="dsrStress">—</div><div class="s" id="stressRateTxt"></div></div>
+          <div class="fact"><div class="k">DSR 기준 최대 대출</div><div class="v" id="maxLoan">—</div><div class="s">기존대출 차감 후</div></div>
+          <div class="fact"><div class="k">LTV 한도</div><div class="v" id="ltvMax">—</div><div class="s" id="ltvPct"></div></div>
+          <div class="fact" id="gapFact"><div class="k">필요 자기자금</div><div class="v" id="gap">—</div><div class="s" id="gapNote"></div></div>
+          <div class="fact"><div class="k">이자 부담률</div><div class="v" id="burden">—</div><div class="s">연 이자 ÷ 연소득</div></div>
+        </div>
+        <div class="warn" id="warn" hidden></div>
+
+        <h3 style="margin-top:28px">연차별 상환 내역</h3>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>연차</th><th>연간 원리금</th><th>그중 이자</th><th>연말 잔액</th></tr></thead>
+            <tbody id="sched"></tbody>
+          </table>
+        </div>
+        <div class="hint" id="schedNote">거치기간은 이자만 내므로 원금이 줄지 않습니다.</div>
+      </div>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2>DSR은 '빌리는 돈'이 아니라 '갚는 돈'의 한도입니다</h2>
+      <p>DSR(총부채원리금상환비율)은 1년 동안 갚아야 하는 모든 가계대출의 원금과 이자를 세전 연소득으로 나눈 값입니다. 연소득 7,000만 원의 40%는 2,800만 원이고, 은행은 이 금액을 넘지 않는 범위에서 원금을 정합니다. 그래서 40%를 "연봉의 40%까지 대출"로 읽으면 실제 한도와 크게 어긋납니다.</p>
+      <p>같은 상환 여력이라도 금리와 기간이 원금을 바꿉니다. 연 2,800만 원을 갚을 수 있을 때 금리 4%·30년이면 원금이 4억 원을 넘지만, 금리 7%·20년이면 2억 원대로 내려갑니다. 이 계산기의 'DSR 기준 최대 대출'은 그 역산입니다.</p>
+
+      <h2>스트레스 DSR — 2026년 12월 기준</h2>
+      <p>스트레스 DSR은 약정금리에 가상의 가산금리를 더한 <strong>심사용 금리</strong>로 한도를 계산하는 제도입니다. 가산금리는 실제로 청구되지 않습니다. 2025년 7월 1일부터 3단계가 시행됐고, 2026년 6월 30일 금융위원회 행정지도로 2026년 12월 31일까지 같은 틀이 유지되고 있습니다.</p>
+      <table>
+        <thead><tr><th>구분</th><th>가산금리</th><th>적용비율</th><th>실제 심사 가산</th></tr></thead>
+        <tbody>
+          <tr><td>수도권·규제지역 주담대 (변동형)</td><td>3.0%p</td><td>100%</td><td>3.00%p</td></tr>
+          <tr><td>수도권·규제지역 주담대 (혼합 5년 미만)</td><td>3.0%p</td><td>80%</td><td>2.40%p</td></tr>
+          <tr><td>지방 주담대 (변동형)</td><td>0.75%p</td><td>100%</td><td>0.75%p</td></tr>
+          <tr><td>지방 주담대 (혼합 5년 미만)</td><td>0.75%p</td><td>60%</td><td>0.45%p</td></tr>
+          <tr><td>신용대출·기타 (잔액 1억 초과)</td><td>1.5%p</td><td>100%</td><td>1.50%p</td></tr>
+        </tbody>
+      </table>
+      <p class="src">근거: 금융위원회 「3단계 스트레스 DSR 행정지도 변경 시행」(2026-06-30 공고, 유효 2026-07-01~12-31), 「가계대출 관리 방안」(2025-10-15). 2026-12-10 금융위 발표로 2027년 상반기에도 지방 주담대는 2단계(0.75%p)가 유지됩니다. 2027년 이후 기준은 아직 공시되지 않았습니다.</p>
+
+      <h2>경락잔금대출은 무엇이 다른가</h2>
+      <ul>
+        <li><strong>담보 가격이 낙찰가입니다.</strong> LTV는 감정가가 아니라 낙찰가에 적용하는 경우가 많아, 낙찰 직후 잔금일까지 대출을 확정해야 합니다.</li>
+        <li><strong>DSR은 그대로 적용됩니다.</strong> 주택담보대출과 같은 방식으로 연 원리금을 소득으로 나눠 봅니다. 오피스텔 담보대출도 주담대의 금리 적용방식을 준용합니다(금융위 2025-10-15 FAQ).</li>
+        <li><strong>잔금일이 짧습니다.</strong> 매각허가결정 후 잔금일까지 보통 1~2개월이라, 은행 심사가 늦으면 낙찰가에 대한 지연이자를 물 수 있습니다. 대출 한도가 DSR에 걸리면 자기자금으로 메워야 하므로 <em>낙찰 전에</em> 이 계산기로 자기자금 부족분을 먼저 확인하는 편이 안전합니다.</li>
+        <li><strong>규제지역·다주택자는 별도 규제가 겹칩니다.</strong> 2025-10-15 대책 이후 규제지역 무주택자 LTV 40%, 수도권·규제지역 주택구입목적 주담대는 주택가격별 한도(15억 이하 6억 / 15~25억 4억 / 25억 초과 2억)가 적용됩니다. 이 계산기의 LTV 칸에 실제 적용값을 넣어 확인하세요.</li>
+      </ul>
+
+      <h2>상환방식 비교</h2>
+      <table>
+        <thead><tr><th>방식</th><th>첫 달 부담</th><th>총 이자</th><th>어울리는 경우</th></tr></thead>
+        <tbody>
+          <tr><td>원리금균등</td><td>중간</td><td>중간</td><td>매월 같은 금액으로 관리하고 싶을 때 (가장 흔함)</td></tr>
+          <tr><td>원금균등</td><td>가장 큼</td><td>가장 적음</td><td>초반 현금이 넉넉하고 총 이자를 줄이고 싶을 때</td></tr>
+          <tr><td>거치 후 원리금균등</td><td>가장 작음</td><td>큼</td><td>임대 개시·전세 세팅 전 공실 기간이 있을 때</td></tr>
+          <tr><td>만기일시</td><td>이자만</td><td>가장 큼</td><td>단기 자금, 만기 연장 계획이 확실할 때</td></tr>
+        </tbody>
+      </table>
+
+      <h2>자주 묻는 질문</h2>
+      <details><summary>DSR 40%면 연봉의 40%까지 빌릴 수 있다는 뜻인가요?</summary>
+        <p>아닙니다. 1년에 갚는 원금과 이자의 합이 연소득의 40%를 넘지 않는다는 뜻입니다. 그래서 금리가 높거나 기간이 짧을수록 같은 상한에서 빌릴 수 있는 원금이 줄어듭니다.</p></details>
+      <details><summary>스트레스 금리를 더하면 실제 이자도 오르나요?</summary>
+        <p>오르지 않습니다. 심사할 때만 쓰는 가상의 가산금리입니다. 실제 월 납입액은 약정금리로 계산해야 하며, 이 계산기도 두 가지를 나눠 보여줍니다.</p></details>
+      <details><summary>기존 대출은 어떤 금액을 넣어야 하나요?</summary>
+        <p>향후 1년 동안 실제로 갚는 원금과 이자의 합입니다. 원리금균등 대출은 12개월치, 만기일시 신용대출·마이너스통장은 잔액을 5년으로 나눈 원금에 1년 이자를 더한 금액으로 잡습니다. 이 계산기에서는 기존대출의 연 원리금을 직접 넣으면 됩니다.</p></details>
+      <details><summary>지방 주담대는 언제까지 0.75%p인가요?</summary>
+        <p>2026년 12월 31일까지이며, 2026-12-10 금융위 발표로 2027년 상반기에도 2단계(0.75%p)가 유지됩니다. 2027년 7월 이후는 공시된 바가 없어, 실제 심사 전에 은행 창구나 금융위 공고를 확인해야 합니다.</p></details>
+      <details><summary>계산 결과와 은행 한도가 왜 다른가요?</summary>
+        <p>은행은 여기에 더해 (1) 스트레스 금리 적용비율, (2) 신용대출 잔액 1억 원 초과 여부, (3) 규제지역 LTV·주택가격별 한도, (4) 신용평가·소득 인정방식(사업소득은 평균·최근 소득 중 낮은 값 등)을 함께 봅니다. 이 계산기는 (1)~(3)까지만 단순화해 반영합니다.</p></details>
+
+      <p class="src" style="margin-top:22px">이 페이지는 참고용 계산기이며 금융 자문이 아닙니다. 실제 한도·금리·수수료는 금융회사 심사 결과에 따릅니다. 기준일: 2026-12-15.<br>
+      계산은 전부 브라우저 안에서 이뤄지며, 입력한 금액·소득은 어디에도 저장되거나 전송되지 않습니다. 쿠키·추적 스크립트를 쓰지 않습니다.</p>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+  </main>
+
+  <footer class="site">
+    <div>© 2027 MonoCraft Studio · DSR·상환액 계산기 v1.0 · <a href="../" style="color:var(--ink-soft)">← MonoCraft Tools 전체 보기</a></div>
+    <div>무료 · 쿠키 없음 · 추적 없음 · 입력값 전송 없음</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (순수 함수 · Python 검증 대상) =====
+  // 금액 단위: 원. 금리: 연 이율(소수). 기간: 개월.
+  var CORE = {
+    // 원리금균등 월 납입액
+    equalPayment: function(P, annual, n){
+      if (P <= 0 || n <= 0) return 0;
+      var i = annual / 12;
+      if (i === 0) return P / n;
+      var f = Math.pow(1 + i, n);
+      return P * i * f / (f - 1);
+    },
+    // 원리금균등: [총이자, 첫달, 마지막달]
+    equalSchedule: function(P, annual, n){
+      var m = CORE.equalPayment(P, annual, n);
+      return { first: m, last: m, totalInterest: m * n - P };
+    },
+    // 원금균등: 매달 원금 P/n, 이자는 잔액에 부과
+    principalSchedule: function(P, annual, n){
+      if (P <= 0 || n <= 0) return { first:0, last:0, totalInterest:0 };
+      var i = annual / 12, q = P / n;
+      var totalInterest = P * i * (n + 1) / 2;
+      return { first: q + P * i, last: q + q * i, totalInterest: totalInterest };
+    },
+    // 만기일시: 이자만
+    bulletSchedule: function(P, annual, n){
+      var i = annual / 12;
+      return { first: P * i, last: P * i, totalInterest: P * i * n };
+    },
+    // 거치 후 원리금균등: g개월 거치(이자만) + (n-g)개월 원리금균등
+    graceEqualSchedule: function(P, annual, n, g){
+      var i = annual / 12;
+      var rest = n - g;
+      if (rest <= 0) return CORE.bulletSchedule(P, annual, n);
+      var m = CORE.equalPayment(P, annual, rest);
+      return { first: P * i, last: m, payAfter: m, totalInterest: P * i * g + m * rest - P };
+    },
+    // 거치 후 원금균등
+    gracePrincipalSchedule: function(P, annual, n, g){
+      var i = annual / 12, rest = n - g;
+      if (rest <= 0) return CORE.bulletSchedule(P, annual, n);
+      var q = P / rest;
+      return {
+        first: P * i, last: q + q * i, payAfter: q + P * i,
+        totalInterest: P * i * g + P * i * (rest + 1) / 2
+      };
+    },
+    // 연 원리금 (DSR 산정용: 원리금균등 기준 12개월 납입액)
+    annualRepayment: function(P, annual, n){
+      return CORE.equalPayment(P, annual, n) * 12;
+    },
+    // DSR = (기존 연 원리금 + 신규 연 원리금) / 연소득
+    dsr: function(annualIncome, existingAnnual, newAnnual){
+      if (annualIncome <= 0) return null;
+      return (existingAnnual + newAnnual) / annualIncome;
+    },
+    // DSR 상한에서 역산한 원금 (원리금균등 가정)
+    maxPrincipal: function(annualCapacity, annual, n){
+      if (annualCapacity <= 0) return 0;
+      var i = annual / 12;
+      if (i === 0) return annualCapacity / 12 * n;
+      var f = Math.pow(1 + i, n);
+      return annualCapacity / 12 * (f - 1) / (i * f);
+    },
+    // 스트레스 가산금리: 지역·종류·금리유형별 실제 심사 가산(%p)
+    // 지역별 가산금리 × 금리유형별 적용비율
+    //   수도권·규제지역 = 3단계: 변동 100% · 혼합5년미만 80% · 혼합5~9년 60% · 주기 40% · 고정 0%
+    //   지방 = 2단계 유지:      변동 100% · 혼합5년미만 60% · 혼합5~9년 40% · 주기 30% · 고정 0%
+    stressAddon: function(region, loanType, rateType){
+      if (loanType === "credit") return 1.5;
+      var local = (region === "local");
+      var base = local ? 0.75 : 3.0;
+      var ratio;
+      if (rateType === "mix5") ratio = local ? 0.6 : 0.8;
+      else if (rateType === "mix10") ratio = local ? 0.4 : 0.6;
+      else if (rateType === "cycle") ratio = local ? 0.3 : 0.4;
+      else if (rateType === "fixed") ratio = 0.0;
+      else ratio = 1.0;
+      return Math.round(base * ratio * 100) / 100;
+    },
+    // 유효 월 이율(연 복리 가정 없이 단순 /12)
+    monthlyRate: function(annual){ return annual / 12; }
+  };
+  // ===== CORE END =====
+
+  var el = {};
+  ["amount","rate","years","method","grace","region","loanType","rateType","income","existing",
+   "dsr","stress","price","ltv","own","pay","payNote","totalInt","intRatio","totalPay","dsrNow",
+   "dsrCap","dsrStress","stressRateTxt","maxLoan","ltvMax","ltvPct","gap","gapNote","burden",
+   "warn","sched","schedNote","amountHint","stressHint","graceWrap","dsrFact","stressFact","gapFact"
+  ].forEach(function(id){ el[id] = document.getElementById(id); });
+
+  function num(id, dflt){
+    var v = parseFloat(el[id].value);
+    return isFinite(v) ? v : (dflt || 0);
+  }
+  function won(n){ // 원 단위 반올림 → 천 단위 콤마
+    if (!isFinite(n)) return "—";
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+  }
+  function manwon(n){ // 원 → 만원 표기
+    if (!isFinite(n)) return "—";
+    var m = n / 10000;
+    return (Math.round(m * 10) / 10).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "만원";
+  }
+  function pct(n, d){
+    if (!isFinite(n)) return "—";
+    return (n * 100).toFixed(d === undefined ? 1 : d) + "%";
+  }
+
+  function compute(){
+    var P = num("amount") * 10000;
+    var annual = num("rate") / 100;
+    var n = Math.round(num("years") * 12);
+    var method = el.method.value;
+    var g = Math.round(num("grace") * 12);
+
+    // --- 스트레스 가산금리 자동 제안 ---
+    var autoAdd = CORE.stressAddon(el.region.value, el.loanType.value, el.rateType.value);
+    el.stressHint.textContent = "제도 기본값 " + autoAdd.toFixed(2) + "%p — 직접 수정 가능";
+
+    var add = num("stress") / 100;
+    var stressRate = annual + add;
+
+    el.graceWrap.hidden = !(method.indexOf("grace") === 0);
+
+    if (P <= 0 || annual < 0 || n <= 0){
+      el.pay.textContent = "—";
+      el.payNote.textContent = "대출금액·기간을 확인하세요";
+      return;
+    }
+
+    // --- 상환 계산 ---
+    var r;
+    if (method === "equal") r = CORE.equalSchedule(P, annual, n);
+    else if (method === "principal") r = CORE.principalSchedule(P, annual, n);
+    else if (method === "grace-equal") r = CORE.graceEqualSchedule(P, annual, n, g);
+    else if (method === "grace-principal") r = CORE.gracePrincipalSchedule(P, annual, n, g);
+    else r = CORE.bulletSchedule(P, annual, n);
+
+    el.pay.textContent = won(r.first);
+    el.payNote.textContent = (method.indexOf("grace") === 0
+        ? "거치 " + Math.round(num("grace")) + "년 동안 이자만"
+        : method === "bullet" ? "만기일시 — 이자만 납부" : "첫 달 기준")
+      + (r.payAfter && Math.abs(r.payAfter - r.first) > 1
+        ? " · 거치 후 " + won(r.payAfter) : "");
+
+    el.totalInt.textContent = won(r.totalInterest);
+    el.totalPay.textContent = won(P + r.totalInterest);
+    el.intRatio.textContent = "원금의 " + pct(r.totalInterest / P, 0);
+
+    // --- DSR ---
+    var income = num("income") * 10000;
+    var existing = num("existing") * 10000;
+    var newAnnual = CORE.annualRepayment(P, annual, n);
+    var cap = parseFloat(el.dsr.value);
+
+    var dNow = CORE.dsr(income, existing, newAnnual);
+    var dStress = CORE.dsr(income, existing, CORE.annualRepayment(P, stressRate, n));
+
+    el.dsrNow.textContent = dNow === null ? "—" : pct(dNow);
+    el.dsrStress.textContent = dStress === null ? "—" : pct(dStress);
+    el.stressRateTxt.textContent = "심사금리 " + (stressRate * 100).toFixed(2) + "% (+" + (add * 100).toFixed(2) + "%p)";
+    el.dsrCap.textContent = "기준 " + (cap * 100) + "% · 연 원리금 " + manwon(newAnnual);
+
+    el.dsrFact.className = "fact " + (dNow === null ? "" : (dNow <= cap ? "good" : "bad"));
+    el.stressFact.className = "fact " + (dStress === null ? "" : (dStress <= cap ? "good" : "bad"));
+
+    // --- 최대 대출 (DSR 기준, 스트레스 심사금리 사용) ---
+    var capacity = income * cap - existing;
+    var maxP = CORE.maxPrincipal(capacity, stressRate, n);
+    el.maxLoan.textContent = capacity > 0 ? manwon(maxP) : "DSR 초과 (여력 없음)";
+
+    // --- LTV ---
+    var price = num("price") * 10000;
+    var ltv = num("ltv") / 100;
+    var ltvMax = price * ltv;
+    el.ltvMax.textContent = price > 0 ? manwon(ltvMax) : "—";
+    el.ltvPct.textContent = price > 0 ? "담보 " + manwon(price) + " × " + (ltv * 100).toFixed(0) + "%" : "담보 가격을 입력하세요";
+
+    // --- 필요 자기자금 ---
+    var own = num("own") * 10000;
+    if (price > 0){
+      var loanAvail = Math.min(maxP, ltvMax);
+      var ownNeed = price - loanAvail;
+      el.gap.textContent = manwon(Math.max(ownNeed, 0));
+      el.gapNote.textContent = "대출 가능 " + manwon(loanAvail) + (own > 0 ? " · 보유 " + manwon(own) : "");
+      el.gapFact.className = "fact " + (own >= ownNeed ? "good" : "bad");
+    } else {
+      el.gap.textContent = "—";
+      el.gapNote.textContent = "담보 가격을 입력하면 계산됩니다";
+      el.gapFact.className = "fact";
+    }
+
+
+    // --- 경고 ---
+    var msgs = [];
+    if (dStress !== null && dStress > cap){
+      msgs.push("스트레스 DSR이 기준(" + (cap * 100) + "%)을 넘습니다. 이 금액으로는 한도가 나오지 않을 수 있습니다 — 기간을 늘리거나 금리 유형을 고정형·주기형으로 바꾸면 심사비율이 낮아집니다.");
+    }
+    if (method.indexOf("grace") === 0 && g >= n){
+      msgs.push("거치기간이 전체 기간보다 길거나 같습니다. 거치기간을 줄이세요.");
+    }
+    if (price > 0 && P > ltvMax * 1.001){
+      msgs.push("대출금액이 LTV 한도(" + manwon(ltvMax) + ")를 넘습니다. 초과분 " + manwon(P - ltvMax) + "은 자기자금이어야 합니다.");
+    }
+    if (price > 0 && own > 0 && own < (price - Math.min(maxP, ltvMax))){
+      msgs.push("자기자금이 " + manwon(price - Math.min(maxP, ltvMax) - own) + " 부족합니다.");
+    }
+    el.warn.hidden = msgs.length === 0;
+    el.warn.innerHTML = msgs.length ? msgs.join("<br>") : "";
+
+    // --- 연차별 표 ---
+    var i = annual / 12;
+    var bal = P, rows = [], yr, firstYearInterest = 0;
+    var totalYears = Math.ceil(n / 12);
+    for (yr = 1; yr <= totalYears; yr++){
+      var yPrin = 0, yInt = 0;
+      for (var m = 0; m < 12; m++){
+        var month = (yr - 1) * 12 + m;
+        if (month >= n) break;
+        var intPart = bal * i;
+        var prinPart;
+        if (method === "equal") prinPart = r.first === 0 ? 0 : (r.first - intPart);
+        else if (method === "principal") prinPart = P / n;
+        else if (method === "bullet") prinPart = (month === n - 1) ? bal : 0;
+        else if (method === "grace-equal"){
+          if (month < g) prinPart = 0;
+          else prinPart = (r.payAfter || 0) - intPart;
+        } else { // grace-principal
+          if (month < g) prinPart = 0;
+          else prinPart = P / (n - g);
+        }
+        if (prinPart > bal) prinPart = bal;
+        bal -= prinPart;
+        yPrin += prinPart;
+        yInt += intPart;
+        if (bal <= 0.5){ bal = 0; }
+      }
+      if (yr === 1) firstYearInterest = yInt;
+      rows.push("<tr><td>" + yr + "년차</td><td>" + won(yPrin + yInt) + "</td><td>" + won(yInt) + "</td><td>" + won(bal) + "</td></tr>");
+    }
+    el.sched.innerHTML = rows.join("");
+    // 이자 부담률: 첫 12개월에 실제로 낸 이자 ÷ 연소득
+    el.burden.textContent = income > 0 ? pct(firstYearInterest / income) : "—";
+    el.schedNote.textContent = (method.indexOf("grace") === 0
+      ? "거치 " + Math.round(num("grace")) + "년은 이자만 내므로 원금이 줄지 않습니다."
+      : "잔액은 연말 기준이며, 원 단위 반올림으로 마지막 해에 1~2원 차이가 날 수 있습니다.");
+  }
+
+  // 입력 이벤트
+  ["amount","rate","years","method","grace","region","loanType","rateType","income","existing",
+   "dsr","stress","price","ltv","own"].forEach(function(id){
+    el[id].addEventListener("input", function(){
+      if (id === "region" || id === "loanType" || id === "rateType"){
+        el.stress.value = CORE.stressAddon(el.region.value, el.loanType.value, el.rateType.value).toFixed(2);
+      }
+      if (id === "amount"){
+        var a = num("amount");
+        el.amountHint.textContent = a >= 10000
+          ? (Math.round(a / 100) / 100).toFixed(2).replace(/\.00$/, "") + "억 원"
+          : a.toLocaleString("ko-KR") + "만 원";
+      }
+      compute();
+    });
+    el[id].addEventListener("change", compute);
+  });
+
+  compute();
+})();
+</script>
+
+<!--
+  AdSense: paste the loader once, before the closing </head> tag, and give each
+  .ad slot a data-ad-client / data-ad-slot. Keep two slots on the page and stop
+  there; more slots than content is what gets a new site rejected.
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
+          crossorigin="anonymous"></script>
+-->
+</body>
+</html>

@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Split &amp; Merge — page extractor that never uploads your file</title>
+<meta name="description" content="Split a PDF into single pages, extract a page range, or merge several PDFs — entirely inside your browser. No upload, no sign-up, no watermark. Works offline once loaded.">
+<link rel="canonical" href="https://john-korea.github.io/pdf/">
+<meta property="og:title" content="PDF Split &amp; Merge — no upload">
+<meta property="og:description" content="Split, merge and extract PDF pages in the browser. Your file is never uploaded to a server.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+  h1{font:400 33px/1.22 "Georgia","Times New Roman",serif;margin:0 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:680px;margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px;margin-bottom:22px}
+  h2{font:400 23px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px}
+  h2.sect{margin:44px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .drop{border:1.5px dashed var(--hair-d);padding:34px 20px;text-align:center;background:#fffdfa;cursor:pointer;transition:border-color .15s,background .15s}
+  .drop:hover,.drop.hot{border-color:var(--accent);background:#fdf7f4}
+  .drop .t{font-size:15px;color:var(--ink)}
+  .drop .s{font-size:12px;color:var(--gray);margin-top:6px;letter-spacing:.04em}
+  .files{margin-top:8px}
+  .file{border:1px solid var(--hair);padding:14px 15px;margin-top:12px}
+  .file .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .file .nm{font-size:14px;font-weight:600;word-break:break-all}
+  .file .meta{font-size:11.5px;color:var(--gray);letter-spacing:.06em;text-transform:uppercase}
+  .file .ctl{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .file .ctl label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+  .file input[type=text]{flex:1 1 200px;min-width:150px;padding:8px 10px;border:1px solid var(--hair-d);
+    font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cover;background:#fff}
+  .file input[type=text]:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .file .x{border:0;background:none;color:var(--accent);font-size:12px;cursor:pointer;padding:4px 2px;letter-spacing:.06em;text-transform:uppercase}
+  .file.err{border-color:#c9a79d;background:#fdf7f4}
+  .file .msg{font-size:12.5px;color:#7d3a26;margin-top:8px}
+  .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+  .opt{display:flex;gap:9px;align-items:flex-start;margin-top:18px}
+  .opt input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent)}
+  button{border:1px solid var(--hair-d);background:#fff;color:var(--ink-soft);padding:11px 16px;font-size:12px;
+    letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+  button:hover:not(:disabled){border-color:var(--accent-l);color:var(--accent)}
+  button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  button.primary:hover:not(:disabled){background:#000;color:#fff}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .out{margin-top:24px;border-top:2px solid var(--ink);padding-top:18px}
+  .out .big{font:400 34px/1.2 "Georgia","Times New Roman",serif}
+  .out .sub{font-size:12.5px;color:var(--gray);margin-top:6px}
+  .links{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .links a{color:var(--accent);font-size:13.5px}
+  .warn{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;color:#7d3a26;font-size:13.5px}
+  .okmsg{margin-top:16px;padding:12px 14px;border:1px solid #c6d6c2;background:#f2f7ef;color:#33543c;font-size:13.5px}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:13.5px}
+  th,td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--hair);vertical-align:top}
+  th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:500}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f3f0ea;padding:1px 5px}
+  .src{font-size:12px;color:var(--gray);line-height:1.6}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">Free · No upload · No sign-up · Works offline</div>
+  </header>
+
+  <h1>PDF split &amp; merge, without uploading</h1>
+  <p class="lede">Split a PDF into single pages, pull out a page range, or join several PDFs into one. Everything happens inside this tab: the file is read with the browser's File API and rewritten in memory, so nothing is sent to a server and nothing is stored.</p>
+
+  <main>
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">Files</h2>
+      <div class="drop" id="drop" role="button" tabindex="0">
+        <div class="t">Choose PDFs, or drop them here</div>
+        <div class="s">several files allowed · nothing leaves your browser</div>
+      </div>
+      <input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
+
+      <div class="files" id="files"></div>
+
+      <div class="opt">
+        <input id="keepLinks" type="checkbox" checked>
+        <label for="keepLinks" style="margin:0;letter-spacing:0;text-transform:none;font-size:13px;color:var(--ink-soft)">Keep internal links that still work (links pointing outside the selection are dropped)</label>
+      </div>
+
+      <div class="acts">
+        <button class="primary" id="merge" disabled>Merge &amp; download</button>
+        <button id="split" disabled>Split into single pages</button>
+        <button id="clearAll" disabled>Clear list</button>
+      </div>
+      <div class="warn" id="err" hidden></div>
+
+      <div class="out" id="out" hidden>
+        <div class="big" id="outName">—</div>
+        <div class="sub" id="outMeta"></div>
+        <div class="links" id="outLinks"></div>
+      </div>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2>Page ranges</h2>
+      <p>Each file gets a range box. <code>1-3, 7, 10-</code> means pages 1, 2, 3, 7 and 10 to the end; an empty box means all pages. Ranges are applied in the order the files are listed, so you can put the cover of one document in front of another without opening either.</p>
+      <table>
+        <thead><tr><th>You type</th><th>Pages used</th></tr></thead>
+        <tbody>
+          <tr><td><code>3</code></td><td>page 3 only</td></tr>
+          <tr><td><code>1-4</code></td><td>pages 1 to 4</td></tr>
+          <tr><td><code>5-</code></td><td>page 5 to the last page</td></tr>
+          <tr><td><code>-2</code></td><td>first two pages</td></tr>
+          <tr><td><code>1,4,9-11</code></td><td>pages 1, 4, 9, 10, 11</td></tr>
+          <tr><td><code>3-1</code></td><td>pages 3, 2, 1 (a range may run backwards)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>What this tool does and does not do</h2>
+      <p>It copies whole pages, with their content, fonts, images and internal links. It does not re-render or re-compress anything, so text stays selectable, fonts look identical, and file size stays close to the sum of the pages you kept. It also means the output is a normal PDF that any reader opens.</p>
+      <p>One consequence worth knowing: a link points at another page, so keeping links means keeping the pages they point to. A planner page with twenty links to other months could drag half the document along with it. So links are kept only when the page they point to is part of your selection — links that would dangle are dropped, and the file stays small. Uncheck <em>Keep internal links</em> to drop the link annotations entirely.</p>
+      <ul>
+        <li><strong>Password-protected PDFs are refused.</strong> Decrypting needs the password, and doing it half-way would produce a broken file. Remove the password in your reader first, then come back.</li>
+        <li><strong>Digital signatures are invalidated</strong> — any edit does that, including this one. Sign the merged file again if you need a signature.</li>
+        <li><strong>Bookmarks, tags and document metadata are not carried over.</strong> The pages are; the outline is not. Attachments, form-field definitions and JavaScript are also left behind, though the visible page content remains.</li>
+        <li><strong>Rotated pages keep their rotation</strong>, and mixed page sizes stay mixed — a merged file does not force every page to A4.</li>
+      </ul>
+
+      <h2>Why "no upload" matters</h2>
+      <p>Most free PDF tools upload your file to a server, convert it, and hand back a link. That is fine for a menu, and a problem for a contract, a medical record, an ID card or a payslip: the file sits in someone else's storage, and the terms of service decide for how long. This page has no server side. The JavaScript you loaded reads the file, writes the new one, and the download comes from a blob the browser created in memory. Turn off your network after the page loads and it still works.</p>
+
+      <h2>How the pages are rebuilt</h2>
+      <p>The PDF format is a set of numbered objects and a page tree that points at them. To merge two files, the tool parses each file's cross-reference table (including compressed object streams), copies the objects that the selected pages actually use, and writes a new file with its own page tree and cross-reference table. Objects that no selected page uses are dropped, which is why extracting two pages from a 300-page report gives a small file rather than a 300-page one.</p>
+
+      <h2>Questions</h2>
+      <details><summary>Is there a page or file size limit?</summary>
+        <p>There is no server limit. The practical limit is your device's memory: a few hundred megabytes of PDF is fine on a desktop, while a phone starts to struggle past 50–100 MB. If a very large file stalls, close other tabs and try again.</p></details>
+      <details><summary>Can I reorder pages inside one PDF?</summary>
+        <p>Yes — list the file more than once with different ranges, in the order you want. For example <code>1</code> then <code>3-2</code> produces page 1 followed by pages 3 and 2.</p></details>
+      <details><summary>Why did my scanned PDF come out blank?</summary>
+        <p>It should not: scanned pages are images, and images are copied byte for byte. A blank result usually means the file uses an unusual filter or is damaged. Open it in a reader first to confirm it renders, then try again.</p></details>
+      <details><summary>Why did the split save several files at once?</summary>
+        <p>That is what splitting a PDF is: one file per page. Chrome and Edge ask once for permission to download multiple files — allow it and they all land in your download folder. If you meant to keep a range together, use <em>Merge &amp; download</em> instead.</p></details>
+      <details><summary>Does it work on a phone?</summary>
+        <p>Yes in Chrome, Safari and Firefox on iOS and Android, as long as the browser can open the file picker. Very large files may be slow on older phones.</p></details>
+      <details><summary>What is the output resolution?</summary>
+        <p>Unchanged. Nothing is rasterised, so vector text, embedded fonts and 300 dpi images stay exactly as they were.</p></details>
+
+      <p class="src" style="margin-top:22px">Built with a small pure-JavaScript PDF reader/writer (no libraries, no CDN, no network calls). Supports classic cross-reference tables and compressed cross-reference streams. Encrypted files are detected and refused rather than silently damaged. All processing is local.</p>
+    </section>
+
+    <div class="ad" aria-hidden="true">Advertisement</div>
+  </main>
+
+  <footer class="site">
+    <div>© 2027 MonoCraft Studio · PDF split &amp; merge v1.0 · <a href="../" style="color:inherit">← all MonoCraft tools</a></div>
+    <div>No cookies · no tracking · your file never leaves this page</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (pure PDF engine · verified with PyMuPDF) =====
+  var PDF = (function(){
+
+    // ---------- byte helpers ----------
+    function bytesToStr(b){
+      var s = "", CH = 8192, i;
+      for (i = 0; i < b.length; i += CH){
+        var chunk = b.subarray ? b.subarray(i, i + CH) : b.slice(i, i + CH);
+        s += String.fromCharCode.apply(null, chunk);
+      }
+      return s;
+    }
+    function strToBytes(s){
+      var b = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255;
+      return b;
+    }
+
+    // ---------- inflate (RFC 1951, raw deflate) ----------
+    var LBASE = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+    var LEXT  = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+    var DBASE = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+    var DEXT  = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+
+    function buildHuff(lengths){
+      var maxLen = 0, i;
+      for (i = 0; i < lengths.length; i++) if (lengths[i] > maxLen) maxLen = lengths[i];
+      var blCount = [], nextCode = [], code = 0, bits;
+      for (i = 0; i <= maxLen; i++) blCount[i] = 0;
+      for (i = 0; i < lengths.length; i++) if (lengths[i]) blCount[lengths[i]]++;
+      blCount[0] = 0;
+      for (bits = 1; bits <= maxLen; bits++){
+        code = (code + blCount[bits - 1]) << 1;
+        nextCode[bits] = code;
+      }
+      var map = {};
+      for (i = 0; i < lengths.length; i++){
+        var len = lengths[i];
+        if (!len) continue;
+        map[len + ":" + nextCode[len]] = i;
+        nextCode[len]++;
+      }
+      return {map: map, maxLen: maxLen};
+    }
+
+    function Inflater(src){
+      this.s = src; this.pos = 0; this.bitbuf = 0; this.bitcnt = 0;
+      this.out = []; this.outLen = 0;
+    }
+    Inflater.prototype.byte = function(){
+      if (this.pos >= this.s.length) throw new Error("inflate: unexpected end of data");
+      return this.s.charCodeAt(this.pos++) & 255;
+    };
+    Inflater.prototype.bits = function(n){
+      while (this.bitcnt < n){
+        this.bitbuf |= this.byte() << this.bitcnt;
+        this.bitcnt += 8;
+      }
+      var v = this.bitbuf & ((1 << n) - 1);
+      this.bitbuf >>>= n;
+      this.bitcnt -= n;
+      return v;
+    };
+    Inflater.prototype.sym = function(h){
+      var code = 0, len;
+      for (len = 1; len <= h.maxLen; len++){
+        code = (code << 1) | this.bits(1);
+        var s = h.map[len + ":" + code];
+        if (s !== undefined) return s;
+      }
+      throw new Error("inflate: bad code");
+    };
+    Inflater.prototype.put = function(b){
+      this.out.push(b);
+      this.outLen++;
+    };
+    Inflater.prototype.run = function(){
+      var final = 0;
+      while (!final){
+        final = this.bits(1);
+        var type = this.bits(2);
+        if (type === 0){
+          this.bitbuf = 0; this.bitcnt = 0;
+          var len = this.byte() | (this.byte() << 8);
+          this.byte(); this.byte();
+          for (var i = 0; i < len; i++) this.put(this.byte());
+        } else if (type === 1){
+          var litLen = [];
+          for (var k = 0; k < 144; k++) litLen.push(8);
+          for (k = 144; k < 256; k++) litLen.push(9);
+          for (k = 256; k < 280; k++) litLen.push(7);
+          for (k = 280; k < 288; k++) litLen.push(8);
+          var distLen = [];
+          for (k = 0; k < 30; k++) distLen.push(5);
+          this.inflateBlock(buildHuff(litLen), buildHuff(distLen));
+        } else if (type === 2){
+          var hlit = this.bits(5) + 257, hdist = this.bits(5) + 1, hclen = this.bits(4) + 4;
+          var order = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15], clen = [], j;
+          for (j = 0; j < 19; j++) clen.push(0);
+          for (j = 0; j < hclen; j++) clen[order[j]] = this.bits(3);
+          var clHuff = buildHuff(clen);
+          var lengths = [];
+          while (lengths.length < hlit + hdist){
+            var sym = this.sym(clHuff);
+            if (sym < 16) lengths.push(sym);
+            else if (sym === 16){
+              var prev = lengths[lengths.length - 1] || 0, rep = 3 + this.bits(2);
+              for (j = 0; j < rep; j++) lengths.push(prev);
+            } else if (sym === 17){
+              var r17 = 3 + this.bits(3);
+              for (j = 0; j < r17; j++) lengths.push(0);
+            } else {
+              var r18 = 11 + this.bits(7);
+              for (j = 0; j < r18; j++) lengths.push(0);
+            }
+          }
+          var litLens = lengths.slice(0, hlit), distLens = lengths.slice(hlit, hlit + hdist);
+          this.inflateBlock(buildHuff(litLens), buildHuff(distLens));
+        } else {
+          throw new Error("inflate: bad block type");
+        }
+      }
+      return this.out;
+    };
+    Inflater.prototype.inflateBlock = function(litH, distH){
+      while (true){
+        var sym = this.sym(litH);
+        if (sym < 256){ this.put(sym); }
+        else if (sym === 256){ return; }
+        else {
+          var idx = sym - 257;
+          var length = LBASE[idx] + this.bits(LEXT[idx]);
+          var dsym = this.sym(distH);
+          var dist = DBASE[dsym] + this.bits(DEXT[dsym]);
+          var start = this.outLen - dist;
+          if (start < 0) throw new Error("inflate: distance too far");
+          for (var i = 0; i < length; i++){
+            this.out.push(this.out[start + i]);
+            this.outLen++;
+          }
+        }
+      }
+    };
+
+    function inflateStr(src){
+      // PDF FlateDecode = zlib wrapper (RFC 1950): 2-byte header + adler32 tail.
+      var start = 0, end = src.length;
+      if (src.length > 6){
+        var b0 = src.charCodeAt(0) & 255, b1 = src.charCodeAt(1) & 255;
+        if ((b0 & 0x0f) === 8 && (((b0 << 8) + b1) % 31) === 0){
+          start = 2;
+          end = src.length - 4;
+        }
+      }
+      var inf = new Inflater(src.substring(start, end));
+      var out = inf.run();
+      var s = "", CH = 8192;
+      for (var i = 0; i < out.length; i += CH){
+        s += String.fromCharCode.apply(null, out.slice(i, i + CH));
+      }
+      return s;
+    }
+
+    // ---------- parser ----------
+    function Parser(reader, pos){
+      this.r = reader; this.s = reader.s; this.pos = pos;
+    }
+    Parser.prototype.ws = function(){
+      var s = this.s;
+      while (this.pos < s.length){
+        var c = s.charAt(this.pos);
+        if (c === " " || c === "\n" || c === "\r" || c === "\t" || c === "\f" || c === "\0"){ this.pos++; continue; }
+        if (c === "%"){
+          while (this.pos < s.length && s.charAt(this.pos) !== "\n" && s.charAt(this.pos) !== "\r") this.pos++;
+          continue;
+        }
+        break;
+      }
+    };
+    Parser.prototype.int = function(){
+      this.ws();
+      var s = this.s, start = this.pos;
+      if (s.charAt(this.pos) === "+" || s.charAt(this.pos) === "-") this.pos++;
+      while (this.pos < s.length && /[0-9]/.test(s.charAt(this.pos))) this.pos++;
+      if (this.pos === start) return null;
+      return parseInt(s.substring(start, this.pos), 10);
+    };
+    Parser.prototype.name = function(){
+      var s = this.s, out = "";
+      this.pos++; // '/'
+      while (this.pos < s.length){
+        var c = s.charAt(this.pos);
+        if (c === "#"){
+          var hex = s.substr(this.pos + 1, 2);
+          if (/^[0-9A-Fa-f]{2}$/.test(hex)){ out += String.fromCharCode(parseInt(hex, 16)); this.pos += 3; continue; }
+        }
+        if (/[\s()<>\[\]{}\/%]/.test(c)) break;
+        out += c; this.pos++;
+      }
+      return out;
+    };
+    Parser.prototype.literal = function(){
+      var s = this.s, depth = 1, start = this.pos;
+      this.pos++;
+      while (this.pos < s.length){
+        var c = s.charAt(this.pos);
+        if (c === "\\"){ this.pos += 2; continue; }
+        if (c === "(") depth++;
+        else if (c === ")"){ depth--; if (!depth){ this.pos++; break; } }
+        this.pos++;
+      }
+      return {kind: "str", raw: s.substring(start, this.pos)};
+    };
+    Parser.prototype.hexStr = function(){
+      var s = this.s, start = this.pos;
+      this.pos++;
+      while (this.pos < s.length && s.charAt(this.pos) !== ">") this.pos++;
+      this.pos++;
+      return {kind: "str", raw: s.substring(start, this.pos)};
+    };
+    Parser.prototype.value = function(){
+      this.ws();
+      var s = this.s, c = s.charAt(this.pos);
+      if (c === "<" && s.charAt(this.pos + 1) === "<") return this.dict();
+      if (c === "<") return this.hexStr();
+      if (c === "[") return this.array();
+      if (c === "/") return {kind: "name", name: this.name()};
+      if (c === "(") return this.literal();
+      if (c === "t" && s.substr(this.pos, 4) === "true"){ this.pos += 4; return true; }
+      if (c === "f" && s.substr(this.pos, 5) === "false"){ this.pos += 5; return false; }
+      if (c === "n" && s.substr(this.pos, 4) === "null"){ this.pos += 4; return null; }
+      // number, or "int int R" reference
+      var save = this.pos;
+      var m = /^[+-]?(?:\d+\.\d*|\.\d+|\d+)/.exec(s.substr(save, 32));
+      if (m){
+        var tok = m[0];
+        if (tok.indexOf(".") >= 0){
+          this.pos = save + tok.length;
+          return parseFloat(tok);
+        }
+        var n1 = parseInt(tok, 10);
+        this.pos = save + tok.length;
+        var afterFirst = this.pos;
+        var n2 = this.int();
+        if (n2 !== null){
+          this.ws();
+          if (s.charAt(this.pos) === "R"){
+            this.pos++;
+            return {kind: "ref", num: n1, gen: n2};
+          }
+        }
+        this.pos = afterFirst;
+        return n1;
+      }
+      throw new Error("parse: unexpected token at " + this.pos);
+    };
+    Parser.prototype.array = function(){
+      var items = [];
+      this.pos++;
+      while (true){
+        this.ws();
+        if (this.s.charAt(this.pos) === "]"){ this.pos++; break; }
+        if (this.pos >= this.s.length) break;
+        items.push(this.value());
+      }
+      return {kind: "array", items: items};
+    };
+    Parser.prototype.dict = function(){
+      var map = {};
+      this.pos += 2;
+      while (true){
+        this.ws();
+        if (this.s.substr(this.pos, 2) === ">>"){ this.pos += 2; break; }
+        if (this.pos >= this.s.length) break;
+        if (this.s.charAt(this.pos) !== "/") throw new Error("parse: dict key expected");
+        var key = this.name();
+        var val = this.value();
+        map[key] = val;
+      }
+      return {kind: "dict", map: map};
+    };
+
+    // ---------- reader ----------
+    function Reader(bytes){
+      this.bytes = bytes;
+      this.s = bytesToStr(bytes);
+      this.xref = {};
+      this.trailer = {};
+      this.cache = {};
+      this.objstm = {};
+      this.scan = null;
+      this.encrypted = false;
+      this.init();
+    }
+    Reader.prototype.init = function(){
+      if (this.s.indexOf("%PDF-") < 0) throw new Error("not a PDF");
+      var idx = this.s.lastIndexOf("startxref"), ok = false;
+      if (idx >= 0){
+        var m = /startxref\s+(\d+)/.exec(this.s.substring(idx, idx + 40));
+        if (m){
+          try { this.loadXref(parseInt(m[1], 10)); ok = true; } catch (e){ ok = false; }
+        }
+      }
+      if (!ok) this.repair();
+      if (this.trailer && this.trailer.Encrypt) this.encrypted = true;
+      if (!this.trailer || !this.trailer.Root){ this.repair(); }
+      if (!this.trailer || !this.trailer.Root){ this.repairRoot(); }
+    };
+    Reader.prototype.mergeTrailer = function(dst, src){
+      if (!src || src.kind !== "dict") return;
+      for (var k in src.map){ if (dst[k] === undefined) dst[k] = src.map[k]; }
+    };
+    Reader.prototype.loadXref = function(off){
+      var guard = 0, trailer = {}, s = this.s;
+      while (off > 0 && off < s.length && guard++ < 128){
+        var p = new Parser(this, off);
+        p.ws();
+        if (s.substr(p.pos, 4) === "xref"){
+          p.pos += 4;
+          while (true){
+            p.ws();
+            if (s.substr(p.pos, 7) === "trailer"){ p.pos += 7; break; }
+            var start = p.int(), fence = p.int();
+            if (start === null || fence === null) throw new Error("xref: bad subsection");
+            for (var i = 0; i < fence; i++){
+              p.ws();
+              var o = p.int(); p.ws();
+              var g = p.int(); p.ws();
+              var type = s.charAt(p.pos); p.pos++;
+              var num = start + i;
+              if (this.xref[num] === undefined){
+                this.xref[num] = (type === "n") ? {type: 1, off: o, gen: g} : {type: 0};
+              }
+            }
+          }
+          var td = p.value();
+          this.mergeTrailer(trailer, td);
+          off = (td && typeof td.map === "object" && typeof td.map.Prev === "number") ? td.map.Prev : 0;
+        } else {
+          // cross-reference stream
+          var obj = this.parseAt(off);
+          if (!obj || obj.kind !== "stream") throw new Error("xref stream: not a stream");
+          var d = obj.dict.map;
+          this.readXrefStream(d, this.decode(obj));
+          this.mergeTrailer(trailer, obj.dict);
+          off = (typeof d.Prev === "number") ? d.Prev : 0;
+        }
+      }
+      var n = 0;
+      for (var k in this.xref) if (this.xref[k].type === 1) n++;
+      if (!n) throw new Error("xref: no objects");
+      this.trailer = trailer;
+    };
+    Reader.prototype.readXrefStream = function(d, data){
+      var w = d.W.items.map(function(x){ return x; });
+      var size = d.Size, index = d.Index ? d.Index.items : [0, size];
+      var pos = 0;
+      for (var seg = 0; seg < index.length; seg += 2){
+        var start = index[seg], count = index[seg + 1];
+        for (var i = 0; i < count; i++){
+          var f = [], j;
+          for (j = 0; j < w.length; j++){
+            var v = 0;
+            for (var k = 0; k < w[j]; k++){ v = v * 256 + (data.charCodeAt(pos++) & 255); }
+            f.push(v);
+          }
+          var type = w.length >= 3 ? f[0] : 1;
+          var num = start + i;
+          if (this.xref[num] === undefined){
+            if (type === 1) this.xref[num] = {type: 1, off: f[1], gen: f[2] || 0};
+            else if (type === 2) this.xref[num] = {type: 2, stm: f[1], idx: f[2]};
+            else this.xref[num] = {type: 0};
+          }
+        }
+      }
+    };
+    Reader.prototype.repair = function(){
+      var re = /(?:^|[\r\n\s])(\d{1,10})\s+(\d{1,5})\s+obj\b/g, m;
+      this.xref = {};
+      this.cache = {};
+      while ((m = re.exec(this.s))){
+        this.xref[parseInt(m[1], 10)] = {type: 1, off: m.index + (m[0].length - m[0].replace(/^[\r\n\s]/, "").length), gen: parseInt(m[2], 10)};
+      }
+      var t = this.s.lastIndexOf("trailer");
+      if (t >= 0){
+        try { this.mergeTrailer(this.trailer = this.trailer || {}, new Parser(this, t + 7).value()); } catch (e){}
+      }
+    };
+    Reader.prototype.repairRoot = function(){
+      // look for a catalog object
+      for (var n in this.xref){
+        try {
+          var v = this.fetch(parseInt(n, 10));
+          if (v && v.kind === "dict" && v.map.Type && v.map.Type.kind === "name" && v.map.Type.name === "Catalog"){
+            this.trailer = this.trailer || {};
+            this.trailer.Root = {kind: "ref", num: parseInt(n, 10), gen: 0};
+            return;
+          }
+        } catch (e){}
+      }
+    };
+    Reader.prototype.parseAt = function(off){
+      var p = new Parser(this, off);
+      p.ws();
+      var num = p.int(); p.ws();
+      var gen = p.int(); p.ws();
+      if (this.s.substr(p.pos, 3) !== "obj") throw new Error("object header expected at " + off);
+      p.pos += 3;
+      var val = p.value();
+      p.ws();
+      if (val && val.kind === "dict" && this.s.substr(p.pos, 6) === "stream"){
+        p.pos += 6;
+        if (this.s.charAt(p.pos) === "\r") p.pos++;
+        if (this.s.charAt(p.pos) === "\n") p.pos++;
+        var start = p.pos, len = null;
+        var L = val.map.Length;
+        if (typeof L === "number") len = L;
+        else if (L && L.kind === "ref"){
+          try { var lv = this.fetch(L.num); if (typeof lv === "number") len = lv; } catch (e){}
+        }
+        var data;
+        if (len !== null && start + len <= this.s.length){
+          data = this.s.substring(start, start + len);
+          // verify endstream follows (whitespace tolerated)
+          var tail = this.s.substr(start + len, 20);
+          if (tail.indexOf("endstream") < 0){
+            var es = this.s.indexOf("endstream", start);
+            if (es > start) data = this.s.substring(start, es);
+          }
+        } else {
+          var e2 = this.s.indexOf("endstream", start);
+          if (e2 < 0) throw new Error("stream end not found");
+          data = this.s.substring(start, e2);
+          if (data.substr(-2) === "\r\n") data = data.substring(0, data.length - 2);
+          else if (data.substr(-1) === "\n") data = data.substring(0, data.length - 1);
+        }
+        return {kind: "stream", dict: val, data: data, num: num, gen: gen};
+      }
+      return val;
+    };
+    Reader.prototype.fetch = function(num){
+      if (this.cache[num] !== undefined) return this.cache[num];
+      var e = this.xref[num], val = null;
+      if (e && e.type === 1){
+        try { val = this.parseAt(e.off); } catch (err){ val = null; }
+      } else if (e && e.type === 2){
+        try { val = this.fromObjStm(e.stm, e.idx); } catch (err){ val = null; }
+      }
+      if (val === null && !e){
+        // out-of-order xref: scan once
+        if (!this.scan) this.buildScan();
+        if (this.scan[num] !== undefined){
+          try { val = this.parseAt(this.scan[num]); } catch (err){ val = null; }
+        }
+      }
+      this.cache[num] = val;
+      return val;
+    };
+    Reader.prototype.buildScan = function(){
+      var re = /(\d{1,10})\s+(\d{1,5})\s+obj\b/g, m;
+      this.scan = {};
+      var s = this.s;
+      while ((m = re.exec(s))) this.scan[parseInt(m[1], 10)] = s.lastIndexOf("\n", m.index) >= 0 ? m.index : m.index;
+    };
+    Reader.prototype.fromObjStm = function(stmNum, idx){
+      var stm = this.fetch(stmNum);
+      if (!stm || stm.kind !== "stream") throw new Error("object stream missing");
+      var key = stmNum;
+      if (!this.objstm[key]){
+        var data = this.decode(stm);
+        var d = stm.dict.map, n = d.N, first = d.First;
+        var p = new Parser(this, 0);
+        p.s = data;
+        var nums = [], offs = [];
+        for (var i = 0; i < n; i++){ nums.push(p.int()); offs.push(p.int()); }
+        this.objstm[key] = {data: data, first: first, nums: nums, offs: offs};
+      }
+      var o = this.objstm[key];
+      var at = o.first + o.offs[idx];
+      var p2 = new Parser(this, at);
+      p2.s = o.data;
+      p2.pos = at;
+      return p2.value();
+    };
+    Reader.prototype.decode = function(stm){
+      var f = stm.dict.map.Filter, parms = stm.dict.map.DecodeParms;
+      var filters = [];
+      if (f && f.kind === "name") filters = [f.name];
+      else if (f && f.kind === "array") filters = f.items.map(function(x){ return x.name; });
+      var data = stm.data;
+      for (var i = 0; i < filters.length; i++){
+        if (filters[i] === "FlateDecode" || filters[i] === "Fl"){
+          data = inflateStr(data);
+          var pr = parms;
+          if (parms && parms.kind === "array") pr = parms.items[i];
+          data = applyPredictor(data, pr);
+        } else if (filters[i] === "ASCIIHexDecode" || filters[i] === "AHx"){
+          data = asciiHex(data);
+        } else if (filters[i] === "ASCII85Decode" || filters[i] === "A85"){
+          data = ascii85(data);
+        } else {
+          throw new Error("unsupported filter: " + filters[i]);
+        }
+      }
+      return data;
+    };
+    function asciiHex(s){
+      var out = "", buf = "", i;
+      for (i = 0; i < s.length; i++){
+        var c = s.charAt(i);
+        if (c === ">") break;
+        if (/[0-9A-Fa-f]/.test(c)) buf += c;
+      }
+      if (buf.length % 2) buf += "0";
+      for (i = 0; i < buf.length; i += 2) out += String.fromCharCode(parseInt(buf.substr(i, 2), 16));
+      return out;
+    }
+    function ascii85(s){
+      var out = "", i = 0;
+      s = s.replace(/\s/g, "");
+      if (s.substr(0, 2) === "<~") s = s.substring(2);
+      while (i < s.length){
+        if (s.charAt(i) === "~") break;
+        var chunk = s.substr(i, 5), n = 0, j;
+        var pad = 5 - chunk.length;
+        for (j = 0; j < 5; j++){
+          var c = j < chunk.length ? chunk.charCodeAt(j) - 33 : 84;
+          n = n * 85 + c;
+        }
+        var bytes = [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
+        for (j = 0; j < 4 - pad; j++) out += String.fromCharCode(bytes[j]);
+        i += 5;
+      }
+      return out;
+    }
+    function applyPredictor(data, parms){
+      if (!parms || parms.kind !== "dict") return data;
+      var p = parms.map, predictor = p.Predictor || 1;
+      if (predictor <= 1) return data;
+      var colors = p.Colors || 1, bpc = p.BitsPerComponent || 8, columns = p.Columns || 1;
+      if (predictor === 2) return data; // TIFF predictor: rare, unused by xref streams
+      var bpp = Math.max(1, Math.ceil(colors * bpc / 8));
+      var rowLen = Math.ceil(colors * bpc * columns / 8);
+      var out = [], prev = [], i, j;
+      for (i = 0; i < rowLen; i++) prev.push(0);
+      var pos = 0;
+      while (pos + 1 + rowLen <= data.length){
+        var type = data.charCodeAt(pos++);
+        var row = [], left = 0;
+        for (j = 0; j < rowLen; j++){
+          var raw = data.charCodeAt(pos++) & 255;
+          var up = prev[j] || 0;
+          var val;
+          if (type === 0) val = raw;
+          else if (type === 1) val = (raw + left) & 255;
+          else if (type === 2) val = (raw + up) & 255;
+          else if (type === 3) val = (raw + Math.floor((left + up) / 2)) & 255;
+          else {
+            var ul = j >= bpp ? row[j - bpp] : 0;
+            var pa = Math.abs(up - ul), pb = Math.abs(left - ul), pc = Math.abs(left + up - 2 * ul);
+            var pr = (pa <= pb && pa <= pc) ? left : (pb <= pc ? up : ul);
+            val = (raw + pr) & 255;
+          }
+          row.push(val);
+          left = val;
+          out.push(val);
+        }
+        prev = row;
+      }
+      var s = "";
+      for (i = 0; i < out.length; i += 8192) s += String.fromCharCode.apply(null, out.slice(i, i + 8192));
+      return s;
+    }
+
+    // ---------- page tree ----------
+    Reader.prototype.deref = function(v){
+      var guard = 0;
+      while (v && v.kind === "ref" && guard++ < 32) v = this.fetch(v.num);
+      return v;
+    };
+    Reader.prototype.pages = function(){
+      var cat = this.deref(this.trailer.Root);
+      if (!cat || cat.kind !== "dict") throw new Error("catalog not found");
+      var out = [];
+      this.walk(cat.map.Pages, {}, out, {});
+      return out;
+    };
+    Reader.prototype.walk = function(nodeRef, inherited, out, seen){
+      var node = this.deref(nodeRef);
+      if (!node || node.kind !== "dict") return;
+      var d = node.map;
+      var inh = {MediaBox: inherited.MediaBox, Resources: inherited.Resources, CropBox: inherited.CropBox, Rotate: inherited.Rotate};
+      if (d.MediaBox !== undefined) inh.MediaBox = d.MediaBox;
+      if (d.CropBox !== undefined) inh.CropBox = d.CropBox;
+      if (d.Resources !== undefined) inh.Resources = d.Resources;
+      if (d.Rotate !== undefined) inh.Rotate = d.Rotate;
+      var type = d.Type && d.Type.kind === "name" ? d.Type.name : null;
+      if (type === "Pages" || (d.Kids && d.Kids.kind === "array")){
+        var kids = d.Kids ? d.Kids.items : [];
+        for (var i = 0; i < kids.length; i++){
+          var kid = kids[i];
+          var key = kid.kind === "ref" ? kid.num : null;
+          if (key !== null && seen[key]) continue;
+          if (key !== null) seen[key] = true;
+          this.walk(kid, inh, out, seen);
+        }
+      } else {
+        out.push({ref: nodeRef, dict: d, inherited: inh});
+      }
+    };
+
+    // ---------- writer / copier ----------
+    function Out(){ this.bodies = [""]; }
+    Out.prototype.reserve = function(){ this.bodies.push("null"); return this.bodies.length - 1; };
+    Out.prototype.set = function(n, s){ this.bodies[n] = s; };
+
+    function serialize(v){
+      if (v === null || v === undefined) return "null";
+      if (v === true) return "true";
+      if (v === false) return "false";
+      if (typeof v === "number"){
+        if (!isFinite(v)) return "0";
+        return (Math.round(v * 10000) / 10000).toString();
+      }
+      if (v.kind === "ref") return v.num + " 0 R";
+      if (v.kind === "name") return "/" + encodeName(v.name);
+      if (v.kind === "str") return v.raw;
+      if (v.kind === "array"){
+        return "[" + v.items.map(serialize).join(" ") + "]";
+      }
+      if (v.kind === "dict"){
+        var parts = ["<<"];
+        for (var k in v.map){
+          if (v.map[k] === undefined) continue;
+          parts.push("/" + encodeName(k) + " " + serialize(v.map[k]));
+        }
+        parts.push(">>");
+        return parts.join(" ");
+      }
+      if (v.kind === "stream"){
+        return serializeDictWithLength(v.dict, v.data.length) +
+          "\nstream\n" + v.data + "\nendstream";
+      }
+      return "null";
+    }
+    function serializeDictWithLength(dict, len){
+      var parts = ["<<"];
+      for (var k in dict.map){
+        if (k === "Length") continue;
+        if (dict.map[k] === undefined) continue;
+        parts.push("/" + encodeName(k) + " " + serialize(dict.map[k]));
+      }
+      parts.push("/Length " + len);
+      parts.push(">>");
+      return parts.join(" ");
+    }
+    function encodeName(n){
+      return n.replace(/[^\x21-\x7e]/g, function(c){
+        return "#" + ("0" + c.charCodeAt(0).toString(16)).slice(-2);
+      }).replace(/[#\/\[\]()<>{}%]/g, function(c){
+        return "#" + ("0" + c.charCodeAt(0).toString(16)).slice(-2);
+      });
+    }
+
+    function Copier(reader, out){
+      this.r = reader;
+      this.out = out;
+      this.map = {};
+    }
+    Copier.prototype.copyRefTo = function(num){
+      if (this.map[num] !== undefined) return this.map[num];
+      var newNum = this.out.reserve();
+      this.map[num] = newNum;
+      var v = this.r.fetch(num);
+      if (v === null || v === undefined){
+        this.out.set(newNum, "null");
+        return newNum;
+      }
+      this.out.set(newNum, serialize(this.copyValue(v)));
+      return newNum;
+    };
+    Copier.prototype.copyValue = function(v){
+      if (v === null || typeof v === "number" || typeof v === "boolean") return v;
+      if (v.kind === "ref") return {kind: "ref", num: this.copyRefTo(v.num)};
+      if (v.kind === "name") return {kind: "name", name: v.name};
+      if (v.kind === "str") return {kind: "str", raw: v.raw};
+      if (v.kind === "array") return {kind: "array", items: v.items.map(this.copyValue, this)};
+      if (v.kind === "dict"){
+        var m = {};
+        for (var k in v.map){
+          if (k === "Length") continue;
+          m[k] = this.copyValue(v.map[k]);
+        }
+        return {kind: "dict", map: m};
+      }
+      if (v.kind === "stream"){
+        return {kind: "stream", dict: this.copyValue(v.dict), data: v.data};
+      }
+      return null;
+    };
+
+    // ---------- public: build a PDF from page selections ----------
+    function buildPdf(jobs, opts){
+      // jobs: [{reader, pages:[index,...]}]; opts.keepLinks 기본 true
+      opts = opts || {};
+      var keepLinks = opts.keepLinks !== false;
+      var out = new Out();
+      var catalogNum = out.reserve(), pagesNum = out.reserve();
+      var kids = [];
+      for (var j = 0; j < jobs.length; j++){
+        var job = jobs[j];
+        var all = job.reader.pages();
+        var copier = new Copier(job.reader, out);
+        var selRefs = {};
+        for (var s2 = 0; s2 < job.pages.length; s2++){
+          var pr = all[job.pages[s2]];
+          if (pr && pr.ref && pr.ref.kind === "ref") selRefs[pr.ref.num] = true;
+        }
+        for (var i = 0; i < job.pages.length; i++){
+          var idx = job.pages[i];
+          var pg = all[idx];
+          if (!pg) continue;
+          var pageNum = out.reserve();
+          var dict = {};
+          for (var k in pg.dict){
+            if (k === "Parent") continue;
+            if (k === "Annots"){
+              if (!keepLinks) continue;
+              dict[k] = copyAnnots(copier, pg.dict[k], selRefs);
+              continue;
+            }
+            dict[k] = copier.copyValue(pg.dict[k]);
+          }
+          // inherited attributes
+          var inh = pg.inherited;
+          ["MediaBox", "CropBox", "Resources", "Rotate"].forEach(function(key){
+            if (dict[key] === undefined && inh[key] !== undefined){
+              dict[key] = copier.copyValue(inh[key]);
+            }
+          });
+          dict.Parent = {kind: "ref", num: pagesNum};
+          if (!dict.Type) dict.Type = {kind: "name", name: "Page"};
+          out.set(pageNum, serialize({kind: "dict", map: dict}));
+          kids.push({kind: "ref", num: pageNum});
+        }
+      }
+      out.set(pagesNum, serialize({kind: "dict", map: {
+        Type: {kind: "name", name: "Pages"},
+        Kids: {kind: "array", items: kids},
+        Count: kids.length
+      }}));
+      out.set(catalogNum, serialize({kind: "dict", map: {
+        Type: {kind: "name", name: "Catalog"},
+        Pages: {kind: "ref", num: pagesNum}
+      }}));
+      return writeFile(out, catalogNum);
+    }
+
+    // 링크 주석은 대상 페이지가 결과물 안에 있을 때만 남긴다.
+    function copyAnnots(copier, annots, selRefs){
+      if (!annots || annots.kind !== "array") return copier.copyValue(annots);
+      var kept = [];
+      for (var i = 0; i < annots.items.length; i++){
+        var item = annots.items[i];
+        var annot = copier.r.deref(item);
+        var keep = true;
+        if (annot && annot.kind === "dict"){
+          var sub = annot.map.Subtype;
+          if (sub && sub.kind === "name" && sub.name === "Link"){
+            var d = annot.map.Dest;
+            if (!d && annot.map.A && annot.map.A.kind === "dict") d = annot.map.A.map.D;
+            if (d && d.kind === "array" && d.items && d.items.length){
+              var t = d.items[0];
+              if (t && t.kind === "ref") keep = !!selRefs[t.num];
+            }
+          }
+        }
+        if (keep) kept.push(copier.copyValue(item));
+      }
+      return {kind: "array", items: kept};
+    }
+
+    function writeFile(out, rootNum){
+      var head = "%PDF-1.7\n%\xe2\xe3\xcf\xd3\n";
+      var chunks = [head], offsets = [0], pos = head.length;
+      var count = out.bodies.length;
+      for (var i = 1; i < count; i++){
+        var body = out.bodies[i] === "" ? "null" : out.bodies[i];
+        var s = i + " 0 obj\n" + body + "\nendobj\n";
+        offsets.push(pos);
+        pos += s.length;
+        chunks.push(s);
+      }
+      var xrefStart = pos;
+      var x = ["xref\n0 " + count + "\n", "0000000000 65535 f \n"];
+      for (i = 1; i < count; i++){
+        var off = ("0000000000" + offsets[i]).slice(-10);
+        x.push(off + " 00000 n \n");
+      }
+      var trailer = "trailer\n<< /Size " + count + " /Root " + rootNum + " 0 R >>\nstartxref\n" + xrefStart + "\n%%EOF\n";
+      chunks.push(x.join(""));
+      chunks.push(trailer);
+      return chunks.join("");
+    }
+
+    // ---------- public API ----------
+    function open(bytes){
+      var r = new Reader(bytes);
+      if (r.encrypted) throw new Error("encrypted");
+      var pages = r.pages();
+      if (!pages.length) throw new Error("no pages");
+      return {reader: r, count: pages.length};
+    }
+    function parseRanges(str, max){
+      // "1-3, 7, 10-" → zero-based indices
+      var out = [];
+      if (!str || !str.trim()){
+        for (var i = 0; i < max; i++) out.push(i);
+        return out;
+      }
+      var parts = str.split(",");
+      for (var p = 0; p < parts.length; p++){
+        var t = parts[p].trim();
+        if (!t) continue;
+        var m = /^(\d+)?\s*-\s*(\d+)?$/.exec(t);
+        if (m){
+          var a = m[1] ? parseInt(m[1], 10) : 1;
+          var b = m[2] ? parseInt(m[2], 10) : max;
+          a = Math.max(1, Math.min(max, a));
+          b = Math.max(1, Math.min(max, b));
+          if (a <= b){ for (var i2 = a; i2 <= b; i2++) out.push(i2 - 1); }
+          else { for (var i3 = a; i3 >= b; i3--) out.push(i3 - 1); }
+          continue;
+        }
+        var n = parseInt(t, 10);
+        if (isFinite(n) && n >= 1 && n <= max) out.push(n - 1);
+      }
+      return out;
+    }
+    function extract(spec, ranges, opts){
+      var jobs = [];
+      for (var i = 0; i < spec.length; i++){
+        if (!spec[i].include) continue;
+        var idx = parseRanges(spec[i].range, spec[i].doc.count);
+        if (idx.length) jobs.push({reader: spec[i].doc.reader, pages: idx});
+      }
+      if (!jobs.length) throw new Error("no pages selected");
+      return buildPdf(jobs, opts);
+    }
+    return {open: open, extract: extract, parseRanges: parseRanges,
+            bytesToStr: bytesToStr, strToBytes: strToBytes, inflateStr: inflateStr};
+  })();
+  // ===== CORE END =====
+
+  var el = {};
+  ["drop","file","files","merge","split","clearAll","err","out","outName","outMeta","outLinks","keepLinks"].forEach(function(id){
+    el[id] = document.getElementById(id);
+  });
+
+  var items = [];
+
+  function fmtSize(n){
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
+    return (n / 1048576).toFixed(1) + " MB";
+  }
+
+  function renderList(){
+    el.files.innerHTML = "";
+    items.forEach(function(it, i){
+      var div = document.createElement("div");
+      div.className = "file" + (it.error ? " err" : "");
+      var top = document.createElement("div");
+      top.className = "top";
+      var nm = document.createElement("div");
+      nm.className = "nm";
+      nm.textContent = it.name;
+      var meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = it.error ? "not usable" : (it.doc.count + " page" + (it.doc.count === 1 ? "" : "s") + " · " + fmtSize(it.size));
+      top.appendChild(nm); top.appendChild(meta);
+      div.appendChild(top);
+
+      if (!it.error){
+        var ctl = document.createElement("div");
+        ctl.className = "ctl";
+        var lab = document.createElement("label");
+        lab.textContent = "Pages";
+        var input = document.createElement("input");
+        input.type = "text";
+        input.value = it.range;
+        input.placeholder = "all (e.g. 1-3, 7, 10-)";
+        input.addEventListener("input", function(){ it.range = input.value; });
+        var x = document.createElement("button");
+        x.className = "x";
+        x.textContent = "remove";
+        x.addEventListener("click", function(){ items.splice(i, 1); renderList(); updateButtons(); });
+        ctl.appendChild(lab); ctl.appendChild(input); ctl.appendChild(x);
+        div.appendChild(ctl);
+      } else {
+        var msg = document.createElement("div");
+        msg.className = "msg";
+        msg.textContent = it.error;
+        div.appendChild(msg);
+        var x2 = document.createElement("button");
+        x2.className = "x";
+        x2.textContent = "remove";
+        x2.style.marginTop = "8px";
+        x2.addEventListener("click", function(){ items.splice(i, 1); renderList(); updateButtons(); });
+        div.appendChild(x2);
+      }
+      el.files.appendChild(div);
+    });
+  }
+
+  function updateButtons(){
+    var usable = items.filter(function(x){ return !x.error && x.doc; }).length;
+    el.merge.disabled = usable === 0;
+    el.split.disabled = usable !== 1;
+    el.clearAll.disabled = items.length === 0;
+    if (!usable) el.out.hidden = true;
+  }
+
+  function addFiles(fileList){
+    el.err.hidden = true;
+    var pending = fileList.length;
+    if (!pending) return;
+    Array.prototype.forEach.call(fileList, function(f){
+      var reader = new FileReader();
+      reader.onload = function(){
+        var bytes = new Uint8Array(reader.result);
+        var it = {name: f.name, size: f.size, range: "", error: null, doc: null};
+        try {
+          it.doc = PDF.open(bytes);
+          it.bytes = bytes;
+        } catch (e){
+          it.error = (e && e.message === "encrypted")
+            ? "Password-protected (encrypted) PDFs are not supported. Remove the password first."
+            : "Could not read this PDF (" + (e && e.message ? e.message : "unknown error") + ").";
+        }
+        items.push(it);
+        pending--;
+        if (!pending){ renderList(); updateButtons(); }
+      };
+      reader.onerror = function(){
+        items.push({name: f.name, size: f.size, range: "", error: "Could not open the file.", doc: null});
+        pending--;
+        if (!pending){ renderList(); updateButtons(); }
+      };
+      reader.readAsArrayBuffer(f);
+    });
+  }
+
+  function download(str, name){
+    var bytes = PDF.strToBytes(str);
+    var blob = new Blob([bytes], {type: "application/pdf"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    return {size: bytes.length, url: url, name: name};
+  }
+
+  function spec(){
+    return items.filter(function(x){ return !x.error && x.doc; }).map(function(x){
+      return {include: true, range: x.range, doc: x.doc};
+    });
+  }
+
+  el.merge.addEventListener("click", function(){
+    el.err.hidden = true;
+    try {
+      var s = spec();
+      var outStr = PDF.extract(s, null, {keepLinks: el.keepLinks.checked});
+      var names = items.filter(function(x){ return !x.error && x.doc; }).map(function(x){
+        return x.name.replace(/\.pdf$/i, "");
+      });
+      var name = names.length === 1 ? names[0] + "-pages.pdf" : "merged-" + names.length + "files.pdf";
+      var r = download(outStr, name);
+      el.out.hidden = false;
+      el.outName.textContent = name;
+      var pages = 0;
+      s.forEach(function(job){
+        var idx = PDF.parseRanges(job.range, job.doc.count);
+        pages += idx.length;
+      });
+      el.outMeta.textContent = pages + " pages · " + fmtSize(r.size) + " · created in this tab, not uploaded";
+      el.outLinks.innerHTML = "";
+    } catch (e){
+      el.err.hidden = false;
+      el.err.textContent = "Could not build the file: " + (e && e.message ? e.message : "unknown error");
+    }
+  });
+
+  el.split.addEventListener("click", function(){
+    el.err.hidden = true;
+    if (items.length !== 1 || !items[0].doc){ return; }
+    var it = items[0];
+    var base = it.name.replace(/\.pdf$/i, "");
+    var idx;
+    try { idx = PDF.parseRanges(it.range, it.doc.count); }
+    catch (e){ idx = []; }
+    if (!idx.length){
+      el.err.hidden = false;
+      el.err.textContent = "That range selects no pages.";
+      return;
+    }
+    if (idx.length > 25){
+      el.err.hidden = false;
+      el.err.textContent = "This would download " + idx.length + " files. Browsers block that many at once — narrow the range to 25 pages or fewer.";
+      return;
+    }
+    var failed = 0;
+    idx.forEach(function(p, k){
+      setTimeout(function(){
+        try {
+          var outStr = PDF.extract([{include: true, range: String(p + 1), doc: it.doc}], null,
+                                   {keepLinks: el.keepLinks.checked});
+          download(outStr, base + "-p" + (p + 1 < 10 ? "0" : "") + (p + 1) + ".pdf");
+        } catch (e){
+          failed++;
+          el.err.hidden = false;
+          el.err.textContent = "Page " + (p + 1) + " could not be extracted: " + (e && e.message ? e.message : "unknown");
+        }
+      }, k * 300);
+    });
+    el.out.hidden = false;
+    el.outName.textContent = idx.length + " single-page PDFs";
+    el.outMeta.textContent = "Each page saved as its own file (printed to the download folder, not uploaded)";
+    el.outLinks.innerHTML = "";
+  });
+
+  el.clearAll.addEventListener("click", function(){
+    items = []; renderList(); updateButtons(); el.out.hidden = true; el.err.hidden = true;
+  });
+
+  el.drop.addEventListener("click", function(){ el.file.click(); });
+  el.drop.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") el.file.click(); });
+  ["dragenter","dragover"].forEach(function(ev){
+    el.drop.addEventListener(ev, function(e){ e.preventDefault(); el.drop.className = "drop hot"; });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    el.drop.addEventListener(ev, function(e){ e.preventDefault(); el.drop.className = "drop"; });
+  });
+  el.drop.addEventListener("drop", function(e){
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+  el.file.addEventListener("change", function(){ addFiles(el.file.files); el.file.value = ""; });
+
+  if (typeof window !== "undefined") window.__pdf = PDF;
+})();
+</script>
+
+<!--
+  AdSense: paste the loader once, before the closing </head> tag, and give each
+  .ad slot a data-ad-client / data-ad-slot. Keep two slots on the page and stop
+  there; more slots than content is what gets a new site rejected.
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
+          crossorigin="anonymous"></script>
+-->
+</body>
+</html>
