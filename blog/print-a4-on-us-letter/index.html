@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to print an A4 PDF on US Letter paper (exact scale, no clipping)</title>
+<meta name="description" content="A4 is 210×297 mm, Letter is 215.9×279.4 mm — so printing at 100% clips 18 mm off the bottom. The exact scale to use, and why the usual 94% still loses the footer.">
+<link rel="canonical" href="https://john-korea.github.io/blog/print-a4-on-us-letter/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:title" content="How to print an A4 PDF on US Letter paper (exact scale, no clipping)">
+<meta property="og:description" content="A4 is 210×297 mm, Letter is 215.9×279.4 mm — so printing at 100% clips 18 mm off the bottom. The exact scale to use, and why the usual 94% still loses the footer.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://john-korea.github.io/blog/print-a4-on-us-letter/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper); color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:40px;gap:14px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand a{text-decoration:none}
+  .brand span{color:var(--accent)}
+  nav.top{display:flex;gap:16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+  nav.top a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  nav.top a:hover{color:var(--ink);border-bottom-color:var(--accent-l)}
+  h1{font:400 clamp(28px,3.6vw,38px)/1.18 "Georgia","Times New Roman",serif;margin:0 0 12px;letter-spacing:-.015em}
+  h2{font:400 clamp(21px,2.4vw,26px)/1.3 "Georgia","Times New Roman",serif;margin:40px 0 10px;letter-spacing:-.01em}
+  h3{font:600 17px/1.4 inherit;margin:26px 0 6px}
+  .lede{color:var(--ink-soft);font-size:17px;margin:0 0 22px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 32px;font-size:11px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--gray)}
+  .meta span{border:1px solid var(--faint);padding:5px 9px}
+  p,li{color:var(--ink-soft)}
+  ul,ol{padding-left:22px}
+  li{margin:5px 0}
+  hr{border:0;border-top:1px solid var(--hair);margin:40px 0}
+  strong{color:var(--ink)}
+  blockquote{margin:22px 0;padding:14px 18px;border-left:2px solid var(--accent-l);background:#fff;color:var(--ink-soft)}
+  blockquote p{margin:0}
+  code{background:#f2efe9;padding:1px 5px;border-radius:3px;font-size:.92em;color:var(--ink)}
+  pre{background:#fff;border:1px solid var(--hair);padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+  pre code{background:none;padding:0}
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px;background:#fff}
+  th,td{border:1px solid var(--hair);padding:9px 11px;text-align:left}
+  th{background:#f6f3ed;font-weight:600;color:var(--ink)}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:0 12px}
+  .card{display:block;border:1px solid var(--hair);background:var(--card);padding:20px 22px;margin:0 0 16px;
+    text-decoration:none;transition:box-shadow .18s ease}
+  .card:hover{box-shadow:inset 0 0 0 1px var(--accent-l)}
+  .card .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .card h3{font:400 21px/1.3 "Georgia",serif;margin:6px 0 6px;color:var(--ink)}
+  .card p{margin:0;font-size:14.5px}
+  .card .d{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-top:10px}
+  footer.site{margin-top:56px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer.site a{text-decoration:none;border-bottom:1px solid var(--faint)}
+  .ko{border-top:1px dashed var(--hair);margin-top:40px;padding-top:8px}
+  .note{font-size:13px;color:var(--gray)}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Print an A4 PDF on US Letter Paper (Exact Scale, No Clipping)",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "inLanguage": "en",
+  "author": {"@type": "Organization", "name": "MonoCraft Studio"},
+  "publisher": {"@type": "Organization", "name": "MonoCraft Studio"},
+  "mainEntityOfPage": "https://john-korea.github.io/blog/print-a4-on-us-letter/"
+}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="brand"><a href="/">Mono<span>·</span>Craft Tools</a></div>
+    <nav class="top" aria-label="Sections"><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
+  </header>
+
+  
+  <div class="k" style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9e4d33">Printing · English</div>
+
+  <h1>How to Print an A4 PDF on US Letter Paper (Exact Scale, No Clipping)</h1>
+  <p class="meta"><span>2026-12-15</span><span>Printing</span><span>6 min read</span></p>
+  <p class="lede">A4 is 210 × 297 mm; US Letter is 215.9 × 279.4 mm. Print the first on the second at 100% and the bottom edge disappears. Here is the exact percentage, why the widely repeated 94% still loses your footer, and the two settings that undo the fix.</p>
+<p>If you downloaded a PDF built for A4 paper and you live somewhere that prints on US Letter, you already know the failure: the page comes out with its bottom edge missing. Page numbers vanish. A signature line disappears. A footer that said "Page 4 of 12" is now just gone.</p>
+<p>It is not a bug in the PDF, and it is not your printer. It is arithmetic, and once you know the number you can stop guessing.</p>
+<h2>The two papers are not the same shape</h2>
+<ul>
+<li><strong>A4</strong>: 210 × 297 mm (8.27 × 11.69 in)</li>
+<li><strong>US Letter</strong>: 215.9 × 279.4 mm (8.5 × 11 in)</li>
+</ul>
+<p>Letter is <strong>6 mm wider and 17.6 mm shorter</strong>. Because it is shorter, the height is what fails first. Print an A4 page at 100% on Letter and the printer does one of two things: it clips the bottom 17.6 mm, or it silently shrinks the page for you — usually by an amount you did not choose, which is why two pages of the same document can come out at different sizes.</p>
+<p>The paper-to-paper ratio is:</p>
+<blockquote><p>279.4 ÷ 297 = <strong>94.1%</strong></p></blockquote>
+<p>That 94.1% is the number most "paper size converter" pages give you. It is correct, and it is also not enough, because it ignores the second thing that eats your page: the margin your printer refuses to print on.</p>
+<h2>The margin is why 94% still clips</h2>
+<p>Almost no desktop inkjet or laser printer can put ink within about 5 mm of the paper edge — many need 6.4 mm (0.25 in) on the bottom. So the area you can actually use is not 215.9 × 279.4 mm. It is that minus the margins on both sides:</p>
+<blockquote><p>Usable area at a 5 mm margin: <strong>205.9 × 269.4 mm</strong></p></blockquote>
+<p>Now recompute the fit against the <em>usable</em> area:</p>
+<blockquote><p>min(205.9 ÷ 210, 269.4 ÷ 297) = min(0.980, 0.907) = <strong>0.907 → 90.7%</strong></p></blockquote>
+<p>That is nearly 3.5 percentage points smaller than the "correct" 94.1%, which on a 297 mm page is about 10 mm of extra height. That 10 mm is exactly the strip where footers, page numbers and "sign here" lines live. This is why people follow the 94% advice and still lose the bottom line.</p>
+<h2>The scale to use, by conversion</h2>
+<p>Measured from the usable area, 5 mm margin on each edge:</p>
+<table><thead><tr><th>Your PDF</th><th>Paper you have</th><th>Use this scale</th></tr></thead><tbody><tr><td>A4</td><td>US Letter</td><td><strong>91%</strong></td></tr><tr><td>US Letter</td><td>A4</td><td><strong>93%</strong></td></tr><tr><td>A4</td><td>A4</td><td><strong>95%</strong></td></tr><tr><td>US Legal</td><td>A4</td><td><strong>81%</strong></td></tr><tr><td>A5</td><td>A4</td><td><strong>135%</strong> (it enlarges)</td></tr></tbody></table>
+<p>If your printer reports a bigger margin (check the manual — "borderless" models still need 3 mm), subtract more. The general rule:</p>
+<pre><code>usable width  = paper width  − (2 × margin)
+usable height = paper height − (2 × margin)
+scale = min( usable width ÷ document width,
+             usable height ÷ document height )</code></pre>
+<p>You can do this in a calculator, or use the <a href="/print-scale/">Print Scale Calculator</a> which does it for 15 paper combinations and prints the exact instruction set.</p>
+<h2>Step by step (works in Chrome, Edge, Preview and Acrobat)</h2>
+<ol>
+<li><strong>Open the print dialog</strong> (Ctrl/Cmd + P).</li>
+<li><strong>Find the printer driver's scaling option and turn it off.</strong> This is the step everyone skips. In Windows it is usually under "Page Setup" or "Advanced" and it is called <em>Fit to page</em>, <em>Shrink to fit</em>, or <em>Scale to fit</em>. Set it to <strong>100% / Actual size / None</strong>. If you leave it on, the driver applies its own reduction on top of yours and you get a page that is 8% too small.</li>
+<li><strong>Set the paper size to Letter</strong> (or A4), matching the physical tray.</li>
+<li><strong>Set the scale in the application, not the driver.</strong> In Chrome's dialog, "Scale" is a custom field — type <code>91</code>. In Acrobat, choose <em>Custom scale</em> and type <code>91%</code>. In macOS Preview, choose <em>Scale to Fit</em> → <em>Custom</em>.</li>
+<li><strong>Set page handling to "Actual size"</strong> where both options exist (Acrobat: <em>Size</em> → <em>Actual size</em>, then apply the custom scale).</li>
+<li><strong>Print page 1 only.</strong> Check the bottom edge, then print the rest.</li>
+</ol>
+<p>Two extra settings worth knowing:</p>
+<ul>
+<li><strong>"Choose paper source by PDF page size"</strong> (Acrobat): turns itself on and grabs the wrong tray. Turn it off.</li>
+<li><strong>"Auto-rotate and center"</strong> (Chrome): harmless for portrait-to-portrait, but it can rotate a landscape page you wanted upright. Check the preview thumbnail before printing 90 pages.</li>
+</ul>
+<h2>If the page is a planner or workbook</h2>
+<p>Digital planners, workbooks and hyperlinked PDFs are usually built on A4 with 15–20 mm of white space, so a 91% reduction still leaves them readable. Two things break anyway:</p>
+<p><strong>Tabs printed at the edge.</strong> Hyperlinked planners put month tabs in the right margin. At 91% on Letter, that margin narrows and the tab can fall outside the printable area — the printed page looks fine, but the tab is unreachable and your finger has nothing to tap. Fix: print one page, then push the margin value up by 2 mm in the calculator (which lowers the scale slightly) and check again.</p>
+<p><strong>Dot grids.</strong> A 5 mm dot grid at 91% becomes 4.55 mm. For handwriting, invisible. For a habit tracker you read at a glance, the last column starts to look cramped. If the design allows it, print on the paper it was designed for and keep 100%.</p>
+<h2>Frequently asked</h2>
+<p><strong>Doesn't "Fit to page" do exactly this?</strong> Close, but it fits to the printable area the <em>driver reports</em>, which is often larger than what the printer can physically reach — that is why a "fitted" page still loses 2–3 mm. Typing the percentage yourself gives a repeatable result.</p>
+<p><strong>Can I avoid shrinking by rotating the page?</strong> Only for landscape content. Rotating a portrait A4 page 90° gives 297 mm of width on 279.4 mm of paper. Worse, not better.</p>
+<p><strong>Why is my PDF already smaller than 91% when it opens?</strong> Because the PDF's page box includes margins. The content is smaller than the paper. Use the application's "actual size" view first, and only then scale.</p>
+<p><strong>My printer says it can print borderless.</strong> Consumer borderless modes still reserve 3–5 mm and often only on photo paper. Use 3 mm in the calculator as an optimistic case and 6 mm as a safe one.</p>
+<p><strong>Does this matter for A4 → A4?</strong> Yes, at 95%. Printing an A4 document at 100% on A4 paper clips nothing only if the design keeps a margin; edge-to-edge designs lose their last 5 mm.</p>
+<h2>The short version</h2>
+<ul>
+<li>A4 on Letter: <strong>91%</strong> (94% if your printer has no margin at all)</li>
+<li>Letter on A4: <strong>93%</strong></li>
+<li>Turn off the driver's "fit to page" before you touch the application's scale</li>
+<li>Always print page 1 first</li>
+</ul>
+<p>Once you have printed one document this way, the number stops being a mystery and becomes a habit — which is the whole point of a printed planner: it should cost you zero decisions, not three failed prints.</p>
+<hr>
+<p><em>Measurements in this guide are exact metric conversions (1 in = 25.4 mm). Your printer's real margins may differ by ±1 mm; the calculator lets you set them per printer.</em></p>
+<hr>
+  <hr>
+  <p class="note">The calculator that does this arithmetic for 15 paper combinations — including the margin your own printer refuses to print on — is <a href="/print-scale/">tool 01, Print scale calculator</a>. It runs entirely in your browser.</p>
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · free to use, no attribution required</div>
+    <div><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/blog/">Blog</a> · <a href="/">All tools</a></div>
+  </footer>
+</div>
+</body>
+</html>
