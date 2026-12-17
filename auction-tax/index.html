@@ -801,7 +801,10 @@
         return CORE.run(q);
       }
       var a = withChange(0), b = withChange(1);
-      return "<tr><td>월세 " + (d > 0 ? "+" : "") + d + "% · " + won(CORE.toWon(p.rent) * (1 + d / 100)) + "</td><td>" +
+      var label = d === 0
+        ? "기준 (월세 " + won(CORE.toWon(p.rent)) + ")"
+        : "월세 " + (d > 0 ? "+" : "−") + Math.abs(d) + "% · " + won(CORE.toWon(p.rent) * (1 + d / 100));
+      return "<tr><td>" + label + "</td><td>" +
              (a.eqr === null ? "—" : pct(a.eqr, 2)) + "</td><td>" + (b.eqr === null ? "—" : pct(b.eqr, 2)) + "</td></tr>";
     });
     setHTML("sensRows", rows.join(""));
