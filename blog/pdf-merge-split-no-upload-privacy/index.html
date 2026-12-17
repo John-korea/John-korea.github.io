@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계약서·신분증 PDF, 서버에 올리지 않고 합치고 나누는 방법</title>
+<meta name="description" content="무료 PDF 병합 사이트에 계약서와 신분증을 올리면 파일은 남습니다. 브라우저 안에서만 페이지를 복사해 합치는 방법, 암호 걸린 PDF·전자서명·북마크에서 생기는 문제와 결과 검증 3단계를 정리했습니다.">
+<link rel="canonical" href="https://john-korea.github.io/blog/pdf-merge-split-no-upload-privacy/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:title" content="계약서·신분증 PDF, 서버에 올리지 않고 합치고 나누는 방법">
+<meta property="og:description" content="무료 PDF 병합 사이트에 계약서와 신분증을 올리면 파일은 남습니다. 브라우저 안에서만 페이지를 복사해 합치는 방법, 암호 걸린 PDF·전자서명·북마크에서 생기는 문제와 결과 검증 3단계를 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://john-korea.github.io/blog/pdf-merge-split-no-upload-privacy/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper); color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:40px;gap:14px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand a{text-decoration:none}
+  .brand span{color:var(--accent)}
+  nav.top{display:flex;gap:16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+  nav.top a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  nav.top a:hover{color:var(--ink);border-bottom-color:var(--accent-l)}
+  h1{font:400 clamp(28px,3.6vw,38px)/1.18 "Georgia","Times New Roman",serif;margin:0 0 12px;letter-spacing:-.015em}
+  h2{font:400 clamp(21px,2.4vw,26px)/1.3 "Georgia","Times New Roman",serif;margin:40px 0 10px;letter-spacing:-.01em}
+  h3{font:600 17px/1.4 inherit;margin:26px 0 6px}
+  .lede{color:var(--ink-soft);font-size:17px;margin:0 0 22px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 32px;font-size:11px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--gray)}
+  .meta span{border:1px solid var(--faint);padding:5px 9px}
+  p,li{color:var(--ink-soft)}
+  ul,ol{padding-left:22px}
+  li{margin:5px 0}
+  hr{border:0;border-top:1px solid var(--hair);margin:40px 0}
+  strong{color:var(--ink)}
+  blockquote{margin:22px 0;padding:14px 18px;border-left:2px solid var(--accent-l);background:#fff;color:var(--ink-soft)}
+  blockquote p{margin:0}
+  code{background:#f2efe9;padding:1px 5px;border-radius:3px;font-size:.92em;color:var(--ink)}
+  pre{background:#fff;border:1px solid var(--hair);padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+  pre code{background:none;padding:0}
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px;background:#fff}
+  th,td{border:1px solid var(--hair);padding:9px 11px;text-align:left}
+  th{background:#f6f3ed;font-weight:600;color:var(--ink)}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:0 12px}
+  .card{display:block;border:1px solid var(--hair);background:var(--card);padding:20px 22px;margin:0 0 16px;
+    text-decoration:none;transition:box-shadow .18s ease}
+  .card:hover{box-shadow:inset 0 0 0 1px var(--accent-l)}
+  .card .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .card h3{font:400 21px/1.3 "Georgia",serif;margin:6px 0 6px;color:var(--ink)}
+  .card p{margin:0;font-size:14.5px}
+  .card .d{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-top:10px}
+  footer.site{margin-top:56px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer.site a{text-decoration:none;border-bottom:1px solid var(--faint)}
+  .ko{border-top:1px dashed var(--hair);margin-top:40px;padding-top:8px}
+  .note{font-size:13px;color:var(--gray)}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "계약서·신분증 PDF, 서버에 올리지 않고 합치고 나누는 방법",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "ko",
+  "author": {"@type": "Organization", "name": "MonoCraft Studio"},
+  "publisher": {"@type": "Organization", "name": "MonoCraft Studio"},
+  "mainEntityOfPage": "https://john-korea.github.io/blog/pdf-merge-split-no-upload-privacy/"
+}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="brand"><a href="/">Mono<span>·</span>Craft Tools</a></div>
+    <nav class="top" aria-label="Sections"><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
+  </header>
+  <div class="k" style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9e4d33">문서 · 한국어</div>
+
+  <h1>계약서·신분증 PDF, 서버에 올리지 않고 합치고 나누는 방법</h1>
+  <p class="meta"><span>2026-12-17</span><span>PDF · 개인정보</span><span>7분</span></p>
+  <p class="lede">PDF를 합치는 일은 1분이면 끝나지만, 그 1분에 파일이 어디로 갔는지는 남지 않습니다. 계약서·신분증·통장사본·진단서는 한 번 복사되면 회수할 수 없습니다. 서버로 보내지 않고 브라우저 안에서만 처리하는 방법, 그 방식에서 되는 것과 안 되는 것을 정리했습니다.</p>
+
+<h2>1. '무료 PDF 합치기'에서 실제로 일어나는 일</h2>
+<p>대부분의 무료 PDF 도구는 이렇게 동작합니다. 파일을 서버로 올리고 → 서버가 변환하고 → 결과 링크를 돌려줍니다. 편리하고 빠릅니다. 문제는 그 사이에 파일이 <strong>다른 사람의 디스크에 저장된다</strong>는 점입니다.</p>
+<ul>
+<li>처리가 끝난 뒤에도 남아 있을 수 있고, 남는 기간은 이용약관이 정합니다.</li>
+<li>결과를 '링크로 공유'하는 방식이면, 링크를 아는 사람은 누구나 열 수 있습니다.</li>
+<li>광고로 운영되는 서비스는 파일 자체보다 그 주변의 데이터로 수익을 만듭니다.</li>
+<li>회사의 비밀유지 조항이나 개인정보 처리방침이 제3자 제공을 금지하고 있다면, 업로드 자체가 문제가 될 수 있습니다.</li>
+</ul>
+<p>계약서나 신분증은 '실수로 공개되면 되돌릴 수 없는' 종류의 파일입니다. 그래서 이 글은 파일을 어디로도 보내지 않는 방법만 다룹니다.</p>
+
+<h2>2. 브라우저에서 되는 이유</h2>
+<p>PDF를 합치는 일은 사실 서버가 필요하지 않습니다. 브라우저는 이미 파일을 읽을 수 있고, 계산도 할 수 있고, 결과 파일을 만들 수도 있습니다.</p>
+<ol>
+<li>파일 선택 창으로 고른 PDF는 <strong>브라우저의 메모리로만</strong> 들어옵니다.</li>
+<li>도구가 각 파일의 내부 구조를 읽어, 선택한 페이지가 실제로 쓰는 객체만 복사합니다.</li>
+<li>새 PDF를 메모리에 만들고, 그것을 다운로드 파일로 넘깁니다.</li>
+</ol>
+<p>이 과정에는 서버가 없습니다. 업로드할 곳이 없으니 업로드도 없습니다. <strong>페이지를 연 뒤에 네트워크를 끊어도 그대로 동작합니다</strong> — 이것이 서버형 도구와 구분되는 지점입니다.</p>
+<p>PDF는 '번호가 붙은 객체 묶음 + 페이지 트리 + 상호참조표'로 이루어진 파일입니다. 합치기는 이 구조를 읽어 새 파일로 다시 쓰는 일이라, 내용을 다시 그리거나 압축하지 않습니다. 그래서 글자는 그대로 선택되고, 폰트는 같게 보이고, 스캔한 페이지의 해상도도 변하지 않습니다.</p>
+
+<h2>3. 합치기 — 계약서 + 신분증 + 통장사본을 한 파일로</h2>
+<p>제출처가 "계약서와 신분증 사본을 한 파일로"라고 요구할 때의 순서입니다.</p>
+<ol>
+<li><strong>파일 선택</strong>으로 계약서 PDF를 고릅니다. 파일을 여러 개 고르거나, 하나씩 추가해도 됩니다.</li>
+<li><strong>페이지 범위</strong>에 계약서에서 필요한 쪽만 적습니다. 전체라면 비워 두거나 <code>1-8</code>처럼 씁니다. 신분증은 <code>1</code>, 통장사본은 <code>1</code>입니다.</li>
+<li>목록에서 파일 순서를 확인합니다. 서류 순서가 곧 심사 담당자가 읽는 순서입니다.</li>
+<li><strong>Merge &amp; download</strong>를 누르면 한 파일로 내려받습니다.</li>
+</ol>
+<p>페이지 범위는 쉼표로 이어 씁니다. <code>1, 5-8</code>은 1쪽과 5~8쪽, <code>3-2</code>는 3쪽 다음 2쪽입니다. 뒤집어 읽히는 서류(예: 등기사항전부증명서의 갑구·을구)를 원하는 순서로 붙일 때 쓸 수 있습니다.</p>
+<p>같은 파일을 여러 번 넣어도 됩니다. 신분증 앞면·뒷면이 각각 다른 PDF라면 <code>1</code>씩 두 번 추가하면 됩니다.</p>
+
+<h2>4. 나누기 — 한 파일에 섞인 서류를 분리</h2>
+<p>반대 방향도 자주 필요합니다. 세금계산서 30장이 한 PDF로 묶여 있거나, 스캔한 계약서에 다른 서류가 섞여 있을 때입니다.</p>
+<ul>
+<li><strong>Split into single pages</strong>는 페이지마다 파일 하나를 만듭니다. 30장이면 30개 파일입니다.</li>
+<li>Chrome·Edge는 여러 파일 다운로드 권한을 한 번 묻습니다. 허용하면 전부 내려받습니다.</li>
+<li>범위를 묶어서 남기고 싶다면 나누기가 아니라 <strong>Merge &amp; download</strong>에 그 범위만 적습니다.</li>
+</ul>
+<p>파일명은 <code>원본명_03.pdf</code>처럼 페이지 번호가 붙습니다. 제출할 때는 <code>2026-12_세금계산서_03_거래처명.pdf</code>처럼 거래처를 붙여 두면, 나중에 상대가 찾을 때 왕복이 줄어듭니다.</p>
+
+<h2>5. 안 되는 것, 알고 써야 하는 것</h2>
+<table><thead><tr><th>항목</th><th>결과</th><th>대응</th></tr></thead><tbody><tr><td>암호가 걸린 PDF</td><td>거부합니다(중간에 풀면 깨진 파일이 됩니다)</td><td>뷰어에서 비밀번호를 먼저 해제한 뒤 다시</td></tr><tr><td>전자서명</td><td>무효가 됩니다(어떤 편집이든 마찬가지)</td><td>합친 뒤 마지막에 서명</td></tr><tr><td>북마크·태그·메타데이터</td><td>넘어가지 않습니다</td><td>페이지 내용은 그대로, 목차만 사라집니다</td></tr><tr><td>폼 필드·첨부파일·자바스크립트</td><td>넘어가지 않습니다</td><td>신청서 양식이라면 원본에 입력 후 합치기</td></tr><tr><td>내부 링크</td><td>선택에 포함된 페이지만 유지</td><td>필요 없으면 링크 유지 옵션을 끄기</td></tr><tr><td>회전·용지 크기</td><td>그대로 유지(섞인 크기도 그대로)</td><td>A4로 통일하려면 인쇄 단계에서</td></tr><tr><td>파일 크기</td><td>서버 제한은 없음, 기기 메모리가 한계</td><td>데스크톱은 수백 MB, 휴대폰은 50~100MB</td></tr></tbody></table>
+<p>세 가지는 따로 기억해 둘 만합니다.</p>
+<ul>
+<li><strong>용량이 줄어드는 것이 정상입니다.</strong> 선택한 페이지가 쓰지 않는 객체를 버리기 때문에, 300쪽 보고서에서 2쪽만 뽑으면 파일이 작아집니다.</li>
+<li><strong>스캔본이 하얗게 나오면 파일 문제입니다.</strong> 스캔 페이지는 이미지라서 바이트 그대로 복사됩니다. 빈 결과가 나왔다면 원본이 손상됐거나 특수한 필터를 쓴 파일입니다. 뷰어에서 먼저 열어 확인하세요.</li>
+<li><strong>가리기(마스킹)는 이 도구의 기능이 아닙니다.</strong> 신분증 뒷자리나 계좌번호를 가려야 한다면, 가린 사본을 먼저 만들어 두는 편이 안전합니다. PDF 위에 검은 사각형을 그리는 기능은 없습니다.</li>
+</ul>
+
+<h2>6. 결과를 검증하는 3단계</h2>
+<ol>
+<li><strong>페이지 수</strong> — 합친 파일의 마지막 쪽 번호가 기대한 숫자인지. 3개 파일 12쪽이면 12쪽이어야 합니다.</li>
+<li><strong>파일 크기</strong> — 원본 합계보다 작거나 비슷하면 정상입니다. 원본의 몇 배로 커졌다면 같은 페이지가 중복됐을 수 있습니다.</li>
+<li><strong>텍스트 선택</strong> — 첫 페이지에서 문장을 드래그해 복사해 봅니다. 복사가 되면 이미지로 납작해지지 않은 것이고, 검색도 됩니다.</li>
+</ol>
+<p>제출 전 마지막으로 파일명과 순서를 봅니다. 심사 담당자는 첫 페이지부터 읽습니다. 신분증이 1쪽에 오면 안 되는 서류라면, 순서를 바꿔 다시 합치는 것이 3분이면 됩니다.</p>
+
+<h2>7. 매달 반복한다면</h2>
+<p>한두 건이면 위 방법으로 충분합니다. 문제는 양입니다. 거래처 40곳의 세금계산서 PDF를 거래처별로 나누고, 이름을 바꾸고, 한 표로 정리하는 일을 매달 반복한다면 클릭 노동이 됩니다. 이때는 브라우저 도구가 아니라 <strong>폴더 단위로 처리하는 스크립트</strong>가 맞습니다. 파일명 규칙만 정해 두면 나누기·이름 바꾸기·목록 만들기가 한 번에 끝납니다.</p>
+
+<h2>도구는 여기 있습니다</h2>
+<ul>
+<li><strong>MonoCraft Tools › PDF split &amp; merge</strong> (<a href="/pdf/">/pdf/</a>) — 파일을 서버로 보내지 않고, 설치·회원가입·광고 스크립트 없이 동작합니다. 화면은 영문이지만 버튼은 <em>Merge &amp; download</em>, <em>Split into single pages</em>, <em>Clear list</em> 세 개뿐입니다.</li>
+<li>합친 PDF를 A4·US Letter에 인쇄해야 한다면 <a href="/print-scale/">인쇄 배율 계산기</a>에서 배율을 먼저 확인하세요. 100%로 인쇄하면 아래쪽이 잘립니다.</li>
+</ul>
+
+<aside style="border:1px solid #dad7d0;background:#fff;padding:20px 22px;margin:36px 0">
+  <div style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9e4d33">From the same studio</div>
+  <h3 style="font:400 20px/1.35 Georgia,serif;margin:6px 0 8px">대량 PDF 정산, 손으로 하지 않아도 됩니다.</h3>
+  <p style="font-size:14.5px;margin:0 0 12px">영수증·세금계산서 PDF를 거래처별로 나누고 엑셀 한 표로 합치는 작업을 합니다. 폴더를 그대로 넘기면 정리된 표와 원본 파일을 함께 돌려드립니다.</p>
+  <p style="margin:0"><a href="https://kmong.com/gig/917947" rel="noopener" style="display:inline-block;background:#9e4d33;color:#fff;text-decoration:none;font-size:13px;padding:10px 15px;margin:0 6px 6px 0">크몽에서 보기 →</a> <a href="https://kmong.com/gig/921453" rel="noopener" style="display:inline-block;border:1px solid #161618;color:#161618;text-decoration:none;font-size:13px;padding:10px 15px;margin:0 6px 6px 0">인쇄물 디자인 →</a> <a href="https://jongkwon2.gumroad.com/" rel="noopener" style="display:inline-block;border:1px solid #161618;color:#161618;text-decoration:none;font-size:13px;padding:10px 15px">2027 달력·플래너 →</a></p>
+  <p style="font-size:12px;color:#8c8b87;margin:10px 0 0">크몽 59,000원부터 · 1인 스튜디오 · 상업용 무료 폰트만 사용 · 납품 후 7일 무상 A/S</p>
+</aside>
+
+<hr>
+<h3>참고</h3>
+<ul>
+<li>PDF 1.7 규격(ISO 32000-1): 객체, 페이지 트리, 상호참조표, 압축 객체 스트림</li>
+<li>도구는 순수 자바스크립트로 작성되어 클래식 상호참조표와 압축 상호참조 스트림을 모두 읽고, 암호화된 파일은 손상시키지 않고 거부합니다.</li>
+</ul>
+<p><em>이 글은 일반 정보입니다. 기관이 요구하는 파일 형식·용량·순서는 제출처 안내가 우선이며, 암호화·전자서명 문서는 원본 보관 정책에 따라 별도로 관리하세요. 기준일 2026-12-17.</em></p>
+<hr>
+<p class="note">계약서와 함께 낼 세금 서류를 정리한다면 <a href="/tax/">부가세·종합소득세 예측기</a>와 <a href="/yearend-tax/">연말정산 환급 계산기</a>가 같은 방식(브라우저 안에서만 계산)으로 동작합니다. 이어서 읽기: <a href="/blog/print-a4-on-us-letter/">A4 PDF를 Letter 용지에 인쇄하는 정확한 배율</a>.</p>
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · free to use, no attribution required</div>
+    <div><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/blog/">Blog</a> · <a href="/">All tools</a></div>
+    <div><a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 프로필</a> · <a href="https://jongkwon2.gumroad.com/" rel="noopener">Gumroad 스토어</a></div>
+  </footer>
+</div>
+</body>
+</html>

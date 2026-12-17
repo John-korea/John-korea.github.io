@@ -57,9 +57,27 @@
   </url>
   <url>
     <loc>https://john-korea.github.io/blog/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/blog/freelancer-vat-income-tax-2026/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/blog/pdf-merge-split-no-upload-privacy/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://john-korea.github.io/blog/print-a4-on-us-letter/</loc>
