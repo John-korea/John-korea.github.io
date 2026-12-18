@@ -672,6 +672,9 @@
   function pct(x){
     return (Math.round(x * 1000) / 10).toString().replace(/\.0$/, "") + "%";
   }
+  function rateNum(x){
+    return (Math.round(x * 1000) / 10).toString().replace(/\.0$/, "");
+  }
 
   function readInputs(){
     var kids = parseInt($("children").value, 10) || 0;
@@ -718,7 +721,7 @@
     $("outFinal").textContent = won(r.final);
     $("outTax").textContent = won(r.tax);
     $("outBase").textContent = won(r.base);
-    $("outRate").textContent = r.pay > 0 ? pct(r.final / r.pay) : "0";
+    $("outRate").textContent = r.pay > 0 ? rateNum(r.final / r.pay) : "0";
 
     var rows = [
       ["근로소득공제", r.earned, "소득세법 §47 · 한도 2,000만원", ""],
