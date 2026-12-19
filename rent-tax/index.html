@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연말정산 월세·주담대 이자 세액공제 계산기 | MonoCraft Tools</title>
+<meta name="description" content="총급여와 연간 월세액만 넣으면 2026년 귀속 월세 세액공제(17%·15%) 예상 환급액과 현금영수증 소득공제(30%) 중 유리한 쪽을 한계세율별로 비교합니다. 무주택 세대주·기준시가 4억·전용 85㎡ 요건 체크리스트와 주담대 이자 소득공제까지.">
+<link rel="canonical" href="https://john-korea.github.io/rent-tax/">
+<meta property="og:title" content="2026 연말정산 월세·주담대 이자 세액공제 계산기">
+<meta property="og:description" content="월세 세액공제 17%/15%와 현금영수증 소득공제 30%, 어느 쪽이 유리한지 한계세율별로 바로 비교합니다. 무주택 세대주·85㎡·기준시가 4억 요건 체크리스트 포함.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://john-korea.github.io/rent-tax/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.14em;color:var(--gray)}
+  h1{font:800 38px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 10px;letter-spacing:-.035em}
+  .kicker{font-size:15px;font-weight:700;color:#7d3a26;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:760px;margin:0 0 22px}
+  .deadline{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--accent-l);
+    background:#fdf7f4;padding:8px 12px;font-size:13px;color:#7d3a26;margin-bottom:26px}
+  .deadline b{font-weight:600}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px}
+  h2{font:700 22px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 12px;letter-spacing:-.02em}
+  h2.sect{margin:46px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .grp{border-top:1px solid var(--hair);padding-top:18px;margin-top:20px}
+  .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .grp .ttl{display:flex;gap:10px;align-items:baseline;margin-bottom:14px;flex-wrap:wrap}
+  .grp .no{font:400 12px/1 "Georgia",serif;letter-spacing:.16em;color:var(--accent)}
+  .grp .nm{font-size:14px;font-weight:600}
+  .grp .sm{font-size:11.5px;color:var(--gray)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)} h1{font-size:27px}}
+  @media (max-width:480px){.grid,.grid.two{grid-template-columns:1fr}}
+  label{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--gray);margin-bottom:6px}
+  select,input[type=number]{
+    width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums
+  }
+  input[type=number]{text-align:right}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.5}
+  details.more{border-top:1px dashed var(--hair-d);margin-top:20px;padding-top:16px}
+  details.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink)}
+  details.more .grid{margin-top:14px}
+  .result{margin-top:26px;border-top:2px solid var(--ink);padding-top:22px}
+  .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .big .num{font:400 46px/1 "Georgia","Times New Roman",serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .big .num.plus{color:var(--ok)}
+  .big .num.minus{color:var(--warn)}
+  .big .unit{font-size:16px;color:var(--gray);padding-bottom:6px}
+  .big .note{font-size:13px;color:var(--ink-soft);padding-bottom:7px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;color:var(--gray)}
+  .fact .v{font:400 21px/1.3 "Georgia","Times New Roman",serif;font-variant-numeric:tabular-nums;margin-top:2px}
+  .fact .v small{font:400 11px/1 inherit;color:var(--gray);margin-left:4px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media (max-width:640px){.cmp{grid-template-columns:1fr}}
+  .cmp-col{border:1px solid var(--hair);background:#fff;padding:16px 18px}
+  .cmp-col.win{border-color:var(--accent);background:#fdf7f4}
+  .cmp-k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .cmp-col h3{margin:4px 0 6px;font-size:15px}
+  .cmp-num{font:400 30px/1.15 "Georgia","Times New Roman",serif;font-variant-numeric:tabular-nums}
+  .cmp-sub{margin:4px 0 0;font-size:12.5px;color:var(--ink-soft)}
+  .cmp-meta{margin:6px 0 0;font-size:11.5px;color:var(--gray)}
+  .win{margin:12px 0 0;padding:12px 14px;border:1px solid var(--accent);background:#fdf7f4;font-size:14px;color:#7d3a26;line-height:1.6}
+  .win b{color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:13.5px}
+  th,td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--hair);vertical-align:top}
+  th{font-size:10.5px;letter-spacing:.08em;color:var(--gray);font-weight:500}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.sum td{border-top:1px solid var(--ink);border-bottom:0;font-weight:600;color:var(--ink)}
+  tr.key td{background:#f4f8f2;font-weight:600;color:var(--ink)}
+  tr.pick td{background:#fdf7f4}
+  .ck-list{list-style:none;padding:0;margin:14px 0 0}
+  .ck-list li{border-bottom:1px solid var(--hair);padding:11px 0}
+  .ck-list label{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-soft);cursor:pointer;letter-spacing:0;margin:0}
+  .ck-list input[type=checkbox]{width:18px;height:18px;margin:3px 0 0;flex:0 0 auto;accent-color:var(--accent)}
+  .ck-list b{color:var(--ink);font-weight:600}
+  .ck-status{margin:12px 0 0;font-size:13.5px;font-weight:600;color:var(--warn)}
+  .ck-status.ok{color:var(--ok)}
+  .warn{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;
+    color:#7d3a26;font-size:13.5px;line-height:1.6}
+  .warn ul{margin:6px 0 0;padding-left:18px}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.7}
+  ol.check{list-style:none;counter-reset:c;padding:0;margin:18px 0 0}
+  ol.check li{counter-increment:c;position:relative;padding:12px 0 12px 42px;border-bottom:1px solid var(--hair);font-size:14px}
+  ol.check li:before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font:400 12px/1 "Georgia",serif;letter-spacing:.12em;color:var(--accent)}
+  ol.check b{color:var(--ink);font-weight:600}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2026 연말정산 월세·주담대 이자 세액공제 계산기",
+      "url": "https://john-korea.github.io/rent-tax/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "총급여와 연간 월세액으로 2026년 귀속 월세 세액공제(17%·15%) 예상 환급액을 계산하고, 현금영수증 소득공제 30%와 한계세율별로 비교하며, 무주택 세대주·85㎡·기준시가 4억 요건 체크리스트와 장기주택저당차입금 이자 소득공제를 함께 보여 주는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "MonoCraft Studio" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "월세 세액공제와 현금영수증 소득공제를 함께 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 월세액 세액공제를 받은 월세는 신용카드 등 사용금액 소득공제에서 빠집니다(조세특례제한법 시행령 제121조의2 제6항). 월세 부분은 둘 중 유리한 하나만 고릅니다. 월세 외의 카드·현금영수증 사용액은 그대로 소득공제 받습니다." } },
+        { "@type": "Question", "name": "총급여 5,500만원을 넘으면 공제율이 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "15%입니다. 총급여 5,500만원 이하(종합소득금액 4,500만원 이하) 17%, 5,500만원 초과 8,000만원 이하 15%이며, 8,000만원을 넘으면 월세 세액공제 대상이 아닙니다." } },
+        { "@type": "Question", "name": "월세를 연 1,000만원 넘게 내는데 한도는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 귀속은 연 1,000만원 한도입니다. 2026년 12월 2일 국회를 통과한 개정안으로 한도가 1,400만원으로 늘어나지만 2027년 1월 1일 이후 지급하는 월세부터 적용됩니다." } },
+        { "@type": "Question", "name": "주담대 이자상환액도 세액공제인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 소득세법 제52조 제5항·제6항의 특별소득공제입니다. 이자상환액을 소득에서 빼서 과세표준을 줄이므로 절세액은 한계세율만큼입니다. 무주택 또는 1주택 세대의 세대주, 취득 당시 기준시가 6억원 이하 주택이 대상이고, 상환기간과 고정금리·비거치식 여부에 따라 연 600만~2,000만원 한도가 적용됩니다." } },
+        { "@type": "Question", "name": "월세 세액공제를 받으면 표준세액공제 13만원은 못 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "함께 받을 수 없습니다(소득세법 제59조의4 제9항). 다른 특별소득·세액공제를 신청하지 않았다면 월세 세액공제액과 표준세액공제 13만원(지방소득세 포함 14만 3,000원) 중 큰 쪽을 고릅니다." } },
+        { "@type": "Question", "name": "현금으로 낸 월세는 공제받을 수 없나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "월세액 세액공제는 계좌이체 영수증·무통장입금증 등 지급 증빙이 필요합니다. 12월치라도 계좌이체로 내고 이체 내역을 남기세요. 현금영수증을 발급받은 월세는 신용카드 등 소득공제로 쓸 수 있지만 월세 세액공제와는 중복되지 않습니다." } }
+      ]
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">무료 · 회원가입 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
+  </header>
+
+  <h1>2026 연말정산 월세·주담대 이자 세액공제 계산기</h1>
+  <p class="kicker">총급여와 연간 월세액만 넣으면 월세 세액공제(17%·15%)와 현금영수증 소득공제(30%) 중 유리한 쪽이 바로 보입니다 — 2026년 귀속</p>
+  <p class="lede">월세 세액공제는 소득에서 빼는 게 아니라 산출세액에서 바로 빼 주는 공제라서, 같은 금액이라도 소득공제보다 효과가 큽니다. 총급여와 연간 월세액을 넣으면 예상 환급액을 즉시 계산하고, 현금영수증으로 받는 소득공제 30%와 한계세율별로 비교합니다. 아래 체크리스트로 2026년 요건을 확인하고, 집을 샀다면 주담대 이자상환액 소득공제까지 함께 챙기세요.</p>
+  <div class="deadline"><b>마감</b> 2026년 12월 31일 지급분까지 2026년 귀속 · 2027년 1~2월 연말정산에 반영</div>
+
+  <main>
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">입력</h2>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">01</span><span class="nm">총급여와 연간 월세액</span><span class="sm">만원 단위로 넣으세요</span></div>
+        <div class="grid two">
+          <div>
+            <label for="pay">총급여 (만원)</label>
+            <input id="pay" type="number" value="5000" min="0" step="100">
+            <div class="hint">비과세(식대 등)를 뺀 총급여. 5,500만원·8,000만원이 공제율·대상 경계입니다.</div>
+          </div>
+          <div>
+            <label for="rent">연간 월세액 (만원)</label>
+            <input id="rent" type="number" value="600" min="0" step="50">
+            <div class="hint">2026년 1~12월에 실제로 낸 월세 합계(관리비·공과금 제외). 1,000만원이 한도입니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">02</span><span class="nm">현금영수증 소득공제와 비교</span><span class="sm">한계세율·다른 카드 사용액</span></div>
+        <div class="grid">
+          <div>
+            <label for="marginal">한계세율 (과세표준 구간)</label>
+            <select id="marginal">
+              <option value="0.06">6% — 과세표준 1,400만원 이하</option>
+              <option value="0.15" selected>15% — 1,400만~5,000만원</option>
+              <option value="0.24">24% — 5,000만~8,800만원</option>
+              <option value="0.35">35% — 8,800만~1.5억원</option>
+              <option value="0.38">38% — 1.5억~3억원</option>
+              <option value="0.40">40% — 3억~5억원</option>
+              <option value="0.42">42% — 5억~10억원</option>
+              <option value="0.45">45% — 10억원 초과</option>
+            </select>
+            <div class="hint">과세표준 = 총급여 − 각종 소득공제. 모르면 15%로 두고 표를 보세요.</div>
+          </div>
+          <div>
+            <label for="otherCredit">다른 신용카드 사용액 (만원)</label>
+            <input id="otherCredit" type="number" value="1500" min="0" step="100">
+            <div class="hint">월세를 뺀 신용카드 사용액. 25% 문턱은 카드·현금영수증 합계로 봅니다.</div>
+          </div>
+          <div>
+            <label for="otherDebit">다른 체크카드·현금영수증 (만원)</label>
+            <input id="otherDebit" type="number" value="500" min="0" step="100">
+            <div class="hint">월세를 빼고 이미 쓴 체크카드·현금영수증 금액.</div>
+          </div>
+          <div>
+            <label for="children">부양자녀 수</label>
+            <select id="children">
+              <option value="0">없음</option>
+              <option value="1">1명</option>
+              <option value="2" selected>2명 이상</option>
+            </select>
+            <div class="hint">2026년부터 카드 기본한도가 자녀 1명당 50만원(7,000만원 초과 25만원) 늘어납니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result">
+        <h2 class="sr">결과</h2>
+        <div class="big">
+          <div class="num" id="outCredit">—</div>
+          <div class="unit" id="outCreditLabel">월세 세액공제 (소득세)</div>
+          <div class="note">2026년 귀속 · 연 1,000만원 한도 · 지방소득세 별도</div>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">공제율</div><div class="v"><span id="outRate">—</span></div></div>
+          <div class="fact"><div class="k">공제 대상 월세액</div><div class="v"><span id="outBase">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">지방소득세 포함 절세액</div><div class="v"><span id="outSaving">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">월세 대비 실효 절세율</div><div class="v"><span id="outEffective">—</span><small>%</small></div></div>
+        </div>
+
+        <h3>월세 세액공제 계산 내역</h3>
+        <table>
+          <thead><tr><th>항목</th><th class="n">금액 (원)</th><th>기준</th></tr></thead>
+          <tbody id="outBreak"></tbody>
+        </table>
+
+        <h3>현금영수증 소득공제 30%와 비교 — 내 조건</h3>
+        <div class="cmp">
+          <div class="cmp-col" id="cmpRent">
+            <div class="cmp-k">방법 1 · 세액공제</div>
+            <h3>월세 세액공제</h3>
+            <div class="cmp-num"><span id="outCmpRentSaving">—</span>원</div>
+            <p class="cmp-sub">세액공제 <span id="outCmpRentCredit">—</span>원 + 지방소득세 10%</p>
+            <p class="cmp-meta">공제율 <span id="outCmpRentRate">—</span> · 공제대상 월세 <span id="outCmpRentBase">—</span>원</p>
+          </div>
+          <div class="cmp-col" id="cmpCash">
+            <div class="cmp-k">방법 2 · 소득공제</div>
+            <h3>현금영수증 소득공제 30%</h3>
+            <div class="cmp-num"><span id="outCmpCashSaving">—</span>원</div>
+            <p class="cmp-sub">늘어나는 소득공제 <span id="outCmpCashDeduction">—</span>원 × 한계세율 <span id="outCmpMarginal">—</span>%</p>
+            <p class="cmp-meta">월세를 현금영수증으로 처리했을 때의 추가 소득공제 · 지방소득세 포함</p>
+          </div>
+        </div>
+        <p class="win" id="outWinner"></p>
+        <p class="src" id="outCmpNote"></p>
+
+        <h3>한계세율별 비교 — 현금영수증 소득공제 vs 월세 세액공제</h3>
+        <table>
+          <thead><tr><th>한계세율 (지방세 포함)</th><th class="n">현금영수증 30% 소득공제</th><th class="n">월세 세액공제</th><th>유리한 쪽</th></tr></thead>
+          <tbody id="outMarginalTable"></tbody>
+        </table>
+        <p class="src">현금영수증 소득공제 열은 총급여의 25% 문턱을 넘고 기본한도(총급여 7,000만원 이하 300만원 + 자녀 1명당 50만원·최대 2명, 7,000만원 초과 250만원 + 25만원)가 남아 있다고 가정한 이론 절세율입니다. 실제 내 조건은 위 비교에 다른 카드 사용액·부양자녀 수를 넣어 확인하세요.</p>
+
+        <div class="warn" id="outWarn" hidden></div>
+      </div>
+    </section>
+
+    <!-- AdSense 슬롯 1 — <head>에 로더를 붙이고, 여기에 data-ad-client / data-ad-slot 을 지정합니다. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section class="card" aria-labelledby="mort-h">
+      <h2 id="mort-h">집을 샀다면 — 주담대 이자상환액 소득공제</h2>
+      <p class="src" style="margin-top:0">월세 세액공제와 달리 <strong>세액공제가 아니라 소득공제</strong>입니다. 이자상환액을 소득에서 빼 과세표준을 줄이므로 절세액은 한계세율만큼입니다.</p>
+      <div class="grid two" style="margin-top:14px">
+          <div>
+            <label for="mInterest">연간 이자상환액 (만원)</label>
+            <input id="mInterest" type="number" value="600" min="0" step="50">
+            <div class="hint">2026년에 금융회사에 실제로 낸 장기주택저당차입금 이자 합계. 원금 상환액은 빼고 이자만.</div>
+          </div>
+          <div>
+            <label for="mKind">대출 조건</label>
+            <select id="mKind">
+              <option value="both" selected>15년 이상 · 고정금리 + 비거치식 분할상환</option>
+              <option value="one">15년 이상 · 고정금리 또는 비거치식 (하나만)</option>
+              <option value="none">15년 이상 · 그 외 (변동금리·거치식)</option>
+              <option value="short">10년 이상 15년 미만 · 고정금리 또는 비거치식</option>
+              <option value="na">10년 이상 15년 미만 · 해당 없음 / 모름</option>
+            </select>
+            <div class="hint">한도: 양쪽 충족 2,000만 · 하나만 1,800만 · 15년 이상 기타 800만 · 10~15년 하나만 600만원.</div>
+          </div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">공제한도</div><div class="v"><span id="outMortgageCap">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">이자상환액 소득공제</div><div class="v"><span id="outMortgageDeduction">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">한계세율 (위에서 선택)</div><div class="v"><span id="outMortgageRate">—</span><small>%</small></div></div>
+          <div class="fact"><div class="k">절세액 (지방소득세 포함)</div><div class="v"><span id="outMortgageSaving">—</span><small>원</small></div></div>
+        </div>
+        <p class="src" id="outMortgageNote"></p>
+    </section>
+
+    <section aria-labelledby="ck-h">
+      <h2 class="sect" id="ck-h">2026년 요건 체크리스트 — 무주택 세대주</h2>
+      <p class="lede" style="margin-bottom:8px">하나라도 빠지면 월세 세액공제는 0원입니다. 2026년 12월 31일 기준으로 확인하세요. (해당되는 항목만 체크)</p>
+      <ul class="ck-list">
+        <li><label><input type="checkbox" id="ck1" class="ckbox"> <span><b>무주택 세대주</b> — 2026년 12월 31일 기준 세대 전원(배우자 포함)이 주택 없음. 세대주가 주택 관련 공제를 받지 않으면 세대원도 가능합니다.</span></label></li>
+        <li><label><input type="checkbox" id="ck2" class="ckbox"> <span><b>소득 요건</b> — 총급여 8,000만원 이하, 종합소득금액 7,000만원 이하 (공제율 17%는 총급여 5,500만원 · 종합소득 4,500만원 이하).</span></label></li>
+        <li><label><input type="checkbox" id="ck3" class="ckbox"> <span><b>주택 요건</b> — 전용면적 85㎡ 이하(수도권·도시지역 외 읍·면 100㎡) 또는 기준시가 4억원 이하. 주거용 오피스텔·고시원 포함, 자녀·손자녀 등 기본공제대상자 3명 이상이면 100㎡ 이하.</span></label></li>
+        <li><label><input type="checkbox" id="ck4" class="ckbox"> <span><b>주소 일치</b> — 임대차계약서 주소지 = 주민등록표 등본 주소지 (전입신고).</span></label></li>
+        <li><label><input type="checkbox" id="ck5" class="ckbox"> <span><b>계약 명의</b> — 본인 또는 기본공제대상자(배우자·부양가족) 명의로 임대차계약을 맺었음.</span></label></li>
+        <li><label><input type="checkbox" id="ck6" class="ckbox"> <span><b>지급 증빙</b> — 계좌이체 영수증·무통장입금증 등 월세 지급 증빙이 있음. 현금으로 낸 달은 인정되지 않습니다.</span></label></li>
+        <li><label><input type="checkbox" id="ck7" class="ckbox"> <span><b>(해당 시) 맞벌이 주말부부 배우자</b> — 2026년부터 다른 시·군·구에 사는 배우자도 각자 공제. 총급여 8,000만원 이하 · 동거 직계존·비속 등 무주택 · 부부 합산 연 1,000만원 한도.</span></label></li>
+      </ul>
+      <p class="ck-status" id="ckStatus">0 / 7 충족 — 해당되는 항목을 체크하세요.</p>
+    </section>
+
+    <section>
+      <h2 class="sect">이 계산기, 이렇게 씁니다</h2>
+      <ol class="check">
+        <li><b>총급여와 연간 월세액을 넣습니다</b> — 원천징수영수증의 총급여(비과세 제외)와 2026년에 낸 월세 합계를 만원 단위로 넣습니다. 관리비·공과금은 월세에서 뺍니다.</li>
+        <li><b>한계세율과 다른 카드 사용액을 넣습니다</b> — 현금영수증 소득공제는 30%를 곱한 뒤 한계세율만큼만 세금이 줄어듭니다. 다른 카드 사용액을 넣으면 25% 문턱과 기본한도가 반영된 실제 차이를 보여 줍니다.</li>
+        <li><b>유리한 쪽을 고릅니다</b> — 월세 세액공제와 현금영수증 소득공제는 같은 월세에 대해 중복으로 받을 수 없습니다(조특법 시행령 §121의2 ⑥). 비교 결과에서 더 큰 쪽을 고르면 됩니다.</li>
+        <li><b>체크리스트로 요건을 확인합니다</b> — 무주택 세대주·85㎡·기준시가 4억원·주소 일치·증빙 중 하나라도 빠지면 월세 세액공제는 0원입니다. 집을 샀다면 주담대 이자상환액 소득공제를 따로 확인하세요.</li>
+      </ol>
+
+      <h2 class="sect">이 계산기에 넣은 것 · 뺀 것</h2>
+      <table>
+        <thead><tr><th>구분</th><th>반영 내용</th></tr></thead>
+        <tbody>
+          <tr><td>월세 세액공제</td><td>조세특례제한법 §95의2 — 총급여 5,500만원 이하 17% · 5,500만~8,000만원 이하 15% · 연 1,000만원 한도 · 지방소득세 10% 포함 절세액 표시</td></tr>
+          <tr><td>현금영수증 소득공제</td><td>조세특례제한법 §126의2 — 총급여 25% 초과분 · 현금영수증·체크카드 30% · 신용카드 15% · 기본한도 300만/250만원 + 2026년 부양자녀 가산(1명 50만·2명 이상 100만원, 7,000만원 초과는 25만·50만원)</td></tr>
+          <tr><td>주담대 이자 소득공제</td><td>소득세법 §52 ⑤·⑥ — 장기주택저당차입금 이자상환액, 상환기간·고정금리·비거치식 여부에 따른 한도 2,000만/1,800만/800만/600만원</td></tr>
+          <tr><td>빼 놓은 것</td><td>전통시장·대중교통·문화체육 사용분(40%·30%), 주택청약저축 소득공제(연 300만원의 40%), 주택임차차입금(전세대출) 원리금 공제, 산출세액 한도, 표준세액공제 상쇄 — 화면의 경고·안내로 보완합니다.</td></tr>
+        </tbody>
+      </table>
+      <p class="src">기준일 2026년 12월 19일. 근거: 조세특례제한법 §95의2·§126의2 및 시행령 §95·§121의2, 소득세법 §52·§59의4, 국세청 「맞춤형 안내 — 월세액 세액공제·장기주택저당차입금 이자상환액 소득공제」(2026), 2026년 12월 2일 국회 통과 조세특례제한법 개정안(월세 한도 1,400만원, 2027-01-01 시행). 이 화면은 간이 추정이며 세무 조언이 아닙니다 — 최종 금액은 회사 연말정산과 국세청 간소화 자료로 확정됩니다.</p>
+
+      <h2 class="sect">2026년 귀속, 달라진 점</h2>
+      <table>
+        <thead><tr><th>항목</th><th>2025년까지</th><th>2026년 귀속</th></tr></thead>
+        <tbody>
+          <tr><td>월세 세액공제 배우자</td><td>세대당 한 명만</td><td>서로 다른 시·군·구에 사는 무주택 맞벌이(주말부부) 배우자 각자 공제 — 부부 합산 연 1,000만원 한도</td></tr>
+          <tr><td>월세 세액공제 주택 면적</td><td>전용 85㎡ 이하</td><td>기본공제대상 자녀·손자녀 3명 이상이면 전용 100㎡ 이하</td></tr>
+          <tr><td>월세 세액공제 한도</td><td>연 1,000만원</td><td>2026년 귀속은 그대로 1,000만원 — 2027년 1월 1일 지급분부터 1,400만원</td></tr>
+          <tr><td>신용카드 등 기본한도</td><td>300만/250만원</td><td>부양자녀 1명 350만·275만원, 2명 이상 400만·300만원</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="sect">자주 묻는 질문</h2>
+      <details><summary>월세 세액공제와 현금영수증 소득공제를 함께 받을 수 있나요?</summary>
+        <p>아니요. 월세액 세액공제를 받은 월세는 신용카드 등 사용금액 소득공제에서 빠집니다(조세특례제한법 시행령 제121조의2 제6항). 월세 부분은 둘 중 유리한 하나만 고릅니다. 월세 외의 카드·현금영수증 사용액은 그대로 소득공제 받습니다.</p></details>
+      <details><summary>총급여 5,500만원을 넘으면 공제율이 얼마인가요?</summary>
+        <p>15%입니다. 총급여 5,500만원 이하(종합소득금액 4,500만원 이하) 17%, 5,500만원 초과 8,000만원 이하 15%이며, 8,000만원을 넘으면 월세 세액공제 대상이 아닙니다.</p></details>
+      <details><summary>월세를 연 1,000만원 넘게 내는데 한도는 얼마인가요?</summary>
+        <p>2026년 귀속은 연 1,000만원 한도입니다. 2026년 12월 2일 국회를 통과한 개정안으로 한도가 1,400만원으로 늘어나지만 2027년 1월 1일 이후 지급하는 월세부터 적용됩니다.</p></details>
+      <details><summary>주담대 이자상환액도 세액공제인가요?</summary>
+        <p>아니요. 소득세법 제52조 제5항·제6항의 특별소득공제입니다. 이자상환액을 소득에서 빼서 과세표준을 줄이므로 절세액은 한계세율만큼입니다. 무주택 또는 1주택 세대의 세대주, 취득 당시 기준시가 6억원 이하 주택이 대상이고, 상환기간과 고정금리·비거치식 여부에 따라 연 600만~2,000만원 한도가 적용됩니다.</p></details>
+      <details><summary>월세 세액공제를 받으면 표준세액공제 13만원은 못 받나요?</summary>
+        <p>함께 받을 수 없습니다(소득세법 제59조의4 제9항). 다른 특별소득·세액공제를 신청하지 않았다면 월세 세액공제액과 표준세액공제 13만원(지방소득세 포함 14만 3,000원) 중 큰 쪽을 고릅니다.</p></details>
+      <details><summary>현금으로 낸 월세는 공제받을 수 없나요?</summary>
+        <p>월세액 세액공제는 계좌이체 영수증·무통장입금증 등 지급 증빙이 필요합니다. 12월치라도 계좌이체로 내고 이체 내역을 남기세요. 현금영수증을 발급받은 월세는 신용카드 등 소득공제로 쓸 수 있지만 월세 세액공제와는 중복되지 않습니다.</p></details>
+      <details><summary>입력한 급여·월세가 서버로 전송되나요?</summary>
+        <p>아니요. 계산은 브라우저 안에서 끝나고 새로고침하면 입력값은 사라집니다. 외부 요청은 광고 슬롯뿐입니다.</p></details>
+    </section>
+
+    <!-- AdSense 슬롯 2 — 두 번째이자 마지막 슬롯입니다. 세 번째는 넣지 않습니다. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+  </main>
+
+<!-- CTA:start -->
+  <style>
+    .cta{margin:36px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
+    .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
+    .cta h2{font:400 21px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
+    .cta p{margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--ink-soft,#4a4a4d);max-width:64ch}
+    .cta .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .cta a.btn{display:inline-block;text-decoration:none;font-size:13px;padding:10px 15px;
+      border:1px solid var(--ink,#161618);color:var(--ink,#161618);background:#fff;transition:background .15s ease,color .15s ease}
+    .cta a.btn:hover{background:var(--ink,#161618);color:#fff}
+    .cta a.btn.pri{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .cta a.btn.pri:hover{background:#8a3f29;border-color:#8a3f29}
+    .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
+    footer.site .cta-links{width:100%;font-size:12px;color:var(--gray,#8c8b87)}
+    footer.site .cta-links a{color:var(--ink-soft,#4a4a4d);text-decoration:none;border-bottom:1px solid var(--faint,#dad7d0)}
+  </style>
+  <section class="cta" aria-label="연말정산 종합 계산기와 스튜디오 서비스">
+    <div class="k">Next step · 다음 단계</div>
+    <h2>월세 공제 다음엔, 전체 연말정산 환급액을 확인하세요.</h2>
+    <p>이 계산기는 월세·주담대만 봅니다. 총급여·기납부세액·부양가족·카드·연금저축·IRP까지 넣으면 2026년 귀속 예상 환급액(또는 추가납부액)을 10초 만에 계산합니다. 설치·회원가입 없이 브라우저에서만 계산합니다.</p>
+    <div class="row">
+      <a class="btn pri" href="/yearend-refund/">10초 연말정산 환급 계산기 →</a>
+      <a class="btn" href="/yearend-tax/">연말정산 막판 절세 계산기 →</a>
+      <a class="btn" href="https://kmong.com/gig/917947" rel="noopener">크몽에서 보기 →</a>
+    </div>
+    <p class="fine">정산 자동화는 크몽·숨고에서, 59,000원부터 · 1인 스튜디오 · 상업용 무료 폰트만 사용 · 납품 후 7일 무상 A/S</p>
+  </section>
+  <!-- CTA:end -->
+
+<!-- COUPANG:start -->
+  <style>
+    .rec{margin:40px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+    .rec .rec-title{font:400 21px/1.3 "Georgia","Times New Roman",serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
+    .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .rec .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .rec .rec-card{display:flex;flex-direction:column;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:18px 20px}
+    .rec .rec-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#9e4d33);margin:0 0 6px}
+    .rec .rec-card h3{font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.4;margin:0 0 4px;color:var(--ink,#161618)}
+    .rec .rec-meta{margin:0 0 8px;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
+    .rec .rec-desc{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft,#4a4a4d);line-height:1.65}
+    .rec .rec-disc{margin:auto 0 8px;padding-top:10px;border-top:1px solid var(--hair,#dad7d0);font-size:11.5px;color:var(--gray,#8c8b87);line-height:1.55}
+    .rec .rec-disc span{display:block;font-size:11px}
+    .rec a.rec-btn{display:inline-block;align-self:flex-start;text-decoration:none;font-size:13px;font-weight:600;padding:10px 15px;
+      border:1px solid var(--ink,#161618);background:var(--ink,#161618);color:#fff;transition:background .15s ease,border-color .15s ease}
+    .rec a.rec-btn:hover{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .rec a.rec-btn:focus-visible{outline:2px solid var(--accent,#9e4d33);outline-offset:2px}
+    @media (max-width:480px){.rec{padding-top:16px}.rec .rec-card{padding:16px}}
+  </style>
+  <section class="rec" aria-labelledby="rec-h">
+    <div class="rec-head">
+      <h2 class="rec-title" id="rec-h">함께 보면 좋은 것</h2>
+      <span class="rec-kicker">Picked for this page · 추천</span>
+    </div>
+    <div class="rec-grid">
+      <article class="rec-card">
+        <div class="rec-tag">연금 · 절세</div>
+        <h3>연금 절세 공식</h3>
+        <p class="rec-meta">알에이치코리아 · 김규현 · 20,700원</p>
+        <p class="rec-desc">연금저축·IRP·퇴직연금을 세금 관점에서 정리하는 책. 연말정산·연금계좌 세액공제를 계산한 다음에 이어 보기 좋습니다.</p>
+        <p class="rec-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <a class="rec-btn" href="https://link.coupang.com/a/jBkGapJgLA" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+      </article>
+    </div>
+  </section>
+  <!-- COUPANG:end -->
+
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · 2026 연말정산 월세·주담대 이자 세액공제 계산기 v1.0 · <a href="../" style="color:inherit">← 도구 전체 보기</a></div>
+    <div>입력값 저장·전송 없음 · 광고는 Google이 게재합니다</div>
+    <div class="cta-links">이 도구는 무료입니다 · 유료 작업: <a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 프로필</a> · <a href="/about/">스튜디오 소개</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (순수 함수 · Python 검증 대상) =====
+  // 금액 단위: 원. 세율: 소수(0.01 = 1%). 2026년 귀속 기준.
+  var CORE = {
+    LIMITS: {
+      PAY_SPLIT: 55000000,       // 17% / 15% 갈림 (총급여)
+      PAY_CAP: 80000000,         // 월세 세액공제 소득 상한
+      RENT_CAP: 10000000,        // 2026년 귀속 연 공제한도
+      RENT_CAP_2027: 14000000,   // 2027-01-01 지급분부터 (참고)
+      STD_CREDIT: 130000,        // 표준세액공제
+      LOCAL_RATE: 0.10,          // 지방소득세 10%
+      CARD_MIN_RATE: 0.25,       // 총급여 25% 문턱
+      CARD_CREDIT: 0.15,         // 신용카드 공제율
+      CARD_DEBIT: 0.30,          // 체크카드·현금영수증 공제율
+      CARD_BASE_LOW: 3000000,    // 총급여 7,000만원 이하 기본한도
+      CARD_BASE_HIGH: 2500000,   // 총급여 7,000만원 초과 기본한도
+      CARD_CHILD_LOW: 500000,    // 2026년 부양자녀 1명당 가산 (7,000만원 이하)
+      CARD_CHILD_HIGH: 250000,   // 2026년 부양자녀 1명당 가산 (7,000만원 초과)
+      CARD_CHILD_MAX: 2,
+      PAY_CARD_SPLIT: 70000000,
+      MORTGAGE_HOME_CAP: 600000000,
+      MORTGAGE_BOTH: 20000000,   // 15년 이상 · 고정금리 + 비거치식
+      MORTGAGE_ONE: 18000000,    // 15년 이상 · 고정금리 또는 비거치식
+      MORTGAGE_NONE: 8000000,    // 15년 이상 · 그 외
+      MORTGAGE_SHORT: 6000000    // 10년 이상 15년 미만 · 고정금리 또는 비거치식
+    },
+    MARGINALS: [0.06, 0.15, 0.24, 0.35, 0.38, 0.40, 0.42, 0.45],
+    nz: function(v){ v = Number(v); return isFinite(v) && v > 0 ? v : 0; },
+    rentRate: function(pay){
+      pay = CORE.nz(pay);
+      if (!pay) return 0;
+      if (pay <= CORE.LIMITS.PAY_SPLIT) return 0.17;
+      if (pay <= CORE.LIMITS.PAY_CAP) return 0.15;
+      return 0;
+    },
+    rentBase: function(rent){ return Math.min(CORE.nz(rent), CORE.LIMITS.RENT_CAP); },
+    rentCredit: function(pay, rent){ return Math.floor(CORE.rentBase(rent) * CORE.rentRate(pay)); },
+    localTax: function(tax){ return Math.floor(CORE.nz(tax) / 10); },
+    // 세액공제 → 소득세 + 지방소득세
+    creditSaving: function(credit){ credit = CORE.nz(credit); return credit + CORE.localTax(credit); },
+    // 소득공제 → 한계세율만큼 소득세 감소 + 지방소득세
+    deductionSaving: function(amount, marginal){
+      var tax = Math.floor(CORE.nz(amount) * CORE.nz(marginal));
+      return tax + CORE.localTax(tax);
+    },
+    cardBaseLimit: function(pay, children){
+      pay = CORE.nz(pay);
+      var low = pay <= CORE.LIMITS.PAY_CARD_SPLIT;
+      var base = low ? CORE.LIMITS.CARD_BASE_LOW : CORE.LIMITS.CARD_BASE_HIGH;
+      var per = low ? CORE.LIMITS.CARD_CHILD_LOW : CORE.LIMITS.CARD_CHILD_HIGH;
+      var n = Math.min(CORE.LIMITS.CARD_CHILD_MAX, Math.max(0, Math.floor(Number(children) || 0)));
+      return base + per * n;
+    },
+    // 신용카드 등 소득공제 (전통시장·대중교통·문화체육 사용분이 없는 단순형)
+    cardDeduction: function(pay, children, credit, debit){
+      pay = CORE.nz(pay); credit = CORE.nz(credit); debit = CORE.nz(debit);
+      if (!pay) return 0;
+      var threshold = pay * CORE.LIMITS.CARD_MIN_RATE;
+      var total = credit + debit;
+      if (total <= threshold) return 0;
+      var used;
+      if (threshold <= credit) used = threshold * CORE.LIMITS.CARD_CREDIT;
+      else used = credit * CORE.LIMITS.CARD_CREDIT + (threshold - credit) * CORE.LIMITS.CARD_DEBIT;
+      var net = credit * CORE.LIMITS.CARD_CREDIT + debit * CORE.LIMITS.CARD_DEBIT - used;
+      if (net < 0) net = 0;
+      return Math.min(Math.floor(net), CORE.cardBaseLimit(pay, children));
+    },
+    // 월세를 현금영수증으로 처리했을 때 늘어나는 소득공제
+    cashReceiptGain: function(pay, children, otherCredit, otherDebit, rent){
+      var before = CORE.cardDeduction(pay, children, otherCredit, otherDebit);
+      var after = CORE.cardDeduction(pay, children, otherCredit, CORE.nz(otherDebit) + CORE.nz(rent));
+      var gain = after - before;
+      return gain > 0 ? gain : 0;
+    },
+    // 한계세율별 절세율 (지방소득세 포함)
+    cashSavingRate: function(marginal){ return CORE.LIMITS.CARD_DEBIT * CORE.nz(marginal) * (1 + CORE.LIMITS.LOCAL_RATE); },
+    rentSavingRate: function(pay){ return CORE.rentRate(pay) * (1 + CORE.LIMITS.LOCAL_RATE); },
+    mortgageCap: function(kind){
+      if (kind === "both") return CORE.LIMITS.MORTGAGE_BOTH;
+      if (kind === "one") return CORE.LIMITS.MORTGAGE_ONE;
+      if (kind === "none") return CORE.LIMITS.MORTGAGE_NONE;
+      if (kind === "short") return CORE.LIMITS.MORTGAGE_SHORT;
+      return 0;
+    },
+    mortgageDeduction: function(interest, kind){
+      var cap = CORE.mortgageCap(kind);
+      if (!cap) return {cap:0, amount:0};
+      var amt = Math.min(CORE.nz(interest), cap);
+      return {cap:cap, amount:amt};
+    },
+    compute: function(p){
+      p = p || {};
+      var pay = CORE.nz(p.pay);
+      var rent = CORE.nz(p.rent);
+      var rate = CORE.rentRate(pay);
+      var base = CORE.rentBase(rent);
+      var credit = Math.floor(base * rate);
+      var local = CORE.localTax(credit);
+      var saving = credit + local;
+      var children = Math.min(CORE.LIMITS.CARD_CHILD_MAX, Math.max(0, Math.floor(Number(p.children) || 0)));
+      var marginal = CORE.nz(p.marginal) || 0.15;
+      var otherCredit = CORE.nz(p.otherCredit);
+      var otherDebit = CORE.nz(p.otherDebit);
+      var cardBefore = CORE.cardDeduction(pay, children, otherCredit, otherDebit);
+      var cashGain = CORE.cashReceiptGain(pay, children, otherCredit, otherDebit, rent);
+      var cashSaving = CORE.deductionSaving(cashGain, marginal);
+      var winner = saving > cashSaving ? "rent" : (cashSaving > saving ? "cash" : "tie");
+      var mortgage = CORE.mortgageDeduction(p.mortgageInterest, p.mortgageKind);
+      var mortgageSaving = CORE.deductionSaving(mortgage.amount, marginal);
+      return {
+        pay: pay, rent: rent, rate: rate, base: base,
+        credit: credit, local: local, saving: saving,
+        effective: rent > 0 ? saving / rent : 0,
+        marginal: marginal, children: children, otherCredit: otherCredit, otherDebit: otherDebit,
+        cardBefore: cardBefore, cashGain: cashGain, cashSaving: cashSaving,
+        diff: saving - cashSaving, winner: winner,
+        mortgageCap: mortgage.cap, mortgageAmount: mortgage.amount, mortgageSaving: mortgageSaving
+      };
+    },
+    fmtWon: function(n){
+      n = Math.round(Number(n) || 0);
+      return Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",").replace(/^/, n < 0 ? "-" : "");
+    }
+  };
+  // ===== CORE END =====
+
+  var MAN = 10000;
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){
+    var el = $(id);
+    if (!el) return 0;
+    var v = parseFloat(el.value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+  function won(n){
+    n = Math.round(Number(n) || 0);
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function pct(x){
+    return (Math.round(x * 1000) / 10).toString().replace(/\.0$/, "") + "%";
+  }
+  function rateNum(x){
+    return (Math.round(x * 1000) / 10).toString().replace(/\.0$/, "");
+  }
+  function pct2(x){
+    var v = Math.round(x * 10000) / 100;
+    return v.toString().replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "") + "%";
+  }
+
+  function readInputs(){
+    return {
+      pay: num("pay") * MAN,
+      rent: num("rent") * MAN,
+      marginal: parseFloat($("marginal").value) || 0.15,
+      otherCredit: num("otherCredit") * MAN,
+      otherDebit: num("otherDebit") * MAN,
+      children: parseInt($("children").value, 10) || 0,
+      mortgageInterest: num("mInterest") * MAN,
+      mortgageKind: $("mKind").value
+    };
+  }
+
+  function render(){
+    var p = readInputs();
+    var r = CORE.compute(p);
+
+    // ── 큰 숫자: 월세 세액공제 ──
+    var big = $("outCredit");
+    if (r.credit > 0) {
+      big.textContent = "+" + won(r.credit) + "원";
+      big.className = "num plus";
+      $("outCreditLabel").textContent = "월세 세액공제 (소득세)";
+    } else {
+      big.textContent = "0원";
+      big.className = "num";
+      $("outCreditLabel").textContent = "월세 세액공제 대상 아님";
+    }
+
+    $("outRate").textContent = r.rate > 0 ? pct(r.rate) : "대상 아님";
+    $("outBase").textContent = won(r.base);
+    $("outSaving").textContent = won(r.saving);
+    $("outEffective").textContent = r.rent > 0 ? rateNum(r.effective) : "0";
+
+    // ── 계산 내역 ──
+    var rows = [
+      ["총급여", r.pay, r.rate > 0 ? "5,500만원 이하 17% · 8,000만원 이하 15%" : "총급여 8,000만원 초과 — 월세 세액공제 대상 아님", ""],
+      ["연간 월세액 (입력값)", r.rent, "2026년 1~12월 지급분", ""],
+      ["공제 대상 월세액", r.base, "연 1,000만원 한도 (min(월세, 1,000만원))", ""],
+      ["공제율", r.rate * 100, "총급여 5,500만원 이하 17% · 5,500만~8,000만원 이하 15%", ""],
+      ["월세 세액공제 (소득세)", r.credit, "공제 대상 월세액 × 공제율", "key"],
+      ["지방소득세 (10%)", r.local, "세액공제 감소분의 10%", ""],
+      ["지방소득세 포함 절세액", r.saving, "세액공제 + 지방소득세", "sum"]
+    ];
+    var html = "";
+    for (var i = 0; i < rows.length; i++){
+      var v = rows[i][1];
+      var cls = rows[i][3] ? " class=\"" + rows[i][3] + "\"" : "";
+      var val = (i === 3) ? (v ? pct(v / 100) : "0%") : won(v);
+      html += "<tr" + cls + "><td>" + rows[i][0] + "</td><td class=\"n\">" + val + "</td><td class=\"src\">" + rows[i][2] + "</td></tr>";
+    }
+    $("outBreak").innerHTML = html;
+
+    // ── 현금영수증 소득공제와 비교 ──
+    $("outCmpRentSaving").textContent = won(r.saving);
+    $("outCmpRentCredit").textContent = won(r.credit);
+    $("outCmpRentRate").textContent = r.rate > 0 ? pct(r.rate) : "대상 아님";
+    $("outCmpRentBase").textContent = won(r.base);
+    $("outCmpCashSaving").textContent = won(r.cashSaving);
+    $("outCmpCashDeduction").textContent = won(r.cashGain);
+    $("outCmpMarginal").textContent = rateNum(r.marginal);
+
+    $("cmpRent").className = "cmp-col" + (r.winner === "rent" ? " win" : "");
+    $("cmpCash").className = "cmp-col" + (r.winner === "cash" ? " win" : "");
+
+    var win = $("outWinner");
+    if (r.rate <= 0 && r.cashSaving <= 0) {
+      win.innerHTML = "<b>두 방법 모두 공제 0원입니다.</b> 총급여 8,000만원을 넘으면 월세 세액공제 대상이 아니고, 카드 사용액이 총급여의 25% 문턱을 넘지 않으면 현금영수증 소득공제도 0원입니다.";
+    } else if (r.winner === "rent") {
+      win.innerHTML = "<b>월세 세액공제가 유리합니다.</b> 지방소득세 포함 절세액 차이 <b>+" + won(r.diff) + "원</b> (월세 세액공제 " + won(r.saving) + "원 vs 현금영수증 소득공제 " + won(r.cashSaving) + "원).";
+    } else if (r.winner === "cash") {
+      win.innerHTML = "<b>현금영수증 소득공제가 유리합니다.</b> 지방소득세 포함 절세액 차이 <b>+" + won(-r.diff) + "원</b> (현금영수증 " + won(r.cashSaving) + "원 vs 월세 세액공제 " + won(r.saving) + "원).";
+    } else {
+      win.innerHTML = "<b>두 방법의 절세액이 같습니다.</b> 지방소득세 포함 " + won(r.saving) + "원.";
+    }
+
+    var noteBits = [];
+    if (r.rate > 0 && r.cashGain === 0) {
+      noteBits.push("다른 카드 사용액을 합쳐도 총급여의 25% 문턱(" + won(Math.floor(r.pay * CORE.LIMITS.CARD_MIN_RATE)) + "원)을 넘지 못해 현금영수증 소득공제가 0원으로 계산됐습니다.");
+    }
+    if (r.rate > 0 && r.rent > CORE.LIMITS.RENT_CAP) {
+      noteBits.push("월세 세액공제는 연 1,000만원까지만 인정되지만, 현금영수증 소득공제는 월세 전액이 카드 사용액 합계에 들어갑니다 — 1,000만원을 넘는 월세는 현금영수증 쪽이 유리해질 수 있습니다.");
+    }
+    noteBits.push("월세 세액공제를 받은 월세는 신용카드 등 소득공제에서 빠집니다(조특법 시행령 §121의2 ⑥) — 두 방법은 월세 부분에 대해 하나만 고릅니다. 월세 외 카드 사용액은 그대로 소득공제됩니다.");
+    $("outCmpNote").textContent = noteBits.join(" ");
+
+    // ── 한계세율별 비교표 ──
+    var mt = "";
+    for (var m = 0; m < CORE.MARGINALS.length; m++){
+      var mr = CORE.MARGINALS[m];
+      var cashR = CORE.cashSavingRate(mr);
+      var rentR = CORE.rentSavingRate(r.pay);
+      var who = r.rate > 0 ? (rentR >= cashR ? "월세 세액공제" : "현금영수증 소득공제") : "현금영수증 소득공제";
+      var isPick = Math.abs(mr - r.marginal) < 1e-9;
+      mt += "<tr" + (isPick ? " class=\"pick\"" : "") + ">"
+        + "<td>" + pct(mr) + " <span class=\"src\">(지방세 포함 " + pct(mr * 1.1) + ")</span></td>"
+        + "<td class=\"n\">" + pct2(cashR) + "</td>"
+        + "<td class=\"n\">" + (r.rate > 0 ? pct2(rentR) : "대상 아님") + "</td>"
+        + "<td>" + who + "</td></tr>";
+    }
+    $("outMarginalTable").innerHTML = mt;
+
+    // ── 주담대 이자 소득공제 ──
+    $("outMortgageCap").textContent = won(r.mortgageCap);
+    $("outMortgageDeduction").textContent = won(r.mortgageAmount);
+    $("outMortgageRate").textContent = rateNum(r.marginal);
+    $("outMortgageSaving").textContent = won(r.mortgageSaving);
+    var mnote;
+    if (p.mortgageKind === "na") {
+      mnote = "선택한 조건(10년 이상 15년 미만이면서 고정금리·비거치식 어느 쪽도 아님)은 법에 별도 한도가 명시돼 있지 않아 계산하지 않았습니다. 금융회사의 장기주택저당차입금 이자상환증명서로 대출 조건과 한도를 확인하세요.";
+    } else if (r.mortgageCap === 0) {
+      mnote = "대출 조건을 선택하면 공제한도를 계산합니다.";
+    } else {
+      mnote = "연간 이자상환액 중 " + won(r.mortgageCap) + "원 한도 안에서 " + won(r.mortgageAmount) + "원을 소득에서 뺍니다(소득세법 §52 ⑤·⑥). 대상: 2026년 12월 31일 현재 무주택 또는 1주택 세대의 세대주(세대원 포함 2주택 이상은 불가), 취득 당시 기준시가 6억원 이하 주택, 등기 전후 3개월 이내 실행한 상환기간 10년 이상 장기주택저당차입금. 절세액은 이자 100만원당 한계세율 " + pct(r.marginal) + "(지방세 포함 " + pct(r.marginal * 1.1) + ")만큼입니다.";
+    }
+    $("outMortgageNote").textContent = mnote;
+
+    // ── 경고 ──
+    var warns = [];
+    if (r.pay > CORE.LIMITS.PAY_CAP && r.rent > 0) {
+      warns.push("총급여 8,000만원을 넘으면 월세 세액공제 대상이 아닙니다(이 화면은 0원으로 계산).");
+    }
+    if (r.pay > 0 && r.pay <= CORE.LIMITS.PAY_CAP && r.rent > 0 && r.credit < CORE.LIMITS.STD_CREDIT) {
+      warns.push("월세 세액공제액(" + won(r.credit) + "원)이 표준세액공제 13만원(지방세 포함 14만 3,000원)보다 작습니다. 다른 특별소득·세액공제를 신청하지 않았다면 표준세액공제가 더 유리합니다.");
+    }
+    if (r.credit > 0) {
+      warns.push("세액공제는 산출세액 한도 내에서만 적용됩니다. 이미 결정세액이 0원이면 환급은 늘지 않습니다.");
+    }
+    if (r.rate > 0 && r.rent > CORE.LIMITS.RENT_CAP) {
+      warns.push("연간 월세 " + won(r.rent) + "원 중 " + won(CORE.LIMITS.RENT_CAP) + "원만 공제 대상입니다(2026년 귀속 한도 1,000만원). 2027년 1월 1일 지급분부터는 1,400만원으로 늘어납니다.");
+    }
+    if (warns.length) {
+      $("outWarn").hidden = false;
+      $("outWarn").innerHTML = "<b>확인할 것</b><ul><li>" + warns.join("</li><li>") + "</li></ul>";
+    } else {
+      $("outWarn").hidden = true;
+      $("outWarn").innerHTML = "";
+    }
+
+    updateChecklist();
+  }
+
+  var CK_IDS = ["ck1", "ck2", "ck3", "ck4", "ck5", "ck6", "ck7"];
+
+  function updateChecklist(){
+    var n = 0, total = 0;
+    for (var i = 0; i < CK_IDS.length; i++){
+      var b = $(CK_IDS[i]);
+      if (!b) continue;
+      total++;
+      if (b.checked) n++;
+    }
+    var el = $("ckStatus");
+    if (!el || !total) return;
+    if (n >= total) {
+      el.textContent = total + " / " + total + " 충족 — 7개 요건을 모두 채웠습니다. 월세 세액공제를 신청하세요.";
+      el.className = "ck-status ok";
+    } else {
+      el.textContent = n + " / " + total + " 충족 — 해당되는 항목을 체크하세요.";
+      el.className = "ck-status";
+    }
+  }
+
+  // 검증 하네스용 훅 (사용자 기능에는 영향 없음)
+  if (typeof window !== "undefined") {
+    window.__rent10 = { render: render, CORE: CORE, read: readInputs };
+  }
+
+  var ids = ["pay", "rent", "marginal", "otherCredit", "otherDebit", "children", "mInterest", "mKind"];
+  for (var i = 0; i < ids.length; i++){
+    var el = $(ids[i]);
+    if (el) {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    }
+  }
+  if (document.querySelectorAll) {
+    var cks = document.querySelectorAll(".ckbox");
+    for (var k = 0; k < cks.length; k++){
+      cks[k].addEventListener("change", render);
+    }
+  }
+  render();
+})();
+</script>
+
+<!--
+  AdSense 슬롯 2곳은 build_site.py 가 <head>에 넣는 로더(ca-pub-3310444841301177)와 함께 동작합니다.
+  광고 단위를 켤 때는 위의 .ad 슬롯 두 곳에만 data-ad-client / data-ad-slot 을 지정하고 세 번째 슬롯은 넣지 않습니다.
+-->
+</body>
+</html>

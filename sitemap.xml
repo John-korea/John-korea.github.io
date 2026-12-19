@@ -4,7 +4,7 @@
      in this file, in robots.txt and in each page's <link rel="canonical">.
      Deploy layout: run  python3 build_site.py  — it assembles site/ with the hub at / and each
      utility-N/ folder copied to the slug the page itself declares in <link rel="canonical">
-     (print-scale, dsr, pdf, tax, resume-check, timezone, yearend-tax, auction-tax, yearend-refund), then checks every <loc> below
+     (print-scale, dsr, pdf, tax, resume-check, timezone, yearend-tax, auction-tax, yearend-refund, rent-tax), then checks every <loc> below
      resolves to a real file. Do not hand-rename folders without updating both. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -68,10 +68,28 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://john-korea.github.io/rent-tax/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://john-korea.github.io/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/blog/rent-tax-credit-2026/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://john-korea.github.io/blog/auction-tax-guide-2026/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/</loc>
