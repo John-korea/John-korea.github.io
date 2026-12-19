@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월급날 1분 컷 가계부 계산기 — 네 통장 자동 쪼개기 + 1억 모으기 D-Day | MonoCraft Tools</title>
+<meta name="description" content="월 실수령액 하나만 넣으면 50/30/20 또는 맞춤형 4통장(고정비·생활비·저축·투자·비상금)으로 자동 배분하고, 저축률 신호등·비상금 달성률·1억 모으기 기간(D-Day)까지 바로 계산합니다.">
+<link rel="canonical" href="https://john-korea.github.io/salary-budget/">
+<meta property="og:title" content="월급날 1분 컷 가계부 계산기 — 네 통장 자동 쪼개기 + 1억 모으기 D-Day">
+<meta property="og:description" content="월 실수령액을 넣으면 네 통장 배분·저축률 신호등·비상금 달성률·1억 모으기 기간이 바로 나옵니다. 50/30/20 또는 맞춤형 비율.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://john-korea.github.io/salary-budget/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.14em;color:var(--gray)}
+  h1{font:800 38px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 10px;letter-spacing:-.035em}
+  .kicker{font-size:15px;font-weight:700;color:#7d3a26;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:760px;margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px}
+  h2{font:700 22px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 12px;letter-spacing:-.02em}
+  h2.sect{margin:46px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .grp{border-top:1px solid var(--hair);padding-top:18px;margin-top:20px}
+  .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .grp .ttl{display:flex;gap:10px;align-items:baseline;margin-bottom:14px;flex-wrap:wrap}
+  .grp .no{font:400 12px/1 "Georgia",serif;letter-spacing:.16em;color:var(--accent)}
+  .grp .nm{font-size:14px;font-weight:600}
+  .grp .sm{font-size:11.5px;color:var(--gray)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:860px){.grid,.grid.three{grid-template-columns:repeat(2,1fr)} h1{font-size:27px}}
+  @media (max-width:480px){.grid,.grid.two,.grid.three{grid-template-columns:1fr}}
+  label{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--gray);margin-bottom:6px}
+  select,input[type=number]{
+    width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums
+  }
+  input[type=number]{text-align:right}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.5}
+  .result{margin-top:26px;border-top:2px solid var(--ink);padding-top:22px}
+  .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .big .num{font:400 46px/1 "Georgia","Times New Roman",serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .big .num.plus{color:var(--ok)}
+  .big .num.minus{color:var(--warn)}
+  .big .unit{font-size:16px;color:var(--gray);padding-bottom:6px}
+  .badge{display:inline-block;font-size:13px;font-weight:700;padding:5px 11px;border:1px solid var(--faint);
+    margin-bottom:7px;letter-spacing:.02em}
+  .badge.ok{color:var(--ok);border-color:#9bbf9f;background:#eef5ee}
+  .badge.warn{color:#6e5a00;border-color:#d9c46a;background:#fbf5d9}
+  .badge.bad{color:var(--warn);border-color:var(--accent-l);background:#fdf1ec}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;color:var(--gray)}
+  .fact .v{font:400 21px/1.3 "Georgia","Times New Roman",serif;font-variant-numeric:tabular-nums;margin-top:2px}
+  .fact .v small{font-size:12px;color:var(--gray);margin-left:3px}
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle}
+  th{font-size:11.5px;letter-spacing:.04em;color:var(--gray);font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr.now td{background:#fff8e6;font-weight:600}
+  tbody tr.best td{background:#f1f7f1;font-weight:600}
+  tbody tr.total td{border-top:2px solid var(--ink);font-weight:600}
+  .win{margin:14px 0 0;font-size:14.5px;font-weight:600;color:var(--ink)}
+  .warn{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;
+    color:#7d3a26;font-size:13.5px;line-height:1.6}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.7}
+  ol.check{list-style:none;counter-reset:c;padding:0;margin:18px 0 0}
+  ol.check li{counter-increment:c;position:relative;padding:12px 0 12px 42px;border-bottom:1px solid var(--hair);font-size:14px}
+  ol.check li:before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font:400 12px/1 "Georgia",serif;letter-spacing:.12em;color:var(--accent)}
+  ol.check b{color:var(--ink);font-weight:600}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  .kit-box{margin-top:30px;border:1px solid var(--ink);background:#fffdf9;padding:20px 22px}
+  .kit-box .kk{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .kit-box .k{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.45}
+  .kit-box p{margin:8px 0 14px;font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+  .kit-box a.kit-btn{display:inline-block;text-decoration:none;font-size:13px;font-weight:600;padding:10px 16px;
+    border:1px solid var(--accent);background:var(--accent);color:#fff;transition:background .15s ease}
+  .kit-box a.kit-btn:hover{background:#8a3f29;border-color:#8a3f29}
+  .kit-box .kurl{display:block;margin-top:8px;font-size:11.5px;color:var(--gray)}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "월급날 1분 컷 가계부 계산기 — 네 통장 자동 쪼개기 + 1억 모으기 D-Day",
+      "url": "https://john-korea.github.io/salary-budget/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "월 실수령액을 넣으면 50/30/20 또는 맞춤형 4통장(고정비·생활비·저축·투자·비상금)으로 자동 배분하고, 저축률 신호등·비상금 달성률·1억 모으기 기간(D-Day)을 계산하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "MonoCraft Studio" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "50/30/20이 뭔가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "월급의 50%는 필수 지출, 30%는 선택 지출, 20%는 저축에 쓰는 기본 비율입니다. 이 계산기는 저축 20%를 저축·투자 15%와 비상금 5%로 나눠 네 통장(고정비·생활비·저축·투자·비상금)으로 보여 줍니다." } },
+        { "@type": "Question", "name": "월 실수령액은 어떻게 넣나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "통장에 찍히는 세후 월급을 넣습니다. 세전 연봉이나 월급이 아니라 4대 보험과 세금을 뗀 뒤 실제로 입금되는 금액입니다." } },
+        { "@type": "Question", "name": "저축률은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "(저축·투자 통장 + 비상금 통장) ÷ 월 실수령액입니다. 30% 이상이면 안전, 20% 이상 30% 미만이면 주의, 20% 미만이면 위험으로 표시합니다." } },
+        { "@type": "Question", "name": "1억 모으기 기간은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이자 없이는 (목표 − 현재 모은 돈) ÷ 월 저축액입니다. 복리는 매달 월 이율(연 기대수익률 ÷ 12)로 불어나며, 필요 개월 = ln((목표 + 월저축 ÷ 월이율) ÷ (현재 + 월저축 ÷ 월이율)) ÷ ln(1 + 월이율)입니다. 세금과 물가는 반영하지 않습니다." } },
+        { "@type": "Question", "name": "이 계산기의 결과로 바로 저축해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 도구는 관리용 계산기이며 재무·세무·투자 조언이 아닙니다. 수익률은 예시 가정이고 예금·펀드·주식은 원금 손실이 날 수 있습니다. 내 통장·상품 조건은 은행·증권사에서 확인하세요." } }
+      ]
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">무료 · 회원가입 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
+  </header>
+
+  <h1>월급날 1분 컷 가계부 계산기</h1>
+  <p class="kicker">월급이 로그아웃하기 전에 — 네 통장으로 자동 쪼개고, 1억까지 몇 개월 남았는지 D-Day로</p>
+  <p class="lede">월 실수령액 하나만 넣어 보세요. 50/30/20 또는 내 비율(맞춤형)로 고정비·생활비·저축·투자·비상금 네 통장에 얼마가 들어가는지, 저축률이 안전선(30%)까지 얼마나 모자라는지, 1억까지는 이자 없이·복리로 몇 개월이 걸리는지 바로 나옵니다. 아래 기본값은 가상의 2030 직장인(1인 가구 · 월 실수령 350만 원)입니다 — 내 숫자로 바꿔 보세요.</p>
+
+  <main>
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">입력</h2>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">01</span><span class="nm">월급과 배분 방식</span><span class="sm">원 단위 · 세후 월급</span></div>
+        <div class="grid two">
+          <div>
+            <label for="salary">월 실수령액 (원)</label>
+            <input id="salary" type="number" value="3500000" min="0" step="10000">
+            <div class="hint">통장에 찍히는 금액 (4대 보험·세금 뗀 뒤). 세전 월급이 아닙니다</div>
+          </div>
+          <div>
+            <label for="mode">배분 모드</label>
+            <select id="mode">
+              <option value="preset" selected>50/30/20 — 필수 50 · 선택 30 · 저축 20</option>
+              <option value="custom">맞춤형 — 아래 네 비율을 직접 입력</option>
+            </select>
+            <div class="hint">맞춤형은 네 비율의 합이 100%가 되게 넣으세요</div>
+          </div>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <div>
+            <label for="c0">맞춤형 · 고정비 (%)</label>
+            <input id="c0" type="number" value="40" min="0" max="100" step="1">
+          </div>
+          <div>
+            <label for="c1">맞춤형 · 생활비 (%)</label>
+            <input id="c1" type="number" value="25" min="0" max="100" step="1">
+          </div>
+          <div>
+            <label for="c2">맞춤형 · 저축·투자 (%)</label>
+            <input id="c2" type="number" value="25" min="0" max="100" step="1">
+          </div>
+          <div>
+            <label for="c3">맞춤형 · 비상금 (%)</label>
+            <input id="c3" type="number" value="10" min="0" max="100" step="1">
+          </div>
+        </div>
+        <div class="hint" style="margin-top:8px">맞춤형 칸은 배분 모드를 '맞춤형'으로 골랐을 때만 쓰입니다. 50/30/20 프리셋은 고정비 50% · 생활비 30% · 저축·투자 15% · 비상금 5%입니다.</div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">02</span><span class="nm">비상금과 1억 모으기 목표</span><span class="sm">기본값은 가상 샘플</span></div>
+        <div class="grid">
+          <div>
+            <label for="fixed">월 고정비 (원)</label>
+            <input id="fixed" type="number" value="1020000" min="0" step="10000">
+            <div class="hint">월세·관리비·통신·보험·대출처럼 매달 똑같이 나가는 돈</div>
+          </div>
+          <div>
+            <label for="emMonths">비상금 목표 (고정비 몇 달치?)</label>
+            <input id="emMonths" type="number" value="3" min="1" max="24" step="1">
+            <div class="hint">보통 3~6개월. 목표액 = 월 고정비 × 개월</div>
+          </div>
+          <div>
+            <label for="emBal">지금 비상금 잔액 (원)</label>
+            <input id="emBal" type="number" value="1200000" min="0" step="10000">
+            <div class="hint">비상금 통장에 지금 들어 있는 돈</div>
+          </div>
+          <div>
+            <label for="now">지금까지 모은 돈 (원)</label>
+            <input id="now" type="number" value="5000000" min="0" step="100000">
+            <div class="hint">저축·투자 통장 + 비상금 통장 잔액 합계</div>
+          </div>
+        </div>
+        <div class="grid two" style="margin-top:16px">
+          <div>
+            <label for="goal">목표 금액 (원)</label>
+            <input id="goal" type="number" value="100000000" min="0" step="1000000">
+            <div class="hint">기본 1억 — 내 목표로 바꿔 보세요</div>
+          </div>
+          <div>
+            <label for="rate">연 기대수익률 (%)</label>
+            <input id="rate" type="number" value="5" min="0" max="30" step="0.1">
+            <div class="hint">예금 3% · ISA 4% · 주식 6~8% — 예시. 0이면 '이자 없이'와 같아집니다</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result">
+        <h2 class="sr">결과</h2>
+        <div class="big">
+          <div class="num" id="outRate">—</div>
+          <div class="unit">저축률 = (저축·투자 + 비상금) ÷ 월급</div>
+          <span class="badge" id="outBadge">—</span>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">이번 달 저축액</div><div class="v"><span id="outSave">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">30% 안전선까지</div><div class="v"><span id="outGap">—</span><small>원/월</small></div></div>
+          <div class="fact"><div class="k">1년이면 모이는 돈</div><div class="v"><span id="outYear">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">1억 모으기 D-Day</div><div class="v"><span id="outDday">—</span></div></div>
+        </div>
+
+        <h3>네 통장 배분 — 이번 달 월급, 어디로 얼마나 갈까</h3>
+        <table>
+          <thead><tr><th>통장</th><th class="n">비율</th><th class="n">이번 달 입금액 (원)</th><th class="n">1년이면 (원)</th><th>무엇을 넣나</th></tr></thead>
+          <tbody id="outAccounts"></tbody>
+        </table>
+
+        <p class="win" id="outEmerg"></p>
+
+        <h3>1억 모으기 — 이자 없이 vs 복리 (연 기대수익률 기준)</h3>
+        <table>
+          <thead><tr><th>구분</th><th class="n">필요 개월</th><th class="n">1년 뒤</th><th class="n">5년 뒤</th><th class="n">10년 뒤</th></tr></thead>
+          <tbody id="outGoal"></tbody>
+        </table>
+
+        <h3>월 저축액을 바꾸면? — 저축률 10% → 50%</h3>
+        <table>
+          <thead><tr><th>저축률</th><th class="n">월 저축액 (원)</th><th class="n">이자 없이 (개월)</th><th class="n">복리 (개월)</th><th class="n">5년 뒤 (원)</th><th class="n">10년 뒤 (원)</th></tr></thead>
+          <tbody id="outRates"></tbody>
+        </table>
+        <p class="src">복리 공식: FV = 현재 돈 × (1 + 월 이율)^개월 + 월 저축액 × ((1 + 월 이율)^개월 − 1) ÷ 월 이율. 월 이율 = 연 기대수익률 ÷ 12이며 세금(이자소득세 15.4% 등)과 물가는 반영하지 않았습니다.</p>
+
+        <div class="warn" id="outWarn" hidden></div>
+      </div>
+    </section>
+
+    <!-- AdSense 슬롯 1 — build_site.py 가 배포 시 로더를 붙입니다. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2 class="sect">저축률이 20% 미만이면 — 세 가지 처방</h2>
+      <ol class="check">
+        <li><b>통장 순서</b> — 월급날 다음 날, 저축·투자 + 비상금을 먼저 자동이체로 뺍니다. 쓰고 남은 걸 모으는 게 아니라, 먼저 빼고 씁니다.</li>
+        <li><b>비율</b> — 50/30/20의 '고정비 50%'에는 월세·공과금뿐 아니라 장보기·교통 같은 필수 지출이 다 들어갑니다. 생활비 통장(30%)에서 5%p만 저축·투자로 옮기면 저축률이 25%가 됩니다.</li>
+        <li><b>구독·할부</b> — 안 쓰는 구독 하나, 끝나는 할부 하나를 정리하면 월 몇만 원이 그대로 저축 통장으로 갑니다. 샘플에서는 안 쓰는 구독 2개가 1년에 237,600원이었습니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="sect">이 계산기, 이렇게 씁니다</h2>
+      <ol class="check">
+        <li><b>월 실수령액</b>을 통장에 찍히는 금액 그대로 넣습니다. 배분 모드는 50/30/20으로 시작해 보세요.</li>
+        <li>내 비율이 있으면 <b>맞춤형</b>을 고르고 네 비율을 고칩니다. 합계가 100%가 아니면 경고가 뜹니다.</li>
+        <li><b>비상금</b>은 월 고정비 × 3~6개월로 목표를 잡고, <b>목표 금액·현재 모은 돈·연 수익률</b>을 넣으면 1억까지의 D-Day가 나옵니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="sect">이 계산기에 넣은 것 · 뺀 것</h2>
+      <p><b>넣은 것</b> — 50/30/20 프리셋과 맞춤형 4통장 배분, 저축률 신호등(30% 안전·20% 주의·20% 미만 위험), 비상금 목표액·달성률·채우는 데 걸리는 개월, 1억까지 이자 없이/복리 필요 개월, 저축률 10~50%별 복리 표, 이자 없이 1년·5년·10년 뒤 자산.</p>
+      <p><b>뺀 것</b> — 세금(이자소득세 15.4%, 해외주식 양도세 등), 물가 상승, 수수료, 월별 지출 관리(고정비·구독·할부·12개월 지출표), 소득공제·세액공제. 그 부분은 아래 엑셀 가계부에 들어 있습니다.</p>
+      <p class="src">이 도구는 관리용 계산기이며 재무·세무·투자 조언이 아닙니다. 수익률은 예시 가정이며 예금·펀드·주식은 원금 손실이 날 수 있습니다. 금융 상품의 금리·과세는 가입 전에 은행·증권사에서 확인하세요.</p>
+    </section>
+
+    <section>
+      <h2 class="sect">자주 묻는 질문</h2>
+      <details open>
+        <summary>50/30/20이 뭔가요?</summary>
+        <p>월급의 50%는 필수 지출, 30%는 선택 지출, 20%는 저축에 쓰는 기본 비율입니다. 이 계산기는 저축 20%를 저축·투자 15%와 비상금 5%로 나눠 네 통장(고정비·생활비·저축·투자·비상금)으로 보여 줍니다.</p>
+      </details>
+      <details>
+        <summary>월 실수령액은 어떻게 넣나요?</summary>
+        <p>통장에 찍히는 세후 월급을 넣습니다. 세전 연봉이나 월급이 아니라 4대 보험과 세금을 뗀 뒤 실제로 입금되는 금액입니다.</p>
+      </details>
+      <details>
+        <summary>저축률은 어떻게 계산하나요?</summary>
+        <p>(저축·투자 통장 + 비상금 통장) ÷ 월 실수령액입니다. 30% 이상이면 안전, 20% 이상 30% 미만이면 주의, 20% 미만이면 위험으로 표시합니다.</p>
+      </details>
+      <details>
+        <summary>1억 모으기 기간은 어떻게 계산하나요?</summary>
+        <p>이자 없이는 (목표 − 현재 모은 돈) ÷ 월 저축액입니다. 복리는 매달 월 이율(연 기대수익률 ÷ 12)로 불어나며, 필요 개월 = ln((목표 + 월저축 ÷ 월이율) ÷ (현재 + 월저축 ÷ 월이율)) ÷ ln(1 + 월이율)입니다. 세금과 물가는 반영하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>이 계산기의 결과로 바로 저축해야 하나요?</summary>
+        <p>아니요. 이 도구는 관리용 계산기이며 재무·세무·투자 조언이 아닙니다. 수익률은 예시 가정이고 예금·펀드·주식은 원금 손실이 날 수 있습니다. 내 통장·상품 조건은 은행·증권사에서 확인하세요.</p>
+      </details>
+    </section>
+
+    <!-- AdSense slot 2 — second and last slot on the page. Resist adding a third. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+<!-- CTA:start -->
+  <style>
+    .cta{margin:36px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
+    .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
+    .cta h2{font:400 21px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
+    .cta p{margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--ink-soft,#4a4a4d);max-width:64ch}
+    .cta .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .cta a.btn{display:inline-block;text-decoration:none;font-size:13px;padding:10px 15px;
+      border:1px solid var(--ink,#161618);color:var(--ink,#161618);background:#fff;transition:background .15s ease,color .15s ease}
+    .cta a.btn:hover{background:var(--ink,#161618);color:#fff}
+    .cta a.btn.pri{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .cta a.btn.pri:hover{background:#8a3f29;border-color:#8a3f29}
+    .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
+    footer.site .cta-links{width:100%;font-size:12px;color:var(--gray,#8c8b87)}
+    footer.site .cta-links a{color:var(--ink-soft,#4a4a4d);text-decoration:none;border-bottom:1px solid var(--faint,#dad7d0)}
+  </style>
+  <section class="cta" aria-label="MonoCraft Studio services and products">
+    <div class="k">From the same studio · 같은 스튜디오에서</div>
+    <h2>네 통장 배분만으로는 부족하다면 — 12개월 지출·구독·할부까지 한 파일에.</h2>
+    <p>월 고정비·구독(Y/N)·할부를 12개월 지출표로 자동 합산하고, 저축률별 1억 D-Day까지 계산하는 엑셀 가계부 5시트가 나왔습니다. 엑셀·자동화가 필요하면 <strong>크몽·숨고</strong>에서 받으실 수 있습니다.</p>
+    <div class="row">
+      <a class="btn pri" href="https://kmong.com/gig/917947" rel="noopener">크몽에서 보기 →</a>
+      <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
+      <a class="btn" href="/margin-calc/" rel="noopener">배달앱·마진율 계산기 →</a>
+      <a class="btn" href="/rent-tax/" rel="noopener">월세 세액공제 계산기 →</a>
+    </div>
+    <p class="fine">크몽·숨고 59,000원부터 · 1인 스튜디오 · 이 계산기는 무료</p>
+  </section>
+  <!-- CTA:end -->
+
+<!-- COUPANG:start -->
+  <style>
+    .rec{margin:40px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+    .rec .rec-title{font:400 21px/1.3 "Georgia","Times New Roman",serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
+    .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .rec .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .rec .rec-card{display:flex;flex-direction:column;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:18px 20px}
+    .rec .rec-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#9e4d33);margin:0 0 6px}
+    .rec .rec-card h3{font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.4;margin:0 0 4px;color:var(--ink,#161618)}
+    .rec .rec-meta{margin:0 0 8px;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
+    .rec .rec-desc{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft,#4a4a4d);line-height:1.65}
+    .rec .rec-disc{margin:auto 0 8px;padding-top:10px;border-top:1px solid var(--hair,#dad7d0);font-size:11.5px;color:var(--gray,#8c8b87);line-height:1.55}
+    .rec .rec-disc span{display:block;font-size:11px}
+    .rec a.rec-btn{display:inline-block;align-self:flex-start;text-decoration:none;font-size:13px;font-weight:600;padding:10px 15px;
+      border:1px solid var(--ink,#161618);background:var(--ink,#161618);color:#fff;transition:background .15s ease,border-color .15s ease}
+    .rec a.rec-btn:hover{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .rec a.rec-btn:focus-visible{outline:2px solid var(--accent,#9e4d33);outline-offset:2px}
+    @media (max-width:480px){.rec{padding-top:16px}.rec .rec-card{padding:16px}}
+  </style>
+  <section class="rec" aria-labelledby="rec-h">
+    <div class="rec-head">
+      <h2 class="rec-title" id="rec-h">함께 보면 좋은 것</h2>
+      <span class="rec-kicker">Picked for this page · 추천</span>
+    </div>
+    <div class="rec-grid">
+      <article class="rec-card">
+        <div class="rec-tag">연금 · 절세</div>
+        <h3>연금 절세 공식</h3>
+        <p class="rec-meta">알에이치코리아 · 김규현 · 20,700원</p>
+        <p class="rec-desc">연금저축·IRP·퇴직연금을 세금 관점에서 정리하는 책. 연말정산·연금계좌 세액공제를 계산한 다음에 이어 보기 좋습니다.</p>
+        <p class="rec-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <a class="rec-btn" href="https://link.coupang.com/a/jBkGapJgLA" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+      </article>
+    </div>
+  </section>
+  <!-- COUPANG:end -->
+
+
+  <section class="kit-box" id="kitBox" aria-label="직장인 1분 컷 자동 가계부 엑셀 5시트 안내">
+    <div class="kk">MonoCraft Studio · 크몽 13호</div>
+    <div class="k">더 파고들려면 — 「2030 직장인 월급날 1분 컷 자동 가계부」 엑셀 5시트 (9,000원)</div>
+    <p>이 계산기의 네 통장 배분에 <strong>12개월 지출·카드관리</strong>(월 고정비 · 구독 Y/N · 할부 → 자동 합산 · 텅장 경보), <strong>비상금 달성률</strong>, <strong>저축률 10~50% 복리 비교</strong>를 더한 엑셀 5시트(수식 245개, 매크로 없음)와 A4 5쪽 실전 가이드 PDF가 함께 들어 있습니다.</p>
+    <a class="kit-btn" id="kitLink" href="https://kmong.com/gig/917947" rel="noopener">크몽에서 자세히 보기 →</a>
+    <span class="kurl" id="kitUrlNote">크몽 13호 · 2026-12-20 0시 심사 제출 예정 — 판매 페이지가 열리면 이 버튼이 13호 상품으로 연결됩니다. 그 전에는 크몽에서 '직장인 가계부'로 검색해 주세요.</span>
+  </section>
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · 월급날 1분 컷 가계부 계산기 v1.0 · <a href="../" style="color:inherit">← 도구 전체 보기</a></div>
+    <div>입력값 저장·전송 없음 · 광고는 Google이 게재합니다</div>
+    <div class="cta-links">이 도구는 무료입니다 · 유료 작업: <a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 프로필</a> · <a href="/about/">스튜디오 소개</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (순수 함수 · Python 검증 대상) =====
+  // 금액 단위: 원. 비율: 소수 (0.01 = 1%).
+  var CORE = {
+    PRESET: [0.50, 0.30, 0.15, 0.05],   // 50/30/20: 필수 50 · 선택 30 · 저축 20(저축·투자 15 + 비상금 5)
+    NAMES: ["고정비 통장", "생활비 통장", "저축·투자 통장", "비상금 통장"],
+    ROLES: ["월세·공과금·통신·보험·대출·장보기·교통 (필수 지출)",
+            "외식·카페·쇼핑·취미·여가 (선택 지출)",
+            "적립식 펀드·ISA·주식·예금",
+            "고정비 3개월치 목표 — 손 안 대는 전용 통장"],
+    // Excel ROUND(x, 0) — 0에서 먼 쪽으로 반올림
+    xround: function(x){ return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); },
+    xroundN: function(x, n){ var m = Math.pow(10, n); return CORE.xround(x * m) / m; },
+    // 네 통장 비율: 모드가 preset이면 50/30/20, 아니면 맞춤형 비율(소수) 그대로
+    ratios: function(mode, custom){
+      var out = [];
+      for (var i = 0; i < 4; i++) out.push(mode === "preset" ? CORE.PRESET[i] : custom[i]);
+      return out;
+    },
+    // 이번 달 입금액 = ROUND(월급 × 비율), 1년이면 = ×12
+    allocation: function(salary, mode, custom){
+      var rs = CORE.ratios(mode, custom), out = [];
+      for (var i = 0; i < 4; i++){
+        var amt = CORE.xround(salary * rs[i]);
+        out.push({ name: CORE.NAMES[i], ratio: rs[i], amount: amt, year: amt * 12 });
+      }
+      return out;
+    },
+    // 저축률 = (저축·투자 + 비상금) ÷ 월 실수령액
+    savingsRate: function(salary, alloc){
+      return salary > 0 ? (alloc[2].amount + alloc[3].amount) / salary : 0;
+    },
+    // 신호등 — 30% 이상 안전 / 20% 이상 주의 / 20% 미만 위험
+    signal: function(rate){
+      if (rate >= 0.30) return "안전";
+      if (rate >= 0.20) return "주의";
+      return "위험";
+    },
+    // 30% 안전선까지 매달 모자라는 돈
+    gapTo30: function(salary, alloc){
+      return Math.max(0, CORE.xround(salary * 0.30) - (alloc[2].amount + alloc[3].amount));
+    },
+    // 1억 모으기 — 이자 없이 필요 개월 (저축액 0이면 -1, 이미 달성했으면 0)
+    monthsSimple: function(goal, now, c){
+      if (c <= 0) return -1;
+      if (goal <= now) return 0;
+      return Math.ceil((goal - now) / c);
+    },
+    // 복리 필요 개월 — 월 이율 r(연 ÷ 12), 매달 말 적립
+    monthsCompound: function(goal, now, c, r){
+      if (c <= 0) return -1;
+      if (goal <= now) return 0;
+      if (r === 0) return Math.ceil((goal - now) / c);
+      var v = Math.log((goal + c / r) / (now + c / r)) / Math.log(1 + r);
+      return Math.ceil(CORE.xroundN(v, 6));
+    },
+    // n개월 뒤 복리 자산
+    fv: function(now, c, r, n){
+      if (r === 0) return CORE.xround(now + c * n);
+      var g = Math.pow(1 + r, n);
+      return CORE.xround(now * g + c * (g - 1) / r);
+    },
+    // 비상금: 목표액 = ROUND(월 고정비 × 개월), 달성률 = 잔액 ÷ 목표, 채우는 데 = ROUNDUP(남은 돈 ÷ 월 입금)
+    emergency: function(fixed, months, bal, monthlyDeposit){
+      var target = CORE.xround(fixed * months);
+      var rate = target > 0 ? bal / target : 0;
+      var left = Math.max(0, target - bal);
+      var need = monthlyDeposit > 0 ? (left <= 0 ? 0 : Math.ceil(left / monthlyDeposit)) : -1;
+      return { target: target, rate: rate, left: left, months: need };
+    }
+  };
+  // ===== CORE END =====
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function pct1(x){ return (x * 100).toFixed(1) + "%"; }
+  function sigClass(s){ return s === "위험" ? "bad" : (s === "주의" ? "warn" : "ok"); }
+  function man(n){ return Math.round(n / 10000).toLocaleString("ko-KR") + "만"; }
+  function ddayText(m){ if (m < 0) return "—"; return "D-" + m + "개월 (" + Math.floor(m / 12) + "년 " + (m - Math.floor(m / 12) * 12) + "개월)"; }
+
+  function render(){
+    var salary = num("salary");
+    var mode = $("mode").value === "custom" ? "custom" : "preset";
+    var custom = [num("c0") / 100, num("c1") / 100, num("c2") / 100, num("c3") / 100];
+    var fixed = num("fixed"), emMonths = num("emMonths"), emBal = num("emBal");
+    var now = num("now"), goal = num("goal"), ratePct = num("rate");
+    var r = ratePct / 100 / 12;
+
+    var alloc = CORE.allocation(salary, mode, custom);
+    var sr = CORE.savingsRate(salary, alloc);
+    var sig = CORE.signal(sr);
+    var save = alloc[2].amount + alloc[3].amount;
+    var gap = CORE.gapTo30(salary, alloc);
+    var mSimple = CORE.monthsSimple(goal, now, save);
+    var mComp = CORE.monthsCompound(goal, now, save, r);
+
+    var rEl = $("outRate");
+    rEl.textContent = pct1(sr);
+    rEl.className = "num " + (sig === "위험" ? "minus" : "plus");
+    var bEl = $("outBadge");
+    bEl.textContent = sig === "안전" ? "안전 — 30% 이상" : (sig === "주의" ? "주의 — 30%까지 " + fmt(gap) + "원" : "위험 — 20% 미만");
+    bEl.className = "badge " + sigClass(sig);
+    $("outSave").textContent = fmt(save);
+    $("outGap").textContent = fmt(gap);
+    $("outYear").textContent = fmt(save * 12);
+    $("outDday").textContent = ddayText(mComp);
+
+    // 네 통장 표
+    var html = "";
+    for (var i = 0; i < 4; i++){
+      var a = alloc[i];
+      var isSave = (i === 2 || i === 3);
+      html += "<tr" + (isSave ? ' class="best"' : '') + "><td>" + a.name + "</td><td class=\"n\">" + pct1(a.ratio) +
+        "</td><td class=\"n\">" + fmt(a.amount) + "</td><td class=\"n\">" + fmt(a.year) + "</td><td>" + CORE.ROLES[i] + "</td></tr>";
+    }
+    html += '<tr class="total"><td>합계</td><td class="n">' + pct1(CORE.ratios(mode, custom)[0] + CORE.ratios(mode, custom)[1] + CORE.ratios(mode, custom)[2] + CORE.ratios(mode, custom)[3]) +
+      '</td><td class="n">' + fmt(alloc[0].amount + alloc[1].amount + alloc[2].amount + alloc[3].amount) +
+      '</td><td class="n">' + fmt(alloc[0].year + alloc[1].year + alloc[2].year + alloc[3].year) + '</td><td>비율 합계가 맞는지 확인하세요</td></tr>';
+    $("outAccounts").innerHTML = html;
+
+    // 비상금
+    var em = CORE.emergency(fixed, emMonths, emBal, alloc[3].amount);
+    var eTxt = "비상금 목표 " + fmt(em.target) + "원 (월 고정비 × " + emMonths + "개월) — 지금 " + fmt(emBal) + "원, 달성률 " + pct1(em.rate) + ". ";
+    if (em.left <= 0) eTxt += "목표를 이미 채웠습니다. 이제 비상금 통장 입금을 저축·투자로 옮겨 보세요.";
+    else if (em.months >= 0) eTxt += "남은 " + fmt(em.left) + "원 — 비상금 통장에 매달 " + fmt(alloc[3].amount) + "원씩 " + em.months + "개월이면 다 채웁니다.";
+    else eTxt += "남은 " + fmt(em.left) + "원 — 비상금 통장에 들어가는 돈이 0원이라 채우는 데 걸리는 기간을 계산할 수 없습니다.";
+    $("outEmerg").textContent = eTxt;
+
+    // 1억 모으기 — 이자 없이 vs 복리
+    var fvSimple = (function(){ var g = now + save * 120; return g; })();
+    var gHtml = "";
+    gHtml += '<tr><td>이자 없이</td><td class="n">' + (mSimple < 0 ? "—" : mSimple + "개월") + '</td><td class="n">' + fmt(CORE.fv(now, save, 0, 12)) +
+      '</td><td class="n">' + fmt(CORE.fv(now, save, 0, 60)) + '</td><td class="n">' + fmt(CORE.fv(now, save, 0, 120)) + "</td></tr>";
+    gHtml += '<tr class="best"><td>복리 (연 ' + ratePct.toFixed(1) + '%)</td><td class="n">' + (mComp < 0 ? "—" : mComp + "개월") + '</td><td class="n">' + fmt(CORE.fv(now, save, r, 12)) +
+      '</td><td class="n">' + fmt(CORE.fv(now, save, r, 60)) + '</td><td class="n">' + fmt(CORE.fv(now, save, r, 120)) + "</td></tr>";
+    if (mComp >= 0 && mSimple >= 0){
+      gHtml += '<tr><td>복리 효과 — 아끼는 개월</td><td class="n">' + (mSimple - mComp) + '개월</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>';
+    }
+    $("outGoal").innerHTML = gHtml;
+
+    // 저축률 10~50% 표
+    var ratesHtml = "";
+    var curSr = sr;
+    var RATES = [0.10, 0.20, 0.30, 0.40, 0.50];
+    for (var k = 0; k < RATES.length; k++){
+      var rr = RATES[k];
+      var monthly = CORE.xround(salary * rr);
+      var ms = CORE.monthsSimple(goal, now, monthly);
+      var mc = CORE.monthsCompound(goal, now, monthly, r);
+      var cls = (Math.abs(rr - curSr) < 0.00001) ? ' class="now"' : '';
+      ratesHtml += "<tr" + cls + "><td>" + pct1(rr) + '</td><td class="n">' + fmt(monthly) +
+        '</td><td class="n">' + (ms < 0 ? "—" : ms) + '</td><td class="n">' + (mc < 0 ? "—" : mc) +
+        '</td><td class="n">' + fmt(CORE.fv(now, monthly, r, 60)) + '</td><td class="n">' + fmt(CORE.fv(now, monthly, r, 120)) + "</td></tr>";
+    }
+    $("outRates").innerHTML = ratesHtml;
+
+    // 경고
+    var wEl = $("outWarn"), warns = [];
+    var ratioSum = CORE.ratios(mode, custom)[0] + CORE.ratios(mode, custom)[1] + CORE.ratios(mode, custom)[2] + CORE.ratios(mode, custom)[3];
+    if (salary <= 0) warns.push("월 실수령액을 입력해 주세요.");
+    if (Math.abs(ratioSum - 1) > 0.0001) warns.push("맞춤형 비율 합계가 " + pct1(ratioSum) + "입니다 — 네 비율의 합이 100%가 되게 맞춰 주세요.");
+    if (salary > 0 && sr < 0.20) warns.push("저축률이 20% 미만입니다 — 30% 안전선까지 매달 " + fmt(gap) + "원이 모자랍니다.");
+    else if (salary > 0 && sr < 0.30) warns.push("저축률이 " + pct1(sr) + " — 30% 안전선까지 매달 " + fmt(gap) + "원만 더 모으면 됩니다.");
+    if (salary > 0 && save <= 0 && goal > now) warns.push("월 저축액이 0원이라 목표까지 걸리는 기간을 계산할 수 없습니다.");
+    if (warns.length){ wEl.hidden = false; wEl.innerHTML = warns.join("<br>"); } else { wEl.hidden = true; wEl.innerHTML = ""; }
+  }
+
+  var ids = ["salary", "c0", "c1", "c2", "c3", "fixed", "emMonths", "emBal", "now", "goal", "rate"];
+  for (var i = 0; i < ids.length; i++){
+    var el = $(ids[i]);
+    if (el && el.addEventListener){ el.addEventListener("input", render); el.addEventListener("change", render); }
+  }
+  if ($("mode") && $("mode").addEventListener){ $("mode").addEventListener("change", render); }
+  render();
+})();
+</script>
+</body>
+</html>

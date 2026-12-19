@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배달앱 수수료·원가율·부가세, 실수령 마진 계산법 (2026)</title>
+<meta name="description" content="치즈김밥 5,500원 배달 한 건의 진짜 마진 2,846원. 중개·결제 수수료, 매출 부가세 9.09%(10/110), 로스율 반영 원가, 채널별 마진 차이 2,236원까지 — 배달앱 실수령 마진 계산법을 숫자로 정리했습니다.">
+<link rel="canonical" href="https://john-korea.github.io/blog/margin-fee-guide-2026/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:title" content="배달앱 수수료·원가율·부가세, 실수령 마진 계산법 (2026)">
+<meta property="og:description" content="치즈김밥 5,500원 배달 한 건의 진짜 마진 2,846원. 중개·결제 수수료, 매출 부가세 9.09%(10/110), 로스율 반영 원가, 채널별 마진 차이 2,236원까지 — 배달앱 실수령 마진 계산법을 숫자로 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://john-korea.github.io/blog/margin-fee-guide-2026/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper); color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:40px;gap:14px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand a{text-decoration:none}
+  .brand span{color:var(--accent)}
+  nav.top{display:flex;gap:16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+  nav.top a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  nav.top a:hover{color:var(--ink);border-bottom-color:var(--accent-l)}
+  h1{font:400 clamp(28px,3.6vw,38px)/1.18 "Georgia","Times New Roman",serif;margin:0 0 12px;letter-spacing:-.015em}
+  h2{font:400 clamp(21px,2.4vw,26px)/1.3 "Georgia","Times New Roman",serif;margin:40px 0 10px;letter-spacing:-.01em}
+  h3{font:600 17px/1.4 inherit;margin:26px 0 6px}
+  .lede{color:var(--ink-soft);font-size:17px;margin:0 0 22px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 32px;font-size:11px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--gray)}
+  .meta span{border:1px solid var(--faint);padding:5px 9px}
+  p,li{color:var(--ink-soft)}
+  ul,ol{padding-left:22px}
+  li{margin:5px 0}
+  hr{border:0;border-top:1px solid var(--hair);margin:40px 0}
+  strong{color:var(--ink)}
+  blockquote{margin:22px 0;padding:14px 18px;border-left:2px solid var(--accent-l);background:#fff;color:var(--ink-soft)}
+  blockquote p{margin:0}
+  code{background:#f2efe9;padding:1px 5px;border-radius:3px;font-size:.92em;color:var(--ink)}
+  pre{background:#fff;border:1px solid var(--hair);padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+  pre code{background:none;padding:0}
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px;background:#fff}
+  th,td{border:1px solid var(--hair);padding:9px 11px;text-align:left}
+  th{background:#f6f3ed;font-weight:600;color:var(--ink)}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:0 12px}
+  .card{display:block;border:1px solid var(--hair);background:var(--card);padding:20px 22px;margin:0 0 16px;
+    text-decoration:none;transition:box-shadow .18s ease}
+  .card:hover{box-shadow:inset 0 0 0 1px var(--accent-l)}
+  .card .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .card h3{font:400 21px/1.3 "Georgia",serif;margin:6px 0 6px;color:var(--ink)}
+  .card p{margin:0;font-size:14.5px}
+  .card .d{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-top:10px}
+  footer.site{margin-top:56px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer.site a{text-decoration:none;border-bottom:1px solid var(--faint)}
+  .ko{border-top:1px dashed var(--hair);margin-top:40px;padding-top:8px}
+  .note{font-size:13px;color:var(--gray)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "배달앱 수수료·원가율·부가세, 실수령 마진 계산법 (2026)", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MonoCraft Studio"}, "publisher": {"@type": "Organization", "name": "MonoCraft Studio"}, "mainEntityOfPage": "https://john-korea.github.io/blog/margin-fee-guide-2026/", "description": "치즈김밥 5,500원 배달 한 건의 진짜 마진 2,846원. 중개·결제 수수료, 매출 부가세 9.09%(10/110), 로스율 반영 원가, 채널별 마진 차이 2,236원까지 — 배달앱 실수령 마진 계산법을 숫자로 정리했습니다."}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="brand"><a href="/">Mono<span>·</span>Craft Tools</a></div>
+    <nav class="top" aria-label="Sections"><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
+  </header>
+  <div class="k" style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9e4d33">사업 · 배달앱 마진 · 한국어</div>
+
+  <h1>배달앱 수수료·원가율·부가세, 실수령 마진 계산법 (2026)</h1>
+  <p class="meta"><span>2026-12-19</span><span>배달앱 수수료 · 마진 계산</span><span>6분</span></p>
+  <p class="lede">판매가 5,500원짜리 치즈김밥 한 건에 내 통장에 진짜 얼마가 남을까요? 중개 수수료·결제대행 수수료·매출 부가세 9.09%·로스율을 반영한 실제 원가까지 빼면 2,846원입니다. 같은 메뉴라도 채널에 따라 한 건에 2,236원 차이가 납니다. 계산법을 공식 세 줄로 정리했습니다.</p>
+
+
+<h2>1. 결론부터 — 공식은 세 줄입니다</h2>
+<p>배달앱 정산서가 어렵게 느껴지는 건 수수료 이름이 많아서지, 계산은 단순합니다. 순서대로 적으면 이렇습니다.</p>
+<ul>
+<li><strong>실제 원가</strong> = 재료비 × (1 + 로스율) + 포장비</li>
+<li><strong>실수령액</strong> = 판매가 − 중개·플랫폼 수수료 − 결제대행 수수료 − 배달비 부담 − 매출 부가세(판매가 × 9.09%)</li>
+<li><strong>진짜 마진</strong> = 실수령액 − 실제 원가 &nbsp;·&nbsp; <strong>진짜 마진율</strong> = 진짜 마진 ÷ 판매가</li>
+</ul>
+<p>여기서 '진짜'를 붙이는 이유가 있습니다. 흔히 말하는 '수수료 10%'는 중개 수수료만 가리키는 경우가 많고, 실제로는 결제대행 수수료·배달비 부담·부가세까지 함께 빠져나가기 때문입니다.</p>
+
+<h2>2. 치즈김밥 5,500원 한 건 — 숫자로 보면</h2>
+<p>가상의 분식·카페 '모노분식'의 치즈김밥(재료비 1,500원 · 포장비 150원 · 로스율 5%)을 배민1(중개 6.8% + 결제 1.0%)에서 5,500원에 팔았을 때입니다. 수수료율은 예시이며 계약·요금제에 따라 다릅니다.</p>
+<table>
+<thead><tr><th>항목</th><th>금액 (원)</th><th>계산</th></tr></thead>
+<tbody>
+<tr><td>배달 판매가</td><td>5,500</td><td>고객이 내는 금액 (부가세 포함)</td></tr>
+<tr><td>실제 원가</td><td>1,725</td><td>1,500 × (1 + 5%) + 150</td></tr>
+<tr><td>중개·플랫폼 수수료</td><td>374</td><td>5,500 × 6.8% (원 단위 반올림)</td></tr>
+<tr><td>결제대행 수수료</td><td>55</td><td>5,500 × 1.0%</td></tr>
+<tr><td>매출 부가세</td><td>500</td><td>5,500 × 9.09% (10/110)</td></tr>
+<tr><td>실수령액</td><td>4,571</td><td>5,500 − 374 − 55 − 500</td></tr>
+<tr><td><strong>진짜 마진</strong></td><td><strong>2,846</strong></td><td>4,571 − 1,725 &nbsp;(마진율 51.7%)</td></tr>
+</tbody></table>
+<p>같은 김밥을 홀·포장에서 4,500원에 팔면 카드 수수료 1.5%(68원)와 부가세 409원을 빼고 <strong>2,298원</strong>이 남습니다. 배달 판매가를 5,500원으로 올려 받았기 때문에 수수료를 내고도 홀보다 <strong>548원 더</strong> 남는 겁니다. 배달을 홀과 똑같이 4,500원에 팔면? 수수료·부가세를 떼고 <strong>2,015원</strong>만 남아 한 건에 760원이 사라집니다. 그래서 배달앱 가격은 보통 홀보다 10~15% 높게 잡습니다.</p>
+
+<h2>3. 부가세 9.09% — 10%가 아닙니다</h2>
+<p>판매가가 부가세 포함 금액이면, 그 안에 들어 있는 부가세는 판매가의 10%가 아니라 <strong>10/110 = 9.09%</strong>입니다. 5,500원에 부가세 10%를 얹은 게 아니라, 5,500원 안에 부가세 500원(공급가액 5,000원 + 부가세 500원)이 들어 있는 구조이기 때문입니다.</p>
+<ul>
+<li>과세 사업자의 일반적인 계산입니다. 판매가가 부가세 별도라면 이 항목을 빼고 계산해야 합니다.</li>
+<li>간이과세자나 면세 품목이면 이 칸을 0으로 두세요.</li>
+<li>미리캠에 '매출 부가세'를 빼고 마진을 계산하면, 신고·납부할 돈을 내 돈으로 착각하게 됩니다.</li>
+</ul>
+
+<h2>4. 로스율을 빼고 계산하면 원가가 780원 적게 나옵니다</h2>
+<p>로스율은 손질하며 버리는 부분, 폐기, 수율 손실을 %로 적은 값입니다. 시금치 한 단을 사서 절반을 버리면 로스율 50%입니다. 바질토마토 샌드위치(재료비 2,600원 · 포장비 250원)를 예로 들면 이렇습니다.</p>
+<table>
+<thead><tr><th>로스율</th><th>실제 원가</th><th>한 건 차이</th></tr></thead>
+<tbody>
+<tr><td>0% (빼고 계산)</td><td>2,850원</td><td>—</td></tr>
+<tr><td><strong>30% (실제로 버리는 양)</strong></td><td><strong>3,630원</strong></td><td>+780원</td></tr>
+</tbody></table>
+<p>하루 7개, 월 26일 판매하면 한 달에 <strong>141,960원</strong>이 조용히 더 들어갑니다. 로스율을 빼고 계산하는 것이 자영업 원가 계산에서 가장 흔한 함정입니다.</p>
+
+<h2>5. 같은 메뉴, 채널을 바꾸면 건당 마진이 2,236원 차이</h2>
+<p>같은 치즈김밥(배달 판매가 5,500원 · 실제 원가 1,725원)을 채널별로 계산했을 때입니다. 기본 수수료율은 예시(배민1 6.8+1.0%, 가게배달·쿠팡이츠·요기요 9.8+1.0%, 스마트스토어 2.0%+1.0%+택배비 내 부담 2,500원, 카드 1.5%)입니다.</p>
+<table>
+<thead><tr><th>채널</th><th>수수료 합계</th><th>부가세</th><th>진짜 마진</th><th>마진율</th></tr></thead>
+<tbody>
+<tr><td>홀·포장 (4,500원 · 매장 카드 결제)</td><td>68원</td><td>409원</td><td>2,298원</td><td>51.1%</td></tr>
+<tr><td><strong>배민1 (알뜰·한집배달)</strong></td><td>429원</td><td>500원</td><td><strong>2,846원</strong></td><td>51.7%</td></tr>
+<tr><td>배민 가게배달 (오픈리스트)</td><td>594원</td><td>500원</td><td>2,681원</td><td>48.7%</td></tr>
+<tr><td>쿠팡이츠</td><td>594원</td><td>500원</td><td>2,681원</td><td>48.7%</td></tr>
+<tr><td>요기요</td><td>594원</td><td>500원</td><td>2,681원</td><td>48.7%</td></tr>
+<tr><td>스마트스토어 (택배비 내 부담 2,500원)</td><td>165원 + 2,500원</td><td>500원</td><td>610원</td><td>11.1%</td></tr>
+</tbody></table>
+<p>최고 채널(배민1)과 최저 채널(스마트스토어)의 차이는 한 건에 <strong>2,236원</strong>입니다. 같은 메뉴, 같은 가격인데도 채널을 어디에 두느냐로 이만큼 갈립니다.</p>
+
+<h2>6. 내 수수료율은 정산서에서 찾습니다</h2>
+<ul>
+<li>첫 정산서(또는 배달앱 파트너센터 정산 내역)에서 <strong>'중개이용료' ÷ 판매가</strong>, <strong>'결제대금' ÷ 판매가</strong>를 계산하면 대략의 요율이 나옵니다.</li>
+<li>수수료율은 배달앱·요금제·계약 시점에 따라 수시로 바뀝니다. 이 글의 숫자는 예시이니 내 정산서 숫자로 바꿔 계산하세요.</li>
+<li>배달비 부담 칸에는 내가 내는 배달비·택배비·쿠폰·광고비를 실제로 적어야 마진이 맞습니다.</li>
+</ul>
+
+<h2>7. 내 메뉴로는 얼마인지, 10초면 나옵니다</h2>
+<p>판매가·재료비·포장비·로스율과 채널만 고르면 <strong>진짜 마진과 마진율</strong>이 바로 나오고, 6개 채널 비교와 홀·포장 비교까지 같은 화면에서 볼 수 있습니다.</p>
+<ul>
+<li><strong>MonoCraft Tools › 10초 배달앱·마진율 계산기</strong> — <code>/margin-calc/</code> (<a href="/margin-calc/">바로 가기</a>). 설치·회원가입 없이 브라우저에서만 계산하고, 입력값은 서버로 보내지 않습니다.</li>
+<li>메뉴 30개를 한 파일에 넣고 채널별 진짜 마진·마진율 TOP 3·적자 메뉴 경고·하루 손익분기까지 자동으로 계산하려면 <strong>사장님 마진 계산기 엑셀 5시트</strong>가 있습니다. <a href="/blog/rent-tax-credit-2026/">올해 연말정산</a>과 함께 챙길 분은 <a href="/yearend-refund/">10초 연말정산 환급 계산기</a>도 써 보세요.</li>
+<li>부가세·종합소득세 예측은 <a href="/tax/">/tax/</a> 계산기에서 이어서 확인할 수 있습니다.</li>
+</ul>
+
+<h2>7. 배달비·쿠폰·광고비 — '수수료' 밖의 돈도 내가 냅니다</h2>
+<p>정산서에서 '중개이용료'만 보면 마진을 착각하기 쉽습니다. 한 건의 진짜 마진에서는 수수료 말고도 이런 돈이 함께 빠집니다.</p>
+<table>
+<thead><tr><th>항목</th><th>누가 내나</th><th>계산에 넣는 법</th></tr></thead>
+<tbody>
+<tr><td>배달비(배달팁)</td><td>배민1 알뜰·한집배달은 고객 부담, 가게배달(오픈리스트)은 내가 배달하면 내 부담</td><td>'배달비 부담' 칸에 내 몫을 원 단위로</td></tr>
+<tr><td>택배비</td><td>스마트스토어 등에서 내가 부담</td><td>예시 2,500원 — 실제 계약 운임으로</td></tr>
+<tr><td>내가 부담하는 할인 쿠폰</td><td>일부는 가게, 일부는 플랫폼</td><td>부담액을 '배달비 부담'에 더해 계산</td></tr>
+<tr><td>배달앱 광고·스폰서</td><td>가게</td><td>월 광고비 ÷ 월 주문 건수로 나눠 건당 부담에</td></tr>
+<tr><td>포장비</td><td>가게</td><td>용기·봉투·스티커를 '포장비'에 포함(원가)</td></tr>
+</tbody></table>
+<p>특히 광고비는 빠뜨리기 쉽습니다. 한 건에 2,000원씩 드는 배달앱 광고를 따로 빼지 않으면, 마진 2,846원짜리 김밥이 실제로는 846원짜리가 됩니다.</p>
+
+<h2>8. 하루 몇 건이 본전인가 — 손익분기</h2>
+<p>한 건의 마진을 알았으면 다음 질문은 '한 달에 몇 건을 팔아야 본전인가'입니다. 공식은 한 줄입니다.</p>
+<ul>
+<li><strong>손익분기 하루 판매량</strong> = 월 고정비 ÷ (건당 평균 기여마진 × 월 영업일수)</li>
+<li><strong>목표 포함 필요 하루 판매량</strong> = (월 고정비 + 월 목표 순수익) ÷ (건당 평균 기여마진 × 월 영업일수)</li>
+</ul>
+<p>가상의 분식·카페 '모노분식'(메뉴 10개 샘플)으로 계산하면 이렇게 나옵니다.</p>
+<table>
+<thead><tr><th>지표</th><th>값</th><th>메모</th></tr></thead>
+<tbody>
+<tr><td>월 예상 매출</td><td>22,014,200원</td><td>배달가 기준 · 하루 123건 · 월 26일</td></tr>
+<tr><td>월 예상 기여마진</td><td>9,811,906원</td><td>원가·수수료·부가세를 뺀 월 마진</td></tr>
+<tr><td>월 고정비</td><td>5,540,000원</td><td>월세·인건비·공과금 등 11항목</td></tr>
+<tr><td>월 예상 순수익</td><td>4,271,906원</td><td>목표 500만 원 미달 → 주의</td></tr>
+<tr><td>건당 평균 기여마진</td><td>3,068원</td><td>판매량으로 가중한 평균</td></tr>
+<tr><td>손익분기 하루 판매량</td><td>70건</td><td>이만큼 팔면 '본전'</td></tr>
+<tr><td>목표 포함 필요 하루 판매량</td><td>133건</td><td>목표(월 순수익 500만 원)까지 하루 10건 더</td></tr>
+<tr><td>평균 진짜 마진율</td><td>44.6%</td><td>기여마진 ÷ 매출</td></tr>
+</tbody></table>
+<p>월 고정비가 10% 오르면 손익분기 하루 판매량이 70건에서 77건으로, 20% 오르면 84건으로 뜁니다. 고정비가 큰 가게일수록 '한 건의 마진'보다 '하루에 몇 건'을 먼저 봐야 하는 이유입니다.</p>
+
+<h2>9. 적자 메뉴 찾기 — 마진율 TOP 3와 최악 1개</h2>
+<p>같은 샘플에서 진짜 마진율을 순서대로 세우면 이렇습니다.</p>
+<table>
+<thead><tr><th>순위</th><th>메뉴</th><th>진짜 마진 (원/건)</th><th>진짜 마진율</th></tr></thead>
+<tbody>
+<tr><td>TOP 1</td><td>아이스아메리카노</td><td>2,365원</td><td>67.6%</td></tr>
+<tr><td>TOP 2</td><td>매콤떡볶이</td><td>3,695원</td><td>53.6%</td></tr>
+<tr><td>TOP 3</td><td>치즈김밥</td><td>2,846원</td><td>51.7%</td></tr>
+<tr><td>최악</td><td>프리미엄 안심돈가스</td><td><strong>−1,386원</strong></td><td><strong>−8.7%</strong></td></tr>
+</tbody></table>
+<p>최악 메뉴는 한 건 팔 때마다 1,386원 손해입니다. 하루 2개, 월 26일이면 한 달에 <strong>72,072원</strong>이 통장에서 빠져나갑니다. 원가가 재료비 12,800원·포장 300원·로스율 8%로 높은 메뉴였기 때문인데, 이럴 때는 ① 판매가를 올리거나 ② 원가를 줄이거나 ③ 채널을 바꾸거나 ④ 메뉴에서 내리는 것 중 하나를 골라야 합니다.</p>
+
+<h2>10. 자주 묻는 질문</h2>
+<h3>수수료율은 실제 계약과 같은가요?</h3>
+<p>이 글의 요율은 예시입니다. 배달앱·요금제·계약 시점에 따라 다르니 첫 정산서의 '중개이용료·결제대금'을 판매가로 나눠 본 실제 요율로 바꿔 계산하세요.</p>
+<h3>간이과세자·면세 품목이면요?</h3>
+<p>매출 부가세를 빼지 않고(0으로 두고) 계산합니다. 다만 부가세 신고·과세 유형 판정은 매출 규모에 따라 달라지니 세무사에게 확인하세요.</p>
+<h3>배달 판매가를 얼마나 올려야 하나요?</h3>
+<p>예시 치즈김밥은 홀 4,500원을 배달 5,500원(약 +22%)으로 올려 홀 마진(2,298원)보다 548원 더 남았습니다. 보통 10~15% 이상을 권하지만, 결제 수수료율이 높은 채널이라면 계산기를 돌려 확인하는 게 정확합니다.</p>
+
+<hr>
+<h3>참고 자료</h3>
+<ul>
+<li>부가가치세법 — 과세표준 = 공급대가 × 100/110, 매출세액 = 과세표준 × 10% (부가세 포함 가격 기준 9.09%)</li>
+<li>배달의민족·쿠팡이츠·요기요 사업자 요금제 안내 (2026년 12월 확인 기준, 요금제는 개편될 수 있음)</li>
+<li>여신전문금융업법 — 가맹점 수수료율(영세·중소 우대수수료율 포함)</li>
+</ul>
+<p><em>이 글은 일반 정보이며 세무 조언이 아닙니다. 수수료율 기본값은 예시이며 실제 계약·정산서 숫자로 확인하세요. 기준일 2026년 12월 19일.</em></p>
+<hr>
+<p class="note">내 메뉴로 진짜 마진이 얼마인지는 <a href="/margin-calc/">10초 배달앱·마진율 계산기</a>에서 바로 확인하세요. 이어서 읽기: <a href="/blog/salary-budget-2026/">월급날 4개 통장 쪼개기 — 50/30/20 비율과 고정비 줄이는 법</a>.</p>
+<!-- COUPANG:start -->
+  <style>
+    .rec{margin:40px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+    .rec .rec-title{font:400 21px/1.3 "Georgia","Times New Roman",serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
+    .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .rec .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .rec .rec-card{display:flex;flex-direction:column;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:18px 20px}
+    .rec .rec-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#9e4d33);margin:0 0 6px}
+    .rec .rec-card h3{font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.4;margin:0 0 4px;color:var(--ink,#161618)}
+    .rec .rec-meta{margin:0 0 8px;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
+    .rec .rec-desc{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft,#4a4a4d);line-height:1.65}
+    .rec .rec-disc{margin:auto 0 8px;padding-top:10px;border-top:1px solid var(--hair,#dad7d0);font-size:11.5px;color:var(--gray,#8c8b87);line-height:1.55}
+    .rec .rec-disc span{display:block;font-size:11px}
+    .rec a.rec-btn{display:inline-block;align-self:flex-start;text-decoration:none;font-size:13px;font-weight:600;padding:10px 15px;
+      border:1px solid var(--ink,#161618);background:var(--ink,#161618);color:#fff;transition:background .15s ease,border-color .15s ease}
+    .rec a.rec-btn:hover{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .rec a.rec-btn:focus-visible{outline:2px solid var(--accent,#9e4d33);outline-offset:2px}
+    @media (max-width:480px){.rec{padding-top:16px}.rec .rec-card{padding:16px}}
+  </style>
+  <section class="rec" aria-labelledby="rec-h">
+    <div class="rec-head">
+      <h2 class="rec-title" id="rec-h">함께 보면 좋은 것</h2>
+      <span class="rec-kicker">Picked for this page · 추천</span>
+    </div>
+    <div class="rec-grid">
+      <article class="rec-card">
+        <div class="rec-tag">재택 · 실무 데스크</div>
+        <h3>홈플래닛 메탈 쿨링홀 노트북 거치대 (블랙 · 1개)</h3>
+        <p class="rec-meta">16,490원</p>
+        <p class="rec-desc">노트북을 거치대에 올려 책상 위에서 계산기와 표를 더 편하게 보는 메탈 노트북 거치대. 재택·실무 데스크 추천템입니다.</p>
+        <p class="rec-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <a class="rec-btn" href="https://link.coupang.com/a/jBkMlbqJlA" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+      </article>
+    </div>
+  </section>
+  <!-- COUPANG:end -->
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · free to use, no attribution required</div>
+    <div><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/blog/">Blog</a> · <a href="/">All tools</a></div>
+    <div><a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 프로필</a> · <a href="https://jongkwon2.gumroad.com/" rel="noopener">Gumroad 스토어</a></div>
+  </footer>
+</div>
+</body>
+</html>
