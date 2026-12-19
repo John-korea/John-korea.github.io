@@ -1,50 +1,30 @@
-# Market Trends — 10분 자동 갱신 (GitHub Actions)
+# Market Trends — 갱신 설계 메모 (2026-12-19 개편: TOP 10 공개 + TOP 100 내부 원장)
 #
-# 설치 위치(저장소 루트): .github/workflows/market-trends.yml
-# 필요 권한: 이 저장소의 Actions 가 켜져 있고, 커밋 작성 권한(contents: write)이 있어야 합니다.
-# 동작: 10분마다(macOS cron 지연 시 수 분 내) 공개 RSS/HTML에서 데이터를 다시 받아
-#       market-trends/data/{ko,en,zh,meta}.json 을 갱신·커밋 → GitHub Pages 자동 재배포.
-# 비용: 퍼블릭 저장소 무료 티어 · 외부 API 키 0 · 로그인 0
-name: Market Trends refresh
+# [변경 요약]
+#  - 공개 화면(/market-trends/)은 "한국 부동산·주식 실검 TOP 10 × 우리 도구·콘텐츠 1:1 매핑"만 렌더링한다.
+#    공개 데이터는 data/{ko,en,zh,meta}.json (각 10건 + 매핑) 뿐이며, TOP 100 원본 스냅샷·급상승 분석·
+#    mapping.json·파이프라인 스크립트는 공개 저장소로 내보내지 않는다(build_site.py 가 제외).
+#  - 갱신은 작업공간의 스케줄 액션에서 아래 파이프라인을 실행한다(지출 0원, 무료 공개 RSS만 사용):
+#      python3 studio-zero/ad-revenue/market-trends/run_trend_pipeline.py
+#    → internal/raw/ko.json 갱신 → internal/snapshots/top100_<KST>.json 누적 → internal/analysis/rising_<KST>.json
+#      → data/{ko,en,zh,meta}.json 재생성 → studio-zero/ad-revenue/drafts/trend_draft_YYYY-MM-DD.md 생성
+#    → 이어서 add_coupang.py --check → build_site.py --domain john-korea.github.io → deploy_pages.sh 로 배포.
+#
+# [이 파일을 GitHub Actions 에 그대로 설치하지 않는 이유]
+#  - 이전(10분 자동 갱신) 설계는 fetch_trends.py --out market-trends/data 로 TOP 100 원본을 공개 data 폴더에
+#    직접 덮어썼다. 지금은 공개 data 가 TOP 10 전용 스키마이므로, 같은 워크플로를 설치하면 공개 JSON 이 깨진다.
+#  - 공개 저장소에는 mapping.json·internal 원장이 없으므로 파이프라인은 저장소 밖(작업공간)에서만 돈다.
+#  - 아래는 형식만 남긴 기록용 템플릿이며, 실제 가동 스케줄은 작업공간의 scheduled-actions 에 둔다.
+name: Market Trends pipeline (workspace-only, not installed)
 
 on:
-  schedule:
-    - cron: "*/10 * * * *"
-  workflow_dispatch:
-  push:
-    paths:
-      - "market-trends/fetch_trends.py"
-      - ".github/workflows/market-trends.yml"
-
-permissions:
-  contents: write
-
-concurrency:
-  group: market-trends-refresh
-  cancel-in-progress: false
+  workflow_dispatch: {}
 
 jobs:
-  refresh:
+  refresh-note:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Fetch public sources and rebuild JSON
-        run: python3 market-trends/fetch_trends.py --out market-trends/data --quiet --timeout 12 --tries 2
-      - name: Commit and push if changed
+      - name: Explain
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add market-trends/data
-          if git diff --cached --quiet; then
-            echo "no change"
-            exit 0
-          fi
-          git commit -m "Market Trends: auto-refresh $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase origin main || true
-          git push origin HEAD:main
+          echo "Public repo publishes TOP 10 only. Run the internal pipeline in the workspace:"
+          echo "  python3 studio-zero/ad-revenue/market-trends/run_trend_pipeline.py"

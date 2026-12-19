@@ -1,103 +1,80 @@
 {
- "updatedAt": "2026-12-19T06:56:30Z",
- "updatedAtKst": "2026-12-19 15:56 KST",
- "refreshMinutes": 10,
+ "updatedAt": "2026-12-19T08:44:15Z",
+ "updatedAtKst": "2026-12-19 17:44 KST",
  "langs": {
   "ko": {
    "ok": true,
-   "items": 126,
-   "poolSize": 126,
-   "sourcesOk": 7,
-   "sourcesTotal": 7,
-   "failedSources": [],
-   "updatedAt": "2026-12-19T06:56:30Z",
+   "items": 10,
    "top3": [
     {
      "rank": 1,
      "keyword": "주식",
      "score": 10000,
-     "category": "stock",
-     "topSource": "Google News KR 주식·증시"
+     "mappedTo": "blog-market-trends-guide-2026"
     },
     {
      "rank": 2,
-     "keyword": "부산 kcc 대 울산 현대모비스",
-     "score": 7173,
-     "category": "stock",
-     "topSource": "Google Trends KR"
+     "keyword": "한은",
+     "score": 9197,
+     "mappedTo": "tool-dsr"
     },
     {
      "rank": 3,
-     "keyword": "오은영",
-     "score": 7173,
-     "category": "general",
-     "topSource": "Google Trends KR"
+     "keyword": "부동산",
+     "score": 6720,
+     "mappedTo": "tool-auction-tax"
     }
    ]
   },
   "en": {
    "ok": true,
-   "items": 172,
-   "poolSize": 172,
-   "sourcesOk": 11,
-   "sourcesTotal": 11,
-   "failedSources": [],
-   "updatedAt": "2026-12-19T06:56:30Z",
+   "items": 10,
    "top3": [
     {
      "rank": 1,
-     "keyword": "Trump",
+     "keyword": "Stocks",
      "score": 10000,
-     "category": "general",
-     "topSource": "Google News US Top stories"
+     "mappedTo": "blog-market-trends-guide-2026"
     },
     {
      "rank": 2,
-     "keyword": "Nvidia",
-     "score": 8833,
-     "category": "stock",
-     "topSource": "Google News US Business"
+     "keyword": "Bank of Korea",
+     "score": 9197,
+     "mappedTo": "tool-dsr"
     },
     {
      "rank": 3,
-     "keyword": "Fed",
-     "score": 8827,
-     "category": "stock",
-     "topSource": "CNBC Finance RSS"
+     "keyword": "Real estate",
+     "score": 6720,
+     "mappedTo": "tool-auction-tax"
     }
    ]
   },
   "zh": {
    "ok": true,
-   "items": 157,
-   "poolSize": 157,
-   "sourcesOk": 11,
-   "sourcesTotal": 11,
-   "failedSources": [],
-   "updatedAt": "2026-12-19T06:56:30Z",
+   "items": 10,
    "top3": [
     {
      "rank": 1,
-     "keyword": "千里沃野 向“新”而生",
+     "keyword": "股票",
      "score": 10000,
-     "category": "general",
-     "topSource": "百度热搜 (Baidu 实时)"
+     "mappedTo": "blog-market-trends-guide-2026"
     },
     {
      "rank": 2,
-     "keyword": "江淮汽车交了200亿“学费”",
-     "score": 9756,
-     "category": "general",
-     "topSource": "百度热搜 (Baidu 实时)"
+     "keyword": "韩国银行",
+     "score": 9197,
+     "mappedTo": "tool-dsr"
     },
     {
      "rank": 3,
-     "keyword": "女大学生泼咖啡 高校通报为何难服众",
-     "score": 9512,
-     "category": "general",
-     "topSource": "百度热搜 (Baidu 实时)"
+     "keyword": "房地产",
+     "score": 6720,
+     "mappedTo": "tool-auction-tax"
     }
    ]
   }
- }
+ },
+ "pipeline": "run_trend_pipeline.py",
+ "scope": "KR real estate·stock TOP 10"
 }

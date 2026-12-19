@@ -1,1 +1,435 @@
-{"lang":"ko","label":"한국어","updatedAt":"2026-12-19T06:56:30Z","updatedAtKst":"2026-12-19 15:56 KST","refreshMinutes":10,"refreshMode":"snapshot","refreshNote":"현재 배포 스냅샷 · 10분 자동 갱신은 GitHub Actions 설치 후 가동","scaleMax":10000,"categories":{"all":126,"realestate":37,"stock":53,"general":36},"poolSize":126,"sourcesUsed":[{"id":"gtrends_kr","name":"Google Trends KR","short":"Trends KR","kind":"gtrends","topic":"general","weight":22,"ok":true,"items":10,"error":null},{"id":"gnews_kr_top","name":"Google News KR 톱스토리","short":"News KR","kind":"gnews","topic":"general","weight":12,"ok":true,"items":34,"error":null},{"id":"gnews_kr_biz","name":"Google News KR 경제","short":"News KR 경제","kind":"gnews","topic":"general","weight":10,"ok":true,"items":70,"error":null},{"id":"gnews_kr_re","name":"Google News KR 부동산","short":"News KR 부동산","kind":"gnews","topic":"realestate","weight":18,"ok":true,"items":100,"error":null},{"id":"gnews_kr_stock","name":"Google News KR 주식·증시","short":"News KR 주식","kind":"gnews","topic":"stock","weight":18,"ok":true,"items":100,"error":null},{"id":"yna_economy","name":"연합뉴스 경제 RSS","short":"연합뉴스 경제","kind":"gnews","topic":"general","weight":14,"ok":true,"items":120,"error":null},{"id":"mk_economy","name":"매일경제 경제 RSS","short":"매경 경제","kind":"gnews","topic":"general","weight":6,"ok":true,"items":50,"error":null}],"sourcesMissing":[{"name":"네이버 실시간 검색어","reason":"공개 API 없음(로그인·비공식 수집 필요) — 넣지 않음"},{"name":"네이트 실시간 검색어","reason":"공개 API·RSS 없음"},{"name":"줌(ZUM) 실검","reason":"공개 API 없음"},{"name":"X(트위터) 트렌드","reason":"공개 트렌드 API 없음(유료 X API·로그인 필요)"},{"name":"YouTube 인기 피드","reason":"비로그인 요청에 400/빈 홈 피드로 응답(2026-12 확인) — 제외"}],"items":[{"rank":1,"key":"주식","keyword":"주식","score":10000,"delta":0,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":0.634,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":0.6345,"points":6345},{"id":"yna_economy","name":"연합뉴스 경제","share":0.141,"points":1410},{"id":"gnews_kr_top","name":"News KR","share":0.1013,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.0842,"points":842},{"id":"gnews_kr_re","name":"News KR 부동산","share":0.039,"points":390}],"news":"[뉴욕마켓워치] 산타랠리로 기우는 월가…주식·달러↑채권↓"},{"rank":2,"key":"부산 kcc 대 울산 현대모비스","keyword":"부산 kcc 대 울산 현대모비스","score":7173,"delta":27,"rankDelta":0,"category":"stock","topSourceId":"gtrends_kr","topSource":"Google Trends KR","topSourceShare":1.0,"sources":[{"id":"gtrends_kr","name":"Trends KR","share":1.0,"points":7173}],"news":""},{"rank":3,"key":"오은영","keyword":"오은영","score":7173,"delta":27,"rankDelta":0,"category":"general","topSourceId":"gtrends_kr","topSource":"Google Trends KR","topSourceShare":1.0,"sources":[{"id":"gtrends_kr","name":"Trends KR","share":1.0,"points":7173}],"news":""},{"rank":4,"key":"임영웅","keyword":"임영웅","score":7173,"delta":null,"rankDelta":null,"category":"general","topSourceId":"gtrends_kr","topSource":"Google Trends KR","topSourceShare":1.0,"sources":[{"id":"gtrends_kr","name":"Trends KR","share":1.0,"points":7173}],"news":""},{"rank":5,"key":"정년","keyword":"정년","score":7173,"delta":27,"rankDelta":-1,"category":"general","topSourceId":"gtrends_kr","topSource":"Google Trends KR","topSourceShare":1.0,"sources":[{"id":"gtrends_kr","name":"Trends KR","share":1.0,"points":7173}],"news":""},{"rank":6,"key":"한은","keyword":"한은","score":7050,"delta":211,"rankDelta":-1,"category":"stock","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.7,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.7,"points":4935},{"id":"mk_economy","name":"매경 경제","share":0.3,"points":2115}],"news":"BIS, 한은 이전 논란에 \"중앙은행 독립성이 통화정책 보호\""},{"rank":7,"key":"트럼프","keyword":"트럼프","score":6655,"delta":199,"rankDelta":-1,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.635,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.6355,"points":4230},{"id":"mk_economy","name":"매경 경제","share":0.2192,"points":1458},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.1453,"points":967}],"news":"돈 안 주면 ‘미군 철수’ 도돌이표…작심하고 나온 트럼프"},{"rank":8,"key":"AI","keyword":"AI","score":6466,"delta":196,"rankDelta":-1,"category":"stock","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.545,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.5451,"points":3525},{"id":"mk_economy","name":"매경 경제","share":0.1917,"points":1240},{"id":"yna_economy","name":"연합뉴스 경제","share":0.1278,"points":826},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.0931,"points":602},{"id":"gnews_kr_re","name":"News KR 부동산","share":0.0423,"points":273}],"news":"피클 \"AI 에이전트 활용 역량이 국가 경쟁력\""},{"rank":9,"key":"부동산","keyword":"부동산","score":6345,"delta":190,"rankDelta":-1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":6345}],"news":"상속인 없는 부동산, 방치 안된다"},{"rank":10,"key":"코스피","keyword":"코스피","score":5790,"delta":345,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":0.824,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":0.8238,"points":4770},{"id":"yna_economy","name":"연합뉴스 경제","share":0.1008,"points":583},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.0754,"points":437}],"news":"투자자 기대 큰 탓?…미국엔 반도체 훈풍, 코스피만 ‘마이크론’ 역풍"},{"rank":11,"key":"두산 베어스","keyword":"두산 베어스","score":5776,"delta":-16,"rankDelta":-2,"category":"general","topSourceId":"gtrends_kr","topSource":"Google Trends KR","topSourceShare":1.0,"sources":[{"id":"gtrends_kr","name":"Trends KR","share":1.0,"points":5776}],"news":""},{"rank":12,"key":"헌법재판소","keyword":"헌법재판소","score":4825,"delta":1309,"rankDelta":4,"category":"general","topSourceId":"gtrends_kr","topSource":"Google Trends KR","topSourceShare":1.0,"sources":[{"id":"gtrends_kr","name":"Trends KR","share":1.0,"points":4825}],"news":""},{"rank":13,"key":"달러","keyword":"달러","score":3545,"delta":106,"rankDelta":4,"category":"stock","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.422,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.4224,"points":1497},{"id":"gnews_kr_top","name":"News KR","share":0.2857,"points":1013},{"id":"yna_economy","name":"연합뉴스 경제","share":0.1646,"points":583},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.1273,"points":451}],"news":"[뉴욕마켓워치] 산타랠리로 기우는 월가…주식·달러↑채권↓"},{"rank":14,"key":"donald trump","keyword":"donald trump","score":3431,"delta":-85,"rankDelta":-2,"category":"general","topSourceId":"gtrends_kr","topSource":"Google Trends KR","topSourceShare":1.0,"sources":[{"id":"gtrends_kr","name":"Trends KR","share":1.0,"points":3431}],"news":""},{"rank":15,"key":"kbl","keyword":"kbl","score":3431,"delta":-85,"rankDelta":-2,"category":"general","topSourceId":"gtrends_kr","topSource":"Google Trends KR","topSourceShare":1.0,"sources":[{"id":"gtrends_kr","name":"Trends KR","share":1.0,"points":3431}],"news":""},{"rank":16,"key":"다크 웹","keyword":"다크 웹","score":3431,"delta":-85,"rankDelta":-2,"category":"general","topSourceId":"gtrends_kr","topSource":"Google Trends KR","topSourceShare":1.0,"sources":[{"id":"gtrends_kr","name":"Trends KR","share":1.0,"points":3431}],"news":""},{"rank":17,"key":"양산 도시철도","keyword":"양산 도시철도","score":3431,"delta":-85,"rankDelta":-2,"category":"general","topSourceId":"gtrends_kr","topSource":"Google Trends KR","topSourceShare":1.0,"sources":[{"id":"gtrends_kr","name":"Trends KR","share":1.0,"points":3431}],"news":""},{"rank":18,"key":"집값","keyword":"집값","score":3400,"delta":127,"rankDelta":0,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.844,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.844,"points":2870},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.156,"points":530}],"news":"토허제 6개월 연장에… “전셋값 올라 집값 하락 제동 걸릴 수도”"},{"rank":19,"key":"탄핵","keyword":"탄핵","score":3217,"delta":96,"rankDelta":0,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":1.0,"sources":[{"id":"gnews_kr_top","name":"News KR","share":1.0,"points":3217}],"news":"與, 내일 탄핵 법률대리인단 발표…조희대 대리인에 \"전관예우 고집\""},{"rank":20,"key":"엔비디아","keyword":"엔비디아","score":3085,"delta":92,"rankDelta":0,"category":"general","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":0.399,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":0.3987,"points":1230},{"id":"gnews_kr_top","name":"News KR","share":0.3283,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.273,"points":842}],"news":"트럼프 \"러트닉·베선트, 엔비디아 칩 대중 수출 규제 이견 해소\""},{"rank":21,"key":"아파트","keyword":"아파트","score":2755,"delta":99,"rankDelta":0,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.702,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.7015,"points":1933},{"id":"mk_economy","name":"매경 경제","share":0.1853,"points":510},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.1132,"points":312}],"news":"전국 아파트 월세 100만원 시대…서울은 170만원 넘었다"},{"rank":22,"key":"반도체","keyword":"반도체","score":2646,"delta":79,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":0.368,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":0.3679,"points":973},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.283,"points":749},{"id":"mk_economy","name":"매경 경제","share":0.1929,"points":511},{"id":"yna_economy","name":"연합뉴스 경제","share":0.1562,"points":413}],"news":"투자자 기대 큰 탓?…미국엔 반도체 훈풍, 코스피만 ‘마이크론’ 역풍"},{"rank":23,"key":"한국은행","keyword":"한국은행","score":2637,"delta":79,"rankDelta":0,"category":"stock","topSourceId":"mk_economy","topSource":"매일경제 경제 RSS","topSourceShare":0.415,"sources":[{"id":"mk_economy","name":"매경 경제","share":0.4148,"points":1094},{"id":"gnews_kr_top","name":"News KR","share":0.3841,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.2011,"points":530}],"news":"이 대통령, 한국은행 반발에 \"공공기관 이전, 백년지대계 위해 불가피\""},{"rank":24,"key":"외국인","keyword":"외국인","score":2607,"delta":78,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":0.584,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":0.5837,"points":1522},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.323,"points":842},{"id":"yna_economy","name":"연합뉴스 경제","share":0.0932,"points":243}],"news":"벨라루스, 유럽연합 스포츠 제재에 \"외국인 혐오\" 반발"},{"rank":25,"key":"매도","keyword":"매도","score":2606,"delta":84,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":0.615,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":0.6147,"points":1602},{"id":"gnews_kr_re","name":"News KR 부동산","share":0.2547,"points":664},{"id":"yna_economy","name":"연합뉴스 경제","share":0.1306,"points":340}],"news":"[윤준의 부동산수첩] 재건축 진전의 역설, 좁아지는 매도 기회"},{"rank":26,"key":"산타랠리","keyword":"산타랠리","score":2562,"delta":248,"rankDelta":0,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.395,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.3952,"points":1013},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.2555,"points":655},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.2069,"points":530},{"id":"mk_economy","name":"매경 경제","share":0.1423,"points":365}],"news":"[뉴욕마켓워치] 산타랠리로 기우는 월가…주식·달러↑채권↓"},{"rank":27,"key":"토허구역","keyword":"토허구역","score":2154,"delta":77,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.661,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.6615,"points":1425},{"id":"yna_economy","name":"연합뉴스 경제","share":0.3385,"points":729}],"news":"서울 전역·경기 12곳 토허구역 6개월 연장…수도권 부동산 규제 유지"},{"rank":28,"key":"매출","keyword":"매출","score":1979,"delta":70,"rankDelta":2,"category":"stock","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.582,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.5821,"points":1152},{"id":"mk_economy","name":"매경 경제","share":0.1843,"points":365},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.1576,"points":312},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.076,"points":150}],"news":"체질 개선 마친 엔씨, 김택진 단독대표 체제 복귀…'매출 3조' 정조준"},{"rank":29,"key":"공공기관","keyword":"공공기관","score":1883,"delta":56,"rankDelta":2,"category":"stock","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.538,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.5377,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.2816,"points":530},{"id":"yna_economy","name":"연합뉴스 경제","share":0.1807,"points":340}],"news":"이 대통령, 한국은행 반발에 \"공공기관 이전, 백년지대계 위해 불가피\""},{"rank":30,"key":"토허제","keyword":"토허제","score":1858,"delta":68,"rankDelta":2,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.715,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.7146,"points":1328},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.2854,"points":530}],"news":"토허제 6개월 연장에… “전셋값 올라 집값 하락 제동 걸릴 수도”"},{"rank":31,"key":"채권","keyword":"채권","score":1844,"delta":-247,"rankDelta":-4,"category":"stock","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.549,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.5492,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.2876,"points":530},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.1632,"points":301}],"news":"[뉴욕마켓워치] 산타랠리로 기우는 월가…주식·달러↑채권↓"},{"rank":32,"key":"수도권","keyword":"수도권","score":1832,"delta":325,"rankDelta":9,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.511,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.5114,"points":937},{"id":"yna_economy","name":"연합뉴스 경제","share":0.3184,"points":583},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.1702,"points":312}],"news":"수도권 집 세놓고 지방 가면 ‘주택연금에 임대수익’ 1석2조"},{"rank":33,"key":"미국","keyword":"미국","score":1830,"delta":55,"rankDelta":0,"category":"general","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.452,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.4516,"points":826},{"id":"mk_economy","name":"매경 경제","share":0.3985,"points":729},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.1499,"points":274}],"news":"SEC, 수십 년 된 주식 거래 규정 폐지…미국 시장 구조에 큰 변화"},{"rank":34,"key":"금리","keyword":"금리","score":1810,"delta":57,"rankDelta":0,"category":"realestate","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.51,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.5104,"points":924},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.1724,"points":312},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.1662,"points":301},{"id":"gnews_kr_re","name":"News KR 부동산","share":0.151,"points":273}],"news":"[속보]일본은행 금리 0.25%p 인상…연 1.5%"},{"rank":35,"key":"마이크론","keyword":"마이크론","score":1732,"delta":52,"rankDelta":0,"category":"general","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.558,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.5583,"points":967},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.3014,"points":522},{"id":"yna_economy","name":"연합뉴스 경제","share":0.1403,"points":243}],"news":"투자자 기대 큰 탓?…미국엔 반도체 훈풍, 코스피만 ‘마이크론’ 역풍"},{"rank":36,"key":"유상증자","keyword":"유상증자","score":1702,"delta":51,"rankDelta":1,"category":"stock","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":1.0,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":1.0,"points":1702}],"news":"DI동일, 100억원 제3자배정 유상증자"},{"rank":37,"key":"월가","keyword":"월가","score":1693,"delta":50,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.598,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.598,"points":1012},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3131,"points":530},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.0888,"points":150}],"news":"[뉴욕마켓워치] 산타랠리로 기우는 월가…주식·달러↑채권↓"},{"rank":38,"key":"전세","keyword":"전세","score":1659,"delta":64,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":1659}],"news":"전남광주 전세 7주째 하락…서울은 9.8% 급등"},{"rank":39,"key":"코스닥","keyword":"코스닥","score":1600,"delta":-72,"rankDelta":-3,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":0.575,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":0.5752,"points":920},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.2729,"points":437},{"id":"yna_economy","name":"연합뉴스 경제","share":0.1519,"points":243}],"news":"코스닥 새내기株 다비오, 상장 첫날 80%대 상승"},{"rank":40,"key":"월세","keyword":"월세","score":1581,"delta":59,"rankDelta":0,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.803,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.8027,"points":1269},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.1973,"points":312}],"news":"전국 아파트 월세 100만원 시대…서울은 170만원 넘었다"},{"rank":41,"key":"고별사","keyword":"고별사","score":1543,"delta":46,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.656,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.6563,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3437,"points":530}],"news":"[길따라] 잘 가세요 'OZ의 법사' …나리타 공항 관제사의 아시아나항공 고별사"},{"rank":42,"key":"공항","keyword":"공항","score":1543,"delta":46,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.656,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.6563,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3437,"points":530}],"news":"[길따라] 잘 가세요 'OZ의 법사' …나리타 공항 관제사의 아시아나항공 고별사"},{"rank":43,"key":"관제사","keyword":"관제사","score":1543,"delta":46,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.656,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.6563,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3437,"points":530}],"news":"[길따라] 잘 가세요 'OZ의 법사' …나리타 공항 관제사의 아시아나항공 고별사"},{"rank":44,"key":"나리타","keyword":"나리타","score":1543,"delta":46,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.656,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.6563,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3437,"points":530}],"news":"[길따라] 잘 가세요 'OZ의 법사' …나리타 공항 관제사의 아시아나항공 고별사"},{"rank":45,"key":"러트닉","keyword":"러트닉","score":1543,"delta":46,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.656,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.6563,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3437,"points":530}],"news":"트럼프 \"러트닉·베선트, 엔비디아 칩 대중 수출 규제 이견 해소\""},{"rank":46,"key":"백년지대계","keyword":"백년지대계","score":1543,"delta":46,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.656,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.6563,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3437,"points":530}],"news":"이 대통령, 한국은행 반발에 \"공공기관 이전, 백년지대계 위해 불가피\""},{"rank":47,"key":"베선트","keyword":"베선트","score":1543,"delta":46,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.656,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.6563,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3437,"points":530}],"news":"트럼프 \"러트닉·베선트, 엔비디아 칩 대중 수출 규제 이견 해소\""},{"rank":48,"key":"수출","keyword":"수출","score":1543,"delta":46,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.656,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.6563,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3437,"points":530}],"news":"트럼프 \"러트닉·베선트, 엔비디아 칩 대중 수출 규제 이견 해소\""},{"rank":49,"key":"아시아나항공","keyword":"아시아나항공","score":1543,"delta":46,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.656,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.6563,"points":1013},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3437,"points":530}],"news":"[길따라] 잘 가세요 'OZ의 법사' …나리타 공항 관제사의 아시아나항공 고별사"},{"rank":50,"key":"전셋값","keyword":"전셋값","score":1526,"delta":55,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.652,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.6525,"points":996},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3475,"points":530}],"news":"토허제 6개월 연장에… “전셋값 올라 집값 하락 제동 걸릴 수도”"},{"rank":51,"key":"코인","keyword":"코인","score":1454,"delta":44,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":0.365,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":0.3652,"points":531},{"id":"yna_economy","name":"연합뉴스 경제","share":0.3344,"points":486},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3004,"points":437}],"news":"코인 띄우더니 정작 본인은…돈방석 앉은 트럼프 '투자 본능'"},{"rank":52,"key":"지정","keyword":"지정","score":1434,"delta":43,"rankDelta":1,"category":"stock","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.644,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.6441,"points":924},{"id":"mk_economy","name":"매경 경제","share":0.3559,"points":510}],"news":"철강기업 밀집한 인천 제물포구, 산업위기 선제대응지역 지정"},{"rank":53,"key":"일본은행","keyword":"일본은행","score":1382,"delta":42,"rankDelta":1,"category":"stock","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.774,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.7742,"points":1070},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.2258,"points":312}],"news":"[속보]일본은행 금리 0.25%p 인상…연 1.5%"},{"rank":54,"key":"회생절차","keyword":"회생절차","score":1382,"delta":42,"rankDelta":1,"category":"general","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.774,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.7742,"points":1070},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.2258,"points":312}],"news":"'농슬라' 대동, 회생절차 개시 신청…ARS 적용도 요청"},{"rank":55,"key":"우리금융","keyword":"우리금융","score":1361,"delta":40,"rankDelta":1,"category":"stock","topSourceId":"mk_economy","topSource":"매일경제 경제 RSS","topSourceShare":0.75,"sources":[{"id":"mk_economy","name":"매경 경제","share":0.75,"points":1021},{"id":"yna_economy","name":"연합뉴스 경제","share":0.25,"points":340}],"news":"우리금융, 정보보호센터 신설…포용금융·AI 전환 강화"},{"rank":56,"key":"환율","keyword":"환율","score":1360,"delta":40,"rankDelta":1,"category":"stock","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.679,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.679,"points":923},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.321,"points":437}],"news":"원/달러 환율, 달러 약세에 이틀째 하락…1,338.1원"},{"rank":57,"key":"기대감","keyword":"기대감","score":1353,"delta":40,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_top","topSource":"Google News KR 톱스토리","topSourceShare":0.749,"sources":[{"id":"gnews_kr_top","name":"News KR","share":0.7485,"points":1013},{"id":"yna_economy","name":"연합뉴스 경제","share":0.2515,"points":340}],"news":"'신랑수업2' 이태성·류효영, 기습 뽀뽀→다이아 목걸이…커플 탄생 기대감"},{"rank":58,"key":"DI동일","keyword":"DI동일","score":1269,"delta":38,"rankDelta":1,"category":"general","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.805,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.8047,"points":1021},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.1953,"points":248}],"news":"DI동일 \"계열사 디아이로보틱스 주식 27억원에 추가취득\""},{"rank":59,"key":"BIS","keyword":"BIS","score":1215,"delta":36,"rankDelta":1,"category":"general","topSourceId":"mk_economy","topSource":"매일경제 경제 RSS","topSourceShare":0.6,"sources":[{"id":"mk_economy","name":"매경 경제","share":0.6,"points":729},{"id":"yna_economy","name":"연합뉴스 경제","share":0.4,"points":486}],"news":"BIS, 한은 이전 논란에 \"중앙은행 독립성이 통화정책 보호\""},{"rank":60,"key":"보유세","keyword":"보유세","score":1194,"delta":42,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.556,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.5559,"points":664},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.4441,"points":530}],"news":"14억대 성동구 집 세금 주는데 9억대 용산구 집 34만원 더…보유세 역설"},{"rank":61,"key":"분양","keyword":"분양","score":1136,"delta":41,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.636,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.6361,"points":723},{"id":"yna_economy","name":"연합뉴스 경제","share":0.3639,"points":413}],"news":"[부동산캘린더] 남한산성입구역 한신더휴 아르크엘 등 전국 3천900가구 분양"},{"rank":62,"key":"광역급행철도","keyword":"광역급행철도","score":1117,"delta":33,"rankDelta":1,"category":"realestate","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.609,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.6092,"points":680},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3908,"points":437}],"news":"위례∼과천선·충청권 광역급행철도 본격 추진…8.5조원 규모"},{"rank":63,"key":"공급","keyword":"공급","score":1085,"delta":35,"rankDelta":1,"category":"realestate","topSourceId":"mk_economy","topSource":"매일경제 경제 RSS","topSourceShare":0.47,"sources":[{"id":"mk_economy","name":"매경 경제","share":0.4703,"points":510},{"id":"gnews_kr_re","name":"News KR 부동산","share":0.3057,"points":332},{"id":"yna_economy","name":"연합뉴스 경제","share":0.224,"points":243}],"news":"연말 분양시장, 수도권·부산 중심 청약…전국 3929가구 공급"},{"rank":64,"key":"기준금리","keyword":"기준금리","score":1070,"delta":32,"rankDelta":1,"category":"realestate","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":1.0,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":1.0,"points":1070}],"news":"일본은행, 기준금리 1.5%로 다시 올렸다…37년만에 年3회 인상(종합2보)"},{"rank":65,"key":"논란","keyword":"논란","score":1041,"delta":31,"rankDelta":1,"category":"general","topSourceId":"mk_economy","topSource":"매일경제 경제 RSS","topSourceShare":0.7,"sources":[{"id":"mk_economy","name":"매경 경제","share":0.7004,"points":729},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.2996,"points":312}],"news":"공정위원장 \"조사 대상 선정 기준은 국적 아닌 법 위반 혐의\"‥미 기업 차별 논란 일축"},{"rank":66,"key":"개미","keyword":"개미","score":1019,"delta":30,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.826,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.8264,"points":842},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.1736,"points":177}],"news":"\"저력 믿는다\" 53만전자 기다리는 개미들…내년 역대급 전망 [강경주의 테크X]"},{"rank":67,"key":"부산은행","keyword":"부산은행","score":997,"delta":30,"rankDelta":1,"category":"stock","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":1.0,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":1.0,"points":997}],"news":"경남·부산은행 합병 추진에 들끓는 경남…연일 반대 목소리"},{"rank":68,"key":"아파트값","keyword":"아파트값","score":996,"delta":39,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":996}],"news":"서울 아파트값 하락 속 부천은 상승 … 오정구만 하락세"},{"rank":69,"key":"청약","keyword":"청약","score":996,"delta":39,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":996}],"news":"연말 분양시장, 수도권·부산 중심 청약…전국 3929가구 공급"},{"rank":70,"key":"착공","keyword":"착공","score":964,"delta":29,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.647,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.647,"points":624},{"id":"yna_economy","name":"연합뉴스 경제","share":0.353,"points":340}],"news":"현대차그룹, 새만금 AI 데이터센터에 10조 원 투자‥내년 3월 착공"},{"rank":71,"key":"파업","keyword":"파업","score":948,"delta":28,"rankDelta":2,"category":"general","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.615,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.6154,"points":583},{"id":"mk_economy","name":"매경 경제","share":0.3846,"points":365}],"news":"국토차관 \"한은, 지방이전 검토 가능 대상…파업 등 반응 유감\""},{"rank":72,"key":"오픈런","keyword":"오픈런","score":944,"delta":29,"rankDelta":2,"category":"general","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.562,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.562,"points":531},{"id":"yna_economy","name":"연합뉴스 경제","share":0.438,"points":413}],"news":"새벽잠 포기하고 줄 선다…’캐릭터 오픈런’, 왜?"},{"rank":73,"key":"국고채","keyword":"국고채","score":924,"delta":28,"rankDelta":2,"category":"stock","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":1.0,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":1.0,"points":924}],"news":"국고채 금리 일제히 상승…외인 국채선물 매도 지속(종합)"},{"rank":74,"key":"젠슨","keyword":"젠슨","score":914,"delta":28,"rankDelta":2,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":0.659,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":0.6586,"points":602},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3414,"points":312}],"news":"젠슨 황 조사한다더니…美 의원 40여명 엔비디아 주주였다"},{"rank":75,"key":"LH","keyword":"LH","score":907,"delta":33,"rankDelta":2,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.732,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.7319,"points":664},{"id":"yna_economy","name":"연합뉴스 경제","share":0.2681,"points":243}],"news":"LH, 마을정비형 공공주택 건설 본격화...지방 균형성장 기여"},{"rank":76,"key":"비트코인","keyword":"비트코인","score":897,"delta":29,"rankDelta":2,"category":"stock","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.695,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.6954,"points":624},{"id":"gnews_kr_re","name":"News KR 부동산","share":0.3046,"points":273}],"news":"비트코인 평가 손실 538조원… 4년 전 폭락장 때 두 배"},{"rank":77,"key":"상장","keyword":"상장","score":835,"delta":-95,"rankDelta":-5,"category":"stock","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.523,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.5231,"points":437},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.4769,"points":398}],"news":"코스닥 새내기株 다비오, 상장 첫날 80%대 상승"},{"rank":78,"key":"실적","keyword":"실적","score":805,"delta":24,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.659,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.6591,"points":531},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.3409,"points":274}],"news":"마이크론, 역대 최대 실적에도 주가 8% 하락한 이유는?"},{"rank":79,"key":"SK하이닉스","keyword":"SK하이닉스","score":798,"delta":24,"rankDelta":1,"category":"stock","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.609,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.6092,"points":486},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.3908,"points":312}],"news":"삼성전자, 올해 D램 시장 1위 탈환 전망…SK하이닉스와 10%p 격차"},{"rank":80,"key":"네이버","keyword":"네이버","score":769,"delta":26,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.568,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.5682,"points":437},{"id":"gnews_kr_re","name":"News KR 부동산","share":0.4318,"points":332}],"news":"[단독] 네이버 버드, ‘AI 진짜 리뷰’ 도입한다…피클과 차별화 [정지은의 테크킥]"},{"rank":81,"key":"차별화","keyword":"차별화","score":769,"delta":26,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.568,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.5682,"points":437},{"id":"gnews_kr_re","name":"News KR 부동산","share":0.4318,"points":332}],"news":"[단독] 네이버 버드, ‘AI 진짜 리뷰’ 도입한다…피클과 차별화 [정지은의 테크킥]"},{"rank":82,"key":"합병","keyword":"합병","score":754,"delta":23,"rankDelta":1,"category":"stock","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":1.0,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":1.0,"points":754}],"news":"경남·부산은행 합병 추진에 들끓는 경남…연일 반대 목소리"},{"rank":83,"key":"SEC","keyword":"SEC","score":752,"delta":22,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":752}],"news":"SEC 직원, Bullish와 Equiniti의 주식 토큰화에 구제 조치 승인"},{"rank":84,"key":"증시","keyword":"증시","score":752,"delta":22,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":752}],"news":"[이슈+] 美·日 증시 반등하는데 코스피 ‘롤러코스터’…연말 ‘산타랠리’ 올까"},{"rank":85,"key":"남한산성입구역","keyword":"남한산성입구역","score":745,"delta":25,"rankDelta":1,"category":"general","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.555,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.5546,"points":413},{"id":"gnews_kr_re","name":"News KR 부동산","share":0.4454,"points":332}],"news":"[부동산캘린더] 남한산성입구역 한신더휴 아르크엘 등 전국 3천900가구 분양"},{"rank":86,"key":"아르크엘","keyword":"아르크엘","score":745,"delta":25,"rankDelta":1,"category":"general","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.555,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.5546,"points":413},{"id":"gnews_kr_re","name":"News KR 부동산","share":0.4454,"points":332}],"news":"[부동산캘린더] 남한산성입구역 한신더휴 아르크엘 등 전국 3천900가구 분양"},{"rank":87,"key":"한신더휴","keyword":"한신더휴","score":745,"delta":25,"rankDelta":1,"category":"general","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.555,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.5546,"points":413},{"id":"gnews_kr_re","name":"News KR 부동산","share":0.4454,"points":332}],"news":"[부동산캘린더] 남한산성입구역 한신더휴 아르크엘 등 전국 3천900가구 분양"},{"rank":88,"key":"빌라","keyword":"빌라","score":731,"delta":26,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.534,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.5343,"points":391},{"id":"yna_economy","name":"연합뉴스 경제","share":0.4657,"points":340}],"news":"\"망설이다 놓쳤다\" 4억 줘도 못 산다...31개월간 오른 서울 빌라 [부동산 아토즈]"},{"rank":89,"key":"주택","keyword":"주택","score":722,"delta":28,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":722}],"news":"주택연금·안심신탁 가입자, 지방 주택 매입 가능…종부·양도세 중과는 유지"},{"rank":90,"key":"투자자","keyword":"투자자","score":684,"delta":20,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.638,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.638,"points":436},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.362,"points":248}],"news":"투자자 기대 큰 탓?…미국엔 반도체 훈풍, 코스피만 ‘마이크론’ 역풍"},{"rank":91,"key":"바이낸스","keyword":"바이낸스","score":681,"delta":21,"rankDelta":1,"category":"general","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.779,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.779,"points":531},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.221,"points":150}],"news":"북한, 바이낸스 8.5조원 해킹 위해 가짜 회사 설립"},{"rank":92,"key":"세금","keyword":"세금","score":681,"delta":21,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.779,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.779,"points":531},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.221,"points":150}],"news":"14억대 성동구 집 세금 주는데 9억대 용산구 집 34만원 더…보유세 역설"},{"rank":93,"key":"주가","keyword":"주가","score":681,"delta":21,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.779,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.779,"points":531},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.221,"points":150}],"news":"마이크론, 역대 최대 실적에도 주가 8% 하락한 이유는?"},{"rank":94,"key":"부동산AI융합학","keyword":"부동산AI융합학","score":664,"delta":26,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":664}],"news":"세종대 부동산AI융합학과, 빌딩온부동산중개 ‘발전기금 전달식’ 개최"},{"rank":95,"key":"상가","keyword":"상가","score":664,"delta":26,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":664}],"news":"1985년 제1회 공인중개사..토지·공장·상가 전문 한영우 대표"},{"rank":96,"key":"양도세","keyword":"양도세","score":664,"delta":26,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":664}],"news":"고금리·보유세에 서울 아파트값 주춤…양도세 개편 전 매도 주목"},{"rank":97,"key":"포스코이앤씨","keyword":"포스코이앤씨","score":664,"delta":26,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":664}],"news":"포스코이앤씨도 해킹…건설업계 고객정보 보안 ‘비상’"},{"rank":98,"key":"허물고","keyword":"허물고","score":664,"delta":26,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":664}],"news":"호텔 허물고 사무실 짓더니…이젠 \"우리 빌딩도 호텔로 바꿔달라\"[부동산AtoZ]"},{"rank":99,"key":"주택연금","keyword":"주택연금","score":644,"delta":22,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.515,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.5155,"points":332},{"id":"gnews_kr_biz","name":"News KR 경제","share":0.4845,"points":312}],"news":"수도권 집 세놓고 지방 가면 ‘주택연금에 임대수익’ 1석2조"},{"rank":100,"key":"자사주","keyword":"자사주","score":613,"delta":19,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.509,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.509,"points":312},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.491,"points":301}],"news":"현대모비스 램프사업 물적분할 예정대로…1.6조 규모 자사주 매입"},{"rank":101,"key":"국토부","keyword":"국토부","score":605,"delta":23,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":605}],"news":"홍지선 국토부 장관, 청년과 함께 ‘다시 찾고 싶은 휴게소’ 만든다"},{"rank":102,"key":"부동산서비스산업","keyword":"부동산서비스산업","score":605,"delta":23,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":605}],"news":"부동산서비스산업 매출 211조원"},{"rank":103,"key":"순매도","keyword":"순매도","score":560,"delta":17,"rankDelta":1,"category":"stock","topSourceId":"gnews_kr_biz","topSource":"Google News KR 경제","topSourceShare":0.557,"sources":[{"id":"gnews_kr_biz","name":"News KR 경제","share":0.5573,"points":312},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.4427,"points":248}],"news":"외국인, 우리나라서 석 달 연속 주식 순매도‥20조 원 '팔자'"},{"rank":104,"key":"부동산시장","keyword":"부동산시장","score":516,"delta":17,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.529,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.5293,"points":273},{"id":"yna_economy","name":"연합뉴스 경제","share":0.4707,"points":243}],"news":"'부동산시장 아직 불안' 판단에 정부는 토허구역 연장 카드"},{"rank":105,"key":"정비사업","keyword":"정비사업","score":516,"delta":17,"rankDelta":1,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.529,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.5293,"points":273},{"id":"yna_economy","name":"연합뉴스 경제","share":0.4707,"points":243}],"news":"대우건설, ‘괴정역 푸르지오 더 센트럴’ 견본주택 개관...괴정 정비사업 첫 입주 프리미엄 기대"},{"rank":106,"key":"토지거래허가구역","keyword":"토지거래허가구역","score":516,"delta":null,"rankDelta":null,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.529,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.5293,"points":273},{"id":"yna_economy","name":"연합뉴스 경제","share":0.4707,"points":243}],"news":"수도권 규제지역 유지…토지거래허가구역 6개월 연장"},{"rank":107,"key":"아이돌","keyword":"아이돌","score":478,"delta":14,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":478}],"news":"“젠슨 황 사임 후 엔비디아 매일 사들여”…주식투자 성공비법 공개한 아이돌"},{"rank":108,"key":"지분율","keyword":"지분율","score":464,"delta":14,"rankDelta":0,"category":"stock","topSourceId":"yna_economy","topSource":"연합뉴스 경제 RSS","topSourceShare":0.733,"sources":[{"id":"yna_economy","name":"연합뉴스 경제","share":0.7331,"points":340},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.2669,"points":124}],"news":"DI동일 \"미국 법인 주식 162억원어치 취득…지분율 9.7%\""},{"rank":109,"key":"이창섭","keyword":"이창섭","score":451,"delta":13,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":451}],"news":"이창섭, 주식 고수였네…\"젠슨 황 사임때 엔비디아 매일 사\""},{"rank":110,"key":"토큰화","keyword":"토큰화","score":451,"delta":13,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":451}],"news":"SEC 직원, Bullish와 Equiniti의 주식 토큰화에 구제 조치 승인"},{"rank":111,"key":"구조","keyword":"구조","score":424,"delta":15,"rankDelta":0,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.645,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.645,"points":273},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.355,"points":151}],"news":"부동산서비스산업, 숫자 감소보다 구조 변화를 읽어야"},{"rank":112,"key":"영향권","keyword":"영향권","score":424,"delta":15,"rankDelta":0,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.645,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.645,"points":273},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.355,"points":151}],"news":"동북선 개통 2028년 8월로 9개월 연기→미아·번동 108·109정거장 영향권 지연 (북서울자이 폴라리스 84㎡ 14.40억 신고가)"},{"rank":113,"key":"캐나다","keyword":"캐나다","score":424,"delta":15,"rankDelta":0,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":0.645,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":0.645,"points":273},{"id":"gnews_kr_stock","name":"News KR 주식","share":0.355,"points":151}],"news":"캐나다 | 흔들리는 한인사회 '부동산 은퇴 공식' [심층기획·부동산과 은퇴 경제]"},{"rank":114,"key":"공시가격","keyword":"공시가격","score":390,"delta":15,"rankDelta":0,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":390}],"news":"“단독주택 내년 4월 전 증여하면 2500만원 절세?”…공시가격 5.45% 오른다 [DD집톡]"},{"rank":115,"key":"대출","keyword":"대출","score":390,"delta":15,"rankDelta":0,"category":"realestate","topSourceId":"gnews_kr_re","topSource":"Google News KR 부동산","topSourceShare":1.0,"sources":[{"id":"gnews_kr_re","name":"News KR 부동산","share":1.0,"points":390}],"news":"‘차명 부동산·대출 의혹’ 오광수 민정수석 사의 표명"},{"rank":116,"key":"하이닉스","keyword":"하이닉스","score":327,"delta":9,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":327}],"news":"하이닉스에 꽂혔던 개미 변심…5조 넘게 몰린 '새 투자처' [이수의 ETF줌인]"},{"rank":117,"key":"CFO","keyword":"CFO","score":301,"delta":9,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":301}],"news":"Arcus Biosciences CFO, 세금 납부 위해 주식 21만8,294달러어치 매도"},{"rank":118,"key":"매수","keyword":"매수","score":301,"delta":9,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":301}],"news":"\"요즘 누가 국장해요\"...美주식 '폭풍 매수'"},{"rank":119,"key":"물가","keyword":"물가","score":301,"delta":9,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":301}],"news":"[주간증시전망] 외국인 7.9조 매도에도 5000선 지킨 코스피…美 PCE 물가·의회 휴회 주목"},{"rank":120,"key":"불리시","keyword":"불리시","score":301,"delta":9,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":301}],"news":"불리시(BLSH)·에퀴니티, 토큰화 주식 실시간 전환 위한 미 SEC 규제 특례 확보"},{"rank":121,"key":"서학개미","keyword":"서학개미","score":301,"delta":9,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":301}],"news":"서학개미 이달도 美주식 3조원 순매수…엔비디아 1위"},{"rank":122,"key":"순매수","keyword":"순매수","score":301,"delta":9,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":301}],"news":"서학개미 이달도 美주식 3조원 순매수…엔비디아 1위"},{"rank":123,"key":"실시간","keyword":"실시간","score":301,"delta":9,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":301}],"news":"불리시(BLSH)·에퀴니티, 토큰화 주식 실시간 전환 위한 미 SEC 규제 특례 확보"},{"rank":124,"key":"경제지","keyword":"경제지","score":274,"delta":8,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":274}],"news":"기사 쓰기 전 주식 매수해 12억 부당이득…경제지 기자, 징역 2년"},{"rank":125,"key":"공모가","keyword":"공모가","score":274,"delta":8,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":274}],"news":"내주 인터엑스 등 4개사 코스닥 상장…3곳 공모가 희망 범위 하회"},{"rank":126,"key":"반도체주","keyword":"반도체주","score":248,"delta":8,"rankDelta":0,"category":"stock","topSourceId":"gnews_kr_stock","topSource":"Google News KR 주식·증시","topSourceShare":1.0,"sources":[{"id":"gnews_kr_stock","name":"News KR 주식","share":1.0,"points":248}],"news":"미 반도체주 훈풍에도 흔들린 코스피…하락 마감"}]}
+{
+ "lang": "ko",
+ "label": "한국어",
+ "title": "한국 부동산·주식 실검 TOP 10",
+ "updatedAt": "2026-12-19T08:44:15Z",
+ "updatedAtKst": "2026-12-19 17:44 KST",
+ "prevUpdatedAtKst": "2026-12-19 15:56 KST",
+ "refreshMode": "pipeline",
+ "refreshNote": "파이프라인 실행 시 갱신 · 직전 스냅샷 대비 상승폭",
+ "scaleMax": 10000,
+ "categories": {
+  "all": 10,
+  "realestate": 5,
+  "stock": 5
+ },
+ "selectionNote": "한국어 실검 TOP 100에서 부동산·주식 카테고리 상위 키워드 가운데, 우리 무료 도구·블로그·유료 상품이 1:1로 바로 답할 수 있는 10개를 점수순으로 공개합니다(같은 상품에 겹치는 유사어·일반어는 제외).",
+ "sourcesUsed": [
+  {
+   "id": "gtrends_kr",
+   "name": "Google Trends KR",
+   "short": "Trends KR",
+   "kind": "gtrends",
+   "topic": "general",
+   "weight": 22,
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "id": "gnews_kr_top",
+   "name": "Google News KR 톱스토리",
+   "short": "News KR",
+   "kind": "gnews",
+   "topic": "general",
+   "weight": 12,
+   "ok": true,
+   "items": 34,
+   "error": null
+  },
+  {
+   "id": "gnews_kr_biz",
+   "name": "Google News KR 경제",
+   "short": "News KR 경제",
+   "kind": "gnews",
+   "topic": "general",
+   "weight": 10,
+   "ok": true,
+   "items": 70,
+   "error": null
+  },
+  {
+   "id": "gnews_kr_re",
+   "name": "Google News KR 부동산",
+   "short": "News KR 부동산",
+   "kind": "gnews",
+   "topic": "realestate",
+   "weight": 18,
+   "ok": true,
+   "items": 100,
+   "error": null
+  },
+  {
+   "id": "gnews_kr_stock",
+   "name": "Google News KR 주식·증시",
+   "short": "News KR 주식",
+   "kind": "gnews",
+   "topic": "stock",
+   "weight": 18,
+   "ok": true,
+   "items": 100,
+   "error": null
+  },
+  {
+   "id": "yna_economy",
+   "name": "연합뉴스 경제 RSS",
+   "short": "연합뉴스 경제",
+   "kind": "gnews",
+   "topic": "general",
+   "weight": 14,
+   "ok": true,
+   "items": 120,
+   "error": null
+  },
+  {
+   "id": "mk_economy",
+   "name": "매일경제 경제 RSS",
+   "short": "매경 경제",
+   "kind": "gnews",
+   "topic": "general",
+   "weight": 6,
+   "ok": true,
+   "items": 50,
+   "error": null
+  }
+ ],
+ "sourcesMissing": [
+  {
+   "name": "네이버 실시간 검색어",
+   "reason": "공개 API 없음(로그인·비공식 수집 필요) — 넣지 않음"
+  },
+  {
+   "name": "네이트 실시간 검색어",
+   "reason": "공개 API·RSS 없음"
+  },
+  {
+   "name": "줌(ZUM) 실검",
+   "reason": "공개 API 없음"
+  },
+  {
+   "name": "X(트위터) 트렌드",
+   "reason": "공개 트렌드 API 없음(유료 X API·로그인 필요)"
+  },
+  {
+   "name": "YouTube 인기 피드",
+   "reason": "비로그인 요청에 400/빈 홈 피드로 응답(2026-12 확인) — 제외"
+  }
+ ],
+ "mappingSummary": {
+  "blog": 4,
+  "tool": 4,
+  "kmong": 2
+ },
+ "items": [
+  {
+   "rank": 1,
+   "sourceRank": 1,
+   "key": "주식",
+   "keyword": "주식",
+   "keywordKo": "주식",
+   "keywordI18n": {
+    "ko": "주식",
+    "en": "Stocks",
+    "zh": "股票"
+   },
+   "score": 10000,
+   "delta": 0,
+   "rankDelta": 0,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.672,
+   "news": "[뉴욕마켓워치] 산타랠리로 기우는 월가…주식·달러↑채권↓",
+   "mapping": {
+    "id": "blog-market-trends-guide-2026",
+    "type": "blog",
+    "typeLabel": "SEO 블로그",
+    "badge": "무료 가이드",
+    "title": "한·영·중 부동산·주식 실검 키워드 읽는 법",
+    "desc": "10,000점 보드의 점수·상승폭·소스 비중을 읽는 법과 주식 키워드를 실제 판단에 옮기는 순서를 정리한 무료 가이드.",
+    "cta": "실검 가이드 읽기 →",
+    "url": "https://john-korea.github.io/blog/market-trends-guide-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 2,
+   "sourceRank": 2,
+   "key": "한은",
+   "keyword": "한은",
+   "keywordKo": "한은",
+   "keywordI18n": {
+    "ko": "한은",
+    "en": "Bank of Korea",
+    "zh": "韩国银行"
+   },
+   "score": 9197,
+   "delta": 2147,
+   "rankDelta": 4,
+   "category": "stock",
+   "topSource": "연합뉴스 경제 RSS",
+   "topSourceShare": 0.568,
+   "news": "이 대통령 “한은 독립성, 지방 이전 예외 근거 아냐”",
+   "mapping": {
+    "id": "tool-dsr",
+    "type": "tool",
+    "typeLabel": "무료 웹툴",
+    "badge": "무료 계산기",
+    "title": "DSR·주담대 상환액 계산기",
+    "desc": "한은의 기준금리 결정은 내 주담대에 바로 꽂힙니다. 연소득·대출·금리를 넣으면 월 상환액과 DSR 40% 한도, 스트레스 DSR 심사비율까지 계산합니다.",
+    "cta": "주담대 부담 계산하기 →",
+    "url": "https://john-korea.github.io/dsr/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 3,
+   "sourceRank": 4,
+   "key": "부동산",
+   "keyword": "부동산",
+   "keywordKo": "부동산",
+   "keywordI18n": {
+    "ko": "부동산",
+    "en": "Real estate",
+    "zh": "房地产"
+   },
+   "score": 6720,
+   "delta": 375,
+   "rankDelta": 5,
+   "category": "realestate",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 1.0,
+   "news": "상속인 없는 부동산, 방치 안된다",
+   "mapping": {
+    "id": "tool-auction-tax",
+    "type": "tool",
+    "typeLabel": "무료 웹툴",
+    "badge": "무료 계산기",
+    "title": "경매·부동산 취득세 & 실질 수익률 계산기",
+    "desc": "낙찰가·주택 수·조정지역을 넣으면 2026년 취득세(1~3%·중과 8/12%)와 중개보수·법무사 비용, 세후 현금흐름과 자기자본 수익률까지 한 번에 나옵니다.",
+    "cta": "취득세·수익률 계산하기 →",
+    "url": "https://john-korea.github.io/auction-tax/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 4,
+   "sourceRank": 6,
+   "key": "아파트",
+   "keyword": "아파트",
+   "keywordKo": "아파트",
+   "keywordI18n": {
+    "ko": "아파트",
+    "en": "Apartments",
+    "zh": "公寓"
+   },
+   "score": 6224,
+   "delta": 3469,
+   "rankDelta": 15,
+   "category": "realestate",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.705,
+   "news": "전국 아파트 월세 100만원 시대…서울은 170만원 넘었다",
+   "mapping": {
+    "id": "tool-rent-tax",
+    "type": "tool",
+    "typeLabel": "무료 웹툴",
+    "badge": "무료 계산기",
+    "title": "2026 월세·주담대 이자 세액공제 계산기",
+    "desc": "‘전국 아파트 월세 100만 원 시대’ — 총급여와 연간 월세액을 넣으면 월세 세액공제(17%·15%)와 현금영수증 소득공제(30%) 중 유리한 쪽을 한계세율별로 비교합니다.",
+    "cta": "월세 공제 계산하기 →",
+    "url": "https://john-korea.github.io/rent-tax/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 5,
+   "sourceRank": 14,
+   "key": "코스피",
+   "keyword": "코스피",
+   "keywordKo": "코스피",
+   "keywordI18n": {
+    "ko": "코스피",
+    "en": "KOSPI",
+    "zh": "KOSPI 指数"
+   },
+   "score": 4406,
+   "delta": -1384,
+   "rankDelta": -4,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.758,
+   "news": "코스피, 종일 등락 반복하다 약보합 마감‥코스닥은 소폭 상승",
+   "mapping": {
+    "id": "kmong-923173",
+    "type": "kmong",
+    "typeLabel": "크몽 상품",
+    "badge": "크몽 · 127,000원~",
+    "title": "크롤링 자동화 / 매일 아침 표가 채워집니다",
+    "desc": "코스피 지수·환율·공시처럼 매일 바뀌는 숫자를 손으로 옮겨 적고 있다면 — 데이터 수집부터 노션·구글시트 대시보드까지 자동으로 채워 드립니다. 크몽 5호 · 127,000원부터.",
+    "cta": "크몽에서 보기 →",
+    "url": "https://kmong.com/gig/923173",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 6,
+   "sourceRank": 16,
+   "key": "집값",
+   "keyword": "집값",
+   "keywordKo": "집값",
+   "keywordI18n": {
+    "ko": "집값",
+    "en": "Home prices",
+    "zh": "房价"
+   },
+   "score": 3476,
+   "delta": 76,
+   "rankDelta": 2,
+   "category": "realestate",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.735,
+   "news": "'잠·삼·대·청' 유턴 악몽…집값 꺾였지만 토허제 6개월 연장한 이유",
+   "mapping": {
+    "id": "blog-stress-dsr-2026",
+    "type": "blog",
+    "typeLabel": "SEO 블로그",
+    "badge": "무료 가이드",
+    "title": "2026 스트레스 DSR 3단계 — 같은 소득·금리에도 한도가 9,500만 원 갈리는 이유",
+    "desc": "집값이 꺾여도 대출 한도는 그대로가 아닙니다. 수도권 변동형 2억 4,554만 원 vs 순수 고정형 3억 4,082만 원 — 2026년 하반기 스트레스 금리로 내 한도를 먼저 확인하세요.",
+    "cta": "대출 한도 가이드 읽기 →",
+    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 7,
+   "sourceRank": 21,
+   "key": "매도",
+   "keyword": "매도",
+   "keywordKo": "매도",
+   "keywordI18n": {
+    "ko": "매도",
+    "en": "Selling",
+    "zh": "卖出"
+   },
+   "score": 2970,
+   "delta": 364,
+   "rankDelta": 4,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.659,
+   "news": "[윤준의 부동산수첩] 재건축 진전의 역설, 좁아지는 매도 기회",
+   "mapping": {
+    "id": "blog-auction-tax-guide-2026",
+    "type": "blog",
+    "typeLabel": "SEO 블로그",
+    "badge": "무료 가이드",
+    "title": "2026 부동산 경매 취득세·양도세·매매사업자 세금 핵심 정리",
+    "desc": "‘재건축 진전의 역설, 좁아지는 매도 기회’ — 낙찰가에 붙는 취득세와 보유 1년 미만 70% 단기양도세, 2026년 5월 부활한 다주택 중과, 매매사업자 비교과세까지 매도 전에 확인할 세금.",
+    "cta": "양도세·중과 정리 보기 →",
+    "url": "https://john-korea.github.io/blog/auction-tax-guide-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 8,
+   "sourceRank": 25,
+   "key": "월세",
+   "keyword": "월세",
+   "keywordKo": "월세",
+   "keywordI18n": {
+    "ko": "월세",
+    "en": "Monthly rent",
+    "zh": "月租"
+   },
+   "score": 2546,
+   "delta": 965,
+   "rankDelta": 15,
+   "category": "realestate",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.787,
+   "news": "전국 아파트 월세 100만원 시대…서울은 170만원 넘었다",
+   "mapping": {
+    "id": "blog-rent-tax-credit-2026",
+    "type": "blog",
+    "typeLabel": "SEO 블로그",
+    "badge": "무료 가이드",
+    "title": "2026 월세 세액공제 17% vs 현금영수증 소득공제, 무엇이 더 유리할까?",
+    "desc": "월세 60만 원을 1년 내면 세액공제 122만 4,000원, 현금영수증 소득공제는 한계세율 24%에서 57만 원. 공제율·요건·한도를 한계세율별로 비교합니다.",
+    "cta": "월세 공제 비교 읽기 →",
+    "url": "https://john-korea.github.io/blog/rent-tax-credit-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 9,
+   "sourceRank": 44,
+   "key": "매출",
+   "keyword": "매출",
+   "keywordKo": "매출",
+   "keywordI18n": {
+    "ko": "매출",
+    "en": "Revenue",
+    "zh": "营收"
+   },
+   "score": 1748,
+   "delta": -231,
+   "rankDelta": -16,
+   "category": "stock",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.391,
+   "news": "체질 개선 마친 엔씨, 김택진 단독대표 체제 복귀…'매출 3조' 정조준",
+   "mapping": {
+    "id": "kmong-917947",
+    "type": "kmong",
+    "typeLabel": "크몽 상품",
+    "badge": "크몽 · 59,000원~",
+    "title": "엑셀 복붙 야근 끝. 폴더만 고르면 영수증까지 정산",
+    "desc": "매출·거래명세서·영수증이 매달 서너 개 파일로 흩어져 있다면 — 폴더 하나만 고르면 엑셀·CSV·PDF 영수증을 한 표로 합쳐 정산 대시보드까지 만들어 주는 프로그램. 크몽 1호 · 59,000원부터.",
+    "cta": "크몽에서 보기 →",
+    "url": "https://kmong.com/gig/917947",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 10,
+   "sourceRank": 70,
+   "key": "세금",
+   "keyword": "세금",
+   "keywordKo": "세금",
+   "keywordI18n": {
+    "ko": "세금",
+    "en": "Taxes",
+    "zh": "税金"
+   },
+   "score": 1220,
+   "delta": 539,
+   "rankDelta": 22,
+   "category": "realestate",
+   "topSource": "Google News KR 경제",
+   "topSourceShare": 0.887,
+   "news": "14억대 성동구 집 세금 주는데 9억대 용산구 집 34만원 더…보유세 역설",
+   "mapping": {
+    "id": "tool-tax",
+    "type": "tool",
+    "typeLabel": "무료 웹툴",
+    "badge": "무료 계산기",
+    "title": "부가세·종합소득세 간편 예측기",
+    "desc": "매출과 매입만 넣으면 부가세(일반·간이과세)와 종합소득세를 함께 예측합니다. 단순경비율·기준경비율·장부 방식을 비교하고 8단계 누진세율과 지방소득세까지 한 화면에.",
+    "cta": "내 세금 예측하기 →",
+    "url": "https://john-korea.github.io/tax/",
+    "partner": false,
+    "disclosure": null
+   }
+  }
+ ]
+}
