@@ -2,16 +2,16 @@
  "lang": "zh",
  "label": "中文",
  "title": "韩国房地产·股票热搜 TOP 10",
- "updatedAt": "2026-12-19T10:03:57Z",
- "updatedAtKst": "2026-12-19 19:03 KST",
- "prevUpdatedAtKst": "2026-12-19 17:44 KST",
+ "updatedAt": "2026-12-19T23:01:55Z",
+ "updatedAtKst": "2026-12-20 08:01 KST",
+ "prevUpdatedAtKst": "2026-12-19 19:03 KST",
  "refreshMode": "pipeline",
  "refreshNote": "管道运行时更新 · 与上一次快照比较的涨跌",
  "scaleMax": 10000,
- "poolSize": 139,
+ "poolSize": 157,
  "categories": {
-  "all": 10,
-  "realestate": 5,
+  "all": 9,
+  "realestate": 4,
   "stock": 5
  },
  "selectionNote": "从韩国实时热搜 TOP 100 的房地产·股票关键词中，选出我们的免费工具、博客或付费产品能一对一作答的 10 个，按分数公布（重复近义词与一般词已剔除）。",
@@ -34,7 +34,7 @@
    "topic": "general",
    "weight": 12,
    "ok": true,
-   "items": 34
+   "items": 33
   },
   {
    "id": "gnews_kr_biz",
@@ -110,14 +110,45 @@
   }
  ],
  "mappingSummary": {
+  "tool": 3,
   "blog": 4,
-  "tool": 4,
   "kmong": 2
  },
  "items": [
   {
    "rank": 1,
    "sourceRank": 1,
+   "key": "부동산",
+   "keyword": "房地产",
+   "keywordKo": "부동산",
+   "keywordI18n": {
+    "ko": "부동산",
+    "en": "Real estate",
+    "zh": "房地产"
+   },
+   "score": 10000,
+   "delta": 3106,
+   "rankDelta": 4,
+   "category": "realestate",
+   "topSource": "Google Trends KR",
+   "topSourceShare": 0.537,
+   "news": "\"내년 부동산 결국 오른다\"…전문가가 꼽은 세 가지 이유",
+   "mapping": {
+    "id": "tool-auction-tax",
+    "type": "tool",
+    "typeLabel": "免费工具",
+    "badge": "免费计算器",
+    "title": "竞拍·房产购置税与实际收益率计算器",
+    "desc": "输入成交价、户数与调控地区，一次算出 2026 年购置税（1~3%，重课 8/12%）、中介费与法务费、税后现金流与自有资金收益率。",
+    "cta": "计算购置税·收益率 →",
+    "url": "https://john-korea.github.io/auction-tax/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 2,
+   "sourceRank": 3,
    "key": "주식",
    "keyword": "股票",
    "keywordKo": "주식",
@@ -126,13 +157,13 @@
     "en": "Stocks",
     "zh": "股票"
    },
-   "score": 10000,
-   "delta": 0,
-   "rankDelta": 0,
+   "score": 6769,
+   "delta": -3231,
+   "rankDelta": -2,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.689,
-   "news": "[뉴욕마켓워치] 산타랠리로 기우는 월가…주식·달러↑채권↓",
+   "topSourceShare": 0.684,
+   "news": "골프회원권 팔 때 주식 손실로 절세할 수 있을까",
    "mapping": {
     "id": "blog-market-trends-guide-2026",
     "type": "blog",
@@ -147,8 +178,39 @@
    }
   },
   {
-   "rank": 2,
-   "sourceRank": 3,
+   "rank": 3,
+   "sourceRank": 4,
+   "key": "코스피",
+   "keyword": "KOSPI 指数",
+   "keywordKo": "코스피",
+   "keywordI18n": {
+    "ko": "코스피",
+    "en": "KOSPI",
+    "zh": "KOSPI 指数"
+   },
+   "score": 5647,
+   "delta": 1604,
+   "rankDelta": 10,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.553,
+   "news": "[주간증시전망] 외국인 7.9조 매도에도 5000선 지킨 코스피…美 PCE 물가·의회 휴회 주목",
+   "mapping": {
+    "id": "kmong-923173",
+    "type": "kmong",
+    "typeLabel": "Kmong 服务",
+    "badge": "Kmong · 127,000 韩元起",
+    "title": "爬虫自动化——每天早上表格自动填好",
+    "desc": "每天手工抄写 KOSPI 指数、汇率与公告数据？用爬虫 + Notion / Google Sheets 仪表盘自动填表。Kmong 5 号，127,000 韩元起。",
+    "cta": "在 Kmong 查看 →",
+    "url": "https://kmong.com/gig/923173",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 4,
+   "sourceRank": 7,
    "key": "한은",
    "keyword": "韩国银行",
    "keywordKo": "한은",
@@ -157,9 +219,9 @@
     "en": "Bank of Korea",
     "zh": "韩国银行"
    },
-   "score": 7660,
-   "delta": -1537,
-   "rankDelta": -1,
+   "score": 5141,
+   "delta": -2519,
+   "rankDelta": -4,
    "category": "stock",
    "topSource": "연합뉴스 경제 RSS",
    "topSourceShare": 0.7,
@@ -178,38 +240,7 @@
    }
   },
   {
-   "rank": 3,
-   "sourceRank": 5,
-   "key": "부동산",
-   "keyword": "房地产",
-   "keywordKo": "부동산",
-   "keywordI18n": {
-    "ko": "부동산",
-    "en": "Real estate",
-    "zh": "房地产"
-   },
-   "score": 6894,
-   "delta": 174,
-   "rankDelta": -1,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 1.0,
-   "news": "상속인 없는 부동산, 방치 안된다",
-   "mapping": {
-    "id": "tool-auction-tax",
-    "type": "tool",
-    "typeLabel": "免费工具",
-    "badge": "免费计算器",
-    "title": "竞拍·房产购置税与实际收益率计算器",
-    "desc": "输入成交价、户数与调控地区，一次算出 2026 年购置税（1~3%，重课 8/12%）、中介费与法务费、税后现金流与自有资金收益率。",
-    "cta": "计算购置税·收益率 →",
-    "url": "https://john-korea.github.io/auction-tax/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 4,
+   "rank": 5,
    "sourceRank": 12,
    "key": "아파트",
    "keyword": "公寓",
@@ -219,12 +250,12 @@
     "en": "Apartments",
     "zh": "公寓"
    },
-   "score": 4963,
-   "delta": -1261,
-   "rankDelta": -6,
+   "score": 3149,
+   "delta": -1814,
+   "rankDelta": 0,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.801,
+   "topSourceShare": 0.729,
    "news": "전국 아파트 월세 100만원 시대…서울은 170만원 넘었다",
    "mapping": {
     "id": "tool-rent-tax",
@@ -240,132 +271,8 @@
    }
   },
   {
-   "rank": 5,
-   "sourceRank": 14,
-   "key": "코스피",
-   "keyword": "KOSPI 指数",
-   "keywordKo": "코스피",
-   "keywordI18n": {
-    "ko": "코스피",
-    "en": "KOSPI",
-    "zh": "KOSPI 指数"
-   },
-   "score": 4043,
-   "delta": -363,
-   "rankDelta": 0,
-   "category": "stock",
-   "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.711,
-   "news": "투자자 기대 큰 탓?…미국엔 반도체 훈풍, 코스피만 ‘마이크론’ 역풍",
-   "mapping": {
-    "id": "kmong-923173",
-    "type": "kmong",
-    "typeLabel": "Kmong 服务",
-    "badge": "Kmong · 127,000 韩元起",
-    "title": "爬虫自动化——每天早上表格自动填好",
-    "desc": "每天手工抄写 KOSPI 指数、汇率与公告数据？用爬虫 + Notion / Google Sheets 仪表盘自动填表。Kmong 5 号，127,000 韩元起。",
-    "cta": "在 Kmong 查看 →",
-    "url": "https://kmong.com/gig/923173",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
    "rank": 6,
-   "sourceRank": 19,
-   "key": "집값",
-   "keyword": "房价",
-   "keywordKo": "집값",
-   "keywordI18n": {
-    "ko": "집값",
-    "en": "Home prices",
-    "zh": "房价"
-   },
-   "score": 3089,
-   "delta": -387,
-   "rankDelta": -3,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.805,
-   "news": "'잠·삼·대·청' 유턴 악몽…집값 꺾였지만 토허제 6개월 연장한 이유",
-   "mapping": {
-    "id": "blog-stress-dsr-2026",
-    "type": "blog",
-    "typeLabel": "SEO 博客",
-    "badge": "免费指南",
-    "title": "2026 压力 DSR 第 3 阶段：同样收入与利率，额度为何差 9,500 万韩元",
-    "desc": "房价回落，贷款额度却未必相同。首都圈浮动型 2.45 亿 vs 纯固定型 3.41 亿韩元——先用 2026 下半年压力利率确认你的额度。",
-    "cta": "阅读额度指南 →",
-    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 7,
-   "sourceRank": 20,
-   "key": "매도",
-   "keyword": "卖出",
-   "keywordKo": "매도",
-   "keywordI18n": {
-    "ko": "매도",
-    "en": "Selling",
-    "zh": "卖出"
-   },
-   "score": 2887,
-   "delta": -83,
-   "rankDelta": 1,
-   "category": "stock",
-   "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.635,
-   "news": "[윤준의 부동산수첩] 재건축 진전의 역설, 좁아지는 매도 기회",
-   "mapping": {
-    "id": "blog-auction-tax-guide-2026",
-    "type": "blog",
-    "typeLabel": "SEO 博客",
-    "badge": "免费指南",
-    "title": "2026 房产竞拍购置税·转让税·交易商课税要点",
-    "desc": "卖出前必查：成交价对应的购置税、持有不满 1 年 70% 短期转让税、2026 年 5 月恢复的多套房重课，以及交易商比较课税。",
-    "cta": "阅读税务指南 →",
-    "url": "https://john-korea.github.io/blog/auction-tax-guide-2026/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 8,
-   "sourceRank": 26,
-   "key": "매출",
-   "keyword": "营收",
-   "keywordKo": "매출",
-   "keywordI18n": {
-    "ko": "매출",
-    "en": "Revenue",
-    "zh": "营收"
-   },
-   "score": 2391,
-   "delta": 643,
-   "rankDelta": 18,
-   "category": "stock",
-   "topSource": "Google News KR 경제",
-   "topSourceShare": 0.486,
-   "news": "'매출 49조 증발' 그게 끝이 아니었다…연쇄폐업에 비명 [얼어붙은 공사판上]",
-   "mapping": {
-    "id": "kmong-917947",
-    "type": "kmong",
-    "typeLabel": "Kmong 服务",
-    "badge": "Kmong · 59,000 韩元起",
-    "title": "告别 Excel 复制粘贴：选个文件夹，连收据一起对账",
-    "desc": "每月营收、交易明细与收据散在多个文件里？只选一个文件夹，就把 Excel·CSV·PDF 收据合成一张表并生成对账仪表盘。Kmong 1 号，59,000 韩元起。",
-    "cta": "在 Kmong 查看 →",
-    "url": "https://kmong.com/gig/917947",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 9,
-   "sourceRank": 27,
+   "sourceRank": 38,
    "key": "월세",
    "keyword": "月租",
    "keywordKo": "월세",
@@ -374,12 +281,12 @@
     "en": "Monthly rent",
     "zh": "月租"
    },
-   "score": 2351,
-   "delta": -195,
-   "rankDelta": -2,
+   "score": 1531,
+   "delta": -820,
+   "rankDelta": -11,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.817,
+   "topSourceShare": 0.405,
    "news": "전국 아파트 월세 100만원 시대…서울은 170만원 넘었다",
    "mapping": {
     "id": "blog-rent-tax-credit-2026",
@@ -395,32 +302,94 @@
    }
   },
   {
-   "rank": 10,
-   "sourceRank": 92,
-   "key": "세금",
-   "keyword": "税金",
-   "keywordKo": "세금",
+   "rank": 7,
+   "sourceRank": 39,
+   "key": "집값",
+   "keyword": "房价",
+   "keywordKo": "집값",
    "keywordI18n": {
-    "ko": "세금",
-    "en": "Taxes",
-    "zh": "税金"
+    "ko": "집값",
+    "en": "Home prices",
+    "zh": "房价"
    },
-   "score": 864,
-   "delta": -356,
-   "rankDelta": -22,
+   "score": 1503,
+   "delta": -1586,
+   "rankDelta": -20,
    "category": "realestate",
-   "topSource": "Google News KR 경제",
-   "topSourceShare": 0.846,
-   "news": "14억대 성동구 집 세금 주는데 9억대 용산구 집 34만원 더…보유세 역설",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.474,
+   "news": "집값 10억 빠져도 부담금 그대로…강남 재건축 '속앓이'",
    "mapping": {
-    "id": "tool-tax",
-    "type": "tool",
-    "typeLabel": "免费工具",
-    "badge": "免费计算器",
-    "title": "增值税·综合所得税简易预测器",
-    "desc": "只需输入销售额与采购额，同时预测增值税（一般·简易）与综合所得税，比较简易费率、基准费率与记账方式。",
-    "cta": "预测我的税金 →",
-    "url": "https://john-korea.github.io/tax/",
+    "id": "blog-stress-dsr-2026",
+    "type": "blog",
+    "typeLabel": "SEO 博客",
+    "badge": "免费指南",
+    "title": "2026 压力 DSR 第 3 阶段：同样收入与利率，额度为何差 9,500 万韩元",
+    "desc": "房价回落，贷款额度却未必相同。首都圈浮动型 2.45 亿 vs 纯固定型 3.41 亿韩元——先用 2026 下半年压力利率确认你的额度。",
+    "cta": "阅读额度指南 →",
+    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 8,
+   "sourceRank": 44,
+   "key": "매도",
+   "keyword": "卖出",
+   "keywordKo": "매도",
+   "keywordI18n": {
+    "ko": "매도",
+    "en": "Selling",
+    "zh": "卖出"
+   },
+   "score": 1301,
+   "delta": -1586,
+   "rankDelta": -24,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.687,
+   "news": "고금리·보유세에 서울 아파트값 주춤…양도세 개편 전 매도 주목",
+   "mapping": {
+    "id": "blog-auction-tax-guide-2026",
+    "type": "blog",
+    "typeLabel": "SEO 博客",
+    "badge": "免费指南",
+    "title": "2026 房产竞拍购置税·转让税·交易商课税要点",
+    "desc": "卖出前必查：成交价对应的购置税、持有不满 1 年 70% 短期转让税、2026 年 5 月恢复的多套房重课，以及交易商比较课税。",
+    "cta": "阅读税务指南 →",
+    "url": "https://john-korea.github.io/blog/auction-tax-guide-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 9,
+   "sourceRank": 52,
+   "key": "매출",
+   "keyword": "营收",
+   "keywordKo": "매출",
+   "keywordI18n": {
+    "ko": "매출",
+    "en": "Revenue",
+    "zh": "营收"
+   },
+   "score": 1096,
+   "delta": -1295,
+   "rankDelta": -26,
+   "category": "stock",
+   "topSource": "Google News KR 경제",
+   "topSourceShare": 0.534,
+   "news": "해킹범 징역 최대10년→20년…피해은닉한 기업엔 매출 3% 과징금",
+   "mapping": {
+    "id": "kmong-917947",
+    "type": "kmong",
+    "typeLabel": "Kmong 服务",
+    "badge": "Kmong · 59,000 韩元起",
+    "title": "告别 Excel 复制粘贴：选个文件夹，连收据一起对账",
+    "desc": "每月营收、交易明细与收据散在多个文件里？只选一个文件夹，就把 Excel·CSV·PDF 收据合成一张表并生成对账仪表盘。Kmong 1 号，59,000 韩元起。",
+    "cta": "在 Kmong 查看 →",
+    "url": "https://kmong.com/gig/917947",
     "partner": false,
     "disclosure": null
    }

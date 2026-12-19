@@ -1,76 +1,76 @@
 {
- "updatedAt": "2026-12-19T10:03:57Z",
- "updatedAtKst": "2026-12-19 19:03 KST",
+ "updatedAt": "2026-12-19T23:01:55Z",
+ "updatedAtKst": "2026-12-20 08:01 KST",
  "langs": {
   "ko": {
    "ok": true,
-   "items": 10,
+   "items": 9,
    "top3": [
     {
      "rank": 1,
-     "keyword": "주식",
+     "keyword": "부동산",
      "score": 10000,
-     "mappedTo": "blog-market-trends-guide-2026"
+     "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 2,
-     "keyword": "한은",
-     "score": 7660,
-     "mappedTo": "tool-dsr"
+     "keyword": "주식",
+     "score": 6769,
+     "mappedTo": "blog-market-trends-guide-2026"
     },
     {
      "rank": 3,
-     "keyword": "부동산",
-     "score": 6894,
-     "mappedTo": "tool-auction-tax"
+     "keyword": "코스피",
+     "score": 5647,
+     "mappedTo": "kmong-923173"
     }
    ]
   },
   "en": {
    "ok": true,
-   "items": 10,
+   "items": 9,
    "top3": [
     {
      "rank": 1,
-     "keyword": "Stocks",
+     "keyword": "Real estate",
      "score": 10000,
-     "mappedTo": "blog-market-trends-guide-2026"
+     "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 2,
-     "keyword": "Bank of Korea",
-     "score": 7660,
-     "mappedTo": "tool-dsr"
+     "keyword": "Stocks",
+     "score": 6769,
+     "mappedTo": "blog-market-trends-guide-2026"
     },
     {
      "rank": 3,
-     "keyword": "Real estate",
-     "score": 6894,
-     "mappedTo": "tool-auction-tax"
+     "keyword": "KOSPI",
+     "score": 5647,
+     "mappedTo": "kmong-923173"
     }
    ]
   },
   "zh": {
    "ok": true,
-   "items": 10,
+   "items": 9,
    "top3": [
     {
      "rank": 1,
-     "keyword": "股票",
+     "keyword": "房地产",
      "score": 10000,
-     "mappedTo": "blog-market-trends-guide-2026"
+     "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 2,
-     "keyword": "韩国银行",
-     "score": 7660,
-     "mappedTo": "tool-dsr"
+     "keyword": "股票",
+     "score": 6769,
+     "mappedTo": "blog-market-trends-guide-2026"
     },
     {
      "rank": 3,
-     "keyword": "房地产",
-     "score": 6894,
-     "mappedTo": "tool-auction-tax"
+     "keyword": "KOSPI 指数",
+     "score": 5647,
+     "mappedTo": "kmong-923173"
     }
    ]
   }

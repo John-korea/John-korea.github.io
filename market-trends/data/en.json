@@ -2,16 +2,16 @@
  "lang": "en",
  "label": "English",
  "title": "Korea real-estate & stock trending TOP 10",
- "updatedAt": "2026-12-19T10:03:57Z",
- "updatedAtKst": "2026-12-19 19:03 KST",
- "prevUpdatedAtKst": "2026-12-19 17:44 KST",
+ "updatedAt": "2026-12-19T23:01:55Z",
+ "updatedAtKst": "2026-12-20 08:01 KST",
+ "prevUpdatedAtKst": "2026-12-19 19:03 KST",
  "refreshMode": "pipeline",
  "refreshNote": "Updated when the pipeline runs · change vs the previous snapshot",
  "scaleMax": 10000,
- "poolSize": 139,
+ "poolSize": 157,
  "categories": {
-  "all": 10,
-  "realestate": 5,
+  "all": 9,
+  "realestate": 4,
   "stock": 5
  },
  "selectionNote": "From the Korean real-time TOP 100, we publish the ten real-estate and stock keywords that our free tools, blogs or paid products answer one-to-one — ranked by score (synonyms and generic terms skipped).",
@@ -34,7 +34,7 @@
    "topic": "general",
    "weight": 12,
    "ok": true,
-   "items": 34
+   "items": 33
   },
   {
    "id": "gnews_kr_biz",
@@ -110,14 +110,45 @@
   }
  ],
  "mappingSummary": {
+  "tool": 3,
   "blog": 4,
-  "tool": 4,
   "kmong": 2
  },
  "items": [
   {
    "rank": 1,
    "sourceRank": 1,
+   "key": "부동산",
+   "keyword": "Real estate",
+   "keywordKo": "부동산",
+   "keywordI18n": {
+    "ko": "부동산",
+    "en": "Real estate",
+    "zh": "房地产"
+   },
+   "score": 10000,
+   "delta": 3106,
+   "rankDelta": 4,
+   "category": "realestate",
+   "topSource": "Google Trends KR",
+   "topSourceShare": 0.537,
+   "news": "\"내년 부동산 결국 오른다\"…전문가가 꼽은 세 가지 이유",
+   "mapping": {
+    "id": "tool-auction-tax",
+    "type": "tool",
+    "typeLabel": "Free tool",
+    "badge": "Free calculator",
+    "title": "Auction & real-estate acquisition tax and real return",
+    "desc": "Enter a price, household count and district to see 2026 acquisition tax (1–3%, or 8/12% heavy), broker and legal costs, after-tax cash flow and return on equity.",
+    "cta": "Calculate tax & return →",
+    "url": "https://john-korea.github.io/auction-tax/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 2,
+   "sourceRank": 3,
    "key": "주식",
    "keyword": "Stocks",
    "keywordKo": "주식",
@@ -126,13 +157,13 @@
     "en": "Stocks",
     "zh": "股票"
    },
-   "score": 10000,
-   "delta": 0,
-   "rankDelta": 0,
+   "score": 6769,
+   "delta": -3231,
+   "rankDelta": -2,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.689,
-   "news": "[뉴욕마켓워치] 산타랠리로 기우는 월가…주식·달러↑채권↓",
+   "topSourceShare": 0.684,
+   "news": "골프회원권 팔 때 주식 손실로 절세할 수 있을까",
    "mapping": {
     "id": "blog-market-trends-guide-2026",
     "type": "blog",
@@ -147,8 +178,39 @@
    }
   },
   {
-   "rank": 2,
-   "sourceRank": 3,
+   "rank": 3,
+   "sourceRank": 4,
+   "key": "코스피",
+   "keyword": "KOSPI",
+   "keywordKo": "코스피",
+   "keywordI18n": {
+    "ko": "코스피",
+    "en": "KOSPI",
+    "zh": "KOSPI 指数"
+   },
+   "score": 5647,
+   "delta": 1604,
+   "rankDelta": 10,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.553,
+   "news": "[주간증시전망] 외국인 7.9조 매도에도 5000선 지킨 코스피…美 PCE 물가·의회 휴회 주목",
+   "mapping": {
+    "id": "kmong-923173",
+    "type": "kmong",
+    "typeLabel": "Kmong service",
+    "badge": "Kmong · from ₩127,000",
+    "title": "Automated data collection — your sheet is filled every morning",
+    "desc": "If you retype KOSPI, FX and disclosure numbers by hand every day, a crawler plus a Notion / Google Sheets dashboard can fill the table for you. Kmong gig #923173, from ₩127,000.",
+    "cta": "View on Kmong →",
+    "url": "https://kmong.com/gig/923173",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 4,
+   "sourceRank": 7,
    "key": "한은",
    "keyword": "Bank of Korea",
    "keywordKo": "한은",
@@ -157,9 +219,9 @@
     "en": "Bank of Korea",
     "zh": "韩国银行"
    },
-   "score": 7660,
-   "delta": -1537,
-   "rankDelta": -1,
+   "score": 5141,
+   "delta": -2519,
+   "rankDelta": -4,
    "category": "stock",
    "topSource": "연합뉴스 경제 RSS",
    "topSourceShare": 0.7,
@@ -178,38 +240,7 @@
    }
   },
   {
-   "rank": 3,
-   "sourceRank": 5,
-   "key": "부동산",
-   "keyword": "Real estate",
-   "keywordKo": "부동산",
-   "keywordI18n": {
-    "ko": "부동산",
-    "en": "Real estate",
-    "zh": "房地产"
-   },
-   "score": 6894,
-   "delta": 174,
-   "rankDelta": -1,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 1.0,
-   "news": "상속인 없는 부동산, 방치 안된다",
-   "mapping": {
-    "id": "tool-auction-tax",
-    "type": "tool",
-    "typeLabel": "Free tool",
-    "badge": "Free calculator",
-    "title": "Auction & real-estate acquisition tax and real return",
-    "desc": "Enter a price, household count and district to see 2026 acquisition tax (1–3%, or 8/12% heavy), broker and legal costs, after-tax cash flow and return on equity.",
-    "cta": "Calculate tax & return →",
-    "url": "https://john-korea.github.io/auction-tax/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 4,
+   "rank": 5,
    "sourceRank": 12,
    "key": "아파트",
    "keyword": "Apartments",
@@ -219,12 +250,12 @@
     "en": "Apartments",
     "zh": "公寓"
    },
-   "score": 4963,
-   "delta": -1261,
-   "rankDelta": -6,
+   "score": 3149,
+   "delta": -1814,
+   "rankDelta": 0,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.801,
+   "topSourceShare": 0.729,
    "news": "전국 아파트 월세 100만원 시대…서울은 170만원 넘었다",
    "mapping": {
     "id": "tool-rent-tax",
@@ -240,132 +271,8 @@
    }
   },
   {
-   "rank": 5,
-   "sourceRank": 14,
-   "key": "코스피",
-   "keyword": "KOSPI",
-   "keywordKo": "코스피",
-   "keywordI18n": {
-    "ko": "코스피",
-    "en": "KOSPI",
-    "zh": "KOSPI 指数"
-   },
-   "score": 4043,
-   "delta": -363,
-   "rankDelta": 0,
-   "category": "stock",
-   "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.711,
-   "news": "투자자 기대 큰 탓?…미국엔 반도체 훈풍, 코스피만 ‘마이크론’ 역풍",
-   "mapping": {
-    "id": "kmong-923173",
-    "type": "kmong",
-    "typeLabel": "Kmong service",
-    "badge": "Kmong · from ₩127,000",
-    "title": "Automated data collection — your sheet is filled every morning",
-    "desc": "If you retype KOSPI, FX and disclosure numbers by hand every day, a crawler plus a Notion / Google Sheets dashboard can fill the table for you. Kmong gig #923173, from ₩127,000.",
-    "cta": "View on Kmong →",
-    "url": "https://kmong.com/gig/923173",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
    "rank": 6,
-   "sourceRank": 19,
-   "key": "집값",
-   "keyword": "Home prices",
-   "keywordKo": "집값",
-   "keywordI18n": {
-    "ko": "집값",
-    "en": "Home prices",
-    "zh": "房价"
-   },
-   "score": 3089,
-   "delta": -387,
-   "rankDelta": -3,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.805,
-   "news": "'잠·삼·대·청' 유턴 악몽…집값 꺾였지만 토허제 6개월 연장한 이유",
-   "mapping": {
-    "id": "blog-stress-dsr-2026",
-    "type": "blog",
-    "typeLabel": "SEO blog",
-    "badge": "Free guide",
-    "title": "2026 stress DSR, step 3: why the same income and rate can differ by ₩95m in loan limit",
-    "desc": "Even when home prices dip, mortgage limits move. Floating-rate metro: ₩245.5m vs pure fixed: ₩340.8m — check your limit with the 2026 H2 stress rate.",
-    "cta": "Read the limit guide →",
-    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 7,
-   "sourceRank": 20,
-   "key": "매도",
-   "keyword": "Selling",
-   "keywordKo": "매도",
-   "keywordI18n": {
-    "ko": "매도",
-    "en": "Selling",
-    "zh": "卖出"
-   },
-   "score": 2887,
-   "delta": -83,
-   "rankDelta": 1,
-   "category": "stock",
-   "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.635,
-   "news": "[윤준의 부동산수첩] 재건축 진전의 역설, 좁아지는 매도 기회",
-   "mapping": {
-    "id": "blog-auction-tax-guide-2026",
-    "type": "blog",
-    "typeLabel": "SEO blog",
-    "badge": "Free guide",
-    "title": "2026 auction & real-estate tax: acquisition tax, capital gains and the trading-business comparison",
-    "desc": "Before you sell: acquisition tax on the hammer price, the 70% short-term capital-gains rate under one year, the heavy multi-home tax revived in May 2026, and the dealer comparison tax.",
-    "cta": "Read the tax guide →",
-    "url": "https://john-korea.github.io/blog/auction-tax-guide-2026/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 8,
-   "sourceRank": 26,
-   "key": "매출",
-   "keyword": "Revenue",
-   "keywordKo": "매출",
-   "keywordI18n": {
-    "ko": "매출",
-    "en": "Revenue",
-    "zh": "营收"
-   },
-   "score": 2391,
-   "delta": 643,
-   "rankDelta": 18,
-   "category": "stock",
-   "topSource": "Google News KR 경제",
-   "topSourceShare": 0.486,
-   "news": "'매출 49조 증발' 그게 끝이 아니었다…연쇄폐업에 비명 [얼어붙은 공사판上]",
-   "mapping": {
-    "id": "kmong-917947",
-    "type": "kmong",
-    "typeLabel": "Kmong service",
-    "badge": "Kmong · from ₩59,000",
-    "title": "Stop copy-pasting Excel: pick a folder, get receipts settled",
-    "desc": "If monthly revenue, statements and receipts are scattered across files, one folder pick merges Excel·CSV·PDF receipts into one table and a settlement dashboard. Kmong #917947, from ₩59,000.",
-    "cta": "View on Kmong →",
-    "url": "https://kmong.com/gig/917947",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 9,
-   "sourceRank": 27,
+   "sourceRank": 38,
    "key": "월세",
    "keyword": "Monthly rent",
    "keywordKo": "월세",
@@ -374,12 +281,12 @@
     "en": "Monthly rent",
     "zh": "月租"
    },
-   "score": 2351,
-   "delta": -195,
-   "rankDelta": -2,
+   "score": 1531,
+   "delta": -820,
+   "rankDelta": -11,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.817,
+   "topSourceShare": 0.405,
    "news": "전국 아파트 월세 100만원 시대…서울은 170만원 넘었다",
    "mapping": {
     "id": "blog-rent-tax-credit-2026",
@@ -395,32 +302,94 @@
    }
   },
   {
-   "rank": 10,
-   "sourceRank": 92,
-   "key": "세금",
-   "keyword": "Taxes",
-   "keywordKo": "세금",
+   "rank": 7,
+   "sourceRank": 39,
+   "key": "집값",
+   "keyword": "Home prices",
+   "keywordKo": "집값",
    "keywordI18n": {
-    "ko": "세금",
-    "en": "Taxes",
-    "zh": "税金"
+    "ko": "집값",
+    "en": "Home prices",
+    "zh": "房价"
    },
-   "score": 864,
-   "delta": -356,
-   "rankDelta": -22,
+   "score": 1503,
+   "delta": -1586,
+   "rankDelta": -20,
    "category": "realestate",
-   "topSource": "Google News KR 경제",
-   "topSourceShare": 0.846,
-   "news": "14억대 성동구 집 세금 주는데 9억대 용산구 집 34만원 더…보유세 역설",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.474,
+   "news": "집값 10억 빠져도 부담금 그대로…강남 재건축 '속앓이'",
    "mapping": {
-    "id": "tool-tax",
-    "type": "tool",
-    "typeLabel": "Free tool",
-    "badge": "Free calculator",
-    "title": "VAT & income tax estimator (freelancers, sole proprietors)",
-    "desc": "Enter revenue and purchases to estimate Korea VAT (general or simplified) and income tax, comparing simplified-rate, standard-rate and bookkeeping methods.",
-    "cta": "Estimate my tax →",
-    "url": "https://john-korea.github.io/tax/",
+    "id": "blog-stress-dsr-2026",
+    "type": "blog",
+    "typeLabel": "SEO blog",
+    "badge": "Free guide",
+    "title": "2026 stress DSR, step 3: why the same income and rate can differ by ₩95m in loan limit",
+    "desc": "Even when home prices dip, mortgage limits move. Floating-rate metro: ₩245.5m vs pure fixed: ₩340.8m — check your limit with the 2026 H2 stress rate.",
+    "cta": "Read the limit guide →",
+    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 8,
+   "sourceRank": 44,
+   "key": "매도",
+   "keyword": "Selling",
+   "keywordKo": "매도",
+   "keywordI18n": {
+    "ko": "매도",
+    "en": "Selling",
+    "zh": "卖出"
+   },
+   "score": 1301,
+   "delta": -1586,
+   "rankDelta": -24,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.687,
+   "news": "고금리·보유세에 서울 아파트값 주춤…양도세 개편 전 매도 주목",
+   "mapping": {
+    "id": "blog-auction-tax-guide-2026",
+    "type": "blog",
+    "typeLabel": "SEO blog",
+    "badge": "Free guide",
+    "title": "2026 auction & real-estate tax: acquisition tax, capital gains and the trading-business comparison",
+    "desc": "Before you sell: acquisition tax on the hammer price, the 70% short-term capital-gains rate under one year, the heavy multi-home tax revived in May 2026, and the dealer comparison tax.",
+    "cta": "Read the tax guide →",
+    "url": "https://john-korea.github.io/blog/auction-tax-guide-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 9,
+   "sourceRank": 52,
+   "key": "매출",
+   "keyword": "Revenue",
+   "keywordKo": "매출",
+   "keywordI18n": {
+    "ko": "매출",
+    "en": "Revenue",
+    "zh": "营收"
+   },
+   "score": 1096,
+   "delta": -1295,
+   "rankDelta": -26,
+   "category": "stock",
+   "topSource": "Google News KR 경제",
+   "topSourceShare": 0.534,
+   "news": "해킹범 징역 최대10년→20년…피해은닉한 기업엔 매출 3% 과징금",
+   "mapping": {
+    "id": "kmong-917947",
+    "type": "kmong",
+    "typeLabel": "Kmong service",
+    "badge": "Kmong · from ₩59,000",
+    "title": "Stop copy-pasting Excel: pick a folder, get receipts settled",
+    "desc": "If monthly revenue, statements and receipts are scattered across files, one folder pick merges Excel·CSV·PDF receipts into one table and a settlement dashboard. Kmong #917947, from ₩59,000.",
+    "cta": "View on Kmong →",
+    "url": "https://kmong.com/gig/917947",
     "partner": false,
     "disclosure": null
    }
