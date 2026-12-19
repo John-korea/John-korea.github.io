@@ -8,6 +8,7 @@
  "refreshMode": "pipeline",
  "refreshNote": "管道运行时更新 · 与上一次快照比较的涨跌",
  "scaleMax": 10000,
+ "poolSize": 135,
  "categories": {
   "all": 10,
   "realestate": 5,

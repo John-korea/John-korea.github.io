@@ -8,6 +8,7 @@
  "refreshMode": "pipeline",
  "refreshNote": "파이프라인 실행 시 갱신 · 직전 스냅샷 대비 상승폭",
  "scaleMax": 10000,
+ "poolSize": 135,
  "categories": {
   "all": 10,
   "realestate": 5,

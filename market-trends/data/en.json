@@ -8,6 +8,7 @@
  "refreshMode": "pipeline",
  "refreshNote": "Updated when the pipeline runs · change vs the previous snapshot",
  "scaleMax": 10000,
+ "poolSize": 135,
  "categories": {
   "all": 10,
   "realestate": 5,
