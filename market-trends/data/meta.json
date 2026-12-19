@@ -1,0 +1,103 @@
+{
+ "updatedAt": "2026-12-19T06:51:16Z",
+ "updatedAtKst": "2026-12-19 15:51 KST",
+ "refreshMinutes": 10,
+ "langs": {
+  "ko": {
+   "ok": true,
+   "items": 123,
+   "poolSize": 123,
+   "sourcesOk": 7,
+   "sourcesTotal": 7,
+   "failedSources": [],
+   "updatedAt": "2026-12-19T06:51:16Z",
+   "top3": [
+    {
+     "rank": 1,
+     "keyword": "주식",
+     "score": 10000,
+     "category": "stock",
+     "topSource": "Google News KR 주식·증시"
+    },
+    {
+     "rank": 2,
+     "keyword": "부산 kcc 대 울산 현대모비스",
+     "score": 7146,
+     "category": "stock",
+     "topSource": "Google Trends KR"
+    },
+    {
+     "rank": 3,
+     "keyword": "오은영",
+     "score": 7146,
+     "category": "general",
+     "topSource": "Google Trends KR"
+    }
+   ]
+  },
+  "en": {
+   "ok": true,
+   "items": 172,
+   "poolSize": 172,
+   "sourcesOk": 11,
+   "sourcesTotal": 11,
+   "failedSources": [],
+   "updatedAt": "2026-12-19T06:51:16Z",
+   "top3": [
+    {
+     "rank": 1,
+     "keyword": "Trump",
+     "score": 10000,
+     "category": "general",
+     "topSource": "Google News US Top stories"
+    },
+    {
+     "rank": 2,
+     "keyword": "Nvidia",
+     "score": 9430,
+     "category": "stock",
+     "topSource": "Google News US Business"
+    },
+    {
+     "rank": 3,
+     "keyword": "Fed",
+     "score": 9162,
+     "category": "stock",
+     "topSource": "CNBC Finance RSS"
+    }
+   ]
+  },
+  "zh": {
+   "ok": true,
+   "items": 156,
+   "poolSize": 156,
+   "sourcesOk": 11,
+   "sourcesTotal": 11,
+   "failedSources": [],
+   "updatedAt": "2026-12-19T06:51:16Z",
+   "top3": [
+    {
+     "rank": 1,
+     "keyword": "千里沃野 向“新”而生",
+     "score": 10000,
+     "category": "general",
+     "topSource": "百度热搜 (Baidu 实时)"
+    },
+    {
+     "rank": 2,
+     "keyword": "江淮汽车交了200亿“学费”",
+     "score": 9756,
+     "category": "general",
+     "topSource": "百度热搜 (Baidu 实时)"
+    },
+    {
+     "rank": 3,
+     "keyword": "女大学生泼咖啡 高校通报为何难服众",
+     "score": 9512,
+     "category": "general",
+     "topSource": "百度热搜 (Baidu 实时)"
+    }
+   ]
+  }
+ }
+}

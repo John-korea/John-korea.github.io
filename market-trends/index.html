@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부동산·주식 실검 TOP 100 — 한국어·English·中文 | MonoCraft Trends</title>
+<meta name="description" content="한국어·영어·중문권 공개 실시간 검색·뉴스 피드를 합산한 부동산·주식 실검 TOP 100. 10,000점 만점 점수·상승폭·소스별 비중, 전체·부동산·주식 필터, 10분 자동 갱신.">
+<link rel="canonical" href="https://john-korea.github.io/market-trends/">
+<meta property="og:title" content="부동산·주식 실검 TOP 100 — 한국어 · English · 中文">
+<meta property="og:description" content="한·영·중 공개 피드를 합산한 부동산·주식 실시간 검색어 TOP 100. 10,000점 만점 점수, 상승폭, 소스별 기여 비중.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://john-korea.github.io/market-trends/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<script>
+  /* 테마 깜빡임 방지: 렌더 전에 저장된 테마 적용 */
+  (function(){
+    try{
+      var q = new URLSearchParams(location.search);
+      var t = q.get('theme') || localStorage.getItem('mct-theme');
+      if(!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+      if(t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+    }catch(e){}
+  })();
+</script>
+<style>
+  :root{
+    --paper:#fbfaf7; --paper-2:#f4f1ec; --card:#ffffff; --ink:#161618; --ink-soft:#4a4a4d;
+    --gray:#8c8b87; --faint:#dad7d0; --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33;
+    --accent-l:#cc9479; --accent-bg:#fdf7f4; --up:#c2452d; --down:#2f5f8a; --neutral:#8c8b87;
+    --chip:#f1ede6; --shadow:0 1px 0 rgba(22,22,24,.04);
+    --src-0:#9e4d33; --src-1:#2f6f6a; --src-2:#b9862f; --src-3:#4b5d8f; --src-4:#7a4f86;
+    --src-5:#5b7a3c; --src-6:#a34a6a; --src-7:#3d7a9c; --src-8:#8a6a3f; --src-9:#6c6f78;
+    --grid:rgba(22,22,24,.06);
+  }
+  html[data-theme="dark"]{
+    --paper:#121214; --paper-2:#17171a; --card:#1b1b1f; --ink:#f3f0ea; --ink-soft:#c6c2ba;
+    --gray:#96938c; --faint:#2d2c33; --hair:#33323a; --hair-d:#4a4954; --accent:#e08b68;
+    --accent-l:#9e5a42; --accent-bg:#241a16; --up:#ff7b5f; --down:#74a9dc; --neutral:#96938c;
+    --chip:#232329; --shadow:0 1px 0 rgba(0,0,0,.4);
+    --src-0:#e08b68; --src-1:#5fb8b0; --src-2:#e0b25c; --src-3:#8ea3e0; --src-4:#c08bd0;
+    --src-5:#9cc274; --src-6:#e08aa8; --src-7:#7fc0e0; --src-8:#c2a274; --src-9:#a8abb4;
+    --grid:rgba(255,255,255,.07);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+  }
+  a{color:inherit}
+  button{font:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 20px 64px}
+  /* header */
+  header.site{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    border-bottom:1px solid var(--hair);padding-bottom:14px;margin-bottom:30px}
+  .brand{font:600 15px/1 Georgia,"Times New Roman",serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+  .brand span{color:var(--accent)}
+  .brand small{font:400 11px/1 inherit;letter-spacing:.14em;color:var(--gray);margin-left:8px}
+  nav.top{display:flex;gap:16px;align-items:center;font-size:12px;letter-spacing:.08em;color:var(--gray);flex-wrap:wrap}
+  nav.top a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  nav.top a:hover{color:var(--ink);border-bottom-color:var(--accent-l)}
+  .theme-btn{border:1px solid var(--faint);background:var(--card);color:var(--ink-soft);border-radius:999px;
+    padding:6px 12px;font-size:12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+  .theme-btn:hover{border-color:var(--hair-d);color:var(--ink)}
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:26px;align-items:end;margin-bottom:22px}
+  @media (max-width:860px){.hero{grid-template-columns:1fr;gap:14px}}
+  .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:600}
+  h1{font:400 clamp(30px,4.4vw,46px)/1.13 Georgia,"Times New Roman","Apple SD Gothic Neo",serif;
+    letter-spacing:-.015em;margin:0 0 12px}
+  .lede{color:var(--ink-soft);max-width:66ch;margin:0;font-size:15px}
+  .hero-side{border-left:2px solid var(--accent-l);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--gray)}
+  .hero-side b{color:var(--ink);font-weight:600}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--up);margin-right:6px;vertical-align:1px}
+  .dot.off{background:var(--gray)}
+  /* language tabs */
+  .lang-tabs{display:flex;gap:0;border:1px solid var(--hair);background:var(--card);width:max-content;max-width:100%;margin:20px 0 8px}
+  .lang-tabs button{appearance:none;background:transparent;border:0;border-right:1px solid var(--hair);
+    padding:11px 20px;cursor:pointer;color:var(--ink-soft);font-size:14px;letter-spacing:.02em;display:flex;gap:8px;align-items:baseline}
+  .lang-tabs button:last-child{border-right:0}
+  .lang-tabs button small{font:400 10px/1 Georgia,serif;letter-spacing:.14em;color:var(--gray)}
+  .lang-tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .lang-tabs button[aria-selected="true"] small{color:var(--accent-l)}
+  .lang-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  /* controls */
+  .controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:11px 0;margin:14px 0 26px}
+  .seg{display:flex;gap:4px;flex-wrap:wrap}
+  .seg button{appearance:none;border:1px solid var(--faint);background:var(--card);color:var(--ink-soft);
+    padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+  .seg button .cnt{font-size:11px;color:var(--gray)}
+  .seg button:hover{border-color:var(--hair-d);color:var(--ink)}
+  .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .seg button[aria-pressed="true"] .cnt{color:rgba(255,255,255,.8)}
+  .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .stamp{font-size:12px;color:var(--gray);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .stamp b{color:var(--ink-soft);font-weight:600}
+  /* section head */
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:34px 0 14px}
+  .sec-head h2{font:400 clamp(22px,2.6vw,28px)/1.2 Georgia,"Times New Roman","Apple SD Gothic Neo",serif;margin:0;letter-spacing:-.01em}
+  .sec-head .note{font-size:12px;color:var(--gray)}
+  .sec-head .count{font:400 12px/1 Georgia,serif;letter-spacing:.12em;color:var(--accent);margin-right:8px}
+  /* top 10 cards */
+  .top10{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  @media (max-width:1040px){.top10{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:680px){.top10{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:430px){.top10{grid-template-columns:1fr}}
+  .card{position:relative;background:var(--card);border:1px solid var(--hair);padding:16px 15px 14px;
+    display:flex;flex-direction:column;gap:8px;min-height:212px;overflow:hidden}
+  .card .rk{position:absolute;right:10px;top:2px;font:400 44px/1 Georgia,serif;color:var(--faint);opacity:.9;pointer-events:none}
+  .card .cat{position:relative;z-index:1;align-self:flex-start}
+  .card .kw{position:relative;z-index:1;font-size:16.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;
+    margin-top:14px;padding-right:26px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card .scoreline{display:flex;align-items:baseline;gap:6px;margin-top:auto}
+  .card .score{font:400 25px/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+  .card .of{font-size:11px;color:var(--gray)}
+  .bar{height:5px;background:var(--paper-2);border:0;position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent-square,var(--accent))}
+  .bar .fill{background:var(--ink)}
+  html[data-theme="dark"] .bar .fill{background:var(--accent)}
+  .delta{font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+  .delta.up{color:var(--up)} .delta.down{color:var(--down)} .delta.flat{color:var(--neutral)} .delta.new{color:var(--accent)}
+  .srcbar{display:flex;height:6px;background:var(--paper-2);overflow:hidden}
+  .srcbar i{display:block;height:100%;min-width:1px}
+  .cardsrc{font-size:11px;color:var(--gray);line-height:1.45;min-height:2.9em}
+  .cardsrc b{color:var(--ink-soft);font-weight:600}
+  .card .cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--hair);padding-top:8px}
+  /* pills */
+  .pill{display:inline-block;font-size:10px;letter-spacing:.08em;padding:2px 7px;border:1px solid var(--faint);
+    border-radius:999px;color:var(--gray);white-space:nowrap;line-height:1.5}
+  .pill.realestate{color:#2f6f6a;border-color:currentColor}
+  html[data-theme="dark"] .pill.realestate{color:#5fb8b0}
+  .pill.stock{color:#9e4d33;border-color:currentColor}
+  html[data-theme="dark"] .pill.stock{color:#e08b68}
+  .pill.general{color:var(--gray)}
+  /* table */
+  .table-wrap{border-top:2px solid var(--ink);overflow-x:auto}
+  table.list{width:100%;border-collapse:collapse;font-size:13.5px}
+  table.list th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);font-weight:500;
+    text-align:left;padding:10px 8px;border-bottom:1px solid var(--hair);white-space:nowrap}
+  table.list th.num, table.list td.num{text-align:right}
+  table.list td{padding:11px 8px;border-bottom:1px solid var(--hair);vertical-align:middle}
+  table.list tr:hover td{background:var(--accent-bg)}
+  td.rank{font:400 17px/1 Georgia,serif;color:var(--gray);width:44px}
+  td.rank.top{color:var(--accent)}
+  td.kwcell{min-width:190px;max-width:360px}
+  td.kwcell .kw{font-weight:700;font-size:14.5px;letter-spacing:-.005em;overflow-wrap:anywhere}
+  td.kwcell .hl{font-size:11.5px;color:var(--gray);line-height:1.45;margin-top:2px;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  td.kwcell .cattag{margin-left:6px;vertical-align:1px}
+  td.scorecell{width:170px}
+  td.scorecell .n{font:400 17px/1 Georgia,"Times New Roman",serif}
+  td.scorecell .bar{margin-top:6px}
+  td.deltacell{width:92px;text-align:right;white-space:nowrap}
+  td.topcell{width:190px;font-size:12px;color:var(--ink-soft);line-height:1.45}
+  td.topcell .pct{display:inline-block;font-weight:700;color:var(--accent);margin-left:3px}
+  td.sharecell{width:240px}
+  .sharechips{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:5px;font-size:10.5px;color:var(--gray);line-height:1.4}
+  .sharechips span{white-space:nowrap}
+  .sharechips b{color:var(--ink-soft);font-weight:600}
+  .swatch{display:inline-block;width:7px;height:7px;border-radius:1px;margin-right:4px;vertical-align:0}
+  /* mobile table → cards */
+  @media (max-width:760px){
+    table.list thead{display:none}
+    table.list, table.list tbody, table.list tr, table.list td{display:block;width:auto}
+    table.list tr{border-bottom:1px solid var(--hair);padding:12px 2px;position:relative}
+    table.list td{border:0;padding:2px 0}
+    td.rank{float:left;width:40px;font-size:20px}
+    td.kwcell{padding-left:44px}
+    td.scorecell{width:auto;padding-left:44px;display:flex;align-items:center;gap:10px}
+    td.scorecell .bar{flex:1;margin-top:0}
+    td.deltacell{width:auto;text-align:left;padding-left:44px}
+    td.topcell, td.sharecell{width:auto;padding-left:44px;padding-top:5px}
+  }
+  /* footer blocks */
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px}
+  @media (max-width:820px){.info-grid{grid-template-columns:1fr}}
+  .panel{border:1px solid var(--hair);background:var(--card);padding:18px 20px}
+  .panel h3{font:400 18px/1.3 Georgia,serif;margin:0 0 10px;letter-spacing:-.005em}
+  .panel p{font-size:13px;color:var(--ink-soft);margin:0 0 10px;line-height:1.65}
+  .srclist{list-style:none;margin:0;padding:0}
+  .srclist li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--hair);font-size:12.5px}
+  .srclist li:last-child{border-bottom:0}
+  .srclist .nm{color:var(--ink-soft)}
+  .srclist .ok{color:var(--up);font-size:11px;letter-spacing:.06em}
+  .srclist .ng{color:var(--down);font-size:11px;letter-spacing:.06em}
+  .srclist .meta{color:var(--gray);white-space:nowrap;font-size:11.5px}
+  .missing{list-style:none;margin:0;padding:0}
+  .missing li{padding:7px 0;border-bottom:1px solid var(--hair);font-size:12.5px;color:var(--ink-soft)}
+  .missing li:last-child{border-bottom:0}
+  .missing b{color:var(--ink);font-weight:600}
+  .missing span{display:block;color:var(--gray);font-size:11.5px;margin-top:1px}
+  .formula{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12px;background:var(--paper-2);
+    border:1px solid var(--hair);padding:10px 12px;color:var(--ink-soft);line-height:1.7;white-space:pre-wrap;margin:8px 0 12px}
+  .wtable{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+  .wtable td,.wtable th{padding:5px 4px;border-bottom:1px solid var(--hair);text-align:left}
+  .wtable th{color:var(--gray);font-weight:500;font-size:10.5px;letter-spacing:.06em}
+  .wtable td.n{text-align:right;white-space:nowrap;color:var(--ink-soft)}
+  footer.site{margin-top:40px;padding-top:16px;border-top:1px solid var(--hair);font-size:12px;color:var(--gray);
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+  footer.site a{text-decoration:none;border-bottom:1px solid var(--faint)}
+  .madeby b{color:var(--ink-soft);font-weight:600}
+  .errbox{border:1px solid var(--accent);background:var(--accent-bg);padding:18px 20px;margin:20px 0;font-size:14px;color:var(--ink)}
+  .errbox button{margin-top:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:7px 14px;cursor:pointer}
+  .loading{opacity:.45;transition:opacity .15s}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media print{.theme-btn,.lang-tabs,.seg{display:none}}
+</style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <a class="brand" href="../">Mono<span>·</span>Craft <small>MARKET TRENDS</small></a>
+    <nav class="top" aria-label="Sections">
+      <a href="#top10" id="navTop10">TOP 10</a>
+      <a href="#list" id="navList">TOP 100</a>
+      <a href="#method" id="navMethod">방법론</a>
+      <a href="../">← MonoCraft Tools</a>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="테마 전환">☾ <span>다크</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="kicker" id="kicker">부동산 · 주식 실검 — 한 · 영 · 중</p>
+        <h1 id="h1">오늘 시장이 검색한 부동산·주식 키워드</h1>
+        <p class="lede" id="lede">한국어 · English · 中文 공개 실시간 검색과 뉴스 헤드라인을 합산해, 부동산과 주식에 우리 색을 입혀 TOP 100으로 정리합니다. 점수는 1위를 10,000점으로 환산하고, 10분마다 자동으로 갱신됩니다.</p>
+      </div>
+      <aside class="hero-side" aria-live="polite">
+        <div><span class="dot" id="liveDot"></span><b id="updatedAt">—</b></div>
+        <div id="refreshLine">10분마다 자동 갱신</div>
+        <div id="srcLine">소스 — · 후보 —</div>
+      </aside>
+    </section>
+
+    <div class="lang-tabs" role="tablist" aria-label="Language">
+      <button type="button" role="tab" id="tab-ko" data-lang="ko" aria-selected="true" aria-controls="panel">한국어 <small>KO</small></button>
+      <button type="button" role="tab" id="tab-en" data-lang="en" aria-selected="false" aria-controls="panel">English <small>EN</small></button>
+      <button type="button" role="tab" id="tab-zh" data-lang="zh" aria-selected="false" aria-controls="panel">中文 <small>ZH</small></button>
+    </div>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Category" id="catSeg">
+        <button type="button" data-cat="all" aria-pressed="true"><span class="lbl">전체</span> <span class="cnt" id="cnt-all">—</span></button>
+        <button type="button" data-cat="realestate" aria-pressed="false"><span class="lbl">부동산</span> <span class="cnt" id="cnt-realestate">—</span></button>
+        <button type="button" data-cat="stock" aria-pressed="false"><span class="lbl">주식</span> <span class="cnt" id="cnt-stock">—</span></button>
+      </div>
+      <div class="stamp" id="stamp">—</div>
+    </div>
+
+    <div id="panel" role="tabpanel" aria-labelledby="tab-ko">
+      <p class="sr" id="statusText" aria-live="polite"></p>
+
+      <div id="errorBox" class="errbox" hidden>
+        <div id="errorMsg">—</div>
+        <button type="button" id="retryBtn">다시 불러오기</button>
+      </div>
+
+      <div id="content">
+        <section aria-labelledby="top10h">
+          <div class="sec-head">
+            <h2 id="top10h"><span class="count">TOP 10</span><span id="top10Title">하이라이트</span></h2>
+            <span class="note" id="top10Note">1위 = 10,000점 환산 · 직전 갱신 대비 상승폭</span>
+          </div>
+          <div class="top10" id="top10"></div>
+        </section>
+
+        <section aria-labelledby="listh" id="list">
+          <div class="sec-head">
+            <h2 id="listh"><span class="count" id="listCount">TOP 100</span><span id="listTitle">리스트</span></h2>
+            <span class="note" id="listNote"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="list" id="listTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th id="thKeyword">키워드</th>
+                  <th class="num" id="thScore">점수</th>
+                  <th class="num" id="thDelta">상승폭</th>
+                  <th id="thTop">최대 기여 소스</th>
+                  <th id="thShare">소스별 비중</th>
+                </tr>
+              </thead>
+              <tbody id="listBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section id="method" aria-labelledby="methodh">
+        <div class="sec-head">
+          <h2 id="methodh"><span class="count">METHOD</span><span id="methodTitle">점수와 출처</span></h2>
+          <span class="note" id="methodNote"></span>
+        </div>
+        <div class="info-grid">
+          <div class="panel">
+            <h3 id="pSrcUsed">사용 중인 공개 소스</h3>
+            <ul class="srclist" id="srcUsedList"></ul>
+          </div>
+          <div class="panel">
+            <h3 id="pMissing">제외 · 미제공 소스 (솔직하게)</h3>
+            <ul class="missing" id="srcMissingList"></ul>
+          </div>
+        </div>
+        <div class="info-grid" style="margin-top:16px">
+          <div class="panel">
+            <h3 id="pHow">점수는 이렇게 계산합니다</h3>
+            <div class="formula" id="formula">—</div>
+            <p id="how1">—</p>
+            <p id="how2">—</p>
+            <table class="wtable" id="weightTable">
+              <thead><tr><th id="wSrc">소스</th><th id="wTopic">주제</th><th class="n" id="wWeight">가중치</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <h3 id="pCats">카테고리 · 갱신 · 한계</h3>
+            <p id="catRule">—</p>
+            <p id="refreshRule">—</p>
+            <p id="disclaimer">—</p>
+            <p style="margin-top:12px"><a href="../" style="text-decoration:none;border-bottom:1px solid var(--accent-l)">← MonoCraft Tools 허브</a> · <a href="../about/" style="text-decoration:none;border-bottom:1px solid var(--faint)">소개</a> · <a href="../privacy/" style="text-decoration:none;border-bottom:1px solid var(--faint)">개인정보</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="madeby">만든 곳 — <b>MonoCraft Studio</b> · <span id="footNote">공개 RSS 기반 참고용 · 투자 조언 아님 · 개인정보 수집 0</span></div>
+    <div><a href="../">MonoCraft Tools</a> · <a href="../privacy/">Privacy</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── UI strings per language ─────────────────────────────────────────── */
+  var I18N = {
+    ko: {
+      docTitle: "부동산·주식 실검 TOP 100 — 한국어 | MonoCraft Trends",
+      kicker: "부동산 · 주식 실검 — 한 · 영 · 중",
+      h1: "오늘 시장이 검색한 부동산·주식 키워드",
+      lede: "한국어 · English · 中文 공개 실시간 검색과 뉴스 헤드라인을 합산해, 부동산과 주식에 우리 색을 입혀 TOP 100으로 정리합니다. 점수는 1위를 10,000점으로 환산하고, 10분마다 자동으로 갱신됩니다.",
+      navTop10: "TOP 10", navList: "TOP 100", navMethod: "방법론",
+      updated: "마지막 갱신", refresh: "분마다 자동 갱신",
+      srcLine: function(n, p){ return "소스 " + n + "개 사용 · 후보 키워드 " + p + "개"; },
+      all: "전체", realestate: "부동산", stock: "주식",
+      top10Title: "하이라이트", top10Note: "1위 = 10,000점 환산 · 직전 갱신 대비 상승폭 (▲상승 ▼하락)",
+      listTitle: "리스트", listNoteAll: "전체 점수순 상위 100개", listNoteCat: function(n){ return "선택한 카테고리 후보 " + n + "개 · 점수순"; },
+      thKeyword: "키워드", thScore: "점수", thDelta: "상승폭", thTop: "최대 기여 소스", thShare: "소스별 비중",
+      topicName: {general:"일반", realestate:"부동산", stock:"주식"},
+      topSrc: "최대 기여", newBadge: "NEW", firstSnap: "첫 집계", noDelta: "—",
+      methodTitle: "점수와 출처", methodNote: "무료 공개 RSS·HTML만 사용 · API 키·로그인 0",
+      pSrcUsed: "사용 중인 공개 소스", pMissing: "제외 · 미제공 소스 (솔직하게)",
+      pHow: "점수는 이렇게 계산합니다",
+      formula: "점수 = 10,000 × (키워드 원점수 ÷ 1위 원점수)\n원점수 = Σ 소스별 [가중치 × (소스 내 정규화값)]",
+      how1: "소스마다 원점수를 최댓값 1로 정규화한 뒤 가중치(언어별 합 100)를 곱해 더합니다. 뉴스 소스는 헤드라인에서 사전·빈도로 뽑은 용어의 등장 빈도(최신성 가중)이고, Google Trends는 검색량, Baidu는 실시간 순위 곡선을 씁니다.",
+      how2: "키워드마다 가장 크게 기여한 소스와 소스별 비중(%)을 막대와 숫자로 표시합니다. 상승폭은 직전 갱신 때의 점수와 비교한 ±점수입니다.",
+      wSrc: "소스", wTopic: "주제", wWeight: "가중치",
+      pCats: "카테고리 · 갱신 · 한계",
+      catRule: "카테고리는 ① 키워드 사전(부동산·주식 용어, 한·영·중 각 수백 개)으로 먼저 분류하고, ② 사전에 없는 키워드는 그 키워드에 기여한 소스가 부동산·주식 전용 검색 피드에서 50% 이상 나왔으면 해당 카테고리로 붙입니다. 나머지는 일반.",
+      refreshRule: "갱신: 약 10분마다 자동(마지막 갱신 시각은 위에 KST로 표시). 1분마다 밀지 않고, 실제 주기를 그대로 적습니다. 상승폭은 직전 스냅샷과 비교합니다.",
+      disclaimer: "이 페이지는 공개 RSS·HTML 피드를 기계적으로 집계한 참고용 자료이며 투자 조언·매매 권유가 아닙니다. 수치는 갱신 시점 기준이고, 원문은 각 소스에서 확인하세요.",
+      madeby: "만든 곳 — MonoCraft Studio", footNote: "공개 RSS 기반 참고용 · 투자 조언 아님 · 개인정보 수집 0",
+      loading: "불러오는 중…", retry: "다시 불러오기",
+      err: "데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      srcItems: "건", srcOK: "정상", srcNG: "오류",
+      themeDark: "다크", themeLight: "라이트",
+      sep: " · "
+    },
+    en: {
+      docTitle: "Real estate & stocks trending TOP 100 — English | MonoCraft Trends",
+      kicker: "Real estate · Stocks trending — KR · EN · 中文",
+      h1: "What the market is searching for today",
+      lede: "Korean, English and Chinese public trending and news feeds are merged, weighted toward real estate and stocks, and ranked into a TOP 100. The #1 keyword is scaled to 10,000 points; the board refreshes every 10 minutes.",
+      navTop10: "TOP 10", navList: "TOP 100", navMethod: "Method",
+      updated: "Last updated", refresh: "min auto-refresh",
+      srcLine: function(n, p){ return n + " public sources · " + p + " candidate keywords"; },
+      all: "All", realestate: "Real estate", stock: "Stocks",
+      top10Title: "highlights", top10Note: "#1 = 10,000 points · change vs previous refresh (▲up ▼down)",
+      listTitle: "list", listNoteAll: "Top 100 by score", listNoteCat: function(n){ return n + " keywords in this category · by score"; },
+      thKeyword: "Keyword", thScore: "Score", thDelta: "Change", thTop: "Top contributing source", thShare: "Source share",
+      topicName: {general:"General", realestate:"Real estate", stock:"Stocks"},
+      topSrc: "Top source", newBadge: "NEW", firstSnap: "first snapshot", noDelta: "—",
+      methodTitle: "Scoring & sources", methodNote: "Free public RSS/HTML only · no API keys, no login",
+      pSrcUsed: "Public sources in use", pMissing: "Excluded / unavailable sources (honestly)",
+      pHow: "How the score is computed",
+      formula: "Score = 10,000 × (keyword raw ÷ #1 raw)\nraw = Σ [source weight × (normalized value within source)]",
+      how1: "Each source's raw values are normalized to a max of 1 and multiplied by a weight (sums to 100 per language). News sources count dictionary and frequent terms across headlines (freshness-weighted); Google Trends uses search traffic and Baidu uses a real-time rank curve.",
+      how2: "Every keyword shows its largest contributing source and each source's share in percent. Change is the score difference against the previous refresh.",
+      wSrc: "Source", wTopic: "Topic", wWeight: "Weight",
+      pCats: "Categories, refresh, limits",
+      catRule: "Category is assigned ① by a keyword dictionary (real estate and stock terms, hundreds per language), then ② for non-dictionary keywords, by source topic when at least 50% of the contribution comes from a real-estate or stock-specific query feed. Everything else is General.",
+      refreshRule: "Refresh: automatic about every 10 minutes (last update shown above, KST). We state the real cadence instead of claiming one-minute updates; change compares with the previous snapshot.",
+      disclaimer: "This page is an automated summary of public RSS/HTML feeds for reference only — not investment advice or a solicitation. Figures reflect the refresh time; check each source for the original story.",
+      madeby: "Made by MonoCraft Studio", footNote: "Public RSS summary · not investment advice · zero personal data collected",
+      loading: "Loading…", retry: "Try again",
+      err: "Could not load the data. Please try again shortly.",
+      srcItems: "items", srcOK: "OK", srcNG: "error",
+      themeDark: "Dark", themeLight: "Light",
+      sep: " · "
+    },
+    zh: {
+      docTitle: "房地产·股票热搜 TOP 100 — 中文 | MonoCraft Trends",
+      kicker: "房地产 · 股票热搜 — 韩 · 英 · 中",
+      h1: "今天市场在搜什么",
+      lede: "把韩语、英语、中文公开实时热搜与新闻标题合并，向房地产与股票加权，整理成 TOP 100。第 1 名换算为 10,000 分，每 10 分钟自动更新。",
+      navTop10: "TOP 10", navList: "TOP 100", navMethod: "方法",
+      updated: "最后更新", refresh: "分钟自动更新",
+      srcLine: function(n, p){ return "使用 " + n + " 个公开来源 · 候选关键词 " + p + " 个"; },
+      all: "全部", realestate: "房地产", stock: "股票",
+      top10Title: "焦点", top10Note: "第1名 = 10,000 分 · 与上次更新比较 (▲升 ▼降)",
+      listTitle: "榜单", listNoteAll: "按分数排列的前 100 名", listNoteCat: function(n){ return "该分类候选 " + n + " 个 · 按分数排列"; },
+      thKeyword: "关键词", thScore: "分数", thDelta: "涨跌", thTop: "最大贡献来源", thShare: "来源占比",
+      topicName: {general:"综合", realestate:"房地产", stock:"股票"},
+      topSrc: "最大贡献", newBadge: "NEW", firstSnap: "首次统计", noDelta: "—",
+      methodTitle: "分数与来源", methodNote: "仅用免费公开 RSS/HTML · 无 API 密钥、无登录",
+      pSrcUsed: "正在使用的公开来源", pMissing: "未采用 / 不可用来源（如实列出）",
+      pHow: "分数如何计算",
+      formula: "分数 = 10,000 × (关键词原始分 ÷ 第1名原始分)\n原始分 = Σ [来源权重 × (来源内归一化值)]",
+      how1: "每个来源的原始值按最大值 1 归一化，再乘以权重（每种语言合计 100）。新闻来源统计标题中词典词与高频词的加权出现次数；Google Trends 用搜索量，百度用实时排名曲线。",
+      how2: "每个关键词都显示最大贡献来源及各来源占比（%）；涨跌为与上次更新相比的分数差。",
+      wSrc: "来源", wTopic: "主题", wWeight: "权重",
+      pCats: "分类 · 更新 · 局限",
+      catRule: "分类先按关键词词典（房地产·股票术语，各语言数百个）判断；词典未收录的词，若 50% 以上贡献来自房地产或股票专用搜索源，则归入对应分类，其余为综合。",
+      refreshRule: "更新：约每 10 分钟自动一次（最后更新时间见上方，KST）。不宣称每分钟更新，按实际频率标注；涨跌与上一份快照比较。",
+      disclaimer: "本页是对公开 RSS/HTML 源的自动汇总，仅供参考，不构成投资建议或买卖邀请。数据以更新时点为准，原文请查阅各来源。",
+      madeby: "制作 — MonoCraft Studio", footNote: "公开 RSS 汇总 · 非投资建议 · 不收集个人信息",
+      loading: "加载中…", retry: "重新加载",
+      err: "数据加载失败，请稍后重试。",
+      srcItems: "条", srcOK: "正常", srcNG: "错误",
+      themeDark: "深色", themeLight: "浅色",
+      sep: " · "
+    }
+  };
+
+  var CATS = ["all", "realestate", "stock"];
+  var SRC_COLORS = 10;
+
+  var state = { lang: "ko", cat: "all", data: {}, theme: "light" };
+  var cache = {};
+
+  function $(id){ return document.getElementById(id); }
+  function t(key){ var d = I18N[state.lang]; return d[key]; }
+  function fmt(n){ return Number(n).toLocaleString(state.lang === "zh" ? "zh-CN" : state.lang === "en" ? "en-US" : "ko-KR"); }
+  function pct(x){ return Math.round((x || 0) * 100) + "%"; }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]; }); }
+
+  /* source color by stable index per language */
+  function srcColorMap(d){
+    var m = {};
+    (d.sourcesUsed || []).forEach(function(s, i){ m[s.id] = "var(--src-" + (i % SRC_COLORS) + ")"; });
+    return m;
+  }
+
+  function setTheme(theme){
+    state.theme = theme;
+    document.documentElement.setAttribute("data-theme", theme);
+    var btn = $("themeToggle");
+    if (btn){
+      btn.innerHTML = (theme === "dark" ? "☀ " : "☾ ") + "<span>" + (theme === "dark" ? t("themeLight") : t("themeDark")) + "</span>";
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#121214" : "#fbfaf7");
+  }
+
+  function parseQuery(){
+    try{
+      var q = new URLSearchParams(location.search);
+      if (q.get("lang") && I18N[q.get("lang")]) state.lang = q.get("lang");
+      if (q.get("cat") && CATS.indexOf(q.get("cat")) >= 0) state.cat = q.get("cat");
+      var th = q.get("theme");
+      if (th === "dark" || th === "light") state.theme = th;
+      else {
+        var saved = localStorage.getItem("mct-theme");
+        if (saved === "dark" || saved === "light") state.theme = saved;
+        else if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) state.theme = "dark";
+      }
+    }catch(e){}
+  }
+
+  function updateStaticTexts(){
+    var d = I18N[state.lang];
+    document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : state.lang;
+    document.title = d.docTitle;
+    $("kicker").textContent = d.kicker;
+    $("h1").textContent = d.h1;
+    $("lede").textContent = d.lede;
+    $("navTop10").textContent = d.navTop10;
+    $("navList").textContent = d.navList;
+    $("navMethod").textContent = d.navMethod;
+    $("top10Title").textContent = d.top10Title;
+    $("top10Note").textContent = d.top10Note;
+    $("listTitle").textContent = d.listTitle;
+    $("thKeyword").textContent = d.thKeyword;
+    $("thScore").textContent = d.thScore;
+    $("thDelta").textContent = d.thDelta;
+    $("thTop").textContent = d.thTop;
+    $("thShare").textContent = d.thShare;
+    $("methodTitle").textContent = d.methodTitle;
+    $("methodNote").textContent = d.methodNote;
+    $("pSrcUsed").textContent = d.pSrcUsed;
+    $("pMissing").textContent = d.pMissing;
+    $("pHow").textContent = d.pHow;
+    $("formula").textContent = d.formula;
+    $("how1").textContent = d.how1;
+    $("how2").textContent = d.how2;
+    $("wSrc").textContent = d.wSrc;
+    $("wTopic").textContent = d.wTopic;
+    $("wWeight").textContent = d.wWeight;
+    $("pCats").textContent = d.pCats;
+    $("catRule").textContent = d.catRule;
+    $("refreshRule").textContent = d.refreshRule;
+    $("disclaimer").textContent = d.disclaimer;
+    $("footNote").textContent = d.footNote;
+    $("retryBtn").textContent = d.retry;
+    document.querySelectorAll("#catSeg button").forEach(function(b){
+      b.querySelector(".lbl").textContent = I18N[state.lang][b.getAttribute("data-cat")];
+    });
+    document.querySelectorAll(".lang-tabs button").forEach(function(b){
+      b.setAttribute("aria-selected", String(b.getAttribute("data-lang") === state.lang));
+    });
+  }
+
+  function deltaHtml(delta, small){
+    if (delta === null || delta === undefined) return '<span class="delta new">' + esc(t("newBadge")) + '</span>';
+    if (delta > 0) return '<span class="delta up">▲ +' + fmt(delta) + '</span>';
+    if (delta < 0) return '<span class="delta down">▼ −' + fmt(Math.abs(delta)) + '</span>';
+    return '<span class="delta flat">— 0</span>';
+  }
+
+  function subFiltered(items, cat){
+    if (cat === "all") return items.slice(0, 100);
+    return items.filter(function(i){ return i.category === cat; }).slice(0, 100);
+  }
+
+  function render(){
+    var d = state.data[state.lang];
+    if (!d) return;
+    var I = I18N[state.lang];
+    var colors = srcColorMap(d);
+    var items = d.items || [];
+    var top100 = items.slice(0, 100);
+    var counts = { all: top100.length, realestate: 0, stock: 0 };
+    top100.forEach(function(i){ if (i.category === "realestate") counts.realestate++; if (i.category === "stock") counts.stock++; });
+
+    /* live stats */
+    $("liveDot").className = "dot" + (d.sourcesUsed.every(function(s){ return s.ok; }) ? "" : " off");
+    $("updatedAt").textContent = I.updated + " " + d.updatedAtKst;
+    $("refreshLine").textContent = (state.lang === "en" ? "auto-refresh every " : state.lang === "zh" ? "每 " : "") + d.refreshMinutes + I.refresh;
+    var okN = d.sourcesUsed.filter(function(s){ return s.ok; }).length;
+    $("srcLine").textContent = I.srcLine(okN, d.poolSize || items.length);
+    $("stamp").innerHTML = "<span>" + esc(d.updatedAtKst) + "</span><span>" + esc(okN + "/" + d.sourcesUsed.length + " " + I.srcOK) + "</span><span>" + esc(d.poolSize + " " + I.srcItems) + "</span>";
+
+    CATS.forEach(function(c){
+      var el = $("cnt-" + c);
+      if (el) el.textContent = c === "all" ? counts.all : (counts[c] || 0);
+    });
+    document.querySelectorAll("#catSeg button").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-cat") === state.cat));
+    });
+
+    var list = subFiltered(items, state.cat);
+    if (state.cat === "all") list = items.slice(0, 100);
+
+    /* list heading */
+    $("listCount").textContent = state.cat === "all" ? "TOP " + list.length : "TOP " + list.length;
+    $("listNote").textContent = state.cat === "all" ? I.listNoteAll : I.listNoteCat(items.filter(function(i){ return i.category === state.cat; }).length);
+
+    /* top 10 cards */
+    var top = list.slice(0, 10);
+    var cards = top.map(function(it, idx){
+      var rank = idx + 1;
+      var share = it.topSourceShare || (it.sources && it.sources[0] ? it.sources[0].share : 0);
+      var segs = (it.sources || []).map(function(s){
+        return '<i style="width:' + (s.share * 100).toFixed(1) + '%;background:' + (colors[s.id] || "var(--gray)") + '" title="' + esc(s.name + " " + pct(s.share)) + '"></i>';
+      }).join("");
+      var tops = (it.sources || []).slice(0, 2).map(function(s){
+        return "<b>" + esc(s.name) + "</b> " + pct(s.share);
+      }).join(" · ");
+      return '<article class="card" aria-label="' + esc(it.keyword) + '">' +
+        '<span class="rk" aria-hidden="true">' + rank + '</span>' +
+        '<span class="pill ' + esc(it.category) + ' cat">' + esc(I.topicName[it.category] || it.category) + '</span>' +
+        '<div class="kw">' + esc(it.keyword) + '</div>' +
+        '<div class="scoreline"><span class="score">' + fmt(it.score) + '</span><span class="of">/ 10,000</span></div>' +
+        '<div class="bar" title="' + it.score + ' / 10,000"><i class="fill" style="width:' + Math.max(1, Math.min(100, it.score / 100)).toFixed(1) + '%"></i></div>' +
+        '<div class="srcbar" role="img" aria-label="' + esc(I.thShare) + '">' + segs + '</div>' +
+        '<div class="cardsrc">' + esc(I.topSrc) + ': ' + tops + '</div>' +
+        '<div class="cardfoot">' + deltaHtml(it.delta) + '<span class="of">' + esc(I.thScore) + ' ' + fmt(it.score) + '</span></div>' +
+        '</article>';
+    }).join("");
+    $("top10").innerHTML = cards || '<p class="note">—</p>';
+
+    /* list rows */
+    var rows = list.map(function(it, idx){
+      var rank = idx + 1;
+      var share = it.topSourceShare || (it.sources && it.sources[0] ? it.sources[0].share : 0);
+      var segs = (it.sources || []).map(function(s){
+        return '<i style="width:' + (s.share * 100).toFixed(1) + '%;background:' + (colors[s.id] || "var(--gray)") + '" title="' + esc(s.name + " " + pct(s.share)) + '"></i>';
+      }).join("");
+      var chips = (it.sources || []).map(function(s){
+        return '<span><i class="swatch" style="background:' + (colors[s.id] || "var(--gray)") + '"></i>' + esc(s.name) + ' <b>' + pct(s.share) + '</b></span>';
+      }).join("");
+      var hl = it.news ? '<div class="hl">' + esc(it.news) + '</div>' : '';
+      return '<tr>' +
+        '<td class="rank' + (rank <= 10 ? ' top' : '') + '">' + rank + '</td>' +
+        '<td class="kwcell"><span class="kw">' + esc(it.keyword) + '</span><span class="pill ' + esc(it.category) + ' cattag">' + esc(I.topicName[it.category] || it.category) + '</span>' + hl + '</td>' +
+        '<td class="scorecell num"><span class="n">' + fmt(it.score) + '</span><div class="bar" title="' + it.score + ' / 10,000"><i class="fill" style="width:' + Math.max(1, Math.min(100, it.score / 100)).toFixed(1) + '%"></i></div></td>' +
+        '<td class="deltacell">' + deltaHtml(it.delta) + '</td>' +
+        '<td class="topcell">' + esc(it.topSource) + '<span class="pct">' + pct(share) + '</span></td>' +
+        '<td class="sharecell"><div class="srcbar">' + segs + '</div><div class="sharechips">' + chips + '</div></td>' +
+        '</tr>';
+    }).join("");
+    $("listBody").innerHTML = rows || '<tr><td>—</td></tr>';
+
+    /* sources */
+    $("srcUsedList").innerHTML = d.sourcesUsed.map(function(s){
+      var status = s.ok ? '<span class="ok">● ' + esc(I.srcOK) + '</span>' : '<span class="ng">● ' + esc(I.srcNG) + '</span>';
+      return '<li><span class="nm">' + esc(s.name) + ' <span style="color:var(--gray)">· ' + esc(I.topicName[s.topic] || s.topic) + '</span></span>' +
+        '<span class="meta">' + fmt(s.items) + ' ' + esc(I.srcItems) + ' · ' + s.weight + ' · ' + status + '</span></li>';
+    }).join("");
+
+    $("srcMissingList").innerHTML = (d.sourcesMissing || []).map(function(s){
+      return '<li><b>' + esc(s.name) + '</b><span>' + esc(s.reason) + '</span></li>';
+    }).join("");
+
+    $("weightTable").querySelector("tbody").innerHTML = d.sourcesUsed.map(function(s){
+      return '<tr><td>' + esc(s.name) + '</td><td>' + esc(I.topicName[s.topic] || s.topic) + '</td><td class="n">' + s.weight + '</td></tr>';
+    }).join("");
+
+    $("statusText").textContent = d.label + " · " + d.updatedAtKst + " · " + list.length + " rows";
+
+    /* hash-less URL sync for screenshots/deep links */
+    try{
+      var q = new URLSearchParams(location.search);
+      q.set("lang", state.lang);
+      if (state.cat !== "all") q.set("cat", state.cat); else q.delete("cat");
+      q.set("theme", state.theme);
+      history.replaceState(null, "", location.pathname + "?" + q.toString() + location.hash);
+    }catch(e){}
+  }
+
+  function load(lang, force){
+    if (!I18N[lang]) lang = "ko";
+    state.lang = lang;
+    updateStaticTexts();
+    setTheme(state.theme);
+    var cached = cache[lang];
+    if (cached && !force){
+      state.data[lang] = cached;
+      render();
+      return;
+    }
+    $("content").classList.add("loading");
+    $("errorBox").hidden = true;
+    $("statusText").textContent = t("loading");
+    fetch("data/" + lang + ".json?t=" + Date.now(), {cache: "no-store"})
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(json){
+        if (!json || !Array.isArray(json.items) || !json.items.length) throw new Error("empty data");
+        cache[lang] = json;
+        state.data[lang] = json;
+        $("content").classList.remove("loading");
+        render();
+      })
+      .catch(function(err){
+        $("content").classList.remove("loading");
+        $("errorBox").hidden = false;
+        $("errorMsg").textContent = t("err") + " (" + err.message + ")";
+        $("statusText").textContent = "error";
+      });
+  }
+
+  function bind(){
+    document.querySelectorAll(".lang-tabs button").forEach(function(b){
+      b.addEventListener("click", function(){ load(b.getAttribute("data-lang"), false); });
+    });
+    document.querySelectorAll("#catSeg button").forEach(function(b){
+      b.addEventListener("click", function(){
+        state.cat = b.getAttribute("data-cat");
+        render();
+      });
+    });
+    $("themeToggle").addEventListener("click", function(){
+      var next = state.theme === "dark" ? "light" : "dark";
+      try{ localStorage.setItem("mct-theme", next); }catch(e){}
+      setTheme(next);
+      render();
+    });
+    $("retryBtn").addEventListener("click", function(){ load(state.lang, true); });
+  }
+
+  parseQuery();
+  bind();
+  updateStaticTexts();
+  setTheme(state.theme);
+  load(state.lang, false);
+})();
+</script>
+</body>
+</html>

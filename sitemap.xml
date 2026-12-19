@@ -14,6 +14,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://john-korea.github.io/market-trends/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://john-korea.github.io/print-scale/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
