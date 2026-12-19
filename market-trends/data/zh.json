@@ -2,17 +2,17 @@
  "lang": "zh",
  "label": "中文",
  "title": "韩国房地产·股票热搜 TOP 10",
- "updatedAt": "2026-12-19T23:01:55Z",
- "updatedAtKst": "2026-12-20 08:01 KST",
- "prevUpdatedAtKst": "2026-12-19 19:03 KST",
+ "updatedAt": "2026-12-19T23:07:04Z",
+ "updatedAtKst": "2026-12-20 08:07 KST",
+ "prevUpdatedAtKst": "2026-12-20 08:01 KST",
  "refreshMode": "pipeline",
  "refreshNote": "管道运行时更新 · 与上一次快照比较的涨跌",
  "scaleMax": 10000,
- "poolSize": 157,
+ "poolSize": 155,
  "categories": {
-  "all": 9,
+  "all": 10,
   "realestate": 4,
-  "stock": 5
+  "stock": 6
  },
  "selectionNote": "从韩国实时热搜 TOP 100 的房地产·股票关键词中，选出我们的免费工具、博客或付费产品能一对一作答的 10 个，按分数公布（重复近义词与一般词已剔除）。",
  "sourcesUsed": [
@@ -111,7 +111,7 @@
  ],
  "mappingSummary": {
   "tool": 3,
-  "blog": 4,
+  "blog": 5,
   "kmong": 2
  },
  "items": [
@@ -127,11 +127,11 @@
     "zh": "房地产"
    },
    "score": 10000,
-   "delta": 3106,
-   "rankDelta": 4,
+   "delta": 0,
+   "rankDelta": 0,
    "category": "realestate",
    "topSource": "Google Trends KR",
-   "topSourceShare": 0.537,
+   "topSourceShare": 0.521,
    "news": "\"내년 부동산 결국 오른다\"…전문가가 꼽은 세 가지 이유",
    "mapping": {
     "id": "tool-auction-tax",
@@ -157,12 +157,12 @@
     "en": "Stocks",
     "zh": "股票"
    },
-   "score": 6769,
-   "delta": -3231,
-   "rankDelta": -2,
+   "score": 7006,
+   "delta": 237,
+   "rankDelta": 0,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.684,
+   "topSourceShare": 0.683,
    "news": "골프회원권 팔 때 주식 손실로 절세할 수 있을까",
    "mapping": {
     "id": "blog-market-trends-guide-2026",
@@ -179,7 +179,7 @@
   },
   {
    "rank": 3,
-   "sourceRank": 4,
+   "sourceRank": 5,
    "key": "코스피",
    "keyword": "KOSPI 指数",
    "keywordKo": "코스피",
@@ -188,12 +188,12 @@
     "en": "KOSPI",
     "zh": "KOSPI 指数"
    },
-   "score": 5647,
-   "delta": 1604,
-   "rankDelta": 10,
+   "score": 5895,
+   "delta": 248,
+   "rankDelta": -1,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.553,
+   "topSourceShare": 0.591,
    "news": "[주간증시전망] 외국인 7.9조 매도에도 5000선 지킨 코스피…美 PCE 물가·의회 휴회 주목",
    "mapping": {
     "id": "kmong-923173",
@@ -219,9 +219,9 @@
     "en": "Bank of Korea",
     "zh": "韩国银行"
    },
-   "score": 5141,
-   "delta": -2519,
-   "rankDelta": -4,
+   "score": 5319,
+   "delta": 178,
+   "rankDelta": 0,
    "category": "stock",
    "topSource": "연합뉴스 경제 RSS",
    "topSourceShare": 0.7,
@@ -241,7 +241,7 @@
   },
   {
    "rank": 5,
-   "sourceRank": 12,
+   "sourceRank": 11,
    "key": "아파트",
    "keyword": "公寓",
    "keywordKo": "아파트",
@@ -250,12 +250,12 @@
     "en": "Apartments",
     "zh": "公寓"
    },
-   "score": 3149,
-   "delta": -1814,
-   "rankDelta": 0,
+   "score": 3275,
+   "delta": 126,
+   "rankDelta": 1,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.729,
+   "topSourceShare": 0.731,
    "news": "전국 아파트 월세 100만원 시대…서울은 170만원 넘었다",
    "mapping": {
     "id": "tool-rent-tax",
@@ -272,69 +272,38 @@
   },
   {
    "rank": 6,
-   "sourceRank": 38,
-   "key": "월세",
-   "keyword": "月租",
-   "keywordKo": "월세",
+   "sourceRank": 17,
+   "key": "산타랠리",
+   "keyword": "圣诞行情",
+   "keywordKo": "산타랠리",
    "keywordI18n": {
-    "ko": "월세",
-    "en": "Monthly rent",
-    "zh": "月租"
+    "ko": "산타랠리",
+    "en": "Santa Claus rally",
+    "zh": "圣诞行情"
    },
-   "score": 1531,
-   "delta": -820,
-   "rankDelta": -11,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.405,
-   "news": "전국 아파트 월세 100만원 시대…서울은 170만원 넘었다",
+   "score": 2224,
+   "delta": 246,
+   "rankDelta": 7,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.608,
+   "news": "[마켓인사이트] 美증시 사흘째 상승…코스피, 산타랠리 가능할까",
    "mapping": {
-    "id": "blog-rent-tax-credit-2026",
+    "id": "blog-santa-rally-2026",
     "type": "blog",
     "typeLabel": "SEO 博客",
     "badge": "免费指南",
-    "title": "2026 月租税额抵扣 17% vs 现金收据所得扣除，哪个更划算？",
-    "desc": "月租 60 万韩元住一年：税额抵扣 122.4 万韩元；现金收据所得扣除按 24% 边际税率只有 57 万韩元。比率、条件与上限逐一比较。",
-    "cta": "阅读对比文章 →",
-    "url": "https://john-korea.github.io/blog/rent-tax-credit-2026/",
+    "title": "圣诞行情 2026：年末最后 5 个交易日与年初前 2 个交易日，韩国投资者要查的 3 件事",
+    "desc": "年末季节性上涨的由来、2026–27 年韩美交易日历，以及分红除权日、年金储蓄·IRP 税收抵免截止、汇率与外资流向三项清单。",
+    "cta": "阅读指南 →",
+    "url": "https://john-korea.github.io/blog/santa-rally-2026/",
     "partner": false,
     "disclosure": null
    }
   },
   {
    "rank": 7,
-   "sourceRank": 39,
-   "key": "집값",
-   "keyword": "房价",
-   "keywordKo": "집값",
-   "keywordI18n": {
-    "ko": "집값",
-    "en": "Home prices",
-    "zh": "房价"
-   },
-   "score": 1503,
-   "delta": -1586,
-   "rankDelta": -20,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.474,
-   "news": "집값 10억 빠져도 부담금 그대로…강남 재건축 '속앓이'",
-   "mapping": {
-    "id": "blog-stress-dsr-2026",
-    "type": "blog",
-    "typeLabel": "SEO 博客",
-    "badge": "免费指南",
-    "title": "2026 压力 DSR 第 3 阶段：同样收入与利率，额度为何差 9,500 万韩元",
-    "desc": "房价回落，贷款额度却未必相同。首都圈浮动型 2.45 亿 vs 纯固定型 3.41 亿韩元——先用 2026 下半年压力利率确认你的额度。",
-    "cta": "阅读额度指南 →",
-    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 8,
-   "sourceRank": 44,
+   "sourceRank": 38,
    "key": "매도",
    "keyword": "卖出",
    "keywordKo": "매도",
@@ -343,12 +312,12 @@
     "en": "Selling",
     "zh": "卖出"
    },
-   "score": 1301,
-   "delta": -1586,
-   "rankDelta": -24,
+   "score": 1380,
+   "delta": 79,
+   "rankDelta": 6,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.687,
+   "topSourceShare": 0.694,
    "news": "고금리·보유세에 서울 아파트값 주춤…양도세 개편 전 매도 주목",
    "mapping": {
     "id": "blog-auction-tax-guide-2026",
@@ -364,8 +333,39 @@
    }
   },
   {
+   "rank": 8,
+   "sourceRank": 39,
+   "key": "월세",
+   "keyword": "月租",
+   "keywordKo": "월세",
+   "keywordI18n": {
+    "ko": "월세",
+    "en": "Monthly rent",
+    "zh": "月租"
+   },
+   "score": 1373,
+   "delta": -158,
+   "rankDelta": -1,
+   "category": "realestate",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.471,
+   "news": "전국 아파트 월세 100만원 시대…서울은 170만원 넘었다",
+   "mapping": {
+    "id": "blog-rent-tax-credit-2026",
+    "type": "blog",
+    "typeLabel": "SEO 博客",
+    "badge": "免费指南",
+    "title": "2026 月租税额抵扣 17% vs 现金收据所得扣除，哪个更划算？",
+    "desc": "月租 60 万韩元住一年：税额抵扣 122.4 万韩元；现金收据所得扣除按 24% 边际税率只有 57 万韩元。比率、条件与上限逐一比较。",
+    "cta": "阅读对比文章 →",
+    "url": "https://john-korea.github.io/blog/rent-tax-credit-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
    "rank": 9,
-   "sourceRank": 52,
+   "sourceRank": 40,
    "key": "매출",
    "keyword": "营收",
    "keywordKo": "매출",
@@ -374,12 +374,12 @@
     "en": "Revenue",
     "zh": "营收"
    },
-   "score": 1096,
-   "delta": -1295,
-   "rankDelta": -26,
+   "score": 1352,
+   "delta": 256,
+   "rankDelta": 12,
    "category": "stock",
    "topSource": "Google News KR 경제",
-   "topSourceShare": 0.534,
+   "topSourceShare": 0.608,
    "news": "해킹범 징역 최대10년→20년…피해은닉한 기업엔 매출 3% 과징금",
    "mapping": {
     "id": "kmong-917947",
@@ -390,6 +390,37 @@
     "desc": "每月营收、交易明细与收据散在多个文件里？只选一个文件夹，就把 Excel·CSV·PDF 收据合成一张表并生成对账仪表盘。Kmong 1 号，59,000 韩元起。",
     "cta": "在 Kmong 查看 →",
     "url": "https://kmong.com/gig/917947",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 10,
+   "sourceRank": 42,
+   "key": "집값",
+   "keyword": "房价",
+   "keywordKo": "집값",
+   "keywordI18n": {
+    "ko": "집값",
+    "en": "Home prices",
+    "zh": "房价"
+   },
+   "score": 1347,
+   "delta": -156,
+   "rankDelta": -3,
+   "category": "realestate",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.551,
+   "news": "[2026결산/부동산] 집값은 꺾이고 전셋값은 뛰고…엇갈린 주택시장, 깊어진 양극화",
+   "mapping": {
+    "id": "blog-stress-dsr-2026",
+    "type": "blog",
+    "typeLabel": "SEO 博客",
+    "badge": "免费指南",
+    "title": "2026 压力 DSR 第 3 阶段：同样收入与利率，额度为何差 9,500 万韩元",
+    "desc": "房价回落，贷款额度却未必相同。首都圈浮动型 2.45 亿 vs 纯固定型 3.41 亿韩元——先用 2026 下半年压力利率确认你的额度。",
+    "cta": "阅读额度指南 →",
+    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
     "partner": false,
     "disclosure": null
    }

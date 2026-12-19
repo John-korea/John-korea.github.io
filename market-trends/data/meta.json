@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-19T23:01:55Z",
- "updatedAtKst": "2026-12-20 08:01 KST",
+ "updatedAt": "2026-12-19T23:07:04Z",
+ "updatedAtKst": "2026-12-20 08:07 KST",
  "langs": {
   "ko": {
    "ok": true,
-   "items": 9,
+   "items": 10,
    "top3": [
     {
      "rank": 1,
@@ -15,20 +15,20 @@
     {
      "rank": 2,
      "keyword": "주식",
-     "score": 6769,
+     "score": 7006,
      "mappedTo": "blog-market-trends-guide-2026"
     },
     {
      "rank": 3,
      "keyword": "코스피",
-     "score": 5647,
+     "score": 5895,
      "mappedTo": "kmong-923173"
     }
    ]
   },
   "en": {
    "ok": true,
-   "items": 9,
+   "items": 10,
    "top3": [
     {
      "rank": 1,
@@ -39,20 +39,20 @@
     {
      "rank": 2,
      "keyword": "Stocks",
-     "score": 6769,
+     "score": 7006,
      "mappedTo": "blog-market-trends-guide-2026"
     },
     {
      "rank": 3,
      "keyword": "KOSPI",
-     "score": 5647,
+     "score": 5895,
      "mappedTo": "kmong-923173"
     }
    ]
   },
   "zh": {
    "ok": true,
-   "items": 9,
+   "items": 10,
    "top3": [
     {
      "rank": 1,
@@ -63,13 +63,13 @@
     {
      "rank": 2,
      "keyword": "股票",
-     "score": 6769,
+     "score": 7006,
      "mappedTo": "blog-market-trends-guide-2026"
     },
     {
      "rank": 3,
      "keyword": "KOSPI 指数",
-     "score": 5647,
+     "score": 5895,
      "mappedTo": "kmong-923173"
     }
    ]
