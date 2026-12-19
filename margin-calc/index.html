@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10초 배달앱·마진율 계산기 — 수수료 떼고 내 통장에 얼마 남지? | MonoCraft Tools</title>
+<meta name="description" content="배달 판매가·재료비·로스율·채널만 고르면 배민·쿠팡이츠·요기요·스마트스토어·카드 수수료와 배달비, 부가세까지 떼고 남는 진짜 마진과 마진율을 10초 안에 계산합니다. 채널별 비교 포함.">
+<link rel="canonical" href="https://john-korea.github.io/margin-calc/">
+<meta property="og:title" content="10초 배달앱·마진율 계산기 — 수수료 떼고 남는 진짜 마진">
+<meta property="og:description" content="판매가·재료비·로스율·채널을 넣으면 마진과 마진율이 바로. 배민·쿠팡이츠·요기요·스마트스토어·카드 채널별 비교까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://john-korea.github.io/margin-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.14em;color:var(--gray)}
+  h1{font:800 38px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 10px;letter-spacing:-.035em}
+  .kicker{font-size:15px;font-weight:700;color:#7d3a26;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:760px;margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px}
+  h2{font:700 22px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 12px;letter-spacing:-.02em}
+  h2.sect{margin:46px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .grp{border-top:1px solid var(--hair);padding-top:18px;margin-top:20px}
+  .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .grp .ttl{display:flex;gap:10px;align-items:baseline;margin-bottom:14px;flex-wrap:wrap}
+  .grp .no{font:400 12px/1 "Georgia",serif;letter-spacing:.16em;color:var(--accent)}
+  .grp .nm{font-size:14px;font-weight:600}
+  .grp .sm{font-size:11.5px;color:var(--gray)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)} h1{font-size:27px}}
+  @media (max-width:480px){.grid,.grid.two{grid-template-columns:1fr}}
+  label{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--gray);margin-bottom:6px}
+  select,input[type=number]{
+    width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums
+  }
+  input[type=number]{text-align:right}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.5}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-soft);letter-spacing:0;
+    margin:8px 0 0;cursor:pointer}
+  .chk input{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--accent)}
+  .result{margin-top:26px;border-top:2px solid var(--ink);padding-top:22px}
+  .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .big .num{font:400 46px/1 "Georgia","Times New Roman",serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .big .num.plus{color:var(--ok)}
+  .big .num.minus{color:var(--warn)}
+  .big .unit{font-size:16px;color:var(--gray);padding-bottom:6px}
+  .badge{display:inline-block;font-size:13px;font-weight:700;padding:5px 11px;border:1px solid var(--faint);
+    margin-bottom:7px;letter-spacing:.02em}
+  .badge.ok{color:var(--ok);border-color:#9bbf9f;background:#eef5ee}
+  .badge.warn{color:#6e5a00;border-color:#d9c46a;background:#fbf5d9}
+  .badge.bad{color:var(--warn);border-color:var(--accent-l);background:#fdf1ec}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;color:var(--gray)}
+  .fact .v{font:400 21px/1.3 "Georgia","Times New Roman",serif;font-variant-numeric:tabular-nums;margin-top:2px}
+  .fact .v small{font-size:12px;color:var(--gray);margin-left:3px}
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle}
+  th{font-size:11.5px;letter-spacing:.04em;color:var(--gray);font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr.best td{background:#f1f7f1;font-weight:600}
+  tbody tr.worst td{background:#fdf4f0}
+  .sig{font-size:12px;font-weight:700}
+  .sig.ok{color:var(--ok)} .sig.warn{color:#7a6400} .sig.bad{color:var(--warn)}
+  .win{margin:14px 0 0;font-size:14.5px;font-weight:600;color:var(--ink)}
+  .warn{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;
+    color:#7d3a26;font-size:13.5px;line-height:1.6}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.7}
+  ol.check{list-style:none;counter-reset:c;padding:0;margin:18px 0 0}
+  ol.check li{counter-increment:c;position:relative;padding:12px 0 12px 42px;border-bottom:1px solid var(--hair);font-size:14px}
+  ol.check li:before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font:400 12px/1 "Georgia",serif;letter-spacing:.12em;color:var(--accent)}
+  ol.check b{color:var(--ink);font-weight:600}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  .kit-box{margin-top:30px;border:1px solid var(--ink);background:#fffdf9;padding:20px 22px}
+  .kit-box .kk{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .kit-box .k{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.45}
+  .kit-box p{margin:8px 0 14px;font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+  .kit-box a.kit-btn{display:inline-block;text-decoration:none;font-size:13px;font-weight:600;padding:10px 16px;
+    border:1px solid var(--accent);background:var(--accent);color:#fff;transition:background .15s ease}
+  .kit-box a.kit-btn:hover{background:#8a3f29;border-color:#8a3f29}
+  .kit-box .kurl{display:block;margin-top:8px;font-size:11.5px;color:var(--gray)}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "10초 배달앱·마진율 계산기",
+      "url": "https://john-korea.github.io/margin-calc/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "배달 판매가·재료비·포장비·로스율과 채널(배민1·배민 가게배달·쿠팡이츠·요기요·스마트스토어·카드)을 고르면 중개·결제 수수료, 배달비 부담, 매출 부가세를 뺀 진짜 마진과 마진율을 즉시 계산하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "MonoCraft Studio" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "배달앱 수수료율은 얼마로 넣어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "첫 정산서의 '중개이용료'와 '결제대금'을 판매가로 나눠 보세요. 이 도구의 기본값(배민1 6.8%+1.0%, 가게배달·쿠팡이츠·요기요 9.8%+1.0%, 스마트스토어 2.0%+1.0%+택배비 2,500원, 카드 1.5%)은 예시이며, 계약과 요금제에 따라 다르므로 내 정산서 숫자로 바꿔 쓰는 것이 정확합니다." } },
+        { "@type": "Question", "name": "부가세 9.09%는 왜 빼나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "판매가가 부가세 포함 금액이라면 신고·납부할 부가세는 판매가 × 10/110 = 9.09%입니다. 과세 사업자의 일반적인 계산이며, 간이과세자나 면세 품목이면 체크를 꺼서 0으로 두면 됩니다." } },
+        { "@type": "Question", "name": "로스율은 어떻게 정하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "손질하며 버리는 부분, 폐기, 수율 손실을 %로 적습니다. 시금치 한 단을 사서 절반을 버리면 로스율 50%입니다. 로스율을 빼고 계산하면 원가가 실제보다 낮게 나와 마진을 착각하게 됩니다." } },
+        { "@type": "Question", "name": "배달앱 판매가를 홀 판매가와 같게 하면 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "수수료와 부가세를 빼면 홀보다 마진이 크게 줄어듭니다. 예시 치즈김밥(재료비 1,500·포장비 150·로스율 5%)은 홀 4,500원에서 마진 2,775원이지만, 배달을 같은 4,500원에 팔면 배민1 기준 2,015원만 남습니다. 그래서 배달앱 가격은 보통 홀보다 10~15% 높게 잡습니다." } },
+        { "@type": "Question", "name": "이 계산기의 수수료율은 실제 계약 요율과 같은가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 기본값은 널리 쓰이는 예시이고, 실제 요율은 배달앱·요금제·계약 시점에 따라 달라집니다. '직접입력' 채널을 골라 내 정산서에서 계산한 요율을 넣으면 됩니다. 이 도구는 관리용 계산이며 세무 신고의 근거 자료가 아닙니다." } }
+      ]
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">무료 · 회원가입 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
+  </header>
+
+  <h1>10초 배달앱·마진율 계산기</h1>
+  <p class="kicker">판매가·재료비·채널만 고르면, 수수료·배달비·부가세 떼고 내 통장에 남는 '진짜 마진'이 바로 나옵니다</p>
+  <p class="lede">배달의민족·쿠팡이츠·요기요·스마트스토어·카드 수수료는 계약마다 다르지만 계산법은 같습니다. 판매가에서 중개·결제 수수료, 배달비 부담, 매출 부가세를 빼고 실제 원가를 빼면 끝. 아래 기본값은 가상의 분식·카페 '모노분식'의 치즈김밥(홀 4,500원·배달 5,500원)입니다 — 내 숫자로 바꿔 보세요.</p>
+
+  <main>
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">입력</h2>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">01</span><span class="nm">판매가와 원가</span><span class="sm">원 단위 · 1인분 기준</span></div>
+        <div class="grid">
+          <div>
+            <label for="price">배달 판매가 (원)</label>
+            <input id="price" type="number" value="5500" min="0" step="100">
+            <div class="hint">고객이 배달앱에서 내는 금액 (부가세 포함)</div>
+          </div>
+          <div>
+            <label for="mat">재료비 / 1인분 (원)</label>
+            <input id="mat" type="number" value="1500" min="0" step="50">
+            <div class="hint">한 건에 들어가는 재료 원가</div>
+          </div>
+          <div>
+            <label for="pack">포장비 / 1인분 (원)</label>
+            <input id="pack" type="number" value="150" min="0" step="10">
+            <div class="hint">용기·봉투·스티커 등</div>
+          </div>
+          <div>
+            <label for="loss">로스율 (%)</label>
+            <input id="loss" type="number" value="5" min="0" max="90" step="1">
+            <div class="hint">버리는 부분·폐기·수율 손실. 절반을 버리면 50%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">02</span><span class="nm">파는 채널</span><span class="sm">기본 요율은 예시 — 내 정산서 숫자로 바꾸세요</span></div>
+        <div class="grid">
+          <div>
+            <label for="channel">채널</label>
+            <select id="channel">
+              <option value="baemin1" selected>배민1 (알뜰·한집배달) — 6.8% + 1.0%</option>
+              <option value="baeminown">배민 가게배달 (오픈리스트) — 9.8% + 1.0%</option>
+              <option value="coupang">쿠팡이츠 — 9.8% + 1.0%</option>
+              <option value="yogiyo">요기요 — 9.8% + 1.0%</option>
+              <option value="smartstore">스마트스토어 — 2.0% + 1.0% + 택배 2,500원</option>
+              <option value="card">카드 (매장 결제) — 0% + 1.5%</option>
+              <option value="custom">직접입력 — 내 요율</option>
+            </select>
+            <div class="hint">채널을 바꾸면 수수료율·배달비 부담이 자동으로 채워집니다</div>
+          </div>
+          <div>
+            <label for="deliv">배달비 부담 (원/건)</label>
+            <input id="deliv" type="number" value="0" min="0" step="100">
+            <div class="hint">내가 부담하는 배달비·택배비·쿠폰</div>
+          </div>
+          <div>
+            <label for="cMid">직접입력 — 중개·플랫폼 (%)</label>
+            <input id="cMid" type="number" value="5" min="0" step="0.1">
+            <div class="hint">'직접입력' 채널일 때만 쓰입니다</div>
+          </div>
+          <div>
+            <label for="cPay">직접입력 — 결제대행 (%)</label>
+            <input id="cPay" type="number" value="1" min="0" step="0.1">
+            <div class="hint">'직접입력' 채널일 때만 쓰입니다</div>
+          </div>
+        </div>
+        <div class="grid two" style="margin-top:16px">
+          <div>
+            <label for="hall">홀·포장 판매가 (원) — 선택</label>
+            <input id="hall" type="number" value="4500" min="0" step="100">
+            <div class="hint">넣으면 홀과 비교해 '배달이 얼마나 더/덜 남는지'도 보여 줍니다 (0이면 생략)</div>
+          </div>
+          <div>
+            <label>부가세</label>
+            <label class="chk"><input id="vat" type="checkbox" checked> 판매가에 부가세 포함 (과세 사업자 9.09% 차감)</label>
+            <div class="hint">간이과세·면세 품목이면 체크를 끄세요</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result">
+        <h2 class="sr">결과</h2>
+        <div class="big">
+          <div class="num" id="outMargin">—</div>
+          <div class="unit">원 / 1건</div>
+          <span class="badge" id="outBadge">—</span>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">진짜 마진율</div><div class="v"><span id="outRate">—</span></div></div>
+          <div class="fact"><div class="k">실수령액</div><div class="v"><span id="outNet">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">실제 원가</div><div class="v"><span id="outCost">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">수수료 + 부가세</div><div class="v"><span id="outDeduct">—</span><small>원</small></div></div>
+        </div>
+
+        <h3>한 건 팔면 — 계산 내역</h3>
+        <table>
+          <thead><tr><th>항목</th><th class="n">금액 (원)</th><th>기준</th></tr></thead>
+          <tbody id="outBreak"></tbody>
+        </table>
+
+        <p class="win" id="outHall"></p>
+
+        <h3>같은 메뉴, 채널을 바꾸면? — 건당 진짜 마진</h3>
+        <table>
+          <thead><tr><th>채널</th><th class="n">진짜 마진 (원/건)</th><th class="n">마진율</th><th>신호등</th></tr></thead>
+          <tbody id="outChannels"></tbody>
+        </table>
+        <p class="src">채널별 비교는 같은 판매가·원가에서 수수료율과 배달비 부담만 바꿔 계산합니다. '카드 (매장 결제)' 줄은 홀·포장 판매가(없으면 배달 판매가) 기준입니다. 수수료율은 예시이며, 내 계약서·정산서 숫자로 바꿔 보세요.</p>
+
+        <div class="warn" id="outWarn" hidden></div>
+      </div>
+    </section>
+
+    <!-- AdSense 슬롯 1 — build_site.py 가 배포 시 로더를 붙입니다. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2 class="sect">마진이 마이너스로 보이면 — 세 가지 처방</h2>
+      <ol class="check">
+        <li><b>가격</b> — 배달 판매가를 10%만 올려도 마진율이 몇 %p 오릅니다. 배달앱 가격은 보통 홀보다 10~15% 높게 잡습니다. 홀과 같은 가격이면 수수료만큼 통장에서 빠져나갑니다.</li>
+        <li><b>원가</b> — 재료비·로스율이 높은 메뉴는 계량 스푼, 반조리, 전날 발주 정리로 10~20%를 줄일 수 있습니다. 로스율을 빼고 계산하면 원가가 실제보다 낮게 나옵니다.</li>
+        <li><b>채널</b> — 같은 메뉴라도 배민1·가게배달·쿠팡이츠·요기요·스마트스토어에 따라 건당 마진이 수천 원 차이 납니다. 위 '채널을 바꾸면?' 표에서 가장 많이 남는 채널을 확인하세요.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="sect">이 계산기, 이렇게 씁니다</h2>
+      <ol class="check">
+        <li><b>판매가·재료비·포장비·로스율</b>을 내 메뉴 기준으로 넣습니다. 실제 원가 = 재료비 × (1 + 로스율) + 포장비.</li>
+        <li><b>채널</b>을 고르고, 수수료율이 내 정산서와 다르면 '직접입력'으로 바꿔 내 요율을 넣습니다. 배달비 부담 칸에는 내가 내는 배달비·택배비·쿠폰을 적습니다.</li>
+        <li>결과에서 <b>진짜 마진·마진율·신호등</b>을 확인하고, '채널을 바꾸면?' 표로 채널을 비교합니다. 신호등은 적자(마진 0원 미만) / 위험(마진율 15% 미만) / 안전(15% 이상) 기준입니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="sect">이 계산기에 넣은 것 · 뺀 것</h2>
+      <p><b>넣은 것</b> — 중개·플랫폼 수수료, 결제대행 수수료, 배달비 부담(내 몫), 매출 부가세 9.09%(판매가 기준), 재료비·포장비·로스율을 반영한 실제 원가, 홀·포장과의 마진 비교, 6개 채널 비교.</p>
+      <p><b>뺀 것</b> — 월세·인건비·공과금 같은 고정비, 광고비·쿠폰 비용(배달비 부담 칸에 직접 넣으세요), 부가세 매입세액 공제, 통신비·정산 주기 차이, 포장 할인 등 프로모션. 고정비까지 넣은 손익분기(하루 몇 건이 본전인지)는 아래 엑셀 계산기에 있습니다.</p>
+      <p class="src">수수료율은 판매가에 곱하는 단순 방식입니다. 실제 정산서와 소소한 차이가 날 수 있으니, 방향과 크기를 잡는 데 쓰고 정산서가 오면 숫자를 맞추세요. 이 도구는 관리용 계산이며 세무·법률 조언이 아닙니다.</p>
+    </section>
+
+    <section>
+      <h2 class="sect">자주 묻는 질문</h2>
+      <details open>
+        <summary>배달앱 수수료율은 얼마로 넣어야 하나요?</summary>
+        <p>첫 정산서의 '중개이용료'와 '결제대금'을 판매가로 나눠 보세요. 기본값(배민1 6.8%+1.0%, 가게배달·쿠팡이츠·요기요 9.8%+1.0%, 스마트스토어 2.0%+1.0%+택배비 2,500원, 카드 1.5%)은 예시입니다. 계약·요금제에 따라 다르므로 '직접입력'으로 내 정산서 숫자를 넣는 것이 정확합니다.</p>
+      </details>
+      <details>
+        <summary>부가세 9.09%는 왜 빼나요?</summary>
+        <p>판매가가 부가세 포함 금액이면 납부할 부가세는 판매가 × 10/110 = 9.09%입니다. 과세 사업자의 일반적인 계산이고, 간이과세자나 면세 품목이면 체크를 꺼서 0으로 두면 됩니다.</p>
+      </details>
+      <details>
+        <summary>로스율은 어떻게 정하나요?</summary>
+        <p>손질하며 버리는 부분, 폐기, 수율 손실을 %로 적습니다. 시금치 한 단을 사서 절반을 버리면 로스율 50%입니다. 로스율을 빼고 계산하면 원가가 실제보다 낮게 나와 마진을 착각하게 됩니다.</p>
+      </details>
+      <details>
+        <summary>배달앱 판매가를 홀 판매가와 같게 하면 어떻게 되나요?</summary>
+        <p>수수료와 부가세를 빼면 홀보다 마진이 크게 줄어듭니다. 예시 치즈김밥(재료비 1,500·포장비 150·로스율 5%)은 홀 4,500원에서 마진 2,775원이지만, 배달을 같은 4,500원에 팔면 배민1 기준 2,015원만 남습니다. 그래서 배달앱 가격은 보통 홀보다 10~15% 높게 잡습니다.</p>
+      </details>
+      <details>
+        <summary>이 계산기의 수수료율은 실제 계약 요율과 같은가요?</summary>
+        <p>아니요. 기본값은 널리 쓰이는 예시이고, 실제 요율은 배달앱·요금제·계약 시점에 따라 달라집니다. '직접입력' 채널을 골라 내 정산서에서 계산한 요율을 넣으면 됩니다. 이 도구는 관리용 계산이며 세무 신고의 근거 자료가 아닙니다.</p>
+      </details>
+    </section>
+
+    <!-- AdSense slot 2 — second and last slot on the page. Resist adding a third. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+<!-- CTA:start -->
+  <style>
+    .cta{margin:36px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
+    .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
+    .cta h2{font:400 21px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
+    .cta p{margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--ink-soft,#4a4a4d);max-width:64ch}
+    .cta .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .cta a.btn{display:inline-block;text-decoration:none;font-size:13px;padding:10px 15px;
+      border:1px solid var(--ink,#161618);color:var(--ink,#161618);background:#fff;transition:background .15s ease,color .15s ease}
+    .cta a.btn:hover{background:var(--ink,#161618);color:#fff}
+    .cta a.btn.pri{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .cta a.btn.pri:hover{background:#8a3f29;border-color:#8a3f29}
+    .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
+    footer.site .cta-links{width:100%;font-size:12px;color:var(--gray,#8c8b87)}
+    footer.site .cta-links a{color:var(--ink-soft,#4a4a4d);text-decoration:none;border-bottom:1px solid var(--faint,#dad7d0)}
+  </style>
+  <section class="cta" aria-label="MonoCraft Studio services and products">
+    <div class="k">From the same studio · 같은 스튜디오에서</div>
+    <h2>메뉴·채널이 여러 개라면, 엑셀 계산기 5시트로 한 번에.</h2>
+    <p>메뉴 30개를 한 파일에 넣고 로스율·채널별 수수료·배달비·부가세를 반영한 진짜 마진, 마진율 TOP 3, 적자 메뉴 경고, 하루 손익분기까지 자동으로 계산합니다. 엑셀·자동화가 필요하면 <strong>크몽·숨고</strong>에서 받으실 수 있습니다.</p>
+    <div class="row">
+      <a class="btn pri" href="https://kmong.com/gig/917947" rel="noopener">크몽에서 보기 →</a>
+      <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
+      <a class="btn" href="/yearend-refund/" rel="noopener">10초 연말정산 환급 계산기 →</a>
+    </div>
+    <p class="fine">크몽·숨고 59,000원부터 · 1인 스튜디오 · 이 계산기는 무료</p>
+  </section>
+  <!-- CTA:end -->
+
+<!-- COUPANG:start -->
+  <style>
+    .rec{margin:40px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+    .rec .rec-title{font:400 21px/1.3 "Georgia","Times New Roman",serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
+    .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .rec .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .rec .rec-card{display:flex;flex-direction:column;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:18px 20px}
+    .rec .rec-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#9e4d33);margin:0 0 6px}
+    .rec .rec-card h3{font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.4;margin:0 0 4px;color:var(--ink,#161618)}
+    .rec .rec-meta{margin:0 0 8px;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
+    .rec .rec-desc{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft,#4a4a4d);line-height:1.65}
+    .rec .rec-disc{margin:auto 0 8px;padding-top:10px;border-top:1px solid var(--hair,#dad7d0);font-size:11.5px;color:var(--gray,#8c8b87);line-height:1.55}
+    .rec .rec-disc span{display:block;font-size:11px}
+    .rec a.rec-btn{display:inline-block;align-self:flex-start;text-decoration:none;font-size:13px;font-weight:600;padding:10px 15px;
+      border:1px solid var(--ink,#161618);background:var(--ink,#161618);color:#fff;transition:background .15s ease,border-color .15s ease}
+    .rec a.rec-btn:hover{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .rec a.rec-btn:focus-visible{outline:2px solid var(--accent,#9e4d33);outline-offset:2px}
+    @media (max-width:480px){.rec{padding-top:16px}.rec .rec-card{padding:16px}}
+  </style>
+  <section class="rec" aria-labelledby="rec-h">
+    <div class="rec-head">
+      <h2 class="rec-title" id="rec-h">함께 보면 좋은 것</h2>
+      <span class="rec-kicker">Picked for this page · 추천</span>
+    </div>
+    <div class="rec-grid">
+      <article class="rec-card">
+        <div class="rec-tag">재택 · 실무 데스크</div>
+        <h3>홈플래닛 메탈 쿨링홀 노트북 거치대 (블랙 · 1개)</h3>
+        <p class="rec-meta">16,490원</p>
+        <p class="rec-desc">노트북을 거치대에 올려 책상 위에서 계산기와 표를 더 편하게 보는 메탈 노트북 거치대. 재택·실무 데스크 추천템입니다.</p>
+        <p class="rec-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <a class="rec-btn" href="https://link.coupang.com/a/jBkMlbqJlA" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+      </article>
+    </div>
+  </section>
+  <!-- COUPANG:end -->
+
+
+  <section class="kit-box" id="kitBox" aria-label="사장님 마진 계산기 엑셀 5시트 안내">
+    <div class="kk">MonoCraft Studio · 크몽 12호</div>
+    <div class="k">더 파고들려면 — 「사장님 마진 계산기」 엑셀 5시트 (9,000원)</div>
+    <p>메뉴 최대 30개를 한 파일에 넣고, 재료비·포장비·로스율을 반영한 실제 원가, 채널별(배민1·배민 가게배달·쿠팡이츠·요기요·스마트스토어·카드) 진짜 실수령 마진, 마진율 TOP 3·적자 메뉴 경고, 월 고정비까지 넣은 <strong>하루 손익분기 판매량</strong>과 <strong>목표 순수익 달성 필요 판매량</strong>을 자동으로 계산합니다. A4 5쪽 실전 가이드(배달앱 가격 이원화·로스율 함정·FAQ) PDF와 5분 세팅 안내가 함께 들어 있습니다.</p>
+    <a class="kit-btn" id="kitLink" href="https://kmong.com/gig/952171" rel="noopener">크몽에서 자세히 보기 →</a>
+    <span class="kurl" id="kitUrlNote">크몽 12호 · 심사 승인 후 판매 페이지가 열립니다. 승인 전에는 크몽에서 '사장님 마진 계산기'로 검색해 주세요.</span>
+  </section>
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · 10초 배달앱·마진율 계산기 v1.0 · <a href="../" style="color:inherit">← 도구 전체 보기</a></div>
+    <div>입력값 저장·전송 없음 · 광고는 Google이 게재합니다</div>
+    <div class="cta-links">이 도구는 무료입니다 · 유료 작업: <a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 프로필</a> · <a href="/about/">스튜디오 소개</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (순수 함수 · Python 검증 대상) =====
+  // 금액 단위: 원. 비율: 소수 (0.01 = 1%).
+  var CORE = {
+    VAT_RATE: 0.0909,           // 과세 사업자 매출 부가세 10/110 (판매가가 부가세 포함일 때)
+    CARD_PAY: 0.015,            // 카드 (매장 결제) 결제대행 수수료 예시
+    CHANNELS: [
+      { id: "baemin1",    name: "배민1 (알뜰·한집배달)",        mid: 0.068, pay: 0.010, deliv: 0 },
+      { id: "baeminown",  name: "배민 가게배달 (오픈리스트)",    mid: 0.098, pay: 0.010, deliv: 0 },
+      { id: "coupang",    name: "쿠팡이츠",                     mid: 0.098, pay: 0.010, deliv: 0 },
+      { id: "yogiyo",     name: "요기요",                       mid: 0.098, pay: 0.010, deliv: 0 },
+      { id: "smartstore", name: "스마트스토어",                 mid: 0.020, pay: 0.010, deliv: 2500 },
+      { id: "card",       name: "카드 (매장 결제)",             mid: 0,     pay: 0.015, deliv: 0 }
+    ],
+    // Excel ROUND(x, 0) — 0에서 먼 쪽으로 반올림
+    xround: function(x){ return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); },
+    channelById: function(id){
+      for (var i = 0; i < CORE.CHANNELS.length; i++) if (CORE.CHANNELS[i].id === id) return CORE.CHANNELS[i];
+      return null;
+    },
+    // 한 건 정산: 판매가·원가·요율 → 실수령액·진짜 마진
+    calc: function(a){
+      var price = a.price, mat = a.mat, pack = a.pack, loss = a.loss;
+      var cost = CORE.xround(mat * (1 + loss) + pack);
+      var feeMid = CORE.xround(price * a.mid);
+      var feePay = CORE.xround(price * a.pay);
+      var vat = a.vatOn ? CORE.xround(price * CORE.VAT_RATE) : 0;
+      var deliv = a.deliv;
+      var net = price - feeMid - feePay - deliv - vat;
+      var margin = net - cost;
+      var rate = price > 0 ? margin / price : 0;
+      var signal = margin < 0 ? "적자" : (rate < 0.15 ? "위험" : "안전");
+      return { price: price, cost: cost, feeMid: feeMid, feePay: feePay, vat: vat, deliv: deliv,
+               deduct: feeMid + feePay + vat + deliv, net: net, margin: margin, rate: rate, signal: signal };
+    },
+    // 홀·포장 판매가 기준(카드 1.5% 결제, 중개 0%) 마진
+    hallCalc: function(a, hallPrice){
+      var cost = CORE.xround(a.mat * (1 + a.loss) + a.pack);
+      var fee = CORE.xround(hallPrice * CORE.CARD_PAY);
+      var vat = a.vatOn ? CORE.xround(hallPrice * CORE.VAT_RATE) : 0;
+      var net = hallPrice - fee - vat;
+      var margin = net - cost;
+      return { cost: cost, fee: fee, vat: vat, net: net, margin: margin,
+               rate: hallPrice > 0 ? margin / hallPrice : 0 };
+    },
+    // 6개 채널 비교 — 배달 채널은 배달 판매가(price), 카드는 홀 판매가(hall>0 ? hall : price)
+    compare: function(a){
+      var out = [];
+      for (var i = 0; i < CORE.CHANNELS.length; i++){
+        var ch = CORE.CHANNELS[i];
+        var useHall = (ch.id === "card" && a.hall > 0);
+        var p = useHall ? a.hall : a.price;
+        var r = CORE.calc({ price: p, mat: a.mat, pack: a.pack, loss: a.loss, vatOn: a.vatOn,
+                            mid: ch.mid, pay: ch.pay, deliv: ch.deliv });
+        out.push({ id: ch.id, name: ch.name, price: p, margin: r.margin, rate: r.rate, signal: r.signal });
+      }
+      return out;
+    }
+  };
+  // ===== CORE END =====
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function pct(x){ return (x * 100).toFixed(1) + "%"; }
+  function sigClass(s){ return s === "적자" ? "bad" : (s === "위험" ? "warn" : "ok"); }
+
+  function currentChannel(){
+    var id = $("channel").value;
+    if (id === "custom"){
+      return { id: "custom", name: "직접입력", mid: num("cMid") / 100, pay: num("cPay") / 100, deliv: num("deliv") };
+    }
+    var ch = CORE.channelById(id) || CORE.CHANNELS[0];
+    return { id: ch.id, name: ch.name, mid: ch.mid, pay: ch.pay, deliv: num("deliv") };
+  }
+
+  function syncChannel(){
+    var ch = CORE.channelById($("channel").value);
+    if (ch) { $("deliv").value = String(ch.deliv); }
+  }
+
+  function render(){
+    var ch = currentChannel();
+    var a = {
+      price: num("price"), mat: num("mat"), pack: num("pack"), loss: num("loss") / 100,
+      vatOn: $("vat").checked, mid: ch.mid, pay: ch.pay, deliv: ch.deliv,
+      hall: num("hall")
+    };
+    var r = CORE.calc(a);
+
+    var mEl = $("outMargin");
+    mEl.textContent = fmt(r.margin);
+    mEl.className = "num " + (r.margin >= 0 ? "plus" : "minus");
+    var bEl = $("outBadge");
+    bEl.textContent = r.signal;
+    bEl.className = "badge " + sigClass(r.signal);
+    $("outRate").textContent = pct(r.rate);
+    $("outNet").textContent = fmt(r.net);
+    $("outCost").textContent = fmt(r.cost);
+    $("outDeduct").textContent = fmt(r.deduct);
+
+    var rows = [
+      ["판매가", fmt(r.price), "고객이 내는 금액 (부가세 포함)"],
+      ["실제 원가", fmt(r.cost), "재료비 " + fmt(a.mat) + " × (1 + 로스율 " + (a.loss * 100).toFixed(0) + "%) + 포장비 " + fmt(a.pack)],
+      ["중개·플랫폼 수수료", fmt(r.feeMid), "판매가 × " + (a.mid * 100).toFixed(1) + "%"],
+      ["결제대행 수수료", fmt(r.feePay), "판매가 × " + (a.pay * 100).toFixed(1) + "%"],
+      ["배달비 부담", fmt(r.deliv), "내가 부담하는 배달비·택배비·쿠폰"],
+      ["매출 부가세", fmt(r.vat), a.vatOn ? "판매가 × 9.09% (10/110)" : "면세·간이과세 (0%)"],
+      ["실수령액", fmt(r.net), "판매가 − 수수료 − 배달비 − 부가세"],
+      ["진짜 마진", fmt(r.margin), "실수령액 − 실제 원가"]
+    ];
+    var html = "";
+    for (var i = 0; i < rows.length; i++){
+      var strong = (i >= 6);
+      html += '<tr' + (i === 7 ? ' class="total"' : '') + '><td>' + (strong ? '<b>' : '') + rows[i][0] + (strong ? '</b>' : '') +
+        '</td><td class="n">' + rows[i][1] + '</td><td>' + rows[i][2] + '</td></tr>';
+    }
+    $("outBreak").innerHTML = html;
+
+    // 홀·포장 비교
+    var hEl = $("outHall");
+    if (a.hall > 0){
+      var h = CORE.hallCalc(a, a.hall);
+      var diff = r.margin - h.margin;
+      if (diff > 0){
+        hEl.textContent = "홀·포장 " + fmt(a.hall) + "원 기준 마진은 " + fmt(h.margin) + "원 — 배달이 " + fmt(diff) + "원 더 남습니다.";
+      } else if (diff < 0){
+        hEl.textContent = "홀·포장 " + fmt(a.hall) + "원 기준 마진은 " + fmt(h.margin) + "원 — 배달이 " + fmt(-diff) + "원 덜 남습니다. 배달 판매가를 올려 보세요.";
+      } else {
+        hEl.textContent = "홀·포장 " + fmt(a.hall) + "원 기준 마진(" + fmt(h.margin) + "원)과 배달 마진이 같습니다.";
+      }
+    } else {
+      hEl.textContent = "";
+    }
+
+    // 채널 비교
+    var cmp = CORE.compare(a);
+    var bestIdx = 0, worstIdx = 0;
+    for (var k = 1; k < cmp.length; k++){
+      if (cmp[k].margin > cmp[bestIdx].margin) bestIdx = k;
+      if (cmp[k].margin < cmp[worstIdx].margin) worstIdx = k;
+    }
+    var chHtml = "";
+    for (var c = 0; c < cmp.length; c++){
+      var cls = c === bestIdx ? ' class="best"' : (c === worstIdx ? ' class="worst"' : '');
+      chHtml += "<tr" + cls + "><td>" + cmp[c].name + "</td><td class=\"n\">" + fmt(cmp[c].margin) +
+        "</td><td class=\"n\">" + pct(cmp[c].rate) + "</td><td><span class=\"sig " + sigClass(cmp[c].signal) + "\">" +
+        cmp[c].signal + "</span></td></tr>";
+    }
+    $("outChannels").innerHTML = chHtml;
+
+    // 경고
+    var wEl = $("outWarn"), warns = [];
+    if (a.price <= 0) warns.push("판매가를 입력해 주세요.");
+    if (a.loss >= 1) warns.push("로스율이 100% 이상입니다 — 재료비 대비 버리는 양을 다시 확인해 주세요.");
+    if (a.price > 0 && r.margin < 0) warns.push("한 건 팔 때마다 " + fmt(-r.margin) + "원 손해입니다 — 판매가를 올리거나 원가·채널을 바꿔 보세요.");
+    else if (a.price > 0 && r.rate < 0.15) warns.push("마진율이 15% 미만입니다 — 수수료율·로스율·배달비 부담을 다시 확인해 보세요.");
+    if (warns.length){
+      wEl.hidden = false;
+      wEl.innerHTML = warns.join("<br>");
+    } else {
+      wEl.hidden = true;
+      wEl.innerHTML = "";
+    }
+  }
+
+  // 이벤트 연결
+  var ids = ["price", "mat", "pack", "loss", "deliv", "cMid", "cPay", "hall", "vat"];
+  for (var i = 0; i < ids.length; i++){
+    var el = $(ids[i]);
+    if (el && el.addEventListener){
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    }
+  }
+  if ($("channel") && $("channel").addEventListener){
+    $("channel").addEventListener("change", function(){ syncChannel(); render(); });
+  }
+  syncChannel();
+  render();
+})();
+</script>
+</body>
+</html>
