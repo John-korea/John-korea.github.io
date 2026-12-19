@@ -1,0 +1,50 @@
+# Market Trends — 10분 자동 갱신 (GitHub Actions)
+#
+# 설치 위치(저장소 루트): .github/workflows/market-trends.yml
+# 필요 권한: 이 저장소의 Actions 가 켜져 있고, 커밋 작성 권한(contents: write)이 있어야 합니다.
+# 동작: 10분마다(macOS cron 지연 시 수 분 내) 공개 RSS/HTML에서 데이터를 다시 받아
+#       market-trends/data/{ko,en,zh,meta}.json 을 갱신·커밋 → GitHub Pages 자동 재배포.
+# 비용: 퍼블릭 저장소 무료 티어 · 외부 API 키 0 · 로그인 0
+name: Market Trends refresh
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "market-trends/fetch_trends.py"
+      - ".github/workflows/market-trends.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-trends-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch public sources and rebuild JSON
+        run: python3 market-trends/fetch_trends.py --out market-trends/data --quiet --timeout 12 --tries 2
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market-trends/data
+          if git diff --cached --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git commit -m "Market Trends: auto-refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin main || true
+          git push origin HEAD:main

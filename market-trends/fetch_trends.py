@@ -46,6 +46,8 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36 MonoCraftTrends/1.0")
 KST = timezone(timedelta(hours=9))
 REFRESH_MINUTES = 10
+HTTP_TIMEOUT = 15.0
+HTTP_TRIES = 2
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. 언어별 소스 정의 (weight 합 = 100)
@@ -390,6 +392,8 @@ mortgage-backed, credit rating, junk bond, corporate bonds, yield curve, inverte
 # ─────────────────────────────────────────────────────────────────────────────
 
 def http_get(url: str, timeout: float = 15.0, accept_lang: str | None = None, tries: int = 2) -> bytes:
+    timeout = timeout if timeout else HTTP_TIMEOUT
+    tries = tries or HTTP_TRIES
     last = None
     for attempt in range(tries):
         try:
@@ -819,7 +823,7 @@ def extract_terms(lang: str, title: str) -> list[str]:
 def fetch_feed(feed: dict, now: datetime) -> dict:
     res = {"id": feed["id"], "ok": False, "error": None, "items": [], "fetched": 0}
     try:
-        raw = http_get(feed["url"], timeout=15.0,
+        raw = http_get(feed["url"], timeout=HTTP_TIMEOUT, tries=HTTP_TRIES,
                        accept_lang={"ko": "ko-KR,ko;q=0.9", "en": "en-US,en;q=0.9",
                                     "zh": "zh-TW,zh;q=0.9,zh-HK;q=0.8"}.get(feed.get("lang", ""), None))
         if feed["kind"] == "gtrends":
@@ -1154,7 +1158,11 @@ def main() -> int:
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "data"))
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--langs", default="ko,en,zh")
+    ap.add_argument("--timeout", type=float, default=15.0, help="소스 요청 타임아웃(초)")
+    ap.add_argument("--tries", type=int, default=2, help="소스 요청 재시도 횟수")
     args = ap.parse_args()
+    global HTTP_TIMEOUT, HTTP_TRIES
+    HTTP_TIMEOUT, HTTP_TRIES = args.timeout, args.tries
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1165,7 +1173,7 @@ def main() -> int:
             "updatedAtKst": now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"),
             "refreshMinutes": REFRESH_MINUTES, "langs": {}}
     rc = 0
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         for lang in langs:
             p = out_dir / f"{lang}.json"
             prev = load_prev(p)

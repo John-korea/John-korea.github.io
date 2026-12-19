@@ -1,16 +1,16 @@
 {
- "updatedAt": "2026-12-19T06:51:16Z",
- "updatedAtKst": "2026-12-19 15:51 KST",
+ "updatedAt": "2026-12-19T06:53:17Z",
+ "updatedAtKst": "2026-12-19 15:53 KST",
  "refreshMinutes": 10,
  "langs": {
   "ko": {
    "ok": true,
-   "items": 123,
-   "poolSize": 123,
+   "items": 126,
+   "poolSize": 126,
    "sourcesOk": 7,
    "sourcesTotal": 7,
    "failedSources": [],
-   "updatedAt": "2026-12-19T06:51:16Z",
+   "updatedAt": "2026-12-19T06:53:17Z",
    "top3": [
     {
      "rank": 1,
@@ -37,12 +37,12 @@
   },
   "en": {
    "ok": true,
-   "items": 172,
-   "poolSize": 172,
+   "items": 176,
+   "poolSize": 176,
    "sourcesOk": 11,
    "sourcesTotal": 11,
    "failedSources": [],
-   "updatedAt": "2026-12-19T06:51:16Z",
+   "updatedAt": "2026-12-19T06:53:17Z",
    "top3": [
     {
      "rank": 1,
@@ -54,14 +54,14 @@
     {
      "rank": 2,
      "keyword": "Nvidia",
-     "score": 9430,
+     "score": 9243,
      "category": "stock",
      "topSource": "Google News US Business"
     },
     {
      "rank": 3,
      "keyword": "Fed",
-     "score": 9162,
+     "score": 8989,
      "category": "stock",
      "topSource": "CNBC Finance RSS"
     }
@@ -74,7 +74,7 @@
    "sourcesOk": 11,
    "sourcesTotal": 11,
    "failedSources": [],
-   "updatedAt": "2026-12-19T06:51:16Z",
+   "updatedAt": "2026-12-19T06:53:17Z",
    "top3": [
     {
      "rank": 1,
