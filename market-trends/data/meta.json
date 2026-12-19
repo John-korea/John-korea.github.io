@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-19T08:44:15Z",
- "updatedAtKst": "2026-12-19 17:44 KST",
+ "updatedAt": "2026-12-19T10:03:57Z",
+ "updatedAtKst": "2026-12-19 19:03 KST",
  "langs": {
   "ko": {
    "ok": true,
@@ -15,13 +15,13 @@
     {
      "rank": 2,
      "keyword": "한은",
-     "score": 9197,
+     "score": 7660,
      "mappedTo": "tool-dsr"
     },
     {
      "rank": 3,
      "keyword": "부동산",
-     "score": 6720,
+     "score": 6894,
      "mappedTo": "tool-auction-tax"
     }
    ]
@@ -39,13 +39,13 @@
     {
      "rank": 2,
      "keyword": "Bank of Korea",
-     "score": 9197,
+     "score": 7660,
      "mappedTo": "tool-dsr"
     },
     {
      "rank": 3,
      "keyword": "Real estate",
-     "score": 6720,
+     "score": 6894,
      "mappedTo": "tool-auction-tax"
     }
    ]
@@ -63,13 +63,13 @@
     {
      "rank": 2,
      "keyword": "韩国银行",
-     "score": 9197,
+     "score": 7660,
      "mappedTo": "tool-dsr"
     },
     {
      "rank": 3,
      "keyword": "房地产",
-     "score": 6720,
+     "score": 6894,
      "mappedTo": "tool-auction-tax"
     }
    ]
