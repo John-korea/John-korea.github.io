@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-19T06:53:17Z",
- "updatedAtKst": "2026-12-19 15:53 KST",
+ "updatedAt": "2026-12-19T06:56:30Z",
+ "updatedAtKst": "2026-12-19 15:56 KST",
  "refreshMinutes": 10,
  "langs": {
   "ko": {
@@ -10,7 +10,7 @@
    "sourcesOk": 7,
    "sourcesTotal": 7,
    "failedSources": [],
-   "updatedAt": "2026-12-19T06:53:17Z",
+   "updatedAt": "2026-12-19T06:56:30Z",
    "top3": [
     {
      "rank": 1,
@@ -22,14 +22,14 @@
     {
      "rank": 2,
      "keyword": "부산 kcc 대 울산 현대모비스",
-     "score": 7146,
+     "score": 7173,
      "category": "stock",
      "topSource": "Google Trends KR"
     },
     {
      "rank": 3,
      "keyword": "오은영",
-     "score": 7146,
+     "score": 7173,
      "category": "general",
      "topSource": "Google Trends KR"
     }
@@ -37,12 +37,12 @@
   },
   "en": {
    "ok": true,
-   "items": 176,
-   "poolSize": 176,
+   "items": 172,
+   "poolSize": 172,
    "sourcesOk": 11,
    "sourcesTotal": 11,
    "failedSources": [],
-   "updatedAt": "2026-12-19T06:53:17Z",
+   "updatedAt": "2026-12-19T06:56:30Z",
    "top3": [
     {
      "rank": 1,
@@ -54,14 +54,14 @@
     {
      "rank": 2,
      "keyword": "Nvidia",
-     "score": 9243,
+     "score": 8833,
      "category": "stock",
      "topSource": "Google News US Business"
     },
     {
      "rank": 3,
      "keyword": "Fed",
-     "score": 8989,
+     "score": 8827,
      "category": "stock",
      "topSource": "CNBC Finance RSS"
     }
@@ -69,12 +69,12 @@
   },
   "zh": {
    "ok": true,
-   "items": 156,
-   "poolSize": 156,
+   "items": 157,
+   "poolSize": 157,
    "sourcesOk": 11,
    "sourcesTotal": 11,
    "failedSources": [],
-   "updatedAt": "2026-12-19T06:53:17Z",
+   "updatedAt": "2026-12-19T06:56:30Z",
    "top3": [
     {
      "rank": 1,

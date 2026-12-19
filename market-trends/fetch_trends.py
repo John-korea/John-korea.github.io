@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import math
 import re
 import sys
@@ -1125,7 +1126,9 @@ def build_language(lang: str, prev: dict | None, now: datetime, out_dir: Path,
         "updatedAt": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updatedAtKst": now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"),
         "refreshMinutes": REFRESH_MINUTES,
-        "refreshNote": f"{REFRESH_MINUTES}분마다 자동 갱신",
+        "refreshMode": "actions" if os.environ.get("GITHUB_ACTIONS") == "true" else "snapshot",
+        "refreshNote": (f"{REFRESH_MINUTES}분마다 자동 갱신" if os.environ.get("GITHUB_ACTIONS") == "true"
+                        else "현재 배포 스냅샷 · 10분 자동 갱신은 GitHub Actions 설치 후 가동"),
         "scaleMax": 10000,
         "categories": cats,
         "poolSize": len(totals),

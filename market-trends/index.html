@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>부동산·주식 실검 TOP 100 — 한국어·English·中文 | MonoCraft Trends</title>
-<meta name="description" content="한국어·영어·중문권 공개 실시간 검색·뉴스 피드를 합산한 부동산·주식 실검 TOP 100. 10,000점 만점 점수·상승폭·소스별 비중, 전체·부동산·주식 필터, 10분 자동 갱신.">
+<meta name="description" content="한국어·영어·중문권 공개 실시간 검색·뉴스 피드를 합산한 부동산·주식 실검 TOP 100. 10,000점 만점 점수·상승폭·소스별 비중, 전체·부동산·주식 필터, 라이트·다크 테마.">
 <link rel="canonical" href="https://john-korea.github.io/market-trends/">
 <meta property="og:title" content="부동산·주식 실검 TOP 100 — 한국어 · English · 中文">
 <meta property="og:description" content="한·영·중 공개 피드를 합산한 부동산·주식 실시간 검색어 TOP 100. 10,000점 만점 점수, 상승폭, 소스별 기여 비중.">
@@ -69,9 +69,9 @@
   .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:26px;align-items:end;margin-bottom:22px}
   @media (max-width:860px){.hero{grid-template-columns:1fr;gap:14px}}
   .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:600}
-  h1{font:400 clamp(30px,4.4vw,46px)/1.13 Georgia,"Times New Roman","Apple SD Gothic Neo",serif;
-    letter-spacing:-.015em;margin:0 0 12px}
-  .lede{color:var(--ink-soft);max-width:66ch;margin:0;font-size:15px}
+  h1{font:400 clamp(30px,4.2vw,44px)/1.16 Georgia,"Times New Roman","Apple SD Gothic Neo",serif;
+    letter-spacing:-.015em;margin:0 0 12px;word-break:keep-all;text-wrap:balance}
+  .lede{color:var(--ink-soft);max-width:66ch;margin:0;font-size:15px;word-break:keep-all}
   .hero-side{border-left:2px solid var(--accent-l);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--gray)}
   .hero-side b{color:var(--ink);font-weight:600}
   .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--up);margin-right:6px;vertical-align:1px}
@@ -348,7 +348,7 @@
       docTitle: "부동산·주식 실검 TOP 100 — 한국어 | MonoCraft Trends",
       kicker: "부동산 · 주식 실검 — 한 · 영 · 중",
       h1: "오늘 시장이 검색한 부동산·주식 키워드",
-      lede: "한국어 · English · 中文 공개 실시간 검색과 뉴스 헤드라인을 합산해, 부동산과 주식에 우리 색을 입혀 TOP 100으로 정리합니다. 점수는 1위를 10,000점으로 환산하고, 10분마다 자동으로 갱신됩니다.",
+      lede: "한국어 · English · 中文 공개 실시간 검색과 뉴스 헤드라인을 합산해, 부동산과 주식에 우리 색을 입혀 TOP 100으로 정리합니다. 점수는 1위를 10,000점으로 환산하며, 마지막 갱신 시각과 갱신 방식을 위에 그대로 표시합니다.",
       navTop10: "TOP 10", navList: "TOP 100", navMethod: "방법론",
       updated: "마지막 갱신", refresh: "분마다 자동 갱신",
       srcLine: function(n, p){ return "소스 " + n + "개 사용 · 후보 키워드 " + p + "개"; },
@@ -367,7 +367,7 @@
       wSrc: "소스", wTopic: "주제", wWeight: "가중치",
       pCats: "카테고리 · 갱신 · 한계",
       catRule: "카테고리는 ① 키워드 사전(부동산·주식 용어, 한·영·중 각 수백 개)으로 먼저 분류하고, ② 사전에 없는 키워드는 그 키워드에 기여한 소스가 부동산·주식 전용 검색 피드에서 50% 이상 나왔으면 해당 카테고리로 붙입니다. 나머지는 일반.",
-      refreshRule: "갱신: 약 10분마다 자동(마지막 갱신 시각은 위에 KST로 표시). 1분마다 밀지 않고, 실제 주기를 그대로 적습니다. 상승폭은 직전 스냅샷과 비교합니다.",
+      refreshRule: "갱신: GitHub Actions 워크플로(market-trends-workflow.yml — market-trends/market-trends-workflow.yml)가 약 10분마다 공개 소스를 다시 받아 JSON을 커밋하도록 설계했습니다. 1분마다 밀지 않고 실제 주기를 그대로 적으며, 상승폭은 직전 스냅샷과 비교합니다.",
       disclaimer: "이 페이지는 공개 RSS·HTML 피드를 기계적으로 집계한 참고용 자료이며 투자 조언·매매 권유가 아닙니다. 수치는 갱신 시점 기준이고, 원문은 각 소스에서 확인하세요.",
       madeby: "만든 곳 — MonoCraft Studio", footNote: "공개 RSS 기반 참고용 · 투자 조언 아님 · 개인정보 수집 0",
       loading: "불러오는 중…", retry: "다시 불러오기",
@@ -380,7 +380,7 @@
       docTitle: "Real estate & stocks trending TOP 100 — English | MonoCraft Trends",
       kicker: "Real estate · Stocks trending — KR · EN · 中文",
       h1: "What the market is searching for today",
-      lede: "Korean, English and Chinese public trending and news feeds are merged, weighted toward real estate and stocks, and ranked into a TOP 100. The #1 keyword is scaled to 10,000 points; the board refreshes every 10 minutes.",
+      lede: "Korean, English and Chinese public trending and news feeds are merged, weighted toward real estate and stocks, and ranked into a TOP 100. The #1 keyword is scaled to 10,000 points; the last update time and refresh mode are shown above.",
       navTop10: "TOP 10", navList: "TOP 100", navMethod: "Method",
       updated: "Last updated", refresh: "min auto-refresh",
       srcLine: function(n, p){ return n + " public sources · " + p + " candidate keywords"; },
@@ -399,7 +399,7 @@
       wSrc: "Source", wTopic: "Topic", wWeight: "Weight",
       pCats: "Categories, refresh, limits",
       catRule: "Category is assigned ① by a keyword dictionary (real estate and stock terms, hundreds per language), then ② for non-dictionary keywords, by source topic when at least 50% of the contribution comes from a real-estate or stock-specific query feed. Everything else is General.",
-      refreshRule: "Refresh: automatic about every 10 minutes (last update shown above, KST). We state the real cadence instead of claiming one-minute updates; change compares with the previous snapshot.",
+      refreshRule: "Refresh: a GitHub Actions workflow (market-trends-workflow.yml — at market-trends/market-trends-workflow.yml) is designed to re-fetch public sources about every 10 minutes and commit the JSON. We state the real cadence instead of claiming one-minute updates; change compares with the previous snapshot.",
       disclaimer: "This page is an automated summary of public RSS/HTML feeds for reference only — not investment advice or a solicitation. Figures reflect the refresh time; check each source for the original story.",
       madeby: "Made by MonoCraft Studio", footNote: "Public RSS summary · not investment advice · zero personal data collected",
       loading: "Loading…", retry: "Try again",
@@ -412,7 +412,7 @@
       docTitle: "房地产·股票热搜 TOP 100 — 中文 | MonoCraft Trends",
       kicker: "房地产 · 股票热搜 — 韩 · 英 · 中",
       h1: "今天市场在搜什么",
-      lede: "把韩语、英语、中文公开实时热搜与新闻标题合并，向房地产与股票加权，整理成 TOP 100。第 1 名换算为 10,000 分，每 10 分钟自动更新。",
+      lede: "把韩语、英语、中文公开实时热搜与新闻标题合并，向房地产与股票加权，整理成 TOP 100。第 1 名换算为 10,000 分，最后更新时间与更新方式见上方。",
       navTop10: "TOP 10", navList: "TOP 100", navMethod: "方法",
       updated: "最后更新", refresh: "分钟自动更新",
       srcLine: function(n, p){ return "使用 " + n + " 个公开来源 · 候选关键词 " + p + " 个"; },
@@ -431,7 +431,7 @@
       wSrc: "来源", wTopic: "主题", wWeight: "权重",
       pCats: "分类 · 更新 · 局限",
       catRule: "分类先按关键词词典（房地产·股票术语，各语言数百个）判断；词典未收录的词，若 50% 以上贡献来自房地产或股票专用搜索源，则归入对应分类，其余为综合。",
-      refreshRule: "更新：约每 10 分钟自动一次（最后更新时间见上方，KST）。不宣称每分钟更新，按实际频率标注；涨跌与上一份快照比较。",
+      refreshRule: "更新：设计为约每 10 分钟由 GitHub Actions 工作流（market-trends-workflow.yml，见 market-trends/market-trends-workflow.yml）重新抓取公开来源并提交 JSON。不宣称每分钟更新，按实际频率标注；涨跌与上一份快照比较。",
       disclaimer: "本页是对公开 RSS/HTML 源的自动汇总，仅供参考，不构成投资建议或买卖邀请。数据以更新时点为准，原文请查阅各来源。",
       madeby: "制作 — MonoCraft Studio", footNote: "公开 RSS 汇总 · 非投资建议 · 不收集个人信息",
       loading: "加载中…", retry: "重新加载",
@@ -555,7 +555,8 @@
     /* live stats */
     $("liveDot").className = "dot" + (d.sourcesUsed.every(function(s){ return s.ok; }) ? "" : " off");
     $("updatedAt").textContent = I.updated + " " + d.updatedAtKst;
-    $("refreshLine").textContent = (state.lang === "en" ? "auto-refresh every " : state.lang === "zh" ? "每 " : "") + d.refreshMinutes + I.refresh;
+    $("refreshLine").textContent = d.refreshNote || ((state.lang === "en" ? "every " : state.lang === "zh" ? "每 " : "") + d.refreshMinutes + I.refresh);
+    $("refreshRule").textContent = I.refreshRule + " " + (d.refreshNote || "");
     var okN = d.sourcesUsed.filter(function(s){ return s.ok; }).length;
     $("srcLine").textContent = I.srcLine(okN, d.poolSize || items.length);
     $("stamp").innerHTML = "<span>" + esc(d.updatedAtKst) + "</span><span>" + esc(okN + "/" + d.sourcesUsed.length + " " + I.srcOK) + "</span><span>" + esc(d.poolSize + " " + I.srcItems) + "</span>";
