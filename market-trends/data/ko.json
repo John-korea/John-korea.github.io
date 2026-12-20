@@ -2,17 +2,17 @@
  "lang": "ko",
  "label": "한국어",
  "title": "한국 부동산·주식 실검 TOP 10",
- "updatedAt": "2026-12-20T04:08:07Z",
- "updatedAtKst": "2026-12-20 13:08 KST",
- "prevUpdatedAtKst": "2026-12-20 13:01 KST",
+ "updatedAt": "2026-12-20T10:01:37Z",
+ "updatedAtKst": "2026-12-20 19:01 KST",
+ "prevUpdatedAtKst": "2026-12-20 13:08 KST",
  "refreshMode": "pipeline",
  "refreshNote": "파이프라인 실행 시 갱신 · 직전 스냅샷 대비 상승폭",
  "scaleMax": 10000,
- "poolSize": 216,
+ "poolSize": 221,
  "categories": {
   "all": 10,
-  "realestate": 6,
-  "stock": 4
+  "realestate": 5,
+  "stock": 5
  },
  "selectionNote": "한국어 실검 TOP 100에서 부동산·주식 카테고리 상위 키워드 가운데, 우리 무료 도구·블로그·유료 상품이 1:1로 바로 답할 수 있는 10개를 점수순으로 공개합니다(같은 상품에 겹치는 유사어·일반어는 제외).",
  "sourcesUsed": [
@@ -117,14 +117,14 @@
   }
  ],
  "mappingSummary": {
-  "tool": 4,
+  "tool": 3,
   "kmong": 1,
-  "blog": 5
+  "blog": 6
  },
  "items": [
   {
    "rank": 1,
-   "sourceRank": 3,
+   "sourceRank": 1,
    "key": "한은",
    "keyword": "한은",
    "keywordKo": "한은",
@@ -133,12 +133,12 @@
     "en": "Bank of Korea",
     "zh": "韩国银行"
    },
-   "score": 8034,
-   "delta": -506,
-   "rankDelta": 0,
+   "score": 10000,
+   "delta": 1966,
+   "rankDelta": 2,
    "category": "stock",
    "topSource": "연합뉴스 경제 RSS",
-   "topSourceShare": 0.6,
+   "topSourceShare": 0.486,
    "news": "이 대통령 \"한은, 대구나 세종에서 독립 업무 안 되는 것 아냐\"",
    "mapping": {
     "id": "tool-dsr",
@@ -164,13 +164,13 @@
     "en": "KOSPI",
     "zh": "KOSPI 指数"
    },
-   "score": 7283,
-   "delta": -444,
-   "rankDelta": -1,
+   "score": 7358,
+   "delta": 75,
+   "rankDelta": 0,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
    "topSourceShare": 0.85,
-   "news": "'산타랠리' 시동 거는 코스피…증권가 \"5800선 간다\" [주간전망]",
+   "news": "5000 지킨 코스피, 산타랠리 시험대…한국 수출·美 PCE 주목",
    "mapping": {
     "id": "kmong-923173",
     "type": "kmong",
@@ -186,7 +186,7 @@
   },
   {
    "rank": 3,
-   "sourceRank": 6,
+   "sourceRank": 7,
    "key": "부동산",
    "keyword": "부동산",
    "keywordKo": "부동산",
@@ -195,13 +195,13 @@
     "en": "Real estate",
     "zh": "房地产"
    },
-   "score": 6192,
-   "delta": -70,
-   "rankDelta": 0,
+   "score": 6254,
+   "delta": 62,
+   "rankDelta": -1,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
    "topSourceShare": 1.0,
-   "news": "\"내년 부동산 결국 오른다\"…전문가가 꼽은 세 가지 이유",
+   "news": "세종대, 2027년 상업용 부동산 투자전략 컨퍼런스 성료",
    "mapping": {
     "id": "tool-auction-tax",
     "type": "tool",
@@ -226,13 +226,13 @@
     "en": "Stocks",
     "zh": "股票"
    },
-   "score": 4052,
-   "delta": -188,
-   "rankDelta": -1,
+   "score": 4708,
+   "delta": 656,
+   "rankDelta": 0,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.534,
-   "news": "골프회원권 팔 때 주식 손실로 절세할 수 있을까",
+   "topSourceShare": 0.6,
+   "news": "[뉴욕마켓워치] 산타랠리로 기우는 월가…주식·달러↑채권↓",
    "mapping": {
     "id": "blog-market-trends-guide-2026",
     "type": "blog",
@@ -249,38 +249,38 @@
   {
    "rank": 5,
    "sourceRank": 16,
-   "key": "집값",
-   "keyword": "집값",
-   "keywordKo": "집값",
+   "key": "산타랠리",
+   "keyword": "산타랠리",
+   "keywordKo": "산타랠리",
    "keywordI18n": {
-    "ko": "집값",
-    "en": "Home prices",
-    "zh": "房价"
+    "ko": "산타랠리",
+    "en": "Santa Claus rally",
+    "zh": "圣诞行情"
    },
-   "score": 3149,
-   "delta": -385,
-   "rankDelta": -1,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.376,
-   "news": "1~2년간 미친 듯 오르더니…44개월만에 ‘최대 낙폭’ 서울 집값, 주목할 점은",
+   "score": 4098,
+   "delta": -5902,
+   "rankDelta": -15,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.672,
+   "news": "5000 지킨 코스피, 산타랠리 시험대…한국 수출·美 PCE 주목",
    "mapping": {
-    "id": "blog-stress-dsr-2026",
+    "id": "blog-santa-rally-2026",
     "type": "blog",
     "typeLabel": "SEO 블로그",
     "badge": "무료 가이드",
-    "title": "2026 스트레스 DSR 3단계 — 같은 소득·금리에도 한도가 9,500만 원 갈리는 이유",
-    "desc": "집값이 꺾여도 대출 한도는 그대로가 아닙니다. 수도권 변동형 2억 4,554만 원 vs 순수 고정형 3억 4,082만 원 — 2026년 하반기 스트레스 금리로 내 한도를 먼저 확인하세요.",
-    "cta": "대출 한도 가이드 읽기 →",
-    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
+    "title": "산타랠리 2026 — 마지막 5거래일·새해 첫 2거래일, 한국 투자자가 챙길 것 3가지",
+    "desc": "‘산타랠리’가 실검에 오른 날 볼 글. 한 해 마지막 5거래일과 새해 첫 2거래일에 주가가 오르는 경향의 유래, 2026년 연말·연초 한·미 거래일, 그리고 배당락·연금저축·IRP·환율·외국인 수급 체크리스트 3가지를 숫자로 정리했습니다.",
+    "cta": "산타랠리 가이드 읽기 →",
+    "url": "https://john-korea.github.io/blog/santa-rally-2026/",
     "partner": false,
     "disclosure": null
    }
   },
   {
    "rank": 6,
-   "sourceRank": 19,
-   "key": "아파트",
+   "sourceRank": 17,
+   "key": "아파트값",
    "keyword": "아파트",
    "keywordKo": "아파트",
    "keywordI18n": {
@@ -288,13 +288,13 @@
     "en": "Apartments",
     "zh": "公寓"
    },
-   "score": 3070,
-   "delta": -90,
-   "rankDelta": -3,
+   "score": 3989,
+   "delta": 3442,
+   "rankDelta": 130,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.765,
-   "news": "배달 오토바이 못 가는 '천룡인 아파트' 청담르엘",
+   "topSourceShare": 0.461,
+   "news": "서울 아파트값 ‘진짜’ 꺾였다…KB통계도 97주 만에 하락",
    "mapping": {
     "id": "tool-rent-tax",
     "type": "tool",
@@ -319,12 +319,12 @@
     "en": "Comprehensive real estate tax",
     "zh": "综合不动产税"
    },
-   "score": 2320,
-   "delta": -8,
-   "rankDelta": 2,
+   "score": 3219,
+   "delta": 899,
+   "rankDelta": 0,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.873,
+   "topSourceShare": 0.559,
    "news": "종부세 개편 시 5년간 세수 5.2조원 증가...“2주택자 2.7조원 부담”",
    "mapping": {
     "id": "blog-comprehensive-real-estate-tax-2026",
@@ -341,7 +341,38 @@
   },
   {
    "rank": 8,
-   "sourceRank": 30,
+   "sourceRank": 33,
+   "key": "집값",
+   "keyword": "집값",
+   "keywordKo": "집값",
+   "keywordI18n": {
+    "ko": "집값",
+    "en": "Home prices",
+    "zh": "房价"
+   },
+   "score": 2366,
+   "delta": -783,
+   "rankDelta": -17,
+   "category": "realestate",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.793,
+   "news": "서울 집값 하락 전환…KB부동산·한국부동산원 모두 '강남 아파트값 하락' 주도",
+   "mapping": {
+    "id": "blog-stress-dsr-2026",
+    "type": "blog",
+    "typeLabel": "SEO 블로그",
+    "badge": "무료 가이드",
+    "title": "2026 스트레스 DSR 3단계 — 같은 소득·금리에도 한도가 9,500만 원 갈리는 이유",
+    "desc": "집값이 꺾여도 대출 한도는 그대로가 아닙니다. 수도권 변동형 2억 4,554만 원 vs 순수 고정형 3억 4,082만 원 — 2026년 하반기 스트레스 금리로 내 한도를 먼저 확인하세요.",
+    "cta": "대출 한도 가이드 읽기 →",
+    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 9,
+   "sourceRank": 90,
    "key": "월세",
    "keyword": "월세",
    "keywordKo": "월세",
@@ -350,13 +381,13 @@
     "en": "Monthly rent",
     "zh": "月租"
    },
-   "score": 2060,
-   "delta": 275,
-   "rankDelta": 11,
+   "score": 1116,
+   "delta": -944,
+   "rankDelta": -60,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.674,
-   "news": "토허구역 6개월 더…전셋집 귀해지고 월세 부담 커질까",
+   "topSourceShare": 0.675,
+   "news": "“월세 170만원인데 입주마저 반토막”…내년 봄 서울 전월세 ‘고비’",
    "mapping": {
     "id": "blog-rent-tax-credit-2026",
     "type": "blog",
@@ -371,8 +402,8 @@
    }
   },
   {
-   "rank": 9,
-   "sourceRank": 80,
+   "rank": 10,
+   "sourceRank": 92,
    "key": "매도",
    "keyword": "매도",
    "keywordKo": "매도",
@@ -381,12 +412,12 @@
     "en": "Selling",
     "zh": "卖出"
    },
-   "score": 1022,
-   "delta": -1,
-   "rankDelta": 2,
+   "score": 1086,
+   "delta": 64,
+   "rankDelta": -12,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.512,
+   "topSourceShare": 0.793,
    "news": "[윤준의 부동산수첩] 다주택자의 남은 2년, 매도 순서에 세금 달라져",
    "mapping": {
     "id": "blog-auction-tax-guide-2026",
@@ -397,37 +428,6 @@
     "desc": "‘재건축 진전의 역설, 좁아지는 매도 기회’ — 낙찰가에 붙는 취득세와 보유 1년 미만 70% 단기양도세, 2026년 5월 부활한 다주택 중과, 매매사업자 비교과세까지 매도 전에 확인할 세금.",
     "cta": "양도세·중과 정리 보기 →",
     "url": "https://john-korea.github.io/blog/auction-tax-guide-2026/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 172,
-   "key": "세금",
-   "keyword": "세금",
-   "keywordKo": "세금",
-   "keywordI18n": {
-    "ko": "세금",
-    "en": "Taxes",
-    "zh": "税金"
-   },
-   "score": 393,
-   "delta": 3,
-   "rankDelta": 2,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.64,
-   "news": "[윤준의 부동산수첩] 다주택자의 남은 2년, 매도 순서에 세금 달라져",
-   "mapping": {
-    "id": "tool-tax",
-    "type": "tool",
-    "typeLabel": "무료 웹툴",
-    "badge": "무료 계산기",
-    "title": "부가세·종합소득세 간편 예측기",
-    "desc": "매출과 매입만 넣으면 부가세(일반·간이과세)와 종합소득세를 함께 예측합니다. 단순경비율·기준경비율·장부 방식을 비교하고 8단계 누진세율과 지방소득세까지 한 화면에.",
-    "cta": "내 세금 예측하기 →",
-    "url": "https://john-korea.github.io/tax/",
     "partner": false,
     "disclosure": null
    }

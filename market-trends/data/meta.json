@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-20T04:08:07Z",
- "updatedAtKst": "2026-12-20 13:08 KST",
+ "updatedAt": "2026-12-20T10:01:37Z",
+ "updatedAtKst": "2026-12-20 19:01 KST",
  "langs": {
   "ko": {
    "ok": true,
@@ -9,19 +9,19 @@
     {
      "rank": 1,
      "keyword": "한은",
-     "score": 8034,
+     "score": 10000,
      "mappedTo": "tool-dsr"
     },
     {
      "rank": 2,
      "keyword": "코스피",
-     "score": 7283,
+     "score": 7358,
      "mappedTo": "kmong-923173"
     },
     {
      "rank": 3,
      "keyword": "부동산",
-     "score": 6192,
+     "score": 6254,
      "mappedTo": "tool-auction-tax"
     }
    ]
@@ -33,19 +33,19 @@
     {
      "rank": 1,
      "keyword": "Bank of Korea",
-     "score": 8034,
+     "score": 10000,
      "mappedTo": "tool-dsr"
     },
     {
      "rank": 2,
      "keyword": "KOSPI",
-     "score": 7283,
+     "score": 7358,
      "mappedTo": "kmong-923173"
     },
     {
      "rank": 3,
      "keyword": "Real estate",
-     "score": 6192,
+     "score": 6254,
      "mappedTo": "tool-auction-tax"
     }
    ]
@@ -57,19 +57,19 @@
     {
      "rank": 1,
      "keyword": "韩国银行",
-     "score": 8034,
+     "score": 10000,
      "mappedTo": "tool-dsr"
     },
     {
      "rank": 2,
      "keyword": "KOSPI 指数",
-     "score": 7283,
+     "score": 7358,
      "mappedTo": "kmong-923173"
     },
     {
      "rank": 3,
      "keyword": "房地产",
-     "score": 6192,
+     "score": 6254,
      "mappedTo": "tool-auction-tax"
     }
    ]
