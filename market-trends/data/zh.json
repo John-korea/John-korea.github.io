@@ -2,16 +2,16 @@
  "lang": "zh",
  "label": "中文",
  "title": "韩国房地产·股票热搜 TOP 10",
- "updatedAt": "2026-12-20T04:01:29Z",
- "updatedAtKst": "2026-12-20 13:01 KST",
- "prevUpdatedAtKst": "2026-12-20 08:07 KST",
+ "updatedAt": "2026-12-20T04:08:07Z",
+ "updatedAtKst": "2026-12-20 13:08 KST",
+ "prevUpdatedAtKst": "2026-12-20 13:01 KST",
  "refreshMode": "pipeline",
  "refreshNote": "管道运行时更新 · 与上一次快照比较的涨跌",
  "scaleMax": 10000,
- "poolSize": 218,
+ "poolSize": 216,
  "categories": {
-  "all": 9,
-  "realestate": 5,
+  "all": 10,
+  "realestate": 6,
   "stock": 4
  },
  "selectionNote": "从韩国实时热搜 TOP 100 的房地产·股票关键词中，选出我们的免费工具、博客或付费产品能一对一作答的 10 个，按分数公布（重复近义词与一般词已剔除）。",
@@ -112,7 +112,7 @@
  "mappingSummary": {
   "tool": 4,
   "kmong": 1,
-  "blog": 4
+  "blog": 5
  },
  "items": [
   {
@@ -126,12 +126,12 @@
     "en": "Bank of Korea",
     "zh": "韩国银行"
    },
-   "score": 8540,
-   "delta": 3221,
-   "rankDelta": 4,
+   "score": 8034,
+   "delta": -506,
+   "rankDelta": 0,
    "category": "stock",
    "topSource": "연합뉴스 경제 RSS",
-   "topSourceShare": 0.57,
+   "topSourceShare": 0.6,
    "news": "이 대통령 \"한은, 대구나 세종에서 독립 업무 안 되는 것 아냐\"",
    "mapping": {
     "id": "tool-dsr",
@@ -148,7 +148,7 @@
   },
   {
    "rank": 2,
-   "sourceRank": 4,
+   "sourceRank": 5,
    "key": "코스피",
    "keyword": "KOSPI 指数",
    "keywordKo": "코스피",
@@ -157,12 +157,12 @@
     "en": "KOSPI",
     "zh": "KOSPI 指数"
    },
-   "score": 7727,
-   "delta": 1832,
-   "rankDelta": 1,
+   "score": 7283,
+   "delta": -444,
+   "rankDelta": -1,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.81,
+   "topSourceShare": 0.85,
    "news": "'산타랠리' 시동 거는 코스피…증권가 \"5800선 간다\" [주간전망]",
    "mapping": {
     "id": "kmong-923173",
@@ -188,9 +188,9 @@
     "en": "Real estate",
     "zh": "房地产"
    },
-   "score": 6262,
-   "delta": -3738,
-   "rankDelta": -5,
+   "score": 6192,
+   "delta": -70,
+   "rankDelta": 0,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
    "topSourceShare": 1.0,
@@ -210,7 +210,7 @@
   },
   {
    "rank": 4,
-   "sourceRank": 12,
+   "sourceRank": 13,
    "key": "주식",
    "keyword": "股票",
    "keywordKo": "주식",
@@ -219,12 +219,12 @@
     "en": "Stocks",
     "zh": "股票"
    },
-   "score": 4240,
-   "delta": -2766,
-   "rankDelta": -9,
+   "score": 4052,
+   "delta": -188,
+   "rankDelta": -1,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.551,
+   "topSourceShare": 0.534,
    "news": "골프회원권 팔 때 주식 손실로 절세할 수 있을까",
    "mapping": {
     "id": "blog-market-trends-guide-2026",
@@ -241,7 +241,7 @@
   },
   {
    "rank": 5,
-   "sourceRank": 15,
+   "sourceRank": 16,
    "key": "집값",
    "keyword": "房价",
    "keywordKo": "집값",
@@ -250,12 +250,12 @@
     "en": "Home prices",
     "zh": "房价"
    },
-   "score": 3534,
-   "delta": 2187,
-   "rankDelta": 27,
+   "score": 3149,
+   "delta": -385,
+   "rankDelta": -1,
    "category": "realestate",
-   "topSource": "Google News KR 톱스토리",
-   "topSourceShare": 0.394,
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.376,
    "news": "1~2년간 미친 듯 오르더니…44개월만에 ‘최대 낙폭’ 서울 집값, 주목할 점은",
    "mapping": {
     "id": "blog-stress-dsr-2026",
@@ -272,7 +272,7 @@
   },
   {
    "rank": 6,
-   "sourceRank": 16,
+   "sourceRank": 19,
    "key": "아파트",
    "keyword": "公寓",
    "keywordKo": "아파트",
@@ -281,12 +281,12 @@
     "en": "Apartments",
     "zh": "公寓"
    },
-   "score": 3160,
-   "delta": -115,
-   "rankDelta": -5,
+   "score": 3070,
+   "delta": -90,
+   "rankDelta": -3,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.76,
+   "topSourceShare": 0.765,
    "news": "배달 오토바이 못 가는 '천룡인 아파트' 청담르엘",
    "mapping": {
     "id": "tool-rent-tax",
@@ -303,7 +303,38 @@
   },
   {
    "rank": 7,
-   "sourceRank": 41,
+   "sourceRank": 23,
+   "key": "종부세",
+   "keyword": "综合不动产税",
+   "keywordKo": "종부세",
+   "keywordI18n": {
+    "ko": "종부세",
+    "en": "Comprehensive real estate tax",
+    "zh": "综合不动产税"
+   },
+   "score": 2320,
+   "delta": -8,
+   "rankDelta": 2,
+   "category": "realestate",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.873,
+   "news": "종부세 개편 시 5년간 세수 5.2조원 증가...“2주택자 2.7조원 부담”",
+   "mapping": {
+    "id": "blog-comprehensive-real-estate-tax-2026",
+    "type": "blog",
+    "typeLabel": "SEO 博客",
+    "badge": "免费指南",
+    "title": "韩国综合不动产税 2026–2027 改革：实际居住 1 套房扣除 14 亿韩元、多套房 5 年增税 2.7 万亿",
+    "desc": "2027 年起实际居住 1 套住房基本扣除提高到 14 亿韩元，公允价值比率下限由 60% 升至 70%，税率上调；现行 2026 年规则、2027–28 年税率表与 20 亿韩元示例。",
+    "cta": "阅读指南 →",
+    "url": "https://john-korea.github.io/blog/comprehensive-real-estate-tax-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 8,
+   "sourceRank": 30,
    "key": "월세",
    "keyword": "月租",
    "keywordKo": "월세",
@@ -312,12 +343,12 @@
     "en": "Monthly rent",
     "zh": "月租"
    },
-   "score": 1785,
-   "delta": 412,
-   "rankDelta": -2,
+   "score": 2060,
+   "delta": 275,
+   "rankDelta": 11,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.604,
+   "topSourceShare": 0.674,
    "news": "토허구역 6개월 더…전셋집 귀해지고 월세 부담 커질까",
    "mapping": {
     "id": "blog-rent-tax-credit-2026",
@@ -333,8 +364,8 @@
    }
   },
   {
-   "rank": 8,
-   "sourceRank": 82,
+   "rank": 9,
+   "sourceRank": 80,
    "key": "매도",
    "keyword": "卖出",
    "keywordKo": "매도",
@@ -343,12 +374,12 @@
     "en": "Selling",
     "zh": "卖出"
    },
-   "score": 1023,
-   "delta": -357,
-   "rankDelta": -44,
+   "score": 1022,
+   "delta": -1,
+   "rankDelta": 2,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.514,
+   "topSourceShare": 0.512,
    "news": "[윤준의 부동산수첩] 다주택자의 남은 2년, 매도 순서에 세금 달라져",
    "mapping": {
     "id": "blog-auction-tax-guide-2026",
@@ -364,8 +395,8 @@
    }
   },
   {
-   "rank": 9,
-   "sourceRank": 174,
+   "rank": 10,
+   "sourceRank": 172,
    "key": "세금",
    "keyword": "税金",
    "keywordKo": "세금",
@@ -374,12 +405,12 @@
     "en": "Taxes",
     "zh": "税金"
    },
-   "score": 390,
-   "delta": null,
-   "rankDelta": null,
+   "score": 393,
+   "delta": 3,
+   "rankDelta": 2,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.635,
+   "topSourceShare": 0.64,
    "news": "[윤준의 부동산수첩] 다주택자의 남은 2년, 매도 순서에 세금 달라져",
    "mapping": {
     "id": "tool-tax",
