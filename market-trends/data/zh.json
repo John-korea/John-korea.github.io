@@ -11,8 +11,8 @@
  "poolSize": 221,
  "categories": {
   "all": 10,
-  "realestate": 5,
-  "stock": 5
+  "realestate": 4,
+  "stock": 6
  },
  "selectionNote": "从韩国实时热搜 TOP 100 的房地产·股票关键词中，选出我们的免费工具、博客或付费产品能一对一作答的 10 个，按分数公布（重复近义词与一般词已剔除）。",
  "sourcesUsed": [
@@ -396,31 +396,31 @@
   },
   {
    "rank": 10,
-   "sourceRank": 90,
-   "key": "월세",
-   "keyword": "月租",
-   "keywordKo": "월세",
+   "sourceRank": 63,
+   "key": "PCE",
+   "keyword": "PCE 物价",
+   "keywordKo": "PCE",
    "keywordI18n": {
-    "ko": "월세",
-    "en": "Monthly rent",
-    "zh": "月租"
+    "ko": "PCE",
+    "en": "PCE inflation",
+    "zh": "PCE 物价"
    },
-   "score": 1116,
-   "delta": -944,
-   "rankDelta": -60,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.675,
-   "news": "“월세 170만원인데 입주마저 반토막”…내년 봄 서울 전월세 ‘고비’",
+   "score": 1515,
+   "delta": 578,
+   "rankDelta": 29,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.5,
+   "news": "5000 지킨 코스피, 산타랠리 시험대…한국 수출·美 PCE 주목",
    "mapping": {
-    "id": "blog-rent-tax-credit-2026",
+    "id": "blog-pce-us-stock-tax-2026",
     "type": "blog",
     "typeLabel": "SEO 博客",
     "badge": "免费指南",
-    "title": "2026 月租税额抵扣 17% vs 现金收据所得扣除，哪个更划算？",
-    "desc": "月租 60 万韩元住一年：税额抵扣 122.4 万韩元；现金收据所得扣除按 24% 边际税率只有 57 万韩元。比率、条件与上限逐一比较。",
-    "cta": "阅读对比文章 →",
-    "url": "https://john-korea.github.io/blog/rent-tax-credit-2026/",
+    "title": "美国 11 月 PCE 物价 12 月 23 日发布 — 年末美股转让所得税 250 万韩元抵扣与损益通算",
+    "desc": "美国 11 月 PCE 物价于韩国时间 12 月 23 日 22:30 公布；12 月 30 日 09:50 是 2026 年韩国投资人美股转让所得税的最后卖出时限。250 万韩元抵扣、22%、结算日基准、损益通算与 15% 股息预扣税整理。",
+    "cta": "阅读税务指南 →",
+    "url": "https://john-korea.github.io/blog/pce-us-stock-tax-2026/",
     "partner": false,
     "disclosure": null
    }

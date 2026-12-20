@@ -11,8 +11,8 @@
  "poolSize": 221,
  "categories": {
   "all": 10,
-  "realestate": 5,
-  "stock": 5
+  "realestate": 4,
+  "stock": 6
  },
  "selectionNote": "From the Korean real-time TOP 100, we publish the ten real-estate and stock keywords that our free tools, blogs or paid products answer one-to-one — ranked by score (synonyms and generic terms skipped).",
  "sourcesUsed": [
@@ -396,31 +396,31 @@
   },
   {
    "rank": 10,
-   "sourceRank": 90,
-   "key": "월세",
-   "keyword": "Monthly rent",
-   "keywordKo": "월세",
+   "sourceRank": 63,
+   "key": "PCE",
+   "keyword": "PCE inflation",
+   "keywordKo": "PCE",
    "keywordI18n": {
-    "ko": "월세",
-    "en": "Monthly rent",
-    "zh": "月租"
+    "ko": "PCE",
+    "en": "PCE inflation",
+    "zh": "PCE 物价"
    },
-   "score": 1116,
-   "delta": -944,
-   "rankDelta": -60,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.675,
-   "news": "“월세 170만원인데 입주마저 반토막”…내년 봄 서울 전월세 ‘고비’",
+   "score": 1515,
+   "delta": 578,
+   "rankDelta": 29,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.5,
+   "news": "5000 지킨 코스피, 산타랠리 시험대…한국 수출·美 PCE 주목",
    "mapping": {
-    "id": "blog-rent-tax-credit-2026",
+    "id": "blog-pce-us-stock-tax-2026",
     "type": "blog",
     "typeLabel": "SEO blog",
     "badge": "Free guide",
-    "title": "2026 rent tax credit (17%) vs cash-receipt deduction: which is better?",
-    "desc": "₩600k monthly rent for a year gives a ₩1.224m tax credit, versus ₩570k cash-receipt deduction at a 24% marginal rate. Rates, eligibility and caps compared.",
-    "cta": "Read the comparison →",
-    "url": "https://john-korea.github.io/blog/rent-tax-credit-2026/",
+    "title": "US PCE inflation on 23 Dec and the 2026 US-stock capital gains tax deadline in Korea — 5 rules and the numbers",
+    "desc": "US November PCE prices arrive 23 Dec at 22:30 KST, days before the 30 Dec 09:50 KST deadline for Korea's 2026 US-stock capital gains tax: ₩2.5m deduction, 22%, settlement-date rule, loss harvesting, 15% dividend withholding.",
+    "cta": "Read the tax guide →",
+    "url": "https://john-korea.github.io/blog/pce-us-stock-tax-2026/",
     "partner": false,
     "disclosure": null
    }

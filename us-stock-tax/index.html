@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미국주식 양도소득세 250만 원 공제·연말 손익통산 계산기 — 22% 예상세금·최적 손절 규모 | MonoCraft Tools</title>
+<meta name="description" content="올해 미국주식 실현 이익·손실과 보유 평가손익을 넣으면 250만 원 기본공제와 22%(소득세 20%+지방소득세 2%) 기준 예상 양도세, 절세 가능액, 과세표준을 0으로 만드는 최적 손절 규모와 공제 여유 익절 한도를 바로 계산합니다. 결제일 기준 연말 마감 안내 포함.">
+<link rel="canonical" href="https://john-korea.github.io/us-stock-tax/">
+<meta property="og:title" content="미국주식 양도소득세 250만 원 공제·연말 손익통산 계산기 — 22% 예상세금·최적 손절 규모">
+<meta property="og:description" content="실현 손익 + 보유 평가손익을 넣으면 250만 원 공제 후 예상 양도세(22%)와 절세 가능액, 최적 손절·익절 규모가 바로 나옵니다. 결제일 기준 2026년 마감 안내.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://john-korea.github.io/us-stock-tax/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.14em;color:var(--gray)}
+  h1{font:800 38px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 10px;letter-spacing:-.035em}
+  .kicker{font-size:15px;font-weight:700;color:#7d3a26;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:760px;margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px}
+  h2{font:700 22px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 12px;letter-spacing:-.02em}
+  h2.sect{margin:46px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .grp{border-top:1px solid var(--hair);padding-top:18px;margin-top:20px}
+  .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .grp .ttl{display:flex;gap:10px;align-items:baseline;margin-bottom:14px;flex-wrap:wrap}
+  .grp .no{font:400 12px/1 "Georgia",serif;letter-spacing:.16em;color:var(--accent)}
+  .grp .nm{font-size:14px;font-weight:600}
+  .grp .sm{font-size:11.5px;color:var(--gray)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:860px){.grid,.grid.three{grid-template-columns:repeat(2,1fr)} h1{font-size:27px}}
+  @media (max-width:480px){.grid,.grid.two,.grid.three{grid-template-columns:1fr}}
+  label{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--gray);margin-bottom:6px}
+  select,input[type=number]{
+    width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums
+  }
+  input[type=number]{text-align:right}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.5}
+  .result{margin-top:26px;border-top:2px solid var(--ink);padding-top:22px}
+  .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .big .num{font:400 46px/1 "Georgia","Times New Roman",serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .big .num.plus{color:var(--ok)}
+  .big .num.minus{color:var(--warn)}
+  .big .unit{font-size:16px;color:var(--gray);padding-bottom:6px}
+  .badge{display:inline-block;font-size:13px;font-weight:700;padding:5px 11px;border:1px solid var(--faint);
+    margin-bottom:7px;letter-spacing:.02em}
+  .badge.ok{color:var(--ok);border-color:#9bbf9f;background:#eef5ee}
+  .badge.warn{color:#6e5a00;border-color:#d9c46a;background:#fbf5d9}
+  .badge.bad{color:var(--warn);border-color:var(--accent-l);background:#fdf1ec}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;color:var(--gray)}
+  .fact .v{font:400 21px/1.3 "Georgia","Times New Roman",serif;font-variant-numeric:tabular-nums;margin-top:2px}
+  .fact .v small{font-size:12px;color:var(--gray);margin-left:3px}
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  th,td{padding:8px 7px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle}
+  th{font-size:11px;letter-spacing:.02em;color:var(--gray);font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tbody tr.now td{background:#fff8e6;font-weight:600}
+  tbody tr.best td{background:#f1f7f1;font-weight:600}
+  tbody tr.total td{border-top:2px solid var(--ink);font-weight:600}
+  .win{margin:14px 0 0;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.6}
+  .warnbox{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;
+    color:#7d3a26;font-size:13.5px;line-height:1.6}
+  .deadline{margin:26px 0 0;padding:16px 18px;border-left:3px solid var(--accent);background:#fffdf9;
+    font-size:14px;line-height:1.65;color:var(--ink-soft)}
+  .deadline b{color:var(--ink)}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.7}
+  ol.check{list-style:none;counter-reset:c;padding:0;margin:18px 0 0}
+  ol.check li{counter-increment:c;position:relative;padding:12px 0 12px 42px;border-bottom:1px solid var(--hair);font-size:14px}
+  ol.check li:before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font:400 12px/1 "Georgia",serif;letter-spacing:.12em;color:var(--accent)}
+  ol.check b{color:var(--ink);font-weight:600}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  .kit-box{margin-top:30px;border:1px solid var(--ink);background:#fffdf9;padding:20px 22px}
+  .kit-box .kk{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .kit-box .k{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.45}
+  .kit-box p{margin:8px 0 14px;font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+  .kit-box a.kit-btn{display:inline-block;text-decoration:none;font-size:13px;font-weight:600;padding:10px 16px;
+    border:1px solid var(--accent);background:var(--accent);color:#fff;transition:background .15s ease}
+  .kit-box a.kit-btn:hover{background:#8a3f29;border-color:#8a3f29}
+  .kit-box .kurl{display:block;margin-top:8px;font-size:11.5px;color:var(--gray)}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tblwrap{overflow-x:auto}
+</style>
+<!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "미국주식 양도소득세 250만 원 공제·연말 손익통산 계산기",
+      "url": "https://john-korea.github.io/us-stock-tax/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "올해 미국주식 실현 손익과 보유 평가손익을 넣으면 250만 원 기본공제와 22%(소득세 20%+지방소득세 2%) 기준 예상 양도세, 절세 가능액, 최적 손절·익절 규모를 계산하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "MonoCraft Studio" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "미국주식 양도소득세는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 한 해 동안 판 미국주식의 실현 이익과 실현 손실을 모두 합산(손익통산)하고, 매매수수료 등 필요경비를 뺀 양도소득금액에서 연 250만 원 기본공제를 뺀 과세표준에 22%(소득세 20% + 지방소득세 2%)를 곱합니다. 예를 들어 순이익 600만 원이면 과세표준 350만 원, 세금 77만 원입니다." } },
+        { "@type": "Question", "name": "250만 원 공제는 계좌마다 따로 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 기본공제 250만 원은 종목이나 증권사 계좌마다가 아니라 사람 한 명에게 연 1회, 과세 대상 국내주식과 합쳐 한 번만 적용됩니다. 여러 증권사의 해외주식 실현손익을 모두 합산해 계산해야 합니다." } },
+        { "@type": "Question", "name": "2026년 귀속 마지막 매도일은 언제인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "해외주식 양도소득은 체결일이 아니라 결제일로 귀속 연도를 가립니다. 미국주식은 T+1 결제이므로, 토스증권 공지(2026-12-09) 기준 2026년 귀속 마지막 매매는 한국시간 2026-12-30 09:50까지(현지 12월 29일 애프터마켓 종료까지)이고 결제일은 12월 31일입니다. 미국 현지 12월 31일 매도는 신정 휴장·주말을 건너 2027년 1월 4일 결제로 넘어갑니다. 증권사별 마감 시각이 다르니 이용 증권사 공지를 확인하세요." } },
+        { "@type": "Question", "name": "보유 중인 평가손실은 그냥 두면 세금이 줄어드나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 팔지 않은 종목의 평가이익·평가손실은 과세 대상이 아닙니다. 손익통산은 실제로 매도해 실현한 이익과 손실에만 적용되므로, 연말 마감 전에 손절 매도로 손실을 확정해야 올해 실현이익과 상계됩니다." } },
+        { "@type": "Question", "name": "올해 손실이 남으면 내년으로 이월되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 해외주식 양도소득 손실은 같은 해의 양도소득과만 통산되며 다음 해로 이월되지 않습니다. 대신 올해 실현 순손익이 250만 원보다 작으면 그 차이만큼 공제 여유가 있어, 연말 안에 보유 평가이익을 그 한도까지 익절해도 양도세가 0원입니다." } },
+        { "@type": "Question", "name": "미국주식 배당금에는 세금이 어떻게 붙나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "미국 기업의 일반 현금배당은 한미 조세조약에 따라 미국에서 15%가 원천징수됩니다(보통 W-8BEN 제출). 국내 증권사를 통해 받으면 국내 원천징수세율 14%에서 외국에서 낸 세액을 차감해 추가로 뗄 세금은 보통 0원이고, 연간 이자·배당 합계가 2,000만 원을 넘으면 금융소득종합과세 대상이 되어 다른 소득과 합산해 5월 종합소득세 신고를 합니다. 이때 외국납부세액공제 한도는 종합소득산출세액 × 국외원천소득 ÷ 종합소득금액입니다." } }
+      ]
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">무료 · 회원가입 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
+  </header>
+
+  <h1>미국주식 양도소득세 계산기</h1>
+  <p class="kicker">250만 원 기본공제 · 연말 손익통산 — 12월 30일 마감 전에, 내 세금과 최적 손절 규모부터</p>
+  <p class="lede">올해 미국주식으로 얼마 벌었고, 아직 안 판 종목은 얼마짜리 손익인지 넣어 보세요. 실현 이익에서 실현 손실을 빼고 <strong>250만 원 기본공제</strong>를 적용한 과세표준, <strong>22%</strong>(소득세 20% + 지방소득세 2%) 기준 예상 양도세, 연말 손절·익절로 아낄 수 있는 금액과 <strong>과세표준을 0으로 만드는 최적 손절 규모</strong>가 바로 나옵니다. 아래 기본값은 가상의 투자자(실현이익 850만 · 보유 평가손실 400만) 샘플입니다 — 내 숫자로 바꿔 보세요.</p>
+
+  <main>
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">입력</h2>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">01</span><span class="nm">올해 실현 손익 (이미 판 거래)</span><span class="sm">원 단위 · 전 증권사 합산 · 수수료 차감 후</span></div>
+        <div class="grid two">
+          <div>
+            <label for="rGain">올해 실현 이익 합계 (원)</label>
+            <input id="rGain" type="number" value="8500000" min="0" step="10000">
+            <div class="hint">2026년에 매도·결제가 끝난 미국주식의 실현 이익. 여러 증권사·다른 계좌의 이익을 모두 더하세요</div>
+          </div>
+          <div>
+            <label for="rLoss">올해 실현 손실 합계 (원)</label>
+            <input id="rLoss" type="number" value="0" min="0" step="10000">
+            <div class="hint">이미 손절해 확정한 손실을 양수로 입력. 실현 손실만 올해 이익과 통산됩니다</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">02</span><span class="nm">보유 종목 평가손익 (아직 안 판 거래)</span><span class="sm">기본값은 가상 샘플</span></div>
+        <div class="grid two">
+          <div>
+            <label for="hGain">보유 평가이익 합계 (원)</label>
+            <input id="hGain" type="number" value="3000000" min="0" step="10000">
+            <div class="hint">지금 이익이지만 아직 안 판 종목. 평가이익은 그대로 두면 세금 0원 — 250만 원 공제 여유만큼은 세금 없이 익절 가능</div>
+          </div>
+          <div>
+            <label for="hLoss">보유 평가손실 합계 (원)</label>
+            <input id="hLoss" type="number" value="4000000" min="0" step="10000">
+            <div class="hint">손절로 바꿀 수 있는 카드. 매도해 실현해야 올해 실현이익과 상계됩니다</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">03</span><span class="nm">연말 시뮬레이션 — 오늘 얼마를 팔까</span><span class="sm">손절 매도 · 익절 매도</span></div>
+        <div class="grid two">
+          <div>
+            <label for="cutLoss">손절 매도할 금액 (원)</label>
+            <input id="cutLoss" type="number" value="4000000" min="0" step="10000">
+            <div class="hint">보유 평가손실 중 연말 마감 전에 팔아 손실을 확정할 금액 (기본: 보유 평가손실 전액)</div>
+          </div>
+          <div>
+            <label for="takeGain">익절 매도할 금액 (원)</label>
+            <input id="takeGain" type="number" value="0" min="0" step="10000">
+            <div class="hint">보유 평가이익 중 추가로 팔 이익 금액. 실현 순손익이 250만 원을 넘지 않으면 세금 0원</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result">
+        <h2 class="sr">결과</h2>
+        <div class="big">
+          <div class="num" id="outTax">—</div>
+          <div class="unit">원 · 손절·익절 반영 후 예상 양도세 (22%)</div>
+          <span class="badge" id="outBadge">—</span>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">지금 과세표준</div><div class="v"><span id="outBaseNow">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">지금 예상 양도세</div><div class="v"><span id="outTaxNow">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">이번 시뮬레이션 절세</div><div class="v"><span id="outSaving">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">최적 손절 규모</div><div class="v"><span id="outOptLoss">—</span><small>원</small></div></div>
+        </div>
+
+        <h3>계산 단계 — 지금 실현 손익 기준 (원)</h3>
+        <div class="tblwrap">
+        <table>
+          <thead><tr><th>단계</th><th class="n">금액 (원)</th><th>계산식</th></tr></thead>
+          <tbody id="outSteps"></tbody>
+        </table>
+        </div>
+
+        <h3>연말 시나리오 5가지 — 같은 손익, 다른 세금</h3>
+        <div class="tblwrap">
+        <table>
+          <thead><tr><th>시나리오</th><th class="n">추가 손절</th><th class="n">추가 익절</th><th class="n">순손익</th><th class="n">과세표준</th><th class="n">예상 양도세</th><th class="n">지금 대비 절세</th><th class="n">세후 순수익</th></tr></thead>
+          <tbody id="outScen"></tbody>
+        </table>
+        </div>
+
+        <h3>손절 금액을 바꾸면? — 보유 평가손실의 0% → 100%</h3>
+        <div class="tblwrap">
+        <table>
+          <thead><tr><th class="n">손절 비율</th><th class="n">손절 금액 (원)</th><th class="n">순손익 (원)</th><th class="n">과세표준 (원)</th><th class="n">예상 양도세 (원)</th><th class="n">지금 대비 절세 (원)</th></tr></thead>
+          <tbody id="outSweep"></tbody>
+        </table>
+        </div>
+
+        <p class="win" id="outHead"></p>
+
+        <div class="warnbox" id="outWarn" hidden></div>
+      </div>
+    </section>
+
+    <div class="deadline" id="deadlineBox">
+      <b>2026년 귀속 마감 — 체결일이 아니라 결제일입니다.</b> 미국주식은 T+1 결제라, 토스증권 공지(2026-12-09) 기준 2026년 귀속 마지막 매매는 <b>한국시간 2026년 12월 30일 09:50까지</b>(현지 12월 29일 애프터마켓 종료까지)이고 결제일은 <b>12월 31일</b>입니다. 미국 현지 12월 31일 매도는 신정 휴장·주말을 건너 2027년 1월 4일 결제로 넘어가 내년 소득이 됩니다. 증권사마다 전산 마감 시각이 다르니 이용 증권사 공지를 확인하세요. 원화 환산도 결제일의 기준환율을 씁니다(국세청 국제세원-229).
+    </div>
+
+    <!-- AdSense 슬롯 1 — build_site.py 가 배포 시 로더를 붙입니다. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2 class="sect">연말 손익통산, 이 순서로 확인하세요</h2>
+      <ol class="check">
+        <li><b>실현 손익 합산</b> — 2026년에 결제된 미국주식 매도의 이익과 손실을 전 증권사 통틀어 합산합니다. 01에 실현 이익·손실을 넣으면 250만 원 공제 후 과세표준과 22% 세금이 나옵니다.</li>
+        <li><b>세금 0으로 만드는 최소 손절</b> — 과세표준이 남아 있으면, 보유 평가손실 중 <strong>(순손익 − 250만 원)</strong>만큼만 매도해도 과세표준이 0이 됩니다. 위 ‘최적 손절 규모’가 그 금액이고, 보유 손실이 부족하면 부족분만큼 세금이 남습니다.</li>
+        <li><b>250만 원 공제 여유만큼 익절</b> — 실현 순손익이 250만 원보다 작다면 그 차이만큼은 올해 안에 추가 익절해도 세금이 0원입니다. 03의 익절 금액을 바꿔 시나리오 표에서 확인하세요.</li>
+        <li><b>손실 이월은 없습니다</b> — 해외주식 양도소득 손실은 같은 해 이익과만 통산되고 다음 해로 넘어가지 않습니다. 평가손실도 매도해 실현해야만 쓸 수 있습니다. 재매수는 취득가액 산정 방식(선입선출·이동평균 등)과 당일 체결 합산 여부를 확인해 다음 영업일에 하는 편이 깔끔합니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="sect">이 계산기, 이렇게 씁니다</h2>
+      <ol class="check">
+        <li><b>01 · 실현 손익</b> — 증권사 앱의 ‘2026년 해외주식 양도소득세’ 화면에서 실현 이익·손실(원화 환산)을 확인해 합산해 넣습니다. 다른 증권사 계좌가 있으면 함께 더합니다.</li>
+        <li><b>02 · 보유 평가손익</b> — 아직 안 판 종목의 평가이익·평가손실을 넣습니다. 달러 평가손익이 아니라 원화 환산(현재 환율) 기준으로 대략 잡고, 실제 신고는 결제일 기준환율로 확정됩니다.</li>
+        <li><b>03 · 시뮬레이션</b> — 손절·익절 금액을 바꾸면서 시나리오 표와 손절 금액표를 봅니다. ‘최적 손절 규모’는 세금을 0으로 만드는 최소 손절액이지, 손절을 권하는 금액은 아닙니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="sect">이 계산기에 넣은 것 · 뺀 것</h2>
+      <p><b>넣은 것</b> — 손익통산(실현이익 − 실현손실), 250만 원 기본공제(1인 1회), 22%(소득세 20% + 지방소득세 = 소득세의 10%), 과세표준을 0으로 만드는 최적 손절 규모와 부족분, 공제 여유 내 세금 0 익절 한도, 손절 금액별 세금표(보유 평가손실의 0~100%), 시나리오 5종 비교.</p>
+      <p><b>뺀 것</b> — 매매수수료·제비용, 결제일 기준환율 변동에 따른 원화 손익 차이, 과세 대상 국내주식 양도소득과의 통산·기본공제 중복 여부, 배당소득세·금융소득종합과세, 대주주 여부, 무신고 가산세. 실제 신고 세액은 증권사의 ‘양도소득금액 계산보조자료’와 홈택스·세무 전문가 확인으로 확정하세요.</p>
+      <p class="src">이 도구는 관리용 계산기이며 세무·투자 조언이 아닙니다. 숫자는 2026년 12월 공개된 국세청 안내·증권사 공지·보도를 기준으로 한 참고값이고, 세법·시행령이 바뀌면 달라질 수 있습니다. 손절·익절은 세금이 아니라 투자 판단이 먼저입니다.</p>
+    </section>
+
+    <section>
+      <h2 class="sect">자주 묻는 질문</h2>
+      <details open>
+        <summary>미국주식 양도소득세는 어떻게 계산하나요?</summary>
+        <p>2026년 한 해 동안 판 미국주식의 실현 이익과 실현 손실을 모두 합산(손익통산)하고, 매매수수료 등 필요경비를 뺀 양도소득금액에서 연 250만 원 기본공제를 뺀 과세표준에 22%(소득세 20% + 지방소득세 2%)를 곱합니다. 예를 들어 순이익 600만 원이면 과세표준 350만 원, 세금 77만 원입니다.</p>
+      </details>
+      <details>
+        <summary>250만 원 공제는 계좌마다 따로 받나요?</summary>
+        <p>아니요. 기본공제 250만 원은 종목이나 증권사 계좌마다가 아니라 사람 한 명에게 연 1회, 과세 대상 국내주식과 합쳐 한 번만 적용됩니다. 여러 증권사의 해외주식 실현손익을 모두 합산해 계산해야 합니다.</p>
+      </details>
+      <details>
+        <summary>2026년 귀속 마지막 매도일은 언제인가요?</summary>
+        <p>해외주식 양도소득은 체결일이 아니라 결제일로 귀속 연도를 가립니다. 미국주식은 T+1 결제이므로, 토스증권 공지(2026-12-09) 기준 2026년 귀속 마지막 매매는 한국시간 2026-12-30 09:50까지(현지 12월 29일 애프터마켓 종료까지)이고 결제일은 12월 31일입니다. 미국 현지 12월 31일 매도는 신정 휴장·주말을 건너 2027년 1월 4일 결제로 넘어갑니다. 증권사별 마감 시각이 다르니 이용 증권사 공지를 확인하세요.</p>
+      </details>
+      <details>
+        <summary>보유 중인 평가손실은 그냥 두면 세금이 줄어드나요?</summary>
+        <p>아니요. 팔지 않은 종목의 평가이익·평가손실은 과세 대상이 아닙니다. 손익통산은 실제로 매도해 실현한 이익과 손실에만 적용되므로, 연말 마감 전에 손절 매도로 손실을 확정해야 올해 실현이익과 상계됩니다.</p>
+      </details>
+      <details>
+        <summary>올해 손실이 남으면 내년으로 이월되나요?</summary>
+        <p>아니요. 해외주식 양도소득 손실은 같은 해의 양도소득과만 통산되며 다음 해로 이월되지 않습니다. 대신 올해 실현 순손익이 250만 원보다 작으면 그 차이만큼 공제 여유가 있어, 연말 안에 보유 평가이익을 그 한도까지 익절해도 양도세가 0원입니다.</p>
+      </details>
+      <details>
+        <summary>미국주식 배당금에는 세금이 어떻게 붙나요?</summary>
+        <p>미국 기업의 일반 현금배당은 한미 조세조약에 따라 미국에서 15%가 원천징수됩니다(보통 W-8BEN 제출). 국내 증권사를 통해 받으면 국내 원천징수세율 14%에서 외국에서 낸 세액을 차감해 추가로 뗄 세금은 보통 0원이고, 연간 이자·배당 합계가 2,000만 원을 넘으면 금융소득종합과세 대상이 되어 다른 소득과 합산해 5월 종합소득세 신고를 합니다. 이때 외국납부세액공제 한도는 종합소득산출세액 × 국외원천소득 ÷ 종합소득금액입니다.</p>
+      </details>
+    </section>
+
+    <!-- AdSense slot 2 — second and last slot on the page. Resist adding a third. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+<!-- CTA:start -->
+  <style>
+    .cta{margin:36px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
+    .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
+    .cta h2{font:400 21px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
+    .cta p{margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--ink-soft,#4a4a4d);max-width:64ch}
+    .cta .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .cta a.btn{display:inline-block;text-decoration:none;font-size:13px;padding:10px 15px;
+      border:1px solid var(--ink,#161618);color:var(--ink,#161618);background:#fff;transition:background .15s ease,color .15s ease}
+    .cta a.btn:hover{background:var(--ink,#161618);color:#fff}
+    .cta a.btn.pri{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .cta a.btn.pri:hover{background:#8a3f29;border-color:#8a3f29}
+    .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
+    footer.site .cta-links{width:100%;font-size:12px;color:var(--gray,#8c8b87)}
+    footer.site .cta-links a{color:var(--ink-soft,#4a4a4d);text-decoration:none;border-bottom:1px solid var(--faint,#dad7d0)}
+  </style>
+  <section class="cta" aria-label="MonoCraft Studio services and products">
+    <div class="k">From the same studio · 같은 스튜디오에서</div>
+    <h2>계산기로는 부족하다면 — 매매내역·손익통산·배당 체크까지 한 파일에.</h2>
+    <p>매매내역을 한 줄씩 넣으면 실현손익·250만 원 공제·22% 양도세를 자동 계산하고, 연말 손익통산 시뮬레이터와 배당소득세 체크 시트까지 담은 엑셀 키트가 나왔습니다. 엑셀·자동화가 필요하면 <strong>크몽·숨고</strong>에서 받으실 수 있습니다.</p>
+    <div class="row">
+      <a class="btn pri" href="https://kmong.com/gig/917947" rel="noopener">크몽에서 보기 →</a>
+      <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
+      <a class="btn" href="/yearend-refund/" rel="noopener">10초 연말정산 환급 계산기 →</a>
+      <a class="btn" href="/salary-budget/" rel="noopener">월급날 1분 컷 가계부 계산기 →</a>
+    </div>
+    <p class="fine">크몽·숨고 59,000원부터 · 1인 스튜디오 · 이 계산기는 무료</p>
+  </section>
+  <!-- CTA:end -->
+
+<!-- COUPANG:start -->
+  <style>
+    .rec{margin:40px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+    .rec .rec-title{font:400 21px/1.3 "Georgia","Times New Roman",serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
+    .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .rec .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .rec .rec-card{display:flex;flex-direction:column;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:18px 20px}
+    .rec .rec-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#9e4d33);margin:0 0 6px}
+    .rec .rec-card h3{font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.4;margin:0 0 4px;color:var(--ink,#161618)}
+    .rec .rec-meta{margin:0 0 8px;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
+    .rec .rec-desc{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft,#4a4a4d);line-height:1.65}
+    .rec .rec-disc{margin:auto 0 8px;padding-top:10px;border-top:1px solid var(--hair,#dad7d0);font-size:11.5px;color:var(--gray,#8c8b87);line-height:1.55}
+    .rec .rec-disc span{display:block;font-size:11px}
+    .rec a.rec-btn{display:inline-block;align-self:flex-start;text-decoration:none;font-size:13px;font-weight:600;padding:10px 15px;
+      border:1px solid var(--ink,#161618);background:var(--ink,#161618);color:#fff;transition:background .15s ease,border-color .15s ease}
+    .rec a.rec-btn:hover{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .rec a.rec-btn:focus-visible{outline:2px solid var(--accent,#9e4d33);outline-offset:2px}
+    @media (max-width:480px){.rec{padding-top:16px}.rec .rec-card{padding:16px}}
+  </style>
+  <section class="rec" aria-labelledby="rec-h">
+    <div class="rec-head">
+      <h2 class="rec-title" id="rec-h">함께 보면 좋은 것</h2>
+      <span class="rec-kicker">Picked for this page · 추천</span>
+    </div>
+    <div class="rec-grid">
+      <article class="rec-card">
+        <div class="rec-tag">연금 · 절세</div>
+        <h3>연금 절세 공식</h3>
+        <p class="rec-meta">알에이치코리아 · 김규현 · 20,700원</p>
+        <p class="rec-desc">연금저축·IRP·퇴직연금을 세금 관점에서 정리하는 책. 연말정산·연금계좌 세액공제를 계산한 다음에 이어 보기 좋습니다.</p>
+        <p class="rec-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <a class="rec-btn" href="https://link.coupang.com/a/jBkGapJgLA" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+      </article>
+    </div>
+  </section>
+  <!-- COUPANG:end -->
+
+
+  <section class="kit-box" id="kitBox" aria-label="미국주식 양도세·배당세 자동정산 엑셀 키트 안내">
+    <div class="kk">MonoCraft Studio · 크몽 14호</div>
+    <div class="k">더 파고들려면 — 「여의도 25년 차 실무자의 미국주식 양도세·배당세 &amp; 250만 공제 자동정산 엑셀 키트」 (9,000원)</div>
+    <p>이 계산기의 손익통산에 <strong>매매내역 장부</strong>(종목별 매수·매도·실현손익 자동 집계), <strong>연말 손익통산 시뮬레이터</strong>(손절·익절 금액별 세금·절세액), <strong>배당소득세 체크</strong>(미국 15% 원천징수·금융소득 2,000만 원 종합과세 판정)를 더한 엑셀 5시트(매크로 없음)와 A4 5쪽 실전 가이드 PDF가 함께 들어 있습니다.</p>
+    <a class="kit-btn" id="kitLink" href="https://kmong.com/gig/917947" rel="noopener">크몽에서 자세히 보기 →</a>
+    <span class="kurl" id="kitUrlNote">크몽 14호 · 2026-12-20 심사 제출 — 심사 승인 후 판매 페이지가 열립니다. 승인 전에는 크몽에서 '미국주식 양도세'로 검색해 주세요.</span>
+  </section>
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · 미국주식 양도소득세 250만 원 공제·연말 손익통산 계산기 v1.0 · <a href="../" style="color:inherit">← 도구 전체 보기</a></div>
+    <div>입력값 저장·전송 없음 · 광고는 Google이 게재합니다</div>
+    <div class="cta-links">이 도구는 무료입니다 · 유료 작업: <a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 프로필</a> · <a href="/about/">스튜디오 소개</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (순수 함수 · Python 검증 대상) =====
+  // 금액 단위: 원. 비율: 소수 (0.20 = 20%).
+  var CORE = {
+    RATE_INCOME: 0.20,      // 양도소득세 20%
+    RATE_LOCAL: 0.10,       // 지방소득세 = 소득세액 × 10% (→ 합계 22%)
+    DEDUCTION: 2500000,     // 연 250만 원 기본공제 (1인 1회)
+    // Excel ROUND(x, 0) — 0에서 먼 쪽으로 반올림
+    xround: function(x){ return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); },
+    // 손익통산: 실현이익 − 실현손실 (손실은 양수로 입력)
+    net: function(gain, loss){ return gain - loss; },
+    // 기본공제 사용액 = min(max(순손익, 0), 250만)
+    deductionUsed: function(gain, loss){ return Math.min(Math.max(gain - loss, 0), CORE.DEDUCTION); },
+    // 과세표준 = max(0, 순손익 − 250만)
+    taxable: function(gain, loss){ return Math.max(0, gain - loss - CORE.DEDUCTION); },
+    // 양도소득세 20% (과세표준 × 20%, 원 단위 반올림)
+    incomeTax: function(gain, loss){ return CORE.xround(CORE.taxable(gain, loss) * CORE.RATE_INCOME); },
+    // 지방소득세 = 양도소득세의 10%
+    localTax: function(gain, loss){ return CORE.xround(CORE.incomeTax(gain, loss) * CORE.RATE_LOCAL); },
+    // 합계 22%
+    tax: function(gain, loss){ return CORE.incomeTax(gain, loss) + CORE.localTax(gain, loss); },
+    // 세후 순수익 = 순손익 − 세금
+    afterTax: function(gain, loss){ return CORE.net(gain, loss) - CORE.tax(gain, loss); },
+    // 과세표준을 0으로 만드는 최소 손절액 (보유 평가손실 한도 안에서)
+    optLoss: function(gain, loss, holdingLoss){
+      var need = Math.max(0, CORE.net(gain, loss) - CORE.DEDUCTION);
+      return Math.min(Math.max(0, holdingLoss), need);
+    },
+    // 보유 손실을 모두 써도 과세표준이 남는 금액
+    lossShortfall: function(gain, loss, holdingLoss){
+      var need = Math.max(0, CORE.net(gain, loss) - CORE.DEDUCTION);
+      return Math.max(0, need - Math.max(0, holdingLoss));
+    },
+    // 250만 원 공제 여유 — 지금 순손익 기준, 세금 없이 추가로 익절할 수 있는 금액
+    headroom: function(gain, loss){ return Math.max(0, CORE.DEDUCTION - CORE.net(gain, loss)); },
+    // 보유 평가이익 중 세금 없이 익절 가능한 금액
+    freeGain: function(gain, loss, holdingGain){ return Math.min(Math.max(0, holdingGain), CORE.headroom(gain, loss)); },
+    // 손절·익절을 반영한 결과 (addLoss·addGain 모두 양수 금액)
+    scenario: function(gain, loss, addLoss, addGain){
+      var g = gain + addGain, l = loss + addLoss;
+      return {
+        gain: g, loss: l, net: CORE.net(g, l), deduction: CORE.deductionUsed(g, l),
+        taxable: CORE.taxable(g, l), incomeTax: CORE.incomeTax(g, l), localTax: CORE.localTax(g, l),
+        tax: CORE.tax(g, l), afterTax: CORE.afterTax(g, l)
+      };
+    },
+    // 절세액 = 지금 세금 − 반영 후 세금 (음수면 증가)
+    saving: function(gain, loss, addLoss, addGain){
+      return CORE.tax(gain, loss) - CORE.tax(gain + addGain, loss + addLoss);
+    }
+  };
+  // ===== CORE END =====
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function pct0(x){ return Math.round(x * 100) + "%"; }
+
+  var SWEEP = [0, 0.25, 0.50, 0.75, 1.0];
+
+  function render(){
+    var rGain = Math.max(0, num("rGain"));
+    var rLoss = Math.max(0, num("rLoss"));
+    var hGain = Math.max(0, num("hGain"));
+    var hLoss = Math.max(0, num("hLoss"));
+    var cutLoss = Math.max(0, num("cutLoss"));
+    var takeGain = Math.max(0, num("takeGain"));
+
+    var netNow = CORE.net(rGain, rLoss);
+    var taxNow = CORE.tax(rGain, rLoss);
+    var baseNow = CORE.taxable(rGain, rLoss);
+
+    var sim = CORE.scenario(rGain, rLoss, cutLoss, takeGain);
+    var saving = CORE.saving(rGain, rLoss, cutLoss, takeGain);
+    var optLoss = CORE.optLoss(rGain, rLoss, hLoss);
+    var shortfall = CORE.lossShortfall(rGain, rLoss, hLoss);
+    var headroom = CORE.headroom(rGain, rLoss);
+    var freeGain = CORE.freeGain(rGain, rLoss, hGain);
+
+    // 큰 숫자 = 시뮬레이션 후 예상 양도세
+    var tEl = $("outTax");
+    tEl.textContent = fmt(sim.tax);
+    tEl.className = "num" + (sim.tax > 0 ? " minus" : " plus");
+
+    var bEl = $("outBadge");
+    if (sim.tax === 0 && sim.net > 0){
+      bEl.textContent = "0원 — 기본공제 한도 이내";
+      bEl.className = "badge ok";
+    } else if (sim.tax === 0 && sim.net < 0){
+      bEl.textContent = "양도세 0원 — 손실 구간";
+      bEl.className = "badge ok";
+    } else if (sim.tax === 0){
+      bEl.textContent = "양도세 0원 — 손익 없음";
+      bEl.className = "badge ok";
+    } else {
+      bEl.textContent = "과세 대상 — 절세 " + fmt(Math.max(0, saving)) + "원";
+      bEl.className = "badge warn";
+    }
+
+    $("outBaseNow").textContent = fmt(baseNow);
+    $("outTaxNow").textContent = fmt(taxNow);
+    $("outSaving").textContent = fmt(saving);
+    $("outOptLoss").textContent = fmt(optLoss);
+
+    // 계산 단계 표
+    var steps = "";
+    steps += '<tr><td>① 올해 실현 이익</td><td class="n">' + fmt(rGain) + '</td><td>전 증권사 합산 · 원화 환산</td></tr>';
+    steps += '<tr><td>② 올해 실현 손실</td><td class="n">' + fmt(rLoss) + '</td><td>이미 매도해 확정한 손실</td></tr>';
+    steps += '<tr><td>③ 손익통산 순손익 (①−②)</td><td class="n">' + fmt(netNow) + '</td><td>' + (netNow < 0 ? "순손실 — 과세표준 0" : "이익 − 손실") + '</td></tr>';
+    steps += '<tr><td>④ 기본공제 사용 (250만 한도)</td><td class="n">' + fmt(CORE.deductionUsed(rGain, rLoss)) + '</td><td>min(max(③, 0), 2,500,000)</td></tr>';
+    steps += '<tr class="now"><td>⑤ 과세표준 (③−④)</td><td class="n">' + fmt(baseNow) + '</td><td>max(0, ③ − 250만)</td></tr>';
+    steps += '<tr><td>⑥ 양도소득세 20%</td><td class="n">' + fmt(CORE.incomeTax(rGain, rLoss)) + '</td><td>⑤ × 20%</td></tr>';
+    steps += '<tr><td>⑦ 지방소득세 (소득세의 10%)</td><td class="n">' + fmt(CORE.localTax(rGain, rLoss)) + '</td><td>⑥ × 10%</td></tr>';
+    steps += '<tr class="total"><td>⑧ 예상 양도세 합계 (22%)</td><td class="n">' + fmt(taxNow) + '</td><td>⑥ + ⑦</td></tr>';
+    steps += '<tr><td>⑨ 세후 순수익 (③−⑧)</td><td class="n">' + fmt(CORE.afterTax(rGain, rLoss)) + '</td><td>손익통산 후 세금을 뺀 돈</td></tr>';
+    $("outSteps").innerHTML = steps;
+
+    // 시나리오 5종
+    var rows = [
+      { name: "① 지금 그대로 (추가 매매 없음)", addL: 0, addG: 0, best: false },
+      { name: "② 입력한 손절 매도 반영", addL: cutLoss, addG: 0, best: false },
+      { name: "③ 최적 손절 (과세표준 0까지)", addL: optLoss, addG: 0, best: false },
+      { name: "④ 입력한 익절 매도 반영", addL: 0, addG: takeGain, best: false },
+      { name: "⑤ 손절 + 익절 함께", addL: cutLoss, addG: takeGain, best: false }
+    ];
+    var sc = [];
+    for (var i = 0; i < rows.length; i++){
+      var scn = CORE.scenario(rGain, rLoss, rows[i].addL, rows[i].addG);
+      var sav = CORE.saving(rGain, rLoss, rows[i].addL, rows[i].addG);
+      sc.push({ r: rows[i], s: scn, sav: sav });
+    }
+    // 가장 세금이 적은 행 1개를 best 로 (동률이면 먼저 나온 행)
+    var bestIdx = 0;
+    for (var j = 1; j < sc.length; j++){
+      if (sc[j].s.tax < sc[bestIdx].s.tax) bestIdx = j;
+    }
+    var scHtml = "";
+    for (var k = 0; k < sc.length; k++){
+      var cls = k === 0 ? "now" : (k === bestIdx && sc[bestIdx].s.tax < sc[0].s.tax ? "best" : "");
+      scHtml += '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + sc[k].r.name + '</td>' +
+        '<td class="n">' + fmt(sc[k].r.addL) + '</td>' +
+        '<td class="n">' + fmt(sc[k].r.addG) + '</td>' +
+        '<td class="n">' + fmt(sc[k].s.net) + '</td>' +
+        '<td class="n">' + fmt(sc[k].s.taxable) + '</td>' +
+        '<td class="n">' + fmt(sc[k].s.tax) + '</td>' +
+        '<td class="n">' + fmt(sc[k].sav) + '</td>' +
+        '<td class="n">' + fmt(sc[k].s.afterTax) + '</td></tr>';
+    }
+    $("outScen").innerHTML = scHtml;
+
+    // 손절 금액 스윕 표 (보유 평가손실의 0·25·50·75·100%)
+    var sw = [];
+    var bestSw = -1, bestSwSave = 0;
+    for (var m = 0; m < SWEEP.length; m++){
+      var amt = CORE.xround(hLoss * SWEEP[m]);
+      var t = CORE.tax(rGain, rLoss + amt);
+      var sv = taxNow - t;
+      sw.push({ p: SWEEP[m], amt: amt, net: CORE.net(rGain, rLoss + amt), base: CORE.taxable(rGain, rLoss + amt), tax: t, sav: sv });
+      if (sv > bestSwSave){ bestSwSave = sv; bestSw = m; }
+    }
+    var swHtml = "";
+    for (var q = 0; q < sw.length; q++){
+      var scls = (q === bestSw && bestSw >= 0) ? ' class="best"' : '';
+      swHtml += '<tr' + scls + '><td class="n">' + pct0(sw[q].p) + '</td>' +
+        '<td class="n">' + fmt(sw[q].amt) + '</td>' +
+        '<td class="n">' + fmt(sw[q].net) + '</td>' +
+        '<td class="n">' + fmt(sw[q].base) + '</td>' +
+        '<td class="n">' + fmt(sw[q].tax) + '</td>' +
+        '<td class="n">' + fmt(sw[q].sav) + '</td></tr>';
+    }
+    $("outSweep").innerHTML = swHtml;
+
+    // 익절 여유 안내
+    var hEl = $("outHead");
+    if (headroom > 0){
+      var txt = "세금 없이 추가로 익절할 수 있는 공제 여유는 " + fmt(headroom) + "원입니다.";
+      if (hGain > 0){
+        txt += " 보유 평가이익 " + fmt(hGain) + "원 중 " + fmt(freeGain) + "원까지는 익절해도 양도세 0원";
+        if (hGain > freeGain) txt += ", 그 초과분 " + fmt(hGain - freeGain) + "원에는 22% = " + fmt(CORE.xround((hGain - freeGain) * 0.22)) + "원";
+        txt += ".";
+      } else {
+        txt += " 보유 평가이익이 없으면 지금 가진 종목이 아니라 앞으로 사고팔 종목의 이익에 이 여유를 쓸 수 있습니다.";
+      }
+      hEl.textContent = txt;
+    } else if (baseNow > 0 && shortfall === 0){
+      hEl.textContent = "최적 손절 " + fmt(optLoss) + "원이면 과세표준 0 — 양도세 0원입니다. 지금 과세표준 " + fmt(baseNow) + "원에 대한 세금 " + fmt(taxNow) + "원을 아낍니다. 공제 여유는 0원이라 추가 익절 이익에는 22%가 붙습니다.";
+    } else if (baseNow > 0 && shortfall > 0){
+      if (hLoss > 0){
+        hEl.textContent = "보유 평가손실 " + fmt(hLoss) + "원을 모두 손절해도 과세표준이 " + fmt(shortfall) + "원 남습니다 — 남는 세금 " + fmt(CORE.tax(rGain, rLoss + hLoss)) + "원. 공제 여유는 0원입니다.";
+      } else {
+        hEl.textContent = "보유 평가손실이 없어 손익통산으로 줄일 금액이 없습니다 — 과세표준 " + fmt(baseNow) + "원, 예상 양도세 " + fmt(taxNow) + "원. 공제 여유는 0원입니다.";
+      }
+    } else {
+      hEl.textContent = "지금 실현 기준 과세표준이 0원입니다. 250만 원 공제 여유 " + fmt(headroom) + "원 안에서는 추가 익절해도 양도세가 붙지 않습니다.";
+    }
+
+    // 경고
+    var wEl = $("outWarn"), warns = [];
+    if (netNow < 0 && headroom > 0){
+      warns.push("올해 실현 순손실 " + fmt(-netNow) + "원 — 해외주식 손실은 내년으로 이월되지 않습니다. 올해 안에 공제 여유 " + fmt(headroom) + "원까지 익절하면 양도세 0원입니다.");
+    } else if (netNow < 0){
+      warns.push("올해 실현 순손실 " + fmt(-netNow) + "원 — 해외주식 손실은 내년으로 이월되지 않습니다.");
+    }
+    if (cutLoss > hLoss){
+      warns.push("손절 매도 금액이 보유 평가손실(" + fmt(hLoss) + "원)보다 큽니다 — 입력값을 확인해 주세요.");
+    }
+    if (takeGain > hGain){
+      warns.push("익절 매도 금액이 보유 평가이익(" + fmt(hGain) + "원)보다 큽니다 — 입력값을 확인해 주세요.");
+    }
+    if (taxNow > 0 && shortfall > 0){
+      if (hLoss > 0){
+        warns.push("보유 평가손실로는 과세표준을 모두 없애지 못합니다 — " + fmt(shortfall) + "원 부족. 더 손절할 손실이 없으면 남는 세금 " + fmt(CORE.tax(rGain, rLoss + hLoss)) + "원은 그대로 냅니다.");
+      } else {
+        warns.push("보유 평가손실이 없습니다 — 과세표준 " + fmt(baseNow) + "원, 예상 양도세 " + fmt(taxNow) + "원은 그대로 냅니다.");
+      }
+    }
+    if (warns.length){ wEl.hidden = false; wEl.innerHTML = warns.join("<br>"); } else { wEl.hidden = true; wEl.innerHTML = ""; }
+  }
+
+  var ids = ["rGain", "rLoss", "hGain", "hLoss", "cutLoss", "takeGain"];
+  for (var i = 0; i < ids.length; i++){
+    var el = $(ids[i]);
+    if (el && el.addEventListener){ el.addEventListener("input", render); el.addEventListener("change", render); }
+  }
+  render();
+})();
+</script>
+</body>
+</html>

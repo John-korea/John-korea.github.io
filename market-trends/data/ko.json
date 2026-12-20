@@ -11,8 +11,8 @@
  "poolSize": 221,
  "categories": {
   "all": 10,
-  "realestate": 5,
-  "stock": 5
+  "realestate": 4,
+  "stock": 6
  },
  "selectionNote": "한국어 실검 TOP 100에서 부동산·주식 카테고리 상위 키워드 가운데, 우리 무료 도구·블로그·유료 상품이 1:1로 바로 답할 수 있는 10개를 점수순으로 공개합니다(같은 상품에 겹치는 유사어·일반어는 제외).",
  "sourcesUsed": [
@@ -403,31 +403,31 @@
   },
   {
    "rank": 10,
-   "sourceRank": 90,
-   "key": "월세",
-   "keyword": "월세",
-   "keywordKo": "월세",
+   "sourceRank": 63,
+   "key": "PCE",
+   "keyword": "PCE",
+   "keywordKo": "PCE",
    "keywordI18n": {
-    "ko": "월세",
-    "en": "Monthly rent",
-    "zh": "月租"
+    "ko": "PCE",
+    "en": "PCE inflation",
+    "zh": "PCE 物价"
    },
-   "score": 1116,
-   "delta": -944,
-   "rankDelta": -60,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.675,
-   "news": "“월세 170만원인데 입주마저 반토막”…내년 봄 서울 전월세 ‘고비’",
+   "score": 1515,
+   "delta": 578,
+   "rankDelta": 29,
+   "category": "stock",
+   "topSource": "Google News KR 주식·증시",
+   "topSourceShare": 0.5,
+   "news": "5000 지킨 코스피, 산타랠리 시험대…한국 수출·美 PCE 주목",
    "mapping": {
-    "id": "blog-rent-tax-credit-2026",
+    "id": "blog-pce-us-stock-tax-2026",
     "type": "blog",
     "typeLabel": "SEO 블로그",
     "badge": "무료 가이드",
-    "title": "2026 월세 세액공제 17% vs 현금영수증 소득공제, 무엇이 더 유리할까?",
-    "desc": "월세 60만 원을 1년 내면 세액공제 122만 4,000원, 현금영수증 소득공제는 한계세율 24%에서 57만 원. 공제율·요건·한도를 한계세율별로 비교합니다.",
-    "cta": "월세 공제 비교 읽기 →",
-    "url": "https://john-korea.github.io/blog/rent-tax-credit-2026/",
+    "title": "PCE 물가 12월 23일 발표 — 연말 미국주식 양도세 250만 원 공제·손익통산 마감 총정리 (2026)",
+    "desc": "미국 11월 PCE 물가가 12월 23일 밤 10시 30분(한국시간)에 나옵니다. 같은 주 12월 30일 오전 9시 50분에는 2026년 미국주식 양도소득세 마감. 250만 원 공제·22%·결제일 기준·손익통산·배당 15%를 숫자로 정리했습니다.",
+    "cta": "PCE·미국주식 양도세 정리 읽기 →",
+    "url": "https://john-korea.github.io/blog/pce-us-stock-tax-2026/",
     "partner": false,
     "disclosure": null
    }
