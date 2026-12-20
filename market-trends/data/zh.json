@@ -303,6 +303,37 @@
   },
   {
    "rank": 7,
+   "sourceRank": 22,
+   "key": "반도체",
+   "keyword": "半导体",
+   "keywordKo": "반도체",
+   "keywordI18n": {
+    "ko": "반도체",
+    "en": "Semiconductors",
+    "zh": "半导体"
+   },
+   "score": 3376,
+   "delta": 1755,
+   "rankDelta": 19,
+   "category": "stock",
+   "topSource": "Google News KR 톱스토리",
+   "topSourceShare": 0.618,
+   "news": "김민석 \"반도체 초과세수 활용, 소비·고용 이어질 특단 대책 필요\"",
+   "mapping": {
+    "id": "blog-semiconductor-tax-surplus-2026",
+    "type": "blog",
+    "typeLabel": "SEO 博客",
+    "badge": "免费指南",
+    "title": "韩国半导体超额税收 63 万亿韩元：'特别对策'发言与 5 个要核对的数字",
+    "desc": "2026 年 12 月 20 日，执政党代表在党政高层协商会上表示，应利用半导体繁荣带来的超额税收一部分来提高国民收入。2026 年国税收入重新估算 478.6 万亿韩元、超额税收 63.2 万亿韩元、法人税 136.4 万亿韩元，以及未来应对基金与 2027 年预算。",
+    "cta": "阅读超额税收整理 →",
+    "url": "https://john-korea.github.io/blog/semiconductor-tax-surplus-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 8,
    "sourceRank": 23,
    "key": "종부세",
    "keyword": "综合不动产税",
@@ -333,7 +364,7 @@
    }
   },
   {
-   "rank": 8,
+   "rank": 9,
    "sourceRank": 33,
    "key": "집값",
    "keyword": "房价",
@@ -364,7 +395,7 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "sourceRank": 90,
    "key": "월세",
    "keyword": "月租",
@@ -390,37 +421,6 @@
     "desc": "月租 60 万韩元住一年：税额抵扣 122.4 万韩元；现金收据所得扣除按 24% 边际税率只有 57 万韩元。比率、条件与上限逐一比较。",
     "cta": "阅读对比文章 →",
     "url": "https://john-korea.github.io/blog/rent-tax-credit-2026/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 92,
-   "key": "매도",
-   "keyword": "卖出",
-   "keywordKo": "매도",
-   "keywordI18n": {
-    "ko": "매도",
-    "en": "Selling",
-    "zh": "卖出"
-   },
-   "score": 1086,
-   "delta": 64,
-   "rankDelta": -12,
-   "category": "stock",
-   "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.793,
-   "news": "[윤준의 부동산수첩] 다주택자의 남은 2년, 매도 순서에 세금 달라져",
-   "mapping": {
-    "id": "blog-auction-tax-guide-2026",
-    "type": "blog",
-    "typeLabel": "SEO 博客",
-    "badge": "免费指南",
-    "title": "2026 房产竞拍购置税·转让税·交易商课税要点",
-    "desc": "卖出前必查：成交价对应的购置税、持有不满 1 年 70% 短期转让税、2026 年 5 月恢复的多套房重课，以及交易商比较课税。",
-    "cta": "阅读税务指南 →",
-    "url": "https://john-korea.github.io/blog/auction-tax-guide-2026/",
     "partner": false,
     "disclosure": null
    }

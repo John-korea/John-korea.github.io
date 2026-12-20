@@ -303,6 +303,37 @@
   },
   {
    "rank": 7,
+   "sourceRank": 22,
+   "key": "반도체",
+   "keyword": "Semiconductors",
+   "keywordKo": "반도체",
+   "keywordI18n": {
+    "ko": "반도체",
+    "en": "Semiconductors",
+    "zh": "半导体"
+   },
+   "score": 3376,
+   "delta": 1755,
+   "rankDelta": 19,
+   "category": "stock",
+   "topSource": "Google News KR 톱스토리",
+   "topSourceShare": 0.618,
+   "news": "김민석 \"반도체 초과세수 활용, 소비·고용 이어질 특단 대책 필요\"",
+   "mapping": {
+    "id": "blog-semiconductor-tax-surplus-2026",
+    "type": "blog",
+    "typeLabel": "SEO blog",
+    "badge": "Free guide",
+    "title": "Korea's semiconductor tax surplus (₩63tn): what the 'special measures' remark means — 5 numbers to check",
+    "desc": "On 20 Dec 2026 the ruling-party leader said part of the semiconductor-driven tax surplus should lift incomes, spending and jobs. 2026 tax re-estimate: ₩478.6tn total, ₩63.2tn surplus, ₩136.4tn corporate tax — plus the Future Response Fund and the 2027 budget.",
+    "cta": "Read the breakdown →",
+    "url": "https://john-korea.github.io/blog/semiconductor-tax-surplus-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 8,
    "sourceRank": 23,
    "key": "종부세",
    "keyword": "Comprehensive real estate tax",
@@ -333,7 +364,7 @@
    }
   },
   {
-   "rank": 8,
+   "rank": 9,
    "sourceRank": 33,
    "key": "집값",
    "keyword": "Home prices",
@@ -364,7 +395,7 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "sourceRank": 90,
    "key": "월세",
    "keyword": "Monthly rent",
@@ -390,37 +421,6 @@
     "desc": "₩600k monthly rent for a year gives a ₩1.224m tax credit, versus ₩570k cash-receipt deduction at a 24% marginal rate. Rates, eligibility and caps compared.",
     "cta": "Read the comparison →",
     "url": "https://john-korea.github.io/blog/rent-tax-credit-2026/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 92,
-   "key": "매도",
-   "keyword": "Selling",
-   "keywordKo": "매도",
-   "keywordI18n": {
-    "ko": "매도",
-    "en": "Selling",
-    "zh": "卖出"
-   },
-   "score": 1086,
-   "delta": 64,
-   "rankDelta": -12,
-   "category": "stock",
-   "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.793,
-   "news": "[윤준의 부동산수첩] 다주택자의 남은 2년, 매도 순서에 세금 달라져",
-   "mapping": {
-    "id": "blog-auction-tax-guide-2026",
-    "type": "blog",
-    "typeLabel": "SEO blog",
-    "badge": "Free guide",
-    "title": "2026 auction & real-estate tax: acquisition tax, capital gains and the trading-business comparison",
-    "desc": "Before you sell: acquisition tax on the hammer price, the 70% short-term capital-gains rate under one year, the heavy multi-home tax revived in May 2026, and the dealer comparison tax.",
-    "cta": "Read the tax guide →",
-    "url": "https://john-korea.github.io/blog/auction-tax-guide-2026/",
     "partner": false,
     "disclosure": null
    }

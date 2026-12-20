@@ -310,6 +310,37 @@
   },
   {
    "rank": 7,
+   "sourceRank": 22,
+   "key": "반도체",
+   "keyword": "반도체",
+   "keywordKo": "반도체",
+   "keywordI18n": {
+    "ko": "반도체",
+    "en": "Semiconductors",
+    "zh": "半导体"
+   },
+   "score": 3376,
+   "delta": 1755,
+   "rankDelta": 19,
+   "category": "stock",
+   "topSource": "Google News KR 톱스토리",
+   "topSourceShare": 0.618,
+   "news": "김민석 \"반도체 초과세수 활용, 소비·고용 이어질 특단 대책 필요\"",
+   "mapping": {
+    "id": "blog-semiconductor-tax-surplus-2026",
+    "type": "blog",
+    "typeLabel": "SEO 블로그",
+    "badge": "무료 가이드",
+    "title": "반도체 초과세수 63조 — 김민석 '국민소득 특단 대책' 발언, 지금 확인할 숫자 5가지",
+    "desc": "김민석 대표가 12월 20일 고위당정협의회에서 반도체 초과세수 일부를 활용해 국민소득을 늘릴 특단의 대책이 필요하다고 말했습니다. 2026년 국세수입 재추계 478.6조·초과세수 63.2조·법인세 136.4조, 미래대응기금·2027년 예산, 개인이 확인할 숫자를 정리했습니다.",
+    "cta": "반도체 초과세수 정리 읽기 →",
+    "url": "https://john-korea.github.io/blog/semiconductor-tax-surplus-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 8,
    "sourceRank": 23,
    "key": "종부세",
    "keyword": "종부세",
@@ -340,7 +371,7 @@
    }
   },
   {
-   "rank": 8,
+   "rank": 9,
    "sourceRank": 33,
    "key": "집값",
    "keyword": "집값",
@@ -371,7 +402,7 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "sourceRank": 90,
    "key": "월세",
    "keyword": "월세",
@@ -397,37 +428,6 @@
     "desc": "월세 60만 원을 1년 내면 세액공제 122만 4,000원, 현금영수증 소득공제는 한계세율 24%에서 57만 원. 공제율·요건·한도를 한계세율별로 비교합니다.",
     "cta": "월세 공제 비교 읽기 →",
     "url": "https://john-korea.github.io/blog/rent-tax-credit-2026/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 92,
-   "key": "매도",
-   "keyword": "매도",
-   "keywordKo": "매도",
-   "keywordI18n": {
-    "ko": "매도",
-    "en": "Selling",
-    "zh": "卖出"
-   },
-   "score": 1086,
-   "delta": 64,
-   "rankDelta": -12,
-   "category": "stock",
-   "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.793,
-   "news": "[윤준의 부동산수첩] 다주택자의 남은 2년, 매도 순서에 세금 달라져",
-   "mapping": {
-    "id": "blog-auction-tax-guide-2026",
-    "type": "blog",
-    "typeLabel": "SEO 블로그",
-    "badge": "무료 가이드",
-    "title": "2026 부동산 경매 취득세·양도세·매매사업자 세금 핵심 정리",
-    "desc": "‘재건축 진전의 역설, 좁아지는 매도 기회’ — 낙찰가에 붙는 취득세와 보유 1년 미만 70% 단기양도세, 2026년 5월 부활한 다주택 중과, 매매사업자 비교과세까지 매도 전에 확인할 세금.",
-    "cta": "양도세·중과 정리 보기 →",
-    "url": "https://john-korea.github.io/blog/auction-tax-guide-2026/",
     "partner": false,
     "disclosure": null
    }
