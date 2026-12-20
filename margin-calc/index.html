@@ -334,27 +334,41 @@
     .cta{margin:36px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
     .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
     .cta h2{font:400 21px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
-    .cta p{margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--ink-soft,#4a4a4d);max-width:64ch}
+    .cta p{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--ink-soft,#4a4a4d);max-width:68ch}
+    .cta .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 14px}
+    .cta a.item{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--hair,#dad7d0);
+      background:var(--paper,#fbfaf7);padding:12px 14px;transition:border-color .15s ease,background .15s ease}
+    .cta a.item:hover{border-color:var(--accent,#9e4d33);background:#fff}
+    .cta a.item .pf{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .cta a.item .nm{font-size:14px;font-weight:700;color:var(--ink,#161618);line-height:1.45}
+    .cta a.item .pr{font-size:12.5px;color:var(--ink-soft,#4a4a4d)}
+    .cta a.item .go{display:block;font-size:12.5px;font-weight:700;color:var(--accent,#9e4d33);margin-top:4px}
     .cta .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
     .cta a.btn{display:inline-block;text-decoration:none;font-size:13px;padding:10px 15px;
       border:1px solid var(--ink,#161618);color:var(--ink,#161618);background:#fff;transition:background .15s ease,color .15s ease}
     .cta a.btn:hover{background:var(--ink,#161618);color:#fff}
-    .cta a.btn.pri{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
-    .cta a.btn.pri:hover{background:#8a3f29;border-color:#8a3f29}
-    .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
-    footer.site .cta-links{width:100%;font-size:12px;color:var(--gray,#8c8b87)}
-    footer.site .cta-links a{color:var(--ink-soft,#4a4a4d);text-decoration:none;border-bottom:1px solid var(--faint,#dad7d0)}
+    .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.55}
+    .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#4a4a4d)}
+    .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
   </style>
-  <section class="cta" aria-label="MonoCraft Studio services and products">
-    <div class="k">From the same studio · 같은 스튜디오에서</div>
-    <h2>메뉴·채널이 여러 개라면, 엑셀 계산기 5시트로 한 번에.</h2>
-    <p>메뉴 30개를 한 파일에 넣고 로스율·채널별 수수료·배달비·부가세를 반영한 진짜 마진, 마진율 TOP 3, 적자 메뉴 경고, 하루 손익분기까지 자동으로 계산합니다. 엑셀·자동화가 필요하면 <strong>크몽·숨고</strong>에서 받으실 수 있습니다.</p>
-    <div class="row">
-      <a class="btn pri" href="https://kmong.com/gig/917947" rel="noopener">크몽에서 보기 →</a>
-      <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
-      <a class="btn" href="/yearend-refund/" rel="noopener">10초 연말정산 환급 계산기 →</a>
+  <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
+    <div class="k">From the same studio · 바로 결제 가능한 상품 6개</div>
+    <h2>계산 다음에 필요한 파일, 지금 바로 결제하실 수 있습니다.</h2>
+    <p>아래 6개는 2026-12-20 현재 판매 중인 MonoCraft Studio 상품입니다. 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <div class="shop">
+      <a class="item" href="https://kmong.com/gig/917947" rel="noopener"><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~ · <span class="go">결제 페이지로 →</span></span></a>
+      <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~ · <span class="go">결제 페이지로 →</span></span></a>
+      <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~ · <span class="go">결제 페이지로 →</span></span></a>
+      <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~ · <span class="go">결제 페이지로 →</span></span></a>
+      <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~ · <span class="go">결제 페이지로 →</span></span></a>
+      <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 Minimal Calendar &amp; Planner</span><span class="pr">$12 · <span class="go">결제하고 바로 받기 →</span></span></a>
     </div>
-    <p class="fine">크몽·숨고 59,000원부터 · 1인 스튜디오 · 이 계산기는 무료</p>
+    <div class="row">
+      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">심사 중 신상품 — 크몽 @MonoCraftStudio 프로필 →</a>
+      <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
+    </div>
+    <p class="more">같은 스튜디오의 다른 무료 계산기: <a href="/yearend-refund/">10초 연말정산 환급 계산기 →</a></p>
+    <p class="fine">크몽 2호·7~14호는 심사 승인 대기 중이라 판매 페이지가 아직 열리지 않아 링크하지 않았습니다. 승인되는 대로 크몽 프로필에 표시됩니다. · 납품 후 7일 무상 A/S · Gumroad는 즉시 다운로드.</p>
   </section>
   <!-- CTA:end -->
 
@@ -401,8 +415,9 @@
     <div class="kk">MonoCraft Studio · 크몽 12호</div>
     <div class="k">더 파고들려면 — 「사장님 마진 계산기」 엑셀 5시트 (9,000원)</div>
     <p>메뉴 최대 30개를 한 파일에 넣고, 재료비·포장비·로스율을 반영한 실제 원가, 채널별(배민1·배민 가게배달·쿠팡이츠·요기요·스마트스토어·카드) 진짜 실수령 마진, 마진율 TOP 3·적자 메뉴 경고, 월 고정비까지 넣은 <strong>하루 손익분기 판매량</strong>과 <strong>목표 순수익 달성 필요 판매량</strong>을 자동으로 계산합니다. A4 5쪽 실전 가이드(배달앱 가격 이원화·로스율 함정·FAQ) PDF와 5분 세팅 안내가 함께 들어 있습니다.</p>
-    <a class="kit-btn" id="kitLink" href="https://kmong.com/gig/952171" rel="noopener">크몽에서 자세히 보기 →</a>
-    <span class="kurl" id="kitUrlNote">크몽 12호 · 심사 승인 후 판매 페이지가 열립니다. 승인 전에는 크몽에서 '사장님 마진 계산기'로 검색해 주세요.</span>
+    <a class="kit-btn" id="kitLink" href="https://kmong.com/@MonoCraftStudio" rel="noopener">크몽 @MonoCraftStudio 프로필에서 확인 →</a>
+      <a class="kit-btn alt" href="https://kmong.com/gig/917947" rel="noopener" style="background:#fff;color:#161618;border-color:#161618;margin-left:6px">지금 바로 결제: 크몽 1호 엑셀·CSV 정산 자동화 (59,000원~) →</a>
+    <span class="kurl" id="kitUrlNote">크몽 12호 「사장님 마진 계산기」 엑셀 5시트(9,000원)는 2026-12-19 심사 제출·승인 대기 중이라 판매 페이지가 아직 열리지 않습니다. 승인되면 크몽 @MonoCraftStudio 프로필에 표시됩니다.</span>
   </section>
 
   <footer class="site">
