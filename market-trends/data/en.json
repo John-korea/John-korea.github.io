@@ -11,8 +11,8 @@
  "poolSize": 198,
  "categories": {
   "all": 10,
-  "realestate": 4,
-  "stock": 6
+  "realestate": 5,
+  "stock": 5
  },
  "selectionNote": "From the Korean real-time TOP 100, we publish the ten real-estate and stock keywords that our free tools, blogs or paid products answer one-to-one — ranked by score (synonyms and generic terms skipped).",
  "sourcesUsed": [
@@ -110,9 +110,9 @@
   }
  ],
  "mappingSummary": {
-  "kmong": 2,
+  "kmong": 1,
   "tool": 4,
-  "blog": 4
+  "blog": 5
  },
  "items": [
   {
@@ -241,6 +241,37 @@
   },
   {
    "rank": 5,
+   "sourceRank": 22,
+   "key": "연체액",
+   "keyword": "Delinquent loans",
+   "keywordKo": "연체액",
+   "keywordI18n": {
+    "ko": "연체액",
+    "en": "Delinquent loans",
+    "zh": "逾期贷款"
+   },
+   "score": 3696,
+   "delta": 1944,
+   "rankDelta": 26,
+   "category": "realestate",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.654,
+   "news": "5대 은행 자영업자 대출 연체액 45% 급증…2조3000억원 육박",
+   "mapping": {
+    "id": "blog-self-employed-loan-delinquency-2026",
+    "type": "blog",
+    "typeLabel": "SEO blog",
+    "badge": "Free guide",
+    "title": "Korea's SME loan delinquency hits ₩2.29tn — 5 banks, +44.7%, 3 checks for business owners",
+    "desc": "Loans to individual business owners at Korea's five big banks (KB, Shinhan, Hana, Woori, NH) were 44.7% more delinquent at end-Nov 2026 than a year earlier. What the figures cover, plus DSR, real margin and a refinancing and policy-fund checklist.",
+    "cta": "Read the guide →",
+    "url": "https://john-korea.github.io/blog/self-employed-loan-delinquency-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 6,
    "sourceRank": 24,
    "key": "주식",
    "keyword": "Stocks",
@@ -271,7 +302,7 @@
    }
   },
   {
-   "rank": 6,
+   "rank": 7,
    "sourceRank": 44,
    "key": "아파트",
    "keyword": "Apartments",
@@ -302,7 +333,7 @@
    }
   },
   {
-   "rank": 7,
+   "rank": 8,
    "sourceRank": 51,
    "key": "세금",
    "keyword": "Taxes",
@@ -333,7 +364,7 @@
    }
   },
   {
-   "rank": 8,
+   "rank": 9,
    "sourceRank": 86,
    "key": "산타랠리",
    "keyword": "Santa Claus rally",
@@ -364,7 +395,7 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "sourceRank": 95,
    "key": "종부세",
    "keyword": "Comprehensive real estate tax",
@@ -390,37 +421,6 @@
     "desc": "The 2027 overhaul lifts the owner-occupied single-home deduction to 14억 원, raises the fair-market ratio floor from 60% to 70% and lifts rates. Current 2026 rules, 2027–28 rate tables and a 20억 원 example.",
     "cta": "Read the guide →",
     "url": "https://john-korea.github.io/blog/comprehensive-real-estate-tax-2026/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 117,
-   "key": "매출",
-   "keyword": "Revenue",
-   "keywordKo": "매출",
-   "keywordI18n": {
-    "ko": "매출",
-    "en": "Revenue",
-    "zh": "营收"
-   },
-   "score": 1031,
-   "delta": null,
-   "rankDelta": null,
-   "category": "stock",
-   "topSource": "연합뉴스 경제 RSS",
-   "topSourceShare": 0.789,
-   "news": "[가든라움 부동산금맥] 공인중개업 사업체 늘고 매출 줄었다…2025년 부동산서비스산업 실태조사",
-   "mapping": {
-    "id": "kmong-917947",
-    "type": "kmong",
-    "typeLabel": "Kmong service",
-    "badge": "Kmong · from ₩59,000",
-    "title": "Stop copy-pasting Excel: pick a folder, get receipts settled",
-    "desc": "If monthly revenue, statements and receipts are scattered across files, one folder pick merges Excel·CSV·PDF receipts into one table and a settlement dashboard. Kmong #917947, from ₩59,000.",
-    "cta": "View on Kmong →",
-    "url": "https://kmong.com/gig/917947",
     "partner": false,
     "disclosure": null
    }

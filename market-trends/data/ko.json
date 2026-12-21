@@ -11,8 +11,8 @@
  "poolSize": 198,
  "categories": {
   "all": 10,
-  "realestate": 4,
-  "stock": 6
+  "realestate": 5,
+  "stock": 5
  },
  "selectionNote": "한국어 실검 TOP 100에서 부동산·주식 카테고리 상위 키워드 가운데, 우리 무료 도구·블로그·유료 상품이 1:1로 바로 답할 수 있는 10개를 점수순으로 공개합니다(같은 상품에 겹치는 유사어·일반어는 제외).",
  "sourcesUsed": [
@@ -117,9 +117,9 @@
   }
  ],
  "mappingSummary": {
-  "kmong": 2,
+  "kmong": 1,
   "tool": 4,
-  "blog": 4
+  "blog": 5
  },
  "items": [
   {
@@ -248,6 +248,37 @@
   },
   {
    "rank": 5,
+   "sourceRank": 22,
+   "key": "연체액",
+   "keyword": "연체액",
+   "keywordKo": "연체액",
+   "keywordI18n": {
+    "ko": "연체액",
+    "en": "Delinquent loans",
+    "zh": "逾期贷款"
+   },
+   "score": 3696,
+   "delta": 1944,
+   "rankDelta": 26,
+   "category": "realestate",
+   "topSource": "Google News KR 부동산",
+   "topSourceShare": 0.654,
+   "news": "5대 은행 자영업자 대출 연체액 45% 급증…2조3000억원 육박",
+   "mapping": {
+    "id": "blog-self-employed-loan-delinquency-2026",
+    "type": "blog",
+    "typeLabel": "SEO 블로그",
+    "badge": "무료 가이드",
+    "title": "연체액 2조 2,896억 — 5대 은행 자영업자 대출 연체율 0.70%, 지금 점검할 3가지",
+    "desc": "5대 은행의 2026년 11월 말 개인사업자 대출 연체잔액은 2조 2,896억 원으로 지난해 말보다 44.7% 늘었습니다. 상환 비율(DSR)·실제 마진·연체 전 대환·정책자금 체크리스트를 정리했습니다.",
+    "cta": "연체액·자영업자 대출 정리 읽기 →",
+    "url": "https://john-korea.github.io/blog/self-employed-loan-delinquency-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 6,
    "sourceRank": 24,
    "key": "주식",
    "keyword": "주식",
@@ -278,7 +309,7 @@
    }
   },
   {
-   "rank": 6,
+   "rank": 7,
    "sourceRank": 44,
    "key": "아파트",
    "keyword": "아파트",
@@ -309,7 +340,7 @@
    }
   },
   {
-   "rank": 7,
+   "rank": 8,
    "sourceRank": 51,
    "key": "세금",
    "keyword": "세금",
@@ -340,7 +371,7 @@
    }
   },
   {
-   "rank": 8,
+   "rank": 9,
    "sourceRank": 86,
    "key": "산타랠리",
    "keyword": "산타랠리",
@@ -371,7 +402,7 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "sourceRank": 95,
    "key": "종부세",
    "keyword": "종부세",
@@ -397,37 +428,6 @@
     "desc": "종부세 개편으로 2027~2031년 개인 주택분 세수가 5년간 5조 1,659억 원 늘고 2주택자 부담이 2조 7,689억 원으로 추산됐습니다. 2026년 현행 종부세(12억·9억 공제, 공정시장가액비율 60%, 세율표)와 2027년 개편(14억·하한 70%·세율 인상)을 공시가격 20억 원 사례로 비교합니다.",
     "cta": "종부세 개편 정리 읽기 →",
     "url": "https://john-korea.github.io/blog/comprehensive-real-estate-tax-2026/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 117,
-   "key": "매출",
-   "keyword": "매출",
-   "keywordKo": "매출",
-   "keywordI18n": {
-    "ko": "매출",
-    "en": "Revenue",
-    "zh": "营收"
-   },
-   "score": 1031,
-   "delta": null,
-   "rankDelta": null,
-   "category": "stock",
-   "topSource": "연합뉴스 경제 RSS",
-   "topSourceShare": 0.789,
-   "news": "[가든라움 부동산금맥] 공인중개업 사업체 늘고 매출 줄었다…2025년 부동산서비스산업 실태조사",
-   "mapping": {
-    "id": "kmong-917947",
-    "type": "kmong",
-    "typeLabel": "크몽 상품",
-    "badge": "크몽 · 59,000원~",
-    "title": "엑셀 복붙 야근 끝. 폴더만 고르면 영수증까지 정산",
-    "desc": "매출·거래명세서·영수증이 매달 서너 개 파일로 흩어져 있다면 — 폴더 하나만 고르면 엑셀·CSV·PDF 영수증을 한 표로 합쳐 정산 대시보드까지 만들어 주는 프로그램. 크몽 1호 · 59,000원부터.",
-    "cta": "크몽에서 보기 →",
-    "url": "https://kmong.com/gig/917947",
     "partner": false,
     "disclosure": null
    }
