@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 건강보험료 &amp; 피부양자 유지·탈락 10초 계산기 — 직장·지역가입자 월 건보료·장기요양 | MonoCraft Tools</title>
+<meta name="description" content="2027년 건강보험료율 7.19% 동결·장기요양보험료율 13.90% 기준으로 직장·지역가입자의 월 건강보험료와 장기요양보험료를 계산하고, 피부양자 소득(연 2,000만)·재산(과표 5.4억)·사업소득 요건의 유지·탈락을 바로 진단합니다. 입력값은 브라우저 안에서만 계산됩니다.">
+<link rel="canonical" href="https://john-korea.github.io/health-insurance/">
+<meta property="og:title" content="2027 건강보험료 &amp; 피부양자 유지·탈락 10초 계산기 — 직장·지역가입자 월 건보료·장기요양">
+<meta property="og:description" content="건강보험료율 7.19% 동결, 장기요양 13.90%. 내 월 보험료와 피부양자 탈락 여부를 숫자로 바로 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://john-korea.github.io/health-insurance/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.14em;color:var(--gray)}
+  h1{font:800 38px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 10px;letter-spacing:-.035em}
+  .kicker{font-size:15px;font-weight:700;color:#7d3a26;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:760px;margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px}
+  .card + .card{margin-top:26px}
+  h2{font:700 22px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 12px;letter-spacing:-.02em}
+  h2.sect{margin:46px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .grp{border-top:1px solid var(--hair);padding-top:18px;margin-top:20px}
+  .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .grp .ttl{display:flex;gap:10px;align-items:baseline;margin-bottom:14px;flex-wrap:wrap}
+  .grp .no{font:400 12px/1 "Georgia",serif;letter-spacing:.16em;color:var(--accent)}
+  .grp .nm{font-size:14px;font-weight:600}
+  .grp .sm{font-size:11.5px;color:var(--gray)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:860px){.grid,.grid.three{grid-template-columns:repeat(2,1fr)} h1{font-size:27px}}
+  @media (max-width:480px){.grid,.grid.two,.grid.three{grid-template-columns:1fr}}
+  label{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--gray);margin-bottom:6px}
+  select,input[type=number]{
+    width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums
+  }
+  input[type=number]{text-align:right}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.5}
+  .check{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-soft);padding:9px 0}
+  .check input{width:16px;height:16px;accent-color:var(--accent)}
+  .result{margin-top:26px;border-top:2px solid var(--ink);padding-top:22px}
+  .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .big .num{font:400 46px/1 "Georgia","Times New Roman",serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .big .num.plus{color:var(--ok)}
+  .big .num.minus{color:var(--warn)}
+  .big .unit{font-size:16px;color:var(--gray);padding-bottom:6px}
+  .badge{display:inline-block;font-size:13px;font-weight:700;padding:5px 11px;border:1px solid var(--faint);
+    margin-bottom:7px;letter-spacing:.02em}
+  .badge.ok{color:var(--ok);border-color:#9bbf9f;background:#eef5ee}
+  .badge.warn{color:#6e5a00;border-color:#d9c46a;background:#fbf5d9}
+  .badge.bad{color:var(--warn);border-color:var(--accent-l);background:#fdf1ec}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;color:var(--gray)}
+  .fact .v{font:400 21px/1.3 "Georgia","Times New Roman",serif;font-variant-numeric:tabular-nums;margin-top:2px}
+  .fact .v small{font-size:12px;color:var(--gray);margin-left:3px}
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  th,td{padding:8px 7px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle}
+  th{font-size:11px;letter-spacing:.02em;color:var(--gray);font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tbody tr.now td{background:#fff8e6;font-weight:600}
+  tbody tr.best td{background:#f1f7f1;font-weight:600}
+  tbody tr.total td{border-top:2px solid var(--ink);font-weight:600}
+  .win{margin:14px 0 0;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.6}
+  .warnbox{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;
+    color:#7d3a26;font-size:13.5px;line-height:1.6}
+  .deadline{margin:26px 0 0;padding:16px 18px;border-left:3px solid var(--accent);background:#fffdf9;
+    font-size:14px;line-height:1.65;color:var(--ink-soft)}
+  .deadline b{color:var(--ink)}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.7}
+  ol.check-list{list-style:none;counter-reset:c;padding:0;margin:18px 0 0}
+  ol.check-list li{counter-increment:c;position:relative;padding:12px 0 12px 42px;border-bottom:1px solid var(--hair);font-size:14px}
+  ol.check-list li:before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font:400 12px/1 "Georgia",serif;letter-spacing:.12em;color:var(--accent)}
+  ol.check-list b{color:var(--ink);font-weight:600}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tblwrap{overflow-x:auto}
+</style>
+<!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 건강보험료 & 피부양자 유지·탈락 10초 계산기",
+      "url": "https://john-korea.github.io/health-insurance/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "2027년 건강보험료율 7.19%·장기요양보험료율 13.90% 기준으로 직장·지역가입자의 월 건강보험료와 장기요양보험료를 계산하고, 피부양자 소득·재산·사업소득 요건의 유지·탈락을 자가진단하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "MonoCraft Studio" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "2027년 건강보험료율은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2027년 건강보험료율은 2026년과 같은 7.19%로 동결됐습니다(2026년 9월 8일 건강보험정책심의위원회 의결). 직장가입자는 근로자와 사용자가 절반씩 부담해 근로자 몫이 3.595%이고, 지역가입자 재산보험료 부과점수당 금액도 211.5원으로 동결됐습니다. 다만 장기요양보험료율은 소득 대비 0.9448%에서 0.9994%로 올라 건강보험료의 13.14%에서 13.90%가 됩니다(2026년 10월 30일 장기요양위원회 의결)." } },
+        { "@type": "Question", "name": "직장가입자와 지역가입자의 보험료 계산은 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "직장가입자는 보수월액에 7.19%를 곱한 보수월액보험료를 근로자와 사용자가 절반씩 부담합니다. 보수 외 소득이 연 2,000만 원을 넘으면 초과분을 12로 나눈 보수 외 소득월액에 소득평가율(이자·배당·사업·기타 100%, 근로·연금 50%)과 7.19%를 곱한 보험료를 본인이 전액 부담합니다. 지역가입자는 소득월액에 7.19%를 곱한 소득보험료와 재산보험료 부과점수 곱하기 211.5원을 더합니다. 근로·연금소득은 50%만, 사업·기타소득은 100% 반영하고 이자·배당은 합계 1,000만 원을 넘을 때만 전액 반영합니다." } },
+        { "@type": "Question", "name": "피부양자 소득 기준은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이자·배당·사업·근로·연금·기타소득을 모두 합친 연간 합산소득이 2,000만 원 이하여야 합니다. 근로소득과 공적연금도 보험료 계산 때처럼 50%만 보는 것이 아니라 전액 합산합니다. 재산세 과세표준이 5억 4,000만 원을 넘고 9억 원 이하이면 소득 기준이 연 1,000만 원으로 낮아지고, 9억 원을 넘으면 소득과 관계없이 탈락합니다. 기혼자는 부부 모두 각자 소득요건을 충족해야 합니다." } },
+        { "@type": "Question", "name": "피부양자 재산 기준은 공시가격인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 재산세 과세표준 합계(토지·건축물·주택·선박·항공기)를 기준으로 봅니다. 5억 4,000만 원 이하이면 소득 2,000만 원 이하 조건으로 유지되고, 5억 4,000만 원 초과 9억 원 이하이면 소득 1,000만 원 이하일 때만 유지됩니다. 9억 원을 넘으면 소득과 관계없이 탈락합니다. 형제·자매는 과세표준 1억 8,000만 원 이하의 별도 기준을 적용받습니다. 재산 자료는 매년 6월 1일 기준이 그해 11월부터 다음 해 10월까지 반영됩니다." } },
+        { "@type": "Question", "name": "퇴직 후 연금이나 이자 소득이 생기면 언제 반영되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1월부터 10월까지는 전전년도 소득, 11월과 12월에는 전년도 소득 자료가 쓰이고, 연금소득은 해마다 전년도 자료가 반영됩니다. 예를 들어 2026년에 발생한 이자·배당·사업소득은 2027년 11월부터 2028년 10월 보험료에 반영됩니다. 기준을 넘겨 자격이 사후에 상실되면 그동안 면제받은 보험료를 추징할 수 있으니 소득이 기준선 근처라면 국민건강보험공단(1577-1000)에서 확인소득을 조회해 두는 편이 안전합니다." } },
+        { "@type": "Question", "name": "이자·배당 1,000만 원 이하는 피부양자 소득에 들어가지 않나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국민건강보험법 시행규칙 제44조 제1항 단서는 지역가입자와 직장가입자의 소득월액을 산정할 때 이자·배당 합계가 연 1,000만 원 이하이면 합산하지 않는다고 정하고 있습니다. 다만 피부양자 소득요건을 정한 별표 1의2는 영 제41조제1항 각 호 소득의 합계액을 그대로 보도록 적고 있어, 이 조항이 피부양자 판정에도 적용되는지는 공단 안내가 엇갈립니다. 이 계산기는 보수적으로 이자·배당을 전액 합산해 판정하고, 1,000만 원 이하 금융소득이 있다면 공단에 합산 여부를 확인하도록 안내합니다." } }
+      ]
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">무료 · 회원가입 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
+  </header>
+
+  <h1>2027 건강보험료 · 피부양자 계산기</h1>
+  <p class="kicker">건강보험료율 7.19% 동결 · 장기요양 13.90% — 내 월 보험료와 피부양자 탈락 여부부터</p>
+  <p class="lede">월급 명세서의 건강보험료가 맞는지, 부모님을 피부양자로 올릴 수 있는지, 해지하면 매달 얼마를 더 내야 하는지. <strong>2027년 건강보험료율 7.19%</strong>(동결)와 <strong>장기요양보험료율 0.9994%</strong>(건강보험료의 13.90%) 기준으로 직장·지역가입자의 월 건강보험료와 장기요양보험료를 계산하고, <strong>피부양자 소득 2,000만 원 · 재산세 과세표준 5.4억 원 · 사업소득</strong> 요건의 유지·탈락을 한 화면에서 진단합니다. 아래 숫자는 가상의 샘플입니다 — 내 숫자로 바꿔 보세요.</p>
+
+  <main>
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">입력</h2>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">01</span><span class="nm">가입자 유형과 월 소득</span><span class="sm">2027년 요율 · 원 단위</span></div>
+        <div class="grid two">
+          <div>
+            <label for="kind">가입자 유형</label>
+            <select id="kind">
+              <option value="worker" selected>직장가입자 (근로자 본인 부담)</option>
+              <option value="local">지역가입자</option>
+            </select>
+            <div class="hint">직장은 보수월액의 절반(3.595%)을 근로자가 부담합니다. 지역은 소득보험료 + 재산보험료입니다</div>
+          </div>
+        </div>
+
+        <div id="workerFields">
+          <div class="grid two" style="margin-top:14px">
+            <div>
+              <label for="payMonth">월 보수월액 (원)</label>
+              <input id="payMonth" type="number" value="4000000" min="0" step="10000">
+              <div class="hint">비과세를 뺀 연간 보수총액 ÷ 근무월수. 매년 4월에 정해져 다음 해 3월까지 적용됩니다</div>
+            </div>
+            <div>
+              <label for="outsideAnnual">연간 보수 외 소득 (원)</label>
+              <input id="outsideAnnual" type="number" value="0" min="0" step="100000">
+              <div class="hint">이자·배당·사업·근로·연금·기타소득 합계. 연 2,000만 원을 넘는 부분만 보수 외 소득월액보험료가 붙습니다</div>
+            </div>
+          </div>
+          <div class="grid two" style="margin-top:14px">
+            <div>
+              <label for="outsideEval">보수 외 소득의 소득평가율</label>
+              <select id="outsideEval">
+                <option value="1" selected>100% — 이자·배당·사업·기타소득</option>
+                <option value="0.5">50% — 근로·연금소득</option>
+              </select>
+              <div class="hint">공적연금은 전액을 연금소득으로 본 뒤 평가율 50%를 곱합니다. 이자·배당 합계 1,000만 원 이하는 이 단계에서 빠집니다</div>
+            </div>
+            <div>
+              <label for="locEarn" style="opacity:.45">연간 근로·연금소득 (지역가입자용, 원)</label>
+              <input id="locEarn" type="number" value="0" min="0" step="100000">
+              <div class="hint">총급여·공적연금 연간 지급액. 지역가입자 소득월액에는 50%만 반영됩니다</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="localFields" hidden>
+          <div class="grid two" style="margin-top:14px">
+            <div>
+              <label for="locBiz">연간 사업·기타소득 (원)</label>
+              <input id="locBiz" type="number" value="24000000" min="0" step="100000">
+              <div class="hint">필요경비를 뺀 소득금액. 100% 반영됩니다</div>
+            </div>
+            <div>
+              <label for="locFin">연간 이자·배당소득 (원)</label>
+              <input id="locFin" type="number" value="0" min="0" step="100000">
+              <div class="hint">합계가 연 1,000만 원을 넘으면 전액 반영, 1,000만 원 이하면 0원으로 봅니다</div>
+            </div>
+          </div>
+          <div class="grid two" style="margin-top:14px">
+            <div>
+              <label for="locPoints">재산보험료 부과점수</label>
+              <input id="locPoints" type="number" value="0" min="0" step="1">
+              <div class="hint">공단 고지서의 재산보험료 부과점수. 재산세 과세표준(전월세 평가액 30% 포함)에서 1억 원을 빼고 등급표로 매깁니다</div>
+            </div>
+            <div>
+              <label>재산보험료 점수당 금액</label>
+              <div style="padding:10px 11px;border:1px solid var(--hair);background:var(--paper);font-size:15px;text-align:right;font-variant-numeric:tabular-nums">211.5원</div>
+              <div class="hint">2026·2027년 동결 (건정심 2026-09-08)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result">
+        <h2 class="sr">결과</h2>
+        <div class="big">
+          <div class="num minus" id="outPrem">—</div>
+          <div class="unit">원 · 월 건강보험료 + 장기요양보험료 (내 부담)</div>
+          <span class="badge ok" id="outPremBadge">—</span>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">월 건강보험료</div><div class="v"><span id="outHI">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">월 장기요양보험료</div><div class="v"><span id="outLTC">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">연간 부담 (×12)</div><div class="v"><span id="outYear">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">2026년 대비</div><div class="v"><span id="outDiff">—</span><small>원</small></div></div>
+        </div>
+
+        <h3>계산 단계 (원)</h3>
+        <div class="tblwrap">
+        <table>
+          <thead><tr><th>단계</th><th class="n">금액 (원)</th><th>계산식</th></tr></thead>
+          <tbody id="outSteps"></tbody>
+        </table>
+        </div>
+
+        <p class="win" id="outNotes"></p>
+        <div class="warnbox" id="outWarn" hidden></div>
+      </div>
+    </section>
+
+    <div class="deadline" id="deadlineBox">
+      <b>2027년에 달라지는 것 — 요율은 그대로, 장기요양만 오릅니다.</b> 건강보험료율은 7.19%로 동결되고 지역가입자 재산보험료 부과점수당 금액도 211.5원 그대로입니다(2026-09-08 건정심). 다만 장기요양보험료율이 소득 대비 0.9448%에서 <b>0.9994%</b>로 올라 건강보험료에 붙는 비율이 13.14%에서 <b>13.90%</b>가 됩니다(2026-10-30 장기요양위원회). 건강보험료가 월 10만 원이면 장기요양보험료는 13,900원입니다. 2027년 월별 보험료 상·하한 고시는 2026년 12월 기준 아직 발표되지 않아 이 계산기는 2026년 값(하한 20,160원 · 직장 보수월액보험료 상한 9,183,480원 · 지역·보수 외 상한 4,591,740원)을 적용합니다.
+    </div>
+
+    <section class="card" aria-labelledby="dep-h" style="margin-top:26px">
+      <h2 id="dep-h">피부양자 유지·탈락 자가진단 <span style="font-size:12px;font-weight:400;color:var(--gray)">— 배우자·직계존비속 기준</span></h2>
+      <p style="font-size:13.5px;margin:0 0 14px">직장가입자에게 주로 생계를 의존하는 가족이 내는 보험료는 0원입니다. <strong>부양요건</strong>, <strong>소득요건</strong>, <strong>재산요건</strong>을 모두 충족해야 하고, 하나라도 어긋나면 그 달부터 지역가입자로 바뀝니다. 아래는 연간 금액 기준입니다.</p>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">02</span><span class="nm">부양요건과 소득</span><span class="sm">연간 금액 · 원 단위</span></div>
+        <div class="grid two">
+          <div>
+            <label for="relation">직장가입자와의 관계</label>
+            <select id="relation">
+              <option value="spouse" selected>배우자</option>
+              <option value="lineal">직계존비속(배우자 쪽 포함)과 그 배우자</option>
+              <option value="sibling">형제·자매 (미혼·30세 미만·65세 이상·장애인 등)</option>
+              <option value="other">그 외 친족</option>
+            </select>
+            <div class="hint">형제·자매는 재산 기준이 과세표준 1억 8,000만 원으로 낮아집니다</div>
+          </div>
+          <div>
+            <label for="depPension">연간 공적연금소득 (원)</label>
+            <input id="depPension" type="number" value="12000000" min="0" step="100000">
+            <div class="hint">국민연금·공무원연금 등 그해 받은 금액 전액(비과세 연금 제외). 50%가 아니라 전액 합산합니다</div>
+          </div>
+        </div>
+        <div class="grid two" style="margin-top:14px">
+          <div>
+            <label for="depWork">연간 근로소득 (원)</label>
+            <input id="depWork" type="number" value="0" min="0" step="100000">
+            <div class="hint">비과세를 뺀 총급여(근로소득공제 전)</div>
+          </div>
+          <div>
+            <label for="depFin">연간 이자·배당소득 (원)</label>
+            <input id="depFin" type="number" value="3000000" min="0" step="100000">
+            <div class="hint">과세 대상 이자·배당소득. 이 계산기는 보수적으로 전액 합산합니다</div>
+          </div>
+        </div>
+        <div class="grid two" style="margin-top:14px">
+          <div>
+            <label for="depBiz">연간 사업소득 (원)</label>
+            <input id="depBiz" type="number" value="0" min="0" step="100000">
+            <div class="hint">필요경비를 뺀 소득금액(매출·수입 아님). 사업소득은 원칙적으로 0원이어야 합니다</div>
+          </div>
+          <div>
+            <label for="depOther">연간 기타소득 (원)</label>
+            <input id="depOther" type="number" value="0" min="0" step="100000">
+            <div class="hint">필요경비를 뺀 기타소득금액</div>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label class="check"><input type="checkbox" id="bizReg"> 사업자등록이 있습니다</label>
+          <label class="check"><input type="checkbox" id="rental"> 사업소득에 주택임대소득이 있습니다</label>
+          <label class="check"><input type="checkbox" id="disabled"> 장애인·국가유공자·보훈보상대상자로 등록되어 있습니다</label>
+          <div class="hint">사업자등록이 없으면 사업소득 500만 원 이하까지, 장애인·국가유공자·보훈보상대상자는 등록 여부와 관계없이 500만 원 이하까지 사업소득이 없는 것으로 봅니다. 주택임대소득은 이 예외가 적용되지 않습니다.</div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">03</span><span class="nm">재산요건</span><span class="sm">재산세 과세표준 · 공시가격 아님</span></div>
+        <div class="grid two">
+          <div>
+            <label for="depAsset">재산세 과세표준 합계 (원)</label>
+            <input id="depAsset" type="number" value="200000000" min="0" step="1000000">
+            <div class="hint">토지·건축물·주택·선박·항공기의 재산세 고지서 과세표준 합계. 공시가격이나 시세로 넣지 마세요</div>
+          </div>
+          <div>
+            <label>기준</label>
+            <div style="padding:10px 11px;border:1px solid var(--hair);background:var(--paper);font-size:13.5px;line-height:1.6">5.4억 원 이하 → 소득 2,000만 원 이하<br>5.4억 초과 ~ 9억 이하 → 소득 1,000만 원 이하<br>9억 초과 → 소득과 관계없이 탈락</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result">
+        <h2 class="sr">피부양자 자가진단 결과</h2>
+        <div class="big">
+          <div class="num plus" id="outDep">—</div>
+          <div class="unit">피부양자 자가진단 결과</div>
+          <span class="badge ok" id="outDepBadge">—</span>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">합산소득 (계산 반영)</div><div class="v"><span id="outDepIncome">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">소득 기준선</div><div class="v"><span id="outDepLimit">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">재산세 과세표준</div><div class="v"><span id="outDepAsset">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">재산 기준선</div><div class="v"><span id="outDepAssetLimit">—</span><small>원</small></div></div>
+        </div>
+
+        <h3>요건별 판정</h3>
+        <div class="tblwrap">
+        <table>
+          <thead><tr><th>요건</th><th>판정</th><th>내용</th></tr></thead>
+          <tbody id="outDepRows"></tbody>
+        </table>
+        </div>
+
+        <div class="warnbox" id="outDepWarn" hidden></div>
+      </div>
+    </section>
+
+    <!-- AdSense 슬롯 1 — build_site.py 가 배포 시 로더를 붙입니다. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2 class="sect">피부양자, 이 세 줄만 보세요</h2>
+      <ol class="check-list">
+        <li><b>소득 — 연 2,000만 원 이하</b> — 이자·배당·사업·근로·연금·기타소득을 <strong>전액</strong> 합산합니다. 보험료를 매길 때 근로·연금소득을 50%만 보는 것과 다릅니다. 기혼자는 부부 모두 각자 충족해야 하고, 한 사람이 넘기면 둘 다 자격을 잃습니다.</li>
+        <li><b>사업소득 — 원칙적으로 0원</b> — 사업자등록이 있으면 사업소득이 없어야 합니다. 사업자등록이 없으면 연 500만 원 이하까지 예외지만, <strong>주택임대소득은 예외가 없습니다</strong>. 장애인·국가유공자·보훈보상대상자는 등록 여부와 관계없이 500만 원 이하까지 인정됩니다.</li>
+        <li><b>재산 — 재산세 과세표준 5.4억 원 이하</b> — 공시가격이 아니라 재산세 고지서의 과세표준 합계입니다. 5.4억 원을 넘고 9억 원 이하이면 소득 기준이 연 1,000만 원으로 낮아지고, 9억 원을 넘으면 소득과 관계없이 탈락합니다. 형제·자매는 1억 8,000만 원 이하입니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="sect">이 계산기, 이렇게 씁니다</h2>
+      <ol class="check-list">
+        <li><b>01 · 가입자 유형</b> — 직장가입자는 월급 명세서의 ‘보수월액’(비과세 제외)을 넣습니다. 매년 4월 보수총액 신고로 정해져 다음 해 3월까지 적용됩니다. 지역가입자는 사업·기타소득은 소득금액 100%, 근로·연금소득은 50%, 이자·배당은 1,000만 원을 넘을 때만 전액 반영합니다.</li>
+        <li><b>02 · 피부양자 소득</b> — 소득금액증명·원천징수영수증의 금액을 넣습니다. 근로소득은 총급여(근로소득공제 전), 공적연금은 그해 받은 금액 전액, 사업·기타소득은 필요경비를 뺀 소득금액입니다.</li>
+        <li><b>03 · 재산</b> — 재산세 고지서의 과세표준 합계를 넣습니다. 재산 자료는 매년 6월 1일 기준으로 그해 11월부터 다음 해 10월까지 반영됩니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="sect">이 계산기에 넣은 것 · 뺀 것</h2>
+      <p><b>넣은 것</b> — 2027년 건강보험료율 7.19%(2026-09-08 건정심 동결), 2027년 장기요양보험료율 0.9994%(건강보험료의 13.90%, 2026년 13.14%), 직장가입자 근로자·사용자 50:50 부담(3.595%), 보수 외 소득 2,000만 원 초과분의 소득평가율(이자·배당·사업·기타 100%, 근로·연금 50%), 지역가입자 소득월액 평가(근로·연금 50%, 사업·기타 100%, 이자·배당 1,000만 원 초과 시 전액), 재산보험료 점수당 211.5원, 소득월액 28만 원 이하 하한, 피부양자 소득 2,000만 / 재산 5.4억·9억 / 형제자매 1.8억 / 사업소득 500만 원 예외 / 부부 각자 기준.</p>
+      <p><b>뺀 것</b> — 세대 단위 지역가입자 부과(가족 구성·전월세 평가액·재산 등급표 60구간), 경감·유예(두루누리·농어촌·저소득), 보수월액 산정 자체(상여·성과급의 보수 포함 여부), 국외근무자 50% 경감, 피부양자 부양요건의 동거·소득 요건 세부 심사, 2027년 상·하한 고시. 실제 고지액은 공단 모의계산·고지서로 확인하세요.</p>
+      <p class="src">이 도구는 관리용 계산기이며 세무·보험·의료 조언이 아닙니다. 숫자는 2026년 12월 공개된 보건복지부 보도자료·국민건강보험공단 안내·법령을 기준으로 한 참고값이고, 제도가 바뀌면 달라질 수 있습니다. 원 단위 반올림으로 실제 고지액과 몇 원 차이가 날 수 있습니다.</p>
+    </section>
+
+    <section>
+      <h2 class="sect">자주 묻는 질문</h2>
+      <details open>
+        <summary>2027년 건강보험료율은 얼마인가요?</summary>
+        <p>2027년 건강보험료율은 2026년과 같은 7.19%로 동결됐습니다(2026년 9월 8일 건강보험정책심의위원회 의결). 직장가입자는 근로자와 사용자가 절반씩 부담해 근로자 몫이 3.595%이고, 지역가입자 재산보험료 부과점수당 금액도 211.5원으로 동결됐습니다. 다만 장기요양보험료율은 소득 대비 0.9448%에서 0.9994%로 올라 건강보험료의 13.14%에서 13.90%가 됩니다(2026년 10월 30일 장기요양위원회 의결).</p>
+      </details>
+      <details>
+        <summary>직장가입자와 지역가입자의 보험료 계산은 어떻게 다른가요?</summary>
+        <p>직장가입자는 보수월액에 7.19%를 곱한 보수월액보험료를 근로자와 사용자가 절반씩 부담합니다. 보수 외 소득이 연 2,000만 원을 넘으면 초과분을 12로 나눈 보수 외 소득월액에 소득평가율(이자·배당·사업·기타 100%, 근로·연금 50%)과 7.19%를 곱한 보험료를 본인이 전액 부담합니다. 지역가입자는 소득월액에 7.19%를 곱한 소득보험료와 재산보험료 부과점수 곱하기 211.5원을 더합니다. 근로·연금소득은 50%만, 사업·기타소득은 100% 반영하고 이자·배당은 합계 1,000만 원을 넘을 때만 전액 반영합니다.</p>
+      </details>
+      <details>
+        <summary>피부양자 소득 기준은 얼마인가요?</summary>
+        <p>이자·배당·사업·근로·연금·기타소득을 모두 합친 연간 합산소득이 2,000만 원 이하여야 합니다. 근로소득과 공적연금도 보험료 계산 때처럼 50%만 보는 것이 아니라 전액 합산합니다. 재산세 과세표준이 5억 4,000만 원을 넘고 9억 원 이하이면 소득 기준이 연 1,000만 원으로 낮아지고, 9억 원을 넘으면 소득과 관계없이 탈락합니다. 기혼자는 부부 모두 각자 소득요건을 충족해야 합니다.</p>
+      </details>
+      <details>
+        <summary>피부양자 재산 기준은 공시가격인가요?</summary>
+        <p>아니요. 재산세 과세표준 합계(토지·건축물·주택·선박·항공기)를 기준으로 봅니다. 5억 4,000만 원 이하이면 소득 2,000만 원 이하 조건으로 유지되고, 5억 4,000만 원 초과 9억 원 이하이면 소득 1,000만 원 이하일 때만 유지됩니다. 9억 원을 넘으면 소득과 관계없이 탈락합니다. 형제·자매는 과세표준 1억 8,000만 원 이하의 별도 기준을 적용받습니다. 재산 자료는 매년 6월 1일 기준이 그해 11월부터 다음 해 10월까지 반영됩니다.</p>
+      </details>
+      <details>
+        <summary>퇴직 후 연금이나 이자 소득이 생기면 언제 반영되나요?</summary>
+        <p>1월부터 10월까지는 전전년도 소득, 11월과 12월에는 전년도 소득 자료가 쓰이고, 연금소득은 해마다 전년도 자료가 반영됩니다. 예를 들어 2026년에 발생한 이자·배당·사업소득은 2027년 11월부터 2028년 10월 보험료에 반영됩니다. 기준을 넘겨 자격이 사후에 상실되면 그동안 면제받은 보험료를 추징할 수 있으니 소득이 기준선 근처라면 국민건강보험공단(1577-1000)에서 확인소득을 조회해 두는 편이 안전합니다.</p>
+      </details>
+      <details>
+        <summary>이자·배당 1,000만 원 이하는 피부양자 소득에 들어가지 않나요?</summary>
+        <p>국민건강보험법 시행규칙 제44조 제1항 단서는 지역가입자와 직장가입자의 소득월액을 산정할 때 이자·배당 합계가 연 1,000만 원 이하이면 합산하지 않는다고 정하고 있습니다. 다만 피부양자 소득요건을 정한 별표 1의2는 영 제41조제1항 각 호 소득의 합계액을 그대로 보도록 적고 있어, 이 조항이 피부양자 판정에도 적용되는지는 공단 안내가 엇갈립니다. 이 계산기는 보수적으로 이자·배당을 전액 합산해 판정하고, 1,000만 원 이하 금융소득이 있다면 공단에 합산 여부를 확인하도록 안내합니다.</p>
+      </details>
+    </section>
+
+    <!-- AdSense slot 2 — second and last slot on the page. Resist adding a third. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+
+<!-- CTA:start -->
+  <style>
+    .cta{margin:36px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
+    .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
+    .cta h2{font:400 21px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
+    .cta p{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--ink-soft,#4a4a4d);max-width:68ch}
+    .cta .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 14px}
+    .cta a.item{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--hair,#dad7d0);
+      background:var(--paper,#fbfaf7);padding:12px 14px;transition:border-color .15s ease,background .15s ease}
+    .cta a.item:hover{border-color:var(--accent,#9e4d33);background:#fff}
+    .cta a.item .pf{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .cta a.item .nm{font-size:14px;font-weight:700;color:var(--ink,#161618);line-height:1.45}
+    .cta a.item .pr{font-size:12.5px;color:var(--ink-soft,#4a4a4d)}
+    .cta a.item .go{font-size:12.5px;font-weight:700;color:var(--accent,#9e4d33);margin-top:2px}
+    .cta .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .cta a.btn{display:inline-block;text-decoration:none;font-size:13px;padding:10px 15px;
+      border:1px solid var(--ink,#161618);color:var(--ink,#161618);background:#fff;transition:background .15s ease,color .15s ease}
+    .cta a.btn:hover{background:var(--ink,#161618);color:#fff}
+    .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.55}
+    .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#4a4a4d)}
+    .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
+  </style>
+  <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
+    <div class="k">From the same studio · 바로 결제 가능한 상품 6개</div>
+    <h2>계산 다음에 필요한 파일, 지금 바로 결제하실 수 있습니다.</h2>
+    <p>아래 6개는 2026-12-20 현재 판매 중인 MonoCraft Studio 상품입니다. 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <div class="shop">
+      <a class="item" href="https://kmong.com/gig/917947" rel="noopener"><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 Minimal Calendar &amp; Planner</span><span class="pr">$12</span><span class="go">결제하고 바로 받기 →</span></a>
+    </div>
+    <div class="row">
+      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">심사 중 신상품 — 크몽 @MonoCraftStudio 프로필 →</a>
+      <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
+    </div>
+    <p class="more">같은 스튜디오의 다른 무료 계산기: <a href="/severance-tax/">퇴직금 실수령액·퇴직소득세 계산기 →</a> · <a href="/yearend-refund/">10초 연말정산 환급 계산기 →</a></p>
+    <p class="fine">크몽 2호·7~14호는 심사 승인 대기 중이라 판매 페이지가 아직 열리지 않아 링크하지 않았습니다. 승인되는 대로 크몽 프로필에 표시됩니다. · 납품 후 7일 무상 A/S · Gumroad는 즉시 다운로드.</p>
+  </section>
+  <!-- CTA:end -->
+
+<!-- COUPANG:start -->
+  <style>
+    .rec{margin:40px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+    .rec .rec-title{font:400 21px/1.3 "Georgia","Times New Roman",serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
+    .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .rec .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .rec .rec-card{display:flex;flex-direction:column;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:18px 20px}
+    .rec .rec-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#9e4d33);margin:0 0 6px}
+    .rec .rec-card h3{font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.4;margin:0 0 4px;color:var(--ink,#161618)}
+    .rec .rec-meta{margin:0 0 8px;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
+    .rec .rec-desc{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft,#4a4a4d);line-height:1.65}
+    .rec .rec-disc{margin:auto 0 8px;padding-top:10px;border-top:1px solid var(--hair,#dad7d0);font-size:11.5px;color:var(--gray,#8c8b87);line-height:1.55}
+    .rec .rec-disc span{display:block;font-size:11px}
+    .rec a.rec-btn{display:inline-block;align-self:flex-start;text-decoration:none;font-size:13px;font-weight:600;padding:10px 15px;
+      border:1px solid var(--ink,#161618);background:var(--ink,#161618);color:#fff;transition:background .15s ease,border-color .15s ease}
+    .rec a.rec-btn:hover{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .rec a.rec-btn:focus-visible{outline:2px solid var(--accent,#9e4d33);outline-offset:2px}
+    @media (max-width:480px){.rec{padding-top:16px}.rec .rec-card{padding:16px}}
+  </style>
+  <section class="rec" aria-labelledby="rec-h">
+    <div class="rec-head">
+      <h2 class="rec-title" id="rec-h">함께 보면 좋은 것</h2>
+      <span class="rec-kicker">Picked for this page · 추천</span>
+    </div>
+    <div class="rec-grid">
+      <article class="rec-card">
+        <div class="rec-tag">연금 · 절세</div>
+        <h3>연금 절세 공식</h3>
+        <p class="rec-meta">알에이치코리아 · 김규현 · 20,700원</p>
+        <p class="rec-desc">연금저축·IRP·퇴직연금을 세금 관점에서 정리하는 책. 연말정산·연금계좌 세액공제를 계산한 다음에 이어 보기 좋습니다.</p>
+        <p class="rec-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <a class="rec-btn" href="https://link.coupang.com/a/jBkGapJgLA" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+      </article>
+    </div>
+  </section>
+  <!-- COUPANG:end -->
+
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · 2027 건강보험료 · 피부양자 계산기 v1.0 · <a href="../" style="color:inherit">← 도구 전체 보기</a></div>
+    <div>입력값 저장·전송 없음 · 광고는 Google이 게재합니다</div>
+    <div class="cta-links">이 도구는 무료입니다 · 유료 작업: <a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 프로필</a> · <a href="/about/">스튜디오 소개</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (순수 함수 · Python 검증 대상) =====
+  // 금액 단위: 원. 비율: 소수 (0.0719 = 7.19%).
+  var CORE = {
+    RATE_HI: 0.0719,              // 2026·2027 건강보험료율 7.19% (2026-09-08 건정심 동결)
+    RATIO_LTC_2027: 0.1390,       // 2027 장기요양보험료 = 건강보험료 × 13.90% (0.9994% ÷ 7.19%)
+    RATIO_LTC_2026: 0.1314,       // 2026 = 13.14% (0.9448% ÷ 7.19%)
+    MIN_PREM: 20160,              // 2026 고시 월별 보험료 하한 (지역·직장 보수월액)
+    MAX_WORKER_BASE: 9183480,     // 직장 보수월액보험료 상한 (전체, 근로자+사용자)
+    MAX_OTHER: 4591740,           // 보수 외 소득월액보험료·지역가입자 월 보험료 상한
+    LOCAL_MIN_INCOME: 280000,     // 소득월액 28만 원 이하 → 하한
+    OUTSIDE_DEDUCT: 20000000,     // 직장 보수 외 소득 공제 2,000만 원
+    FIN_EXEMPT: 10000000,         // 지역 이자·배당 1,000만 원 초과 시 전액 반영
+    POINT_VALUE: 211.5,           // 재산보험료 부과점수당 금액 (동결)
+    DEP_INCOME: 20000000,         // 피부양자 합산소득 기준
+    DEP_INCOME_HIGH: 10000000,    // 재산 5.4억 초과 시 소득 기준
+    DEP_ASSET: 540000000,
+    DEP_ASSET_MAX: 900000000,
+    DEP_ASSET_SIBLING: 180000000,
+    DEP_BIZ_EXCEPT: 5000000,
+    xround: function(x){ return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); },
+    won: function(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); },
+    // 직장: 보수월액보험료 (전체) — 상한·하한 적용
+    workerBaseFull: function(payMonth){
+      return CORE.xround(Math.min(CORE.MAX_WORKER_BASE, Math.max(CORE.MIN_PREM, payMonth * CORE.RATE_HI)));
+    },
+    // 직장: 보수 외 소득월액 = (연 보수외소득 − 2,000만) ÷ 12 × 평가율
+    workerOutsideMonth: function(outsideAnnual, evalRate){
+      return Math.max(0, outsideAnnual - CORE.OUTSIDE_DEDUCT) / 12 * evalRate;
+    },
+    worker: function(payMonth, outsideAnnual, evalRate){
+      var baseFull = CORE.workerBaseFull(payMonth);
+      var baseWorker = CORE.xround(baseFull / 2);          // 근로자 50%
+      var outMonth = CORE.workerOutsideMonth(outsideAnnual, evalRate);
+      var outHI = outMonth > 0 ? Math.min(CORE.MAX_OTHER, CORE.xround(outMonth * CORE.RATE_HI)) : 0;
+      var health = baseWorker + outHI;
+      var ltc = CORE.xround(health * CORE.RATIO_LTC_2027);
+      var ltc2026 = CORE.xround(health * CORE.RATIO_LTC_2026);
+      return { baseFull: baseFull, baseWorker: baseWorker, outMonth: outMonth, outHI: outHI,
+               health: health, ltc: ltc, total: health + ltc,
+               ltc2026: ltc2026, total2026: health + ltc2026,
+               diff: (health + ltc) - (health + ltc2026) };
+    },
+    // 지역: 연간 반영 소득 = 근로·연금 × 50% + 사업·기타 + (이자·배당 > 1,000만 ? 전액 : 0)
+    localAnnual: function(earn, biz, fin){
+      return earn * 0.5 + biz + (fin > CORE.FIN_EXEMPT ? fin : 0);
+    },
+    // 지역: 소득보험료 — 소득월액 28만 원 이하이면 하한 20,160원
+    localIncomePremium: function(annual){
+      var m = annual / 12;
+      return m <= CORE.LOCAL_MIN_INCOME ? CORE.MIN_PREM : CORE.xround(m * CORE.RATE_HI);
+    },
+    local: function(earn, biz, fin, points){
+      var annual = CORE.localAnnual(earn, biz, fin);
+      var income = CORE.localIncomePremium(annual);
+      var prop = CORE.xround(points * CORE.POINT_VALUE);
+      var health = Math.min(CORE.MAX_OTHER, Math.max(CORE.MIN_PREM, income + prop));
+      var ltc = CORE.xround(health * CORE.RATIO_LTC_2027);
+      var ltc2026 = CORE.xround(health * CORE.RATIO_LTC_2026);
+      return { annual: annual, month: annual / 12, income: income, prop: prop, health: health,
+               ltc: ltc, total: health + ltc, ltc2026: ltc2026, total2026: health + ltc2026,
+               diff: (health + ltc) - (health + ltc2026) };
+    },
+    // 피부양자 판정 — 소득은 전액 합산(근로·연금 50% 평가 없음), 이자·배당도 전액 합산(보수적)
+    dep: function(o){
+      var sibling = o.relation === "sibling";
+      var rows = [], reasons = [];
+      var pass = true;
+      // 1) 부양요건
+      var supportOk = o.relation !== "other";
+      rows.push({ k: "부양요건", ok: supportOk,
+        v: supportOk ? (sibling ? "형제·자매 (재산 1.8억 기준)" : "배우자·직계존비속과 그 배우자") : "부양요건에 해당하지 않는 친족" });
+      if (!supportOk){ pass = false; reasons.push("부양요건: 배우자·직계존비속(그 배우자) 또는 요건을 갖춘 형제·자매만 피부양자가 될 수 있습니다."); }
+      // 2) 사업소득
+      var bizCounted = o.biz;
+      var bizOk = true, bizNote = "사업소득 없음";
+      if (o.biz > 0){
+        var except = (!o.bizReg || o.disabled) && !o.rental && o.biz <= CORE.DEP_BIZ_EXCEPT;
+        if (o.rental){ bizOk = false; bizNote = "주택임대소득 있음 — 500만 원 예외 적용 불가"; }
+        else if (except){ bizCounted = 0; bizNote = "500만 원 이하 예외 — 0원으로 봄"; }
+        else if (o.bizReg && !o.disabled){ bizOk = false; bizNote = "사업자등록 있음 — 사업소득은 0원이어야 함"; }
+        else if (o.biz > CORE.DEP_BIZ_EXCEPT){ bizOk = false; bizNote = "사업소득 500만 원 초과"; }
+        else { bizOk = false; bizNote = "사업소득 요건 미충족"; }
+      }
+      rows.push({ k: "사업소득", ok: bizOk, v: bizNote });
+      if (!bizOk){ pass = false; reasons.push("사업소득: " + bizNote + " — 사업소득이 있으면 피부양자에서 탈락합니다."); }
+      // 3) 소득요건
+      var total = o.pension + o.work + bizCounted + o.finance + o.other;
+      var assetLimit = sibling ? CORE.DEP_ASSET_SIBLING : CORE.DEP_ASSET;
+      // 형제·자매는 1.8억 이하만 인정. 그 외는 9억 이하까지 재산요건 통과(5.4억 초과 시 소득 1,000만 원 이하)
+      var assetOk = sibling ? (o.asset <= CORE.DEP_ASSET_SIBLING) : (o.asset <= CORE.DEP_ASSET_MAX);
+      var incomeLimit = CORE.DEP_INCOME;
+      if (!sibling && o.asset > CORE.DEP_ASSET) incomeLimit = CORE.DEP_INCOME_HIGH;
+      var incomeOk = total <= incomeLimit;
+      rows.push({ k: "소득요건", ok: incomeOk, v: "합산 " + CORE.won(total) + "원 / 기준 " + CORE.won(incomeLimit) + "원" });
+      rows.push({ k: "재산요건", ok: assetOk, v: (sibling ? "형제·자매 " : "") + "과세표준 " + CORE.won(o.asset) + "원 / 기준 " + CORE.won(assetLimit) + "원" });
+      if (!incomeOk){ pass = false; reasons.push("소득요건: 합산소득 " + CORE.won(total) + "원이 기준 " + CORE.won(incomeLimit) + "원을 " + CORE.won(total - incomeLimit) + "원 넘습니다."); }
+      if (!assetOk){
+        pass = false;
+        reasons.push(sibling ? "재산요건: 형제·자매는 재산세 과세표준 1억 8,000만 원 이하여야 합니다."
+                             : "재산요건: 재산세 과세표준 " + CORE.won(o.asset) + "원이 9억 원을 넘어 소득과 관계없이 탈락입니다.");
+      } else if (!sibling && o.asset > CORE.DEP_ASSET && !incomeOk){
+        reasons.push("재산세 과세표준이 5억 4,000만 원을 넘어 소득 기준이 연 1,000만 원으로 낮아졌습니다.");
+      }
+      return { pass: pass, total: total, incomeLimit: incomeLimit, assetLimit: assetLimit,
+               incomeOk: incomeOk, assetOk: assetOk, bizOk: bizOk, supportOk: supportOk,
+               bizCounted: bizCounted, rows: rows, reasons: reasons };
+    }
+  };
+  // ===== CORE END =====
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function sel(id){ var e = $(id); return e ? e.value : ""; }
+  function chk(id){ var e = $(id); return !!(e && e.checked); }
+
+  function renderPremium(){
+    var kind = sel("kind");
+    $("workerFields").hidden = kind !== "worker";
+    $("localFields").hidden = kind !== "local";
+
+    var res, steps = "", badge = "", warns = [];
+    var payMonth = Math.max(0, num("payMonth"));
+    var outsideAnnual = Math.max(0, num("outsideAnnual"));
+    var evalRate = parseFloat(sel("outsideEval")) || 1;
+
+    if (kind === "worker"){
+      res = CORE.worker(payMonth, outsideAnnual, evalRate);
+      badge = "직장가입자 · 근로자 본인 부담";
+      steps += '<tr><td>① 월 보수월액</td><td class="n">' + fmt(payMonth) + '</td><td>비과세 제외 · 4월에 정해 다음 해 3월까지</td></tr>';
+      steps += '<tr><td>② 보수월액보험료 (7.19%)</td><td class="n">' + fmt(res.baseFull) + '</td><td>월 보수월액 × 7.19% (상한 9,183,480 · 하한 20,160)</td></tr>';
+      steps += '<tr><td>③ 근로자 본인 부담 (50%)</td><td class="n">' + fmt(res.baseWorker) + '</td><td>② ÷ 2 (근로자 3.595% · 사용자 3.595%)</td></tr>';
+      steps += '<tr><td>④ 보수 외 소득월액</td><td class="n">' + fmt(CORE.xround(res.outMonth)) + '</td><td>max(0, ' + fmt(outsideAnnual) + ' − 2,000만) ÷ 12 × ' + (evalRate === 0.5 ? "50%" : "100%") + '</td></tr>';
+      steps += '<tr><td>⑤ 보수 외 소득월액보험료</td><td class="n">' + fmt(res.outHI) + '</td><td>④ × 7.19% (본인 전액 · 상한 4,591,740)</td></tr>';
+      steps += '<tr class="now"><td>⑥ 월 건강보험료 (③+⑤)</td><td class="n">' + fmt(res.health) + '</td><td>보수월액 + 보수 외 소득월액</td></tr>';
+      steps += '<tr><td>⑦ 장기요양보험료 (13.90%)</td><td class="n">' + fmt(res.ltc) + '</td><td>⑥ × 13.90% (2027년 0.9994% ÷ 7.19%)</td></tr>';
+      steps += '<tr class="total"><td>⑧ 월 부담 합계 (⑥+⑦)</td><td class="n">' + fmt(res.total) + '</td><td>급여 명세서에서 빠지는 건강보험료 합계</td></tr>';
+      if (payMonth * CORE.RATE_HI > CORE.MAX_WORKER_BASE) warns.push("보수월액보험료가 상한(9,183,480원)에 걸렸습니다 — 보수월액 " + fmt(payMonth) + "원 × 7.19% 대신 상한을 적용했습니다.");
+      if (payMonth * CORE.RATE_HI < CORE.MIN_PREM) warns.push("보수월액보험료가 하한(20,160원, 근로자 10,080원)에 걸렸습니다.");
+      if (outsideAnnual > CORE.OUTSIDE_DEDUCT) warns.push("보수 외 소득이 연 2,000만 원을 넘어 초과분에 보수 외 소득월액보험료가 붙었습니다 — 회사와 나누지 않고 본인이 전액 부담합니다.");
+      if (outsideAnnual > 0 && outsideAnnual <= CORE.OUTSIDE_DEDUCT) warns.push("보수 외 소득이 연 2,000만 원 이하라 보수 외 소득월액보험료는 0원입니다.");
+      $("outNotes").textContent = "2027년 요율 기준: 건강보험료율 7.19%(2026-09-08 건정심 동결) · 장기요양보험료는 건강보험료의 13.90%(2026-10-30 장기요양위원회). 2026년 장기요양 비율 13.14%로 계산한 월 부담은 " + fmt(res.total2026) + "원으로, 2027년에는 " + fmt(res.diff) + "원 늘어납니다.";
+    } else {
+      var earn = Math.max(0, num("locEarn"));
+      var biz = Math.max(0, num("locBiz"));
+      var fin = Math.max(0, num("locFin"));
+      var points = Math.max(0, num("locPoints"));
+      res = CORE.local(earn, biz, fin, points);
+      badge = "지역가입자 · 소득보험료 + 재산보험료";
+      steps += '<tr><td>① 연간 반영 소득</td><td class="n">' + fmt(res.annual) + '</td><td>근로·연금 ' + fmt(earn) + '×50% + 사업·기타 ' + fmt(biz) + ' + 이자·배당 ' + fmt(fin > CORE.FIN_EXEMPT ? fin : 0) + '</td></tr>';
+      steps += '<tr><td>② 소득월액</td><td class="n">' + fmt(CORE.xround(res.month)) + '</td><td>① ÷ 12</td></tr>';
+      steps += '<tr><td>③ 소득보험료</td><td class="n">' + fmt(res.income) + '</td><td>' + (res.month <= CORE.LOCAL_MIN_INCOME ? "소득월액 28만 원 이하 → 하한 20,160원" : "② × 7.19%") + '</td></tr>';
+      steps += '<tr><td>④ 재산보험료</td><td class="n">' + fmt(res.prop) + '</td><td>부과점수 ' + fmt(points) + ' × 211.5원</td></tr>';
+      steps += '<tr class="now"><td>⑤ 월 건강보험료 (③+④)</td><td class="n">' + fmt(res.health) + '</td><td>하한 20,160 · 상한 4,591,740</td></tr>';
+      steps += '<tr><td>⑥ 장기요양보험료 (13.90%)</td><td class="n">' + fmt(res.ltc) + '</td><td>⑤ × 13.90% (2027년)</td></tr>';
+      steps += '<tr class="total"><td>⑦ 월 부담 합계 (⑤+⑥)</td><td class="n">' + fmt(res.total) + '</td><td>지역가입자 세대 월 보험료 (내 부담)</td></tr>';
+      if (res.month <= CORE.LOCAL_MIN_INCOME) warns.push("소득월액이 28만 원 이하라 소득보험료에 하한 20,160원을 적용했습니다.");
+      if (fin > 0 && fin <= CORE.FIN_EXEMPT) warns.push("이자·배당 " + fmt(fin) + "원은 1,000만 원 이하라 소득월액에 반영하지 않았습니다.");
+      if (fin > CORE.FIN_EXEMPT) warns.push("이자·배당 " + fmt(fin) + "원이 1,000만 원을 넘어 전액 소득월액에 반영했습니다.");
+      if (res.income + res.prop > CORE.MAX_OTHER) warns.push("지역가입자 월 보험료가 상한(4,591,740원)에 걸렸습니다.");
+      $("outNotes").textContent = "2027년 요율 기준: 건강보험료율 7.19% · 재산보험료 부과점수당 211.5원(2026-09-08 건정심 동결) · 장기요양보험료는 건강보험료의 13.90%(2026년 13.14%). 2026년 비율로 계산한 월 부담은 " + fmt(res.total2026) + "원으로, 2027년에는 " + fmt(res.diff) + "원 늘어납니다.";
+    }
+
+    var pEl = $("outPrem");
+    pEl.textContent = fmt(res.total);
+    pEl.className = "num minus";
+    $("outPremBadge").textContent = badge;
+    $("outPremBadge").className = "badge ok";
+    $("outHI").textContent = fmt(res.health);
+    $("outLTC").textContent = fmt(res.ltc);
+    $("outYear").textContent = fmt(res.total * 12);
+    $("outDiff").textContent = (res.diff >= 0 ? "+" : "−") + fmt(Math.abs(res.diff));
+    $("outSteps").innerHTML = steps;
+    var wEl = $("outWarn");
+    if (warns.length){ wEl.hidden = false; wEl.innerHTML = warns.join("<br>"); } else { wEl.hidden = true; wEl.innerHTML = ""; }
+  }
+
+  function renderDep(){
+    var o = {
+      relation: sel("relation"),
+      pension: Math.max(0, num("depPension")),
+      work: Math.max(0, num("depWork")),
+      biz: Math.max(0, num("depBiz")),
+      bizReg: chk("bizReg"),
+      rental: chk("rental"),
+      disabled: chk("disabled"),
+      finance: Math.max(0, num("depFin")),
+      other: Math.max(0, num("depOther")),
+      asset: Math.max(0, num("depAsset"))
+    };
+    var r = CORE.dep(o);
+    var dEl = $("outDep");
+    dEl.textContent = r.pass ? "유지 가능" : "탈락 — 지역가입자 전환";
+    dEl.className = "num " + (r.pass ? "plus" : "minus");
+    var bEl = $("outDepBadge");
+    bEl.textContent = r.pass ? "요건 충족 — 공단 확인 필요" : "미충족 " + r.reasons.length + "건";
+    bEl.className = "badge " + (r.pass ? "ok" : "bad");
+
+    $("outDepIncome").textContent = fmt(r.total);
+    $("outDepLimit").textContent = fmt(r.incomeLimit);
+    $("outDepAsset").textContent = fmt(o.asset);
+    $("outDepAssetLimit").textContent = fmt(r.assetLimit);
+
+    var rows = "";
+    for (var i = 0; i < r.rows.length; i++){
+      var row = r.rows[i];
+      rows += "<tr" + (row.ok ? "" : ' class="now"') + "><td>" + row.k + "</td><td>" + (row.ok ? "통과" : "미충족") + "</td><td>" + row.v + "</td></tr>";
+    }
+    $("outDepRows").innerHTML = rows;
+
+    var notes = [];
+    if (!r.pass) notes = notes.concat(r.reasons);
+    if (r.pass) notes.push("표시된 요건은 충족하지만 실제 자격은 공단 심사(부양요건·소득 자료 연도)로 확정됩니다.");
+    if (o.finance > 0 && o.finance <= CORE.FIN_EXEMPT) notes.push("이자·배당 " + fmt(o.finance) + "원은 1,000만 원 이하입니다. 소득월액 산정에서는 빠지지만 피부양자 소득 합산에 적용되는지는 공단 안내가 엇갈려 전액 합산으로 판정했습니다 — 공단(1577-1000) 확인을 권합니다.");
+    notes.push("기혼자는 부부 모두 소득요건을 충족해야 하며, 한 사람이 넘기면 둘 다 자격을 잃습니다. 부부 합산으로 2,000만 원을 비교하는 것이 아닙니다.");
+    notes.push("소득은 1~10월 전전년도, 11~12월 전년도 자료가 쓰이고 연금은 해마다 전년도 자료가 반영됩니다. 재산은 6월 1일 기준이 그해 11월부터 다음 해 10월까지 반영됩니다.");
+    var dW = $("outDepWarn");
+    dW.hidden = false;
+    dW.className = r.pass ? "win" : "warnbox";
+    dW.innerHTML = notes.join("<br>");
+  }
+
+  var ids = ["kind", "payMonth", "outsideAnnual", "outsideEval", "locEarn", "locBiz", "locFin", "locPoints",
+             "relation", "depPension", "depWork", "depBiz", "depFin", "depOther", "depAsset", "bizReg", "rental", "disabled"];
+  for (var i = 0; i < ids.length; i++){
+    var el = $(ids[i]);
+    if (el && el.addEventListener){ el.addEventListener("input", function(){ renderPremium(); renderDep(); }); el.addEventListener("change", function(){ renderPremium(); renderDep(); }); }
+  }
+  renderPremium();
+  renderDep();
+})();
+</script>
+</body>
+</html>

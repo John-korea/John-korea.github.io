@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026~2027 퇴직금 실수령액 &amp; 퇴직소득세·IRP 절세 10초 계산기 — 근속연수·월평균급여 | MonoCraft Tools</title>
+<meta name="description" content="근속연수와 월평균급여를 넣으면 퇴직금, 근속연수공제·환산급여공제·기본세율로 계산한 퇴직소득세(지방소득세 포함)와 실수령액, IRP 과세이연 시 연금수령 감면(30%·40%·50%) 절세액을 바로 계산합니다.">
+<link rel="canonical" href="https://john-korea.github.io/severance-tax/">
+<meta property="og:title" content="2026~2027 퇴직금 실수령액 &amp; 퇴직소득세·IRP 절세 10초 계산기 — 근속연수·월평균급여">
+<meta property="og:description" content="퇴직금 1억·근속 20년이면 세금 123만 원. 퇴직소득세 6단계 계산과 IRP 과세이연 30·40·50% 감면을 숫자로 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://john-korea.github.io/severance-tax/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#4a4a4d; --gray:#8c8b87; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 "Georgia","Times New Roman",serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.14em;color:var(--gray)}
+  h1{font:800 38px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 10px;letter-spacing:-.035em}
+  .kicker{font-size:15px;font-weight:700;color:#7d3a26;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:760px;margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px}
+  h2{font:700 22px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 12px;letter-spacing:-.02em}
+  h2.sect{margin:46px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .grp{border-top:1px solid var(--hair);padding-top:18px;margin-top:20px}
+  .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .grp .ttl{display:flex;gap:10px;align-items:baseline;margin-bottom:14px;flex-wrap:wrap}
+  .grp .no{font:400 12px/1 "Georgia",serif;letter-spacing:.16em;color:var(--accent)}
+  .grp .nm{font-size:14px;font-weight:600}
+  .grp .sm{font-size:11.5px;color:var(--gray)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:860px){.grid,.grid.three{grid-template-columns:repeat(2,1fr)} h1{font-size:27px}}
+  @media (max-width:480px){.grid,.grid.two,.grid.three{grid-template-columns:1fr}}
+  label{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--gray);margin-bottom:6px}
+  select,input[type=number]{
+    width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums
+  }
+  input[type=number]{text-align:right}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.5}
+  .check{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-soft);padding:9px 0}
+  .check input{width:16px;height:16px;accent-color:var(--accent)}
+  .result{margin-top:26px;border-top:2px solid var(--ink);padding-top:22px}
+  .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .big .num{font:400 46px/1 "Georgia","Times New Roman",serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .big .num.plus{color:var(--ok)}
+  .big .num.minus{color:var(--warn)}
+  .big .unit{font-size:16px;color:var(--gray);padding-bottom:6px}
+  .badge{display:inline-block;font-size:13px;font-weight:700;padding:5px 11px;border:1px solid var(--faint);
+    margin-bottom:7px;letter-spacing:.02em}
+  .badge.ok{color:var(--ok);border-color:#9bbf9f;background:#eef5ee}
+  .badge.warn{color:#6e5a00;border-color:#d9c46a;background:#fbf5d9}
+  .badge.bad{color:var(--warn);border-color:var(--accent-l);background:#fdf1ec}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;color:var(--gray)}
+  .fact .v{font:400 21px/1.3 "Georgia","Times New Roman",serif;font-variant-numeric:tabular-nums;margin-top:2px}
+  .fact .v small{font-size:12px;color:var(--gray);margin-left:3px}
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  th,td{padding:8px 7px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle}
+  th{font-size:11px;letter-spacing:.02em;color:var(--gray);font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tbody tr.now td{background:#fff8e6;font-weight:600}
+  tbody tr.best td{background:#f1f7f1;font-weight:600}
+  tbody tr.total td{border-top:2px solid var(--ink);font-weight:600}
+  .win{margin:14px 0 0;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.6}
+  .warnbox{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;
+    color:#7d3a26;font-size:13.5px;line-height:1.6}
+  .deadline{margin:26px 0 0;padding:16px 18px;border-left:3px solid var(--accent);background:#fffdf9;
+    font-size:14px;line-height:1.65;color:var(--ink-soft)}
+  .deadline b{color:var(--ink)}
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.7}
+  ol.check-list{list-style:none;counter-reset:c;padding:0;margin:18px 0 0}
+  ol.check-list li{counter-increment:c;position:relative;padding:12px 0 12px 42px;border-bottom:1px solid var(--hair);font-size:14px}
+  ol.check-list li:before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font:400 12px/1 "Georgia",serif;letter-spacing:.12em;color:var(--accent)}
+  ol.check-list b{color:var(--ink);font-weight:600}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tblwrap{overflow-x:auto}
+</style>
+<!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2026~2027 퇴직금 실수령액 & 퇴직소득세·IRP 절세 10초 계산기",
+      "url": "https://john-korea.github.io/severance-tax/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "근속연수와 월평균급여를 넣으면 퇴직금, 근속연수공제·환산급여공제·기본세율로 계산한 퇴직소득세와 실수령액, IRP 과세이연 시 연금수령 감면(30%·40%·50%) 절세액을 계산하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "MonoCraft Studio" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "퇴직소득세는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직소득금액에서 근속연수공제를 뺀 금액을 근속연수로 나누고 12를 곱한 환산급여에서 다시 환산급여공제를 뺀 뒤, 그 과세표준에 기본세율(6~45%)을 적용한 환산산출세액을 12로 나누고 근속연수를 곱해 산출세액을 구합니다. 여기에 소득세의 10%인 지방소득세를 더합니다(소득세법 제48조·제55조·제129조)." } },
+        { "@type": "Question", "name": "같은 퇴직금인데 근속연수에 따라 세금이 왜 달라지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "근속연수가 길수록 근속연수공제가 커지고, 남은 금액을 근속연수로 나눠 12를 곱한 환산급여가 작아져 낮은 세율 구간에 머뭅니다. 예를 들어 퇴직금 1억 원이면 근속 10년은 지방소득세 포함 426만 2,500원, 근속 20년은 123만 2,000원입니다. 근속연수는 1년 미만 끝수가 있으면 1년으로 올립니다." } },
+        { "@type": "Question", "name": "퇴직금을 IRP로 받으면 세금이 어떻게 달라지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직금을 개인형퇴직연금(IRP) 계좌로 받으면 퇴직소득세를 당장 떼지 않고 과세를 뒤로 미룹니다. 나중에 연금으로 나눠 받으면 2026년 1월 1일 이후 수령분부터 연금 실제 수령연차 10년차 이하는 퇴직소득세의 30%, 11~20년차는 40%, 21년차 이후는 50%를 감면합니다. 다만 만 55세까지 원칙적으로 묶이고, 연금수령한도를 넘겨 찾으면 감면 없이 퇴직소득세가 붙습니다." } },
+        { "@type": "Question", "name": "누구는 퇴직금을 IRP로 꼭 받아야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "만 55세 미만에 퇴직하고 퇴직급여가 300만 원을 넘으면 근로자퇴직급여 보장법 제9조에 따라 IRP 계좌로 지급해야 합니다. 반대로 55세 이후 퇴직했거나 퇴직급여가 300만 원 이하이면 일반 계좌로 바로 받을 수 있고, 원하면 IRP로 받아 과세이연을 선택할 수도 있습니다." } },
+        { "@type": "Question", "name": "IRP에 넣은 퇴직금도 세액공제 한도 900만 원에 포함되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. IRP로 옮긴 퇴직금은 연금계좌 세액공제 대상 납입액(연금저축 600만 원 + IRP 300만 원, 합산 900만 원)에서 빠집니다. 세액공제를 더 받으려면 별도로 본인 돈을 납입해야 하고, 퇴직금이 입금된 IRP 계좌에 납입하면 연금수령 개시 전까지 계속 납입할 수 있습니다." } },
+        { "@type": "Question", "name": "2027년 퇴직소득세 제도는 바뀌나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 기준으로 확인되는 법령에서는 2027년 퇴직에도 근속연수공제·환산급여공제·기본세율 구조가 그대로 적용됩니다. 연금수령 감면 30%·40%·50%도 2026년 1월 1일부터 이미 시행 중입니다. 2027년 예정으로 국회를 통과한 청년 퇴직연금계좌 납입 세액공제율 15% 상향 등은 공포 전이며 퇴직금 과세 구조와는 별개입니다. 퇴직 시점에 개정 여부를 다시 확인하세요." } }
+      ]
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">무료 · 회원가입 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
+  </header>
+
+  <h1>2026~2027 퇴직금 실수령액 · 퇴직소득세 · IRP 계산기</h1>
+  <p class="kicker">같은 1억 원인데 근속 10년은 426만 원, 20년은 123만 원 — 내 퇴직금 실수령액부터</p>
+  <p class="lede">근속연수와 월평균급여를 넣으면 퇴직금, <strong>근속연수공제 · 환산급여공제 · 기본세율</strong>로 계산한 퇴직소득세(지방소득세 포함), 실수령액이 바로 나옵니다. 퇴직금을 <strong>IRP로 이체(과세이연)</strong>해 연금으로 나눠 받을 때의 감면 <strong>30% · 40% · 50%</strong>와 절세액, 과세이연 운용 효과까지 한 화면에서 비교합니다. 아래 숫자는 가상의 샘플(월평균급여 500만 원 · 근속 10년)입니다 — 내 숫자로 바꿔 보세요.</p>
+
+  <main>
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">입력</h2>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">01</span><span class="nm">퇴직금 계산 — 근속연수와 월평균급여</span><span class="sm">원 단위 · 세전</span></div>
+        <div class="grid two">
+          <div>
+            <label for="monthlyPay">월평균급여 (원)</label>
+            <input id="monthlyPay" type="number" value="5000000" min="0" step="10000">
+            <div class="hint">퇴직 전 3개월 임금총액을 그 기간의 일수로 나눈 1일 평균임금 × 30일. 계산기는 월평균급여 × 근속연수로 근사합니다</div>
+          </div>
+          <div>
+            <label for="serviceYears">근속연수 (년)</label>
+            <input id="serviceYears" type="number" value="10" min="0" step="0.1">
+            <div class="hint">세법상 근속연수는 1년 미만 끝수를 1년으로 올립니다(예: 10년 1개월 → 11년). 중간정산을 받았다면 그다음 날부터 다시 셉니다</div>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label class="check"><input type="checkbox" id="over55"> 만 55세 이후에 퇴직합니다 (일시금 선택 가능)</label>
+          <div class="hint">55세 미만이고 퇴직급여가 300만 원을 넘으면 회사는 IRP 계좌로 퇴직금을 지급해야 합니다. 55세 이후이거나 300만 원 이하이면 일반 계좌로 받을 수 있고, 원하면 IRP를 선택할 수 있습니다.</div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">02</span><span class="nm">IRP 과세이연 운용 가정</span><span class="sm">선택 입력 — 절세 외 복리 효과</span></div>
+        <div class="grid two">
+          <div>
+            <label for="irpReturn">IRP 연 기대수익률 (%)</label>
+            <input id="irpReturn" type="number" value="4" min="0" max="20" step="0.1">
+            <div class="hint">과세이연 기간 동안의 연평균 운용수익률 가정. 확정 수익이 아닙니다</div>
+          </div>
+          <div>
+            <label for="irpYears">과세이연 운용기간 (년)</label>
+            <input id="irpYears" type="number" value="10" min="0" max="40" step="1">
+            <div class="hint">퇴직금을 IRP에 둔 채 운용하는 기간. 연금으로 나눠 받기 시작하면 인출분은 운용에서 빠집니다</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result">
+        <h2 class="sr">결과</h2>
+        <div class="big">
+          <div class="num plus" id="outNet">—</div>
+          <div class="unit">원 · 퇴직금에서 세금을 뺀 실수령액 (일시금 기준)</div>
+          <span class="badge ok" id="outBadge">—</span>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">퇴직금 (세전)</div><div class="v"><span id="outPay">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">퇴직소득세 (지방세 포함)</div><div class="v"><span id="outTax">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">소득세 + 지방소득세</div><div class="v"><span id="outSplit">—</span><small>원</small></div></div>
+          <div class="fact"><div class="k">실효세율</div><div class="v"><span id="outRate">—</span><small>%</small></div></div>
+        </div>
+
+        <h3>퇴직소득세 계산 6단계 (원)</h3>
+        <div class="tblwrap">
+        <table>
+          <thead><tr><th>단계</th><th class="n">금액 (원)</th><th>계산식</th></tr></thead>
+          <tbody id="outSteps"></tbody>
+        </table>
+        </div>
+
+        <h3>IRP로 받으면 — 일시금 vs 연금수령 감면 (지방소득세 포함)</h3>
+        <div class="tblwrap">
+        <table>
+          <thead><tr><th>수령 방법</th><th class="n">퇴직소득세</th><th class="n">절세액</th><th class="n">세후 수령</th><th class="n">실효세율</th></tr></thead>
+          <tbody id="outScen"></tbody>
+        </table>
+        </div>
+
+        <p class="win" id="outDefer"></p>
+        <div class="warnbox" id="outWarn" hidden></div>
+      </div>
+    </section>
+
+    <div class="deadline" id="deadlineBox">
+      <b>2026~2027년 기준 — 퇴직소득세는 ‘연분연승’입니다.</b> 퇴직금 전액에 한 해 세율을 매기지 않고, 근속연수공제를 뺀 뒤 근속연수로 나눠 12를 곱한 <b>환산급여</b>에 기본세율을 적용하고 다시 근속연수를 곱해 원래 크기로 돌립니다(소득세법 제48조·제55조 제2항). 2026년 7월 1일 시행 법령 기준이며, 2027년 퇴직에도 같은 구조가 적용됩니다. 퇴직금을 IRP로 받으면 퇴직소득세를 당장 떼지 않고 <b>과세이연</b>할 수 있고, 2026년 1월 1일 이후 연금수령분부터 실제 수령연차 <b>10년차 이하 30% · 11~20년차 40% · 21년차 이후 50%</b> 감면됩니다(소득세법 제129조 제1항 제5호의3).
+    </div>
+
+    <!-- AdSense 슬롯 1 — build_site.py 가 배포 시 로더를 붙입니다. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <section>
+      <h2 class="sect">퇴직소득세, 이 순서로 확인하세요</h2>
+      <ol class="check-list">
+        <li><b>근속연수 공제</b> — 5년 이하 100만 원 × 연수, 5년 초과 10년 이하 500만 원 + 200만 원 × (연수−5), 10년 초과 20년 이하 1,500만 원 + 250만 원 × (연수−10), 20년 초과 4,000만 원 + 300만 원 × (연수−20). 1년 미만 끝수는 1년으로 올립니다.</li>
+        <li><b>환산급여 공제</b> — 환산급여 800만 원 이하면 전액, 7,000만 원 이하면 800만 원 + 초과분 60%, 1억 원 이하면 4,520만 원 + 초과분 55%, 3억 원 이하면 6,170만 원 + 초과분 45%, 3억 원 초과면 1억 5,170만 원 + 초과분 35%를 뺍니다.</li>
+        <li><b>기본세율 6~45% → ÷12 × 근속연수</b> — 과세표준에 기본세율을 매긴 환산산출세액을 12로 나누고 근속연수를 곱합니다. 여기에 소득세의 10%인 지방소득세를 더하면 실제 원천징수되는 퇴직소득세입니다.</li>
+        <li><b>IRP 과세이연 — 미루고, 나눠 받고, 감면받는다</b> — IRP로 받으면 세금을 미루고, 연금으로 나눠 받으면 수령연차에 따라 30%·40%·50% 감면됩니다. 다만 연금수령한도(평가액 ÷ (11−연차) × 120%)를 넘겨 찾은 금액은 연금 외 수령으로 보아 감면이 사라집니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="sect">이 계산기, 이렇게 씁니다</h2>
+      <ol class="check-list">
+        <li><b>01 · 월평균급여와 근속연수</b> — 회사가 발급한 ‘퇴직소득 원천징수영수증’의 퇴직급여와 근속연수를 넣는 것이 가장 정확합니다. 월평균급여는 1일 평균임금 × 30일, 퇴직금은 1일 평균임금 × 30일 × 재직일수 ÷ 365로 법정 산정됩니다.</li>
+        <li><b>02 · IRP 가정</b> — 과세이연 운용기간과 기대수익률은 ‘내가 고른 가정’일 뿐입니다. 기대수익률이 높을수록 세금을 미룬 몫의 복리 효과가 커 보이지만, 실제 수익률은 확정이 아닙니다.</li>
+        <li><b>03 · 결과 읽기</b> — ‘IRP로 받으면’ 표에서 일시금·연금수령 연차별 세금과 절세액을 비교합니다. 아래 ‘과세이연 운용 효과’는 세금을 내지 않고 IRP에 남겨 둔 금액이 운용기간 동안 불어나는 차이(세전)입니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="sect">이 계산기에 넣은 것 · 뺀 것</h2>
+      <p><b>넣은 것</b> — 퇴직금 ≈ 월평균급여 × 근속연수, 세법상 근속연수 올림(1년 미만 → 1년), 근속연수공제(소득세법 제48조 제1항 제1호), 환산급여 = (퇴직소득금액 − 근속연수공제) ÷ 근속연수 × 12, 환산급여공제(같은 항 제2호), 기본세율 8구간(제55조 제1항), 산출세액 = 환산산출세액 ÷ 12 × 근속연수(제55조 제2항), 지방소득세 10%, IRP 연금수령 감면 30%·40%·50%(제129조 제1항 제5호의3, 2026.1.1 이후 수령분), 과세이연 운용 효과 = 퇴직소득세 × ((1+r)^n − 1).</p>
+      <p><b>뺀 것</b> — 임원 퇴직금 한도 초과분, 중간정산·기납부 세액 정산, 비과세 퇴직소득(소득세법 제22조), 외국납부세액공제, 2012년 12월 31일 이전 근속분 부칙, 퇴직금 산정 자체의 평균임금(상여·연차수당·수당 포함 여부), IRP 운용수익·연금소득세(3.3~5.5%), 연금수령한도 초과분, 회사가 이미 원천징수한 세액. 실제 세액은 원천징수영수증과 금융사의 연금세제 안내로 확정하세요.</p>
+      <p class="src">이 도구는 관리용 계산기이며 세무·투자 조언이 아닙니다. 숫자는 2026년 12월 공개된 소득세법(2026.7.1 시행)·국세청 안내·금융사 연금세제 안내를 기준으로 한 참고값입니다. 원 단위 반올림으로 실제 원천징수세액과 몇 원 차이가 날 수 있습니다.</p>
+    </section>
+
+    <section>
+      <h2 class="sect">자주 묻는 질문</h2>
+      <details open>
+        <summary>퇴직소득세는 어떻게 계산하나요?</summary>
+        <p>퇴직소득금액에서 근속연수공제를 뺀 금액을 근속연수로 나누고 12를 곱한 환산급여에서 다시 환산급여공제를 뺀 뒤, 그 과세표준에 기본세율(6~45%)을 적용한 환산산출세액을 12로 나누고 근속연수를 곱해 산출세액을 구합니다. 여기에 소득세의 10%인 지방소득세를 더합니다(소득세법 제48조·제55조·제129조).</p>
+      </details>
+      <details>
+        <summary>같은 퇴직금인데 근속연수에 따라 세금이 왜 달라지나요?</summary>
+        <p>근속연수가 길수록 근속연수공제가 커지고, 남은 금액을 근속연수로 나눠 12를 곱한 환산급여가 작아져 낮은 세율 구간에 머뭅니다. 예를 들어 퇴직금 1억 원이면 근속 10년은 지방소득세 포함 426만 2,500원, 근속 20년은 123만 2,000원입니다. 근속연수는 1년 미만 끝수가 있으면 1년으로 올립니다.</p>
+      </details>
+      <details>
+        <summary>퇴직금을 IRP로 받으면 세금이 어떻게 달라지나요?</summary>
+        <p>퇴직금을 개인형퇴직연금(IRP) 계좌로 받으면 퇴직소득세를 당장 떼지 않고 과세를 뒤로 미룹니다. 나중에 연금으로 나눠 받으면 2026년 1월 1일 이후 수령분부터 연금 실제 수령연차 10년차 이하는 퇴직소득세의 30%, 11~20년차는 40%, 21년차 이후는 50%를 감면합니다. 다만 만 55세까지 원칙적으로 묶이고, 연금수령한도를 넘겨 찾으면 감면 없이 퇴직소득세가 붙습니다.</p>
+      </details>
+      <details>
+        <summary>누구는 퇴직금을 IRP로 꼭 받아야 하나요?</summary>
+        <p>만 55세 미만에 퇴직하고 퇴직급여가 300만 원을 넘으면 근로자퇴직급여 보장법 제9조에 따라 IRP 계좌로 지급해야 합니다. 반대로 55세 이후 퇴직했거나 퇴직급여가 300만 원 이하이면 일반 계좌로 바로 받을 수 있고, 원하면 IRP로 받아 과세이연을 선택할 수도 있습니다.</p>
+      </details>
+      <details>
+        <summary>IRP에 넣은 퇴직금도 세액공제 한도 900만 원에 포함되나요?</summary>
+        <p>아니요. IRP로 옮긴 퇴직금은 연금계좌 세액공제 대상 납입액(연금저축 600만 원 + IRP 300만 원, 합산 900만 원)에서 빠집니다. 세액공제를 더 받으려면 별도로 본인 돈을 납입해야 하고, 퇴직금이 입금된 IRP 계좌에 납입하면 연금수령 개시 전까지 계속 납입할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>2027년 퇴직소득세 제도는 바뀌나요?</summary>
+        <p>2026년 12월 기준으로 확인되는 법령에서는 2027년 퇴직에도 근속연수공제·환산급여공제·기본세율 구조가 그대로 적용됩니다. 연금수령 감면 30%·40%·50%도 2026년 1월 1일부터 이미 시행 중입니다. 2027년 예정으로 국회를 통과한 청년 퇴직연금계좌 납입 세액공제율 15% 상향 등은 공포 전이며 퇴직금 과세 구조와는 별개입니다. 퇴직 시점에 개정 여부를 다시 확인하세요.</p>
+      </details>
+    </section>
+
+    <!-- AdSense slot 2 — second and last slot on the page. Resist adding a third. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+
+<!-- CTA:start -->
+  <style>
+    .cta{margin:36px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
+    .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
+    .cta h2{font:400 21px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
+    .cta p{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--ink-soft,#4a4a4d);max-width:68ch}
+    .cta .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 14px}
+    .cta a.item{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--hair,#dad7d0);
+      background:var(--paper,#fbfaf7);padding:12px 14px;transition:border-color .15s ease,background .15s ease}
+    .cta a.item:hover{border-color:var(--accent,#9e4d33);background:#fff}
+    .cta a.item .pf{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .cta a.item .nm{font-size:14px;font-weight:700;color:var(--ink,#161618);line-height:1.45}
+    .cta a.item .pr{font-size:12.5px;color:var(--ink-soft,#4a4a4d)}
+    .cta a.item .go{font-size:12.5px;font-weight:700;color:var(--accent,#9e4d33);margin-top:2px}
+    .cta .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .cta a.btn{display:inline-block;text-decoration:none;font-size:13px;padding:10px 15px;
+      border:1px solid var(--ink,#161618);color:var(--ink,#161618);background:#fff;transition:background .15s ease,color .15s ease}
+    .cta a.btn:hover{background:var(--ink,#161618);color:#fff}
+    .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.55}
+    .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#4a4a4d)}
+    .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
+  </style>
+  <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
+    <div class="k">From the same studio · 바로 결제 가능한 상품 6개</div>
+    <h2>계산 다음에 필요한 파일, 지금 바로 결제하실 수 있습니다.</h2>
+    <p>아래 6개는 2026-12-20 현재 판매 중인 MonoCraft Studio 상품입니다. 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <div class="shop">
+      <a class="item" href="https://kmong.com/gig/917947" rel="noopener"><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 Minimal Calendar &amp; Planner</span><span class="pr">$12</span><span class="go">결제하고 바로 받기 →</span></a>
+    </div>
+    <div class="row">
+      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">심사 중 신상품 — 크몽 @MonoCraftStudio 프로필 →</a>
+      <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
+    </div>
+    <p class="more">같은 스튜디오의 다른 무료 계산기: <a href="/health-insurance/">2027 건강보험료·피부양자 계산기 →</a> · <a href="/salary-budget/">월급날 1분 컷 가계부 계산기 →</a></p>
+    <p class="fine">크몽 2호·7~14호는 심사 승인 대기 중이라 판매 페이지가 아직 열리지 않아 링크하지 않았습니다. 승인되는 대로 크몽 프로필에 표시됩니다. · 납품 후 7일 무상 A/S · Gumroad는 즉시 다운로드.</p>
+  </section>
+  <!-- CTA:end -->
+
+<!-- COUPANG:start -->
+  <style>
+    .rec{margin:40px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+    .rec .rec-title{font:400 21px/1.3 "Georgia","Times New Roman",serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
+    .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .rec .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .rec .rec-card{display:flex;flex-direction:column;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:18px 20px}
+    .rec .rec-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#9e4d33);margin:0 0 6px}
+    .rec .rec-card h3{font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.4;margin:0 0 4px;color:var(--ink,#161618)}
+    .rec .rec-meta{margin:0 0 8px;font-size:12px;color:var(--gray,#8c8b87);line-height:1.5}
+    .rec .rec-desc{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft,#4a4a4d);line-height:1.65}
+    .rec .rec-disc{margin:auto 0 8px;padding-top:10px;border-top:1px solid var(--hair,#dad7d0);font-size:11.5px;color:var(--gray,#8c8b87);line-height:1.55}
+    .rec .rec-disc span{display:block;font-size:11px}
+    .rec a.rec-btn{display:inline-block;align-self:flex-start;text-decoration:none;font-size:13px;font-weight:600;padding:10px 15px;
+      border:1px solid var(--ink,#161618);background:var(--ink,#161618);color:#fff;transition:background .15s ease,border-color .15s ease}
+    .rec a.rec-btn:hover{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .rec a.rec-btn:focus-visible{outline:2px solid var(--accent,#9e4d33);outline-offset:2px}
+    @media (max-width:480px){.rec{padding-top:16px}.rec .rec-card{padding:16px}}
+  </style>
+  <section class="rec" aria-labelledby="rec-h">
+    <div class="rec-head">
+      <h2 class="rec-title" id="rec-h">함께 보면 좋은 것</h2>
+      <span class="rec-kicker">Picked for this page · 추천</span>
+    </div>
+    <div class="rec-grid">
+      <article class="rec-card">
+        <div class="rec-tag">연금 · 절세</div>
+        <h3>연금 절세 공식</h3>
+        <p class="rec-meta">알에이치코리아 · 김규현 · 20,700원</p>
+        <p class="rec-desc">연금저축·IRP·퇴직연금을 세금 관점에서 정리하는 책. 연말정산·연금계좌 세액공제를 계산한 다음에 이어 보기 좋습니다.</p>
+        <p class="rec-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <a class="rec-btn" href="https://link.coupang.com/a/jBkGapJgLA" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+      </article>
+    </div>
+  </section>
+  <!-- COUPANG:end -->
+
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · 2026~2027 퇴직금 실수령액·퇴직소득세·IRP 계산기 v1.0 · <a href="../" style="color:inherit">← 도구 전체 보기</a></div>
+    <div>입력값 저장·전송 없음 · 광고는 Google이 게재합니다</div>
+    <div class="cta-links">이 도구는 무료입니다 · 유료 작업: <a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 프로필</a> · <a href="/about/">스튜디오 소개</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (순수 함수 · Python 검증 대상) =====
+  // 금액 단위: 원. 비율: 소수 (0.06 = 6%).
+  var CORE = {
+    LOCAL_RATE: 0.10,            // 지방소득세 = 소득세 × 10%
+    IRP_TIERS: [
+      { label: "IRP → 연금 1~10년차 (30% 감면)", factor: 0.70 },
+      { label: "IRP → 연금 11~20년차 (40% 감면)", factor: 0.60 },
+      { label: "IRP → 연금 21년차 이후 (50% 감면)", factor: 0.50 }
+    ],
+    // 소득세 기본세율 8구간: [상한, 세율, 누진공제]
+    BRACKETS: [
+      [14000000, 0.06, 0],
+      [50000000, 0.15, 1260000],
+      [88000000, 0.24, 5760000],
+      [150000000, 0.35, 15440000],
+      [300000000, 0.38, 19940000],
+      [500000000, 0.40, 25940000],
+      [1000000000, 0.42, 35940000],
+      [Infinity, 0.45, 65940000]
+    ],
+    xround: function(x){ return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); },
+    won: function(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); },
+    // 퇴직금 ≈ 월평균급여 × 근속연수
+    severancePay: function(monthlyPay, years){ return CORE.xround(Math.max(0, monthlyPay) * Math.max(0, years)); },
+    // 세법상 근속연수 — 1년 미만 끝수는 1년으로 올림
+    taxYears: function(years){ return years > 0 ? Math.ceil(years) : 0; },
+    // 근속연수공제 (소득세법 제48조 제1항 제1호)
+    serviceDeduction: function(y){
+      if (y <= 0) return 0;
+      if (y <= 5) return 1000000 * y;
+      if (y <= 10) return 5000000 + 2000000 * (y - 5);
+      if (y <= 20) return 15000000 + 2500000 * (y - 10);
+      return 40000000 + 3000000 * (y - 20);
+    },
+    // 환산급여 = (퇴직소득금액 − 근속연수공제) ÷ 근속연수 × 12
+    convertedSalary: function(pay, y){
+      var d = Math.min(pay, CORE.serviceDeduction(y));
+      return y > 0 ? (pay - d) / y * 12 : 0;
+    },
+    // 환산급여공제 (소득세법 제48조 제1항 제2호)
+    convertedDeduction: function(c){
+      if (c <= 8000000) return c;
+      if (c <= 70000000) return 8000000 + (c - 8000000) * 0.60;
+      if (c <= 100000000) return 45200000 + (c - 70000000) * 0.55;
+      if (c <= 300000000) return 61700000 + (c - 100000000) * 0.45;
+      return 151700000 + (c - 300000000) * 0.35;
+    },
+    // 기본세율 — 환산산출세액 (원 단위 반올림)
+    basicTax: function(base){
+      if (base <= 0) return 0;
+      for (var i = 0; i < CORE.BRACKETS.length; i++){
+        var b = CORE.BRACKETS[i];
+        if (base <= b[0]) return Math.max(0, CORE.xround(base * b[1] - b[2]));
+      }
+      return 0;
+    },
+    // 퇴직소득세 전체 계산
+    tax: function(pay, years){
+      var y = CORE.taxYears(years);
+      if (pay <= 0 || y <= 0) return { pay: Math.max(0, pay), years: y, serviceDed: 0, converted: 0, convertedDed: 0, base: 0, convertedTax: 0, incomeTax: 0, localTax: 0, total: 0, net: Math.max(0, pay), rate: 0 };
+      var sd = Math.min(pay, CORE.serviceDeduction(y));
+      var conv = CORE.convertedSalary(pay, y);
+      var cd = CORE.convertedDeduction(conv);
+      var base = Math.max(0, conv - cd);
+      var convTax = CORE.basicTax(base);
+      var incomeTax = CORE.xround(convTax / 12 * y);
+      var localTax = CORE.xround(incomeTax * CORE.LOCAL_RATE);
+      var total = incomeTax + localTax;
+      return { pay: pay, years: y, serviceDed: sd, converted: conv, convertedDed: cd, base: base,
+               convertedTax: convTax, incomeTax: incomeTax, localTax: localTax, total: total,
+               net: pay - total, rate: pay > 0 ? total / pay : 0 };
+    },
+    // IRP 연금수령 — 일시금 대비 감면 (factor = 0.70 / 0.60 / 0.50)
+    irpPensionTax: function(total, factor){ return CORE.xround(total * factor); },
+    irpSaving: function(total, factor){ return total - CORE.irpPensionTax(total, factor); },
+    // 과세이연 운용 효과 (세금분만) = total × ((1+r)^n − 1)
+    deferGain: function(total, ratePct, years){
+      var r = Math.max(0, ratePct) / 100, n = Math.max(0, years);
+      return CORE.xround(total * (Math.pow(1 + r, n) - 1));
+    }
+  };
+  // ===== CORE END =====
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function chk(id){ var e = $(id); return !!(e && e.checked); }
+  function pct1(x){ return (x * 100).toFixed(1) + "%"; }
+
+  function render(){
+    var pay0 = Math.max(0, num("monthlyPay"));
+    var years0 = Math.max(0, num("serviceYears"));
+    var over55 = chk("over55");
+    var irpR = Math.max(0, num("irpReturn"));
+    var irpN = Math.max(0, num("irpYears"));
+
+    var pay = CORE.severancePay(pay0, years0);
+    var r = CORE.tax(pay, years0);
+
+    var nEl = $("outNet");
+    nEl.textContent = fmt(r.net);
+    nEl.className = "num " + (r.total > 0 ? "plus" : "plus");
+
+    var bEl = $("outBadge");
+    if (r.total === 0){
+      bEl.textContent = "퇴직소득세 0원 — 공제 한도 이내";
+      bEl.className = "badge ok";
+    } else {
+      bEl.textContent = "세율 구간 " + (r.base <= 14000000 ? "6%" : r.base <= 50000000 ? "15%" : r.base <= 88000000 ? "24%" : r.base <= 150000000 ? "35%" : "그 이상") + " · 지방소득세 포함";
+      bEl.className = "badge warn";
+    }
+
+    $("outPay").textContent = fmt(r.pay);
+    $("outTax").textContent = fmt(r.total);
+    $("outSplit").textContent = fmt(r.incomeTax) + " + " + fmt(r.localTax);
+    $("outRate").textContent = (r.rate * 100).toFixed(2);
+
+    // 6단계 계산 표
+    var s = "";
+    s += '<tr><td>① 퇴직금 (월평균급여 × 근속연수)</td><td class="n">' + fmt(r.pay) + '</td><td>' + fmt(pay0) + ' × ' + years0 + '년</td></tr>';
+    s += '<tr><td>② 세법상 근속연수</td><td class="n">' + r.years + '년</td><td>1년 미만 끝수 올림(입력 ' + years0 + '년)</td></tr>';
+    s += '<tr><td>③ 근속연수공제</td><td class="n">' + fmt(r.serviceDed) + '</td><td>근속연수 구간별 공제액(퇴직금 한도)</td></tr>';
+    s += '<tr><td>④ 환산급여</td><td class="n">' + fmt(CORE.xround(r.converted)) + '</td><td>(① − ③) ÷ ' + r.years + '년 × 12</td></tr>';
+    s += '<tr><td>⑤ 환산급여공제</td><td class="n">' + fmt(CORE.xround(r.convertedDed)) + '</td><td>환산급여 구간별 차등공제</td></tr>';
+    s += '<tr class="now"><td>⑥ 과세표준 (④−⑤)</td><td class="n">' + fmt(r.base) + '</td><td>환산급여 − 환산급여공제</td></tr>';
+    s += '<tr><td>⑦ 환산산출세액 (기본세율)</td><td class="n">' + fmt(r.convertedTax) + '</td><td>⑥ × 세율 − 누진공제</td></tr>';
+    s += '<tr><td>⑧ 퇴직소득 산출세액</td><td class="n">' + fmt(r.incomeTax) + '</td><td>⑦ ÷ 12 × ' + r.years + '년</td></tr>';
+    s += '<tr><td>⑨ 지방소득세 (소득세의 10%)</td><td class="n">' + fmt(r.localTax) + '</td><td>⑧ × 10%</td></tr>';
+    s += '<tr class="total"><td>⑩ 퇴직소득세 합계 (⑧+⑨)</td><td class="n">' + fmt(r.total) + '</td><td>실수령액 = ① − ⑩ = ' + fmt(r.net) + '원</td></tr>';
+    $("outSteps").innerHTML = s;
+
+    // IRP 시나리오 표
+    var sc = "";
+    sc += '<tr class="now"><td>일시금 수령 (퇴직소득세 100%)</td><td class="n">' + fmt(r.total) + '</td><td class="n">0</td><td class="n">' + fmt(r.net) + '</td><td class="n">' + (r.rate * 100).toFixed(2) + '%</td></tr>';
+    var bestFactor = 0.70;
+    for (var i = 0; i < CORE.IRP_TIERS.length; i++){
+      var t = CORE.IRP_TIERS[i];
+      var pt = r.total > 0 ? CORE.irpPensionTax(r.total, t.factor) : 0;
+      var sv = r.total > 0 ? CORE.irpSaving(r.total, t.factor) : 0;
+      sc += '<tr' + (i === CORE.IRP_TIERS.length - 1 ? ' class="best"' : '') + '><td>' + t.label + '</td><td class="n">' + fmt(pt) + '</td><td class="n">' + fmt(sv) + '</td><td class="n">' + fmt(r.pay - pt) + '</td><td class="n">' + (r.pay > 0 ? (pt / r.pay * 100).toFixed(2) : "0.00") + '%</td></tr>';
+    }
+    $("outScen").innerHTML = sc;
+
+    // 과세이연 안내
+    var deferGain = CORE.deferGain(r.total, irpR, irpN);
+    var dEl = $("outDefer");
+    if (r.total === 0){
+      dEl.textContent = "퇴직소득세가 0원이라 IRP 과세이연으로 아낄 세금은 없습니다. 퇴직금 공제 한도 이내입니다.";
+    } else {
+      dEl.textContent = "IRP로 이체하면 퇴직소득세 " + fmt(r.total) + "원을 당장 내지 않고 과세이연합니다. 연금으로 21년차 이후까지 나눠 받으면(50% 감면) 세금은 " + fmt(CORE.irpPensionTax(r.total, 0.50)) + "원으로 줄어 " + fmt(CORE.irpSaving(r.total, 0.50)) + "원이 절세됩니다. 세금 " + fmt(r.total) + "원까지 IRP에 남아 연 " + irpR + "%로 " + irpN + "년 운용되면 세금분에서만 약 " + fmt(deferGain) + "원을 더 벌 수 있습니다(운용수익은 인출 때 과세, 가정치).";
+    }
+
+    // 경고·안내
+    var w = [];
+    if (pay0 > 0 && r.pay > 0 && years0 <= 0) w.push("근속연수를 1년 이상 입력해 주세요.");
+    if (pay0 <= 0 || years0 <= 0) w.push("월평균급여와 근속연수를 입력하면 퇴직금과 세금이 계산됩니다.");
+    if (!over55 && r.pay > 3000000) w.push("만 55세 미만이고 퇴직급여가 300만 원을 넘습니다 — 회사는 퇴직금을 IRP 계좌로 지급해야 합니다(근로자퇴직급여 보장법 제9조).");
+    if (!over55 && r.pay > 0 && r.pay <= 3000000) w.push("퇴직급여가 300만 원 이하여서 일반 계좌로 받을 수 있습니다(원하면 IRP 가능).");
+    if (over55) w.push("만 55세 이후 퇴직자는 일시금 또는 IRP 이체를 선택할 수 있습니다 — 연금으로 나눠 받으면 수령연차에 따라 30%·40%·50% 감면됩니다.");
+    if (years0 !== r.years && years0 > 0) w.push("입력한 근속연수 " + years0 + "년은 1년 미만 끝수 올림으로 세법상 " + r.years + "년으로 계산했습니다.");
+    if (r.pay > 0 && r.pay < pay0 * years0) w.push("퇴직금이 반올림되었습니다.");
+    var wEl = $("outWarn");
+    if (w.length){ wEl.hidden = false; wEl.innerHTML = w.join("<br>"); } else { wEl.hidden = true; wEl.innerHTML = ""; }
+  }
+
+  var ids = ["monthlyPay", "serviceYears", "over55", "irpReturn", "irpYears"];
+  for (var i = 0; i < ids.length; i++){
+    var el = $(ids[i]);
+    if (el && el.addEventListener){ el.addEventListener("input", render); el.addEventListener("change", render); }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
