@@ -2,17 +2,17 @@
  "lang": "ko",
  "label": "한국어",
  "title": "한국 부동산·주식 실검 TOP 10",
- "updatedAt": "2026-12-20T23:03:18Z",
- "updatedAtKst": "2026-12-21 08:03 KST",
- "prevUpdatedAtKst": "2026-12-20 19:01 KST",
+ "updatedAt": "2026-12-21T04:03:29Z",
+ "updatedAtKst": "2026-12-21 13:03 KST",
+ "prevUpdatedAtKst": "2026-12-21 08:03 KST",
  "refreshMode": "pipeline",
  "refreshNote": "파이프라인 실행 시 갱신 · 직전 스냅샷 대비 상승폭",
  "scaleMax": 10000,
- "poolSize": 169,
+ "poolSize": 198,
  "categories": {
   "all": 10,
-  "realestate": 5,
-  "stock": 5
+  "realestate": 4,
+  "stock": 6
  },
  "selectionNote": "한국어 실검 TOP 100에서 부동산·주식 카테고리 상위 키워드 가운데, 우리 무료 도구·블로그·유료 상품이 1:1로 바로 답할 수 있는 10개를 점수순으로 공개합니다(같은 상품에 겹치는 유사어·일반어는 제외).",
  "sourcesUsed": [
@@ -117,9 +117,9 @@
   }
  ],
  "mappingSummary": {
-  "kmong": 1,
+  "kmong": 2,
   "tool": 4,
-  "blog": 5
+  "blog": 4
  },
  "items": [
   {
@@ -134,12 +134,12 @@
     "zh": "KOSPI 指数"
    },
    "score": 10000,
-   "delta": 2642,
-   "rankDelta": 4,
+   "delta": 0,
+   "rankDelta": 0,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.67,
-   "news": "\"산타 안 오나요\" 울고 싶은 개미들...코스피 반등, '여기'에 달렸다",
+   "topSourceShare": 0.654,
+   "news": "코스피, 1%대 상승 출발‥'산타 랠리' 이어갈까",
    "mapping": {
     "id": "kmong-923173",
     "type": "kmong",
@@ -155,38 +155,7 @@
   },
   {
    "rank": 2,
-   "sourceRank": 3,
-   "key": "한은",
-   "keyword": "한은",
-   "keywordKo": "한은",
-   "keywordI18n": {
-    "ko": "한은",
-    "en": "Bank of Korea",
-    "zh": "韩国银行"
-   },
-   "score": 8755,
-   "delta": -1245,
-   "rankDelta": -2,
-   "category": "stock",
-   "topSource": "연합뉴스 경제 RSS",
-   "topSourceShare": 0.595,
-   "news": "이 대통령 \"한은만 지방 이전 예외 안 돼\"…당정, 정년 연장 대비 ‘상생고용추진단’ 구성",
-   "mapping": {
-    "id": "tool-dsr",
-    "type": "tool",
-    "typeLabel": "무료 웹툴",
-    "badge": "무료 계산기",
-    "title": "DSR·주담대 상환액 계산기",
-    "desc": "한은의 기준금리 결정은 내 주담대에 바로 꽂힙니다. 연소득·대출·금리를 넣으면 월 상환액과 DSR 40% 한도, 스트레스 DSR 심사비율까지 계산합니다.",
-    "cta": "주담대 부담 계산하기 →",
-    "url": "https://john-korea.github.io/dsr/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 3,
-   "sourceRank": 5,
+   "sourceRank": 9,
    "key": "부동산",
    "keyword": "부동산",
    "keywordKo": "부동산",
@@ -195,13 +164,13 @@
     "en": "Real estate",
     "zh": "房地产"
    },
-   "score": 6860,
-   "delta": 606,
-   "rankDelta": 2,
+   "score": 6624,
+   "delta": -236,
+   "rankDelta": -4,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.977,
-   "news": "주식·금·코인·부동산…한국 ‘버핏·린치’가 손사래친 딱 하나",
+   "topSourceShare": 0.987,
+   "news": "세종대 산업대학원 부동산AI융합학과 빌딩로드부동산중개와 부동산 전문인재 양성 협력.. '현장 실무 경험 교육과정에 연계'",
    "mapping": {
     "id": "tool-auction-tax",
     "type": "tool",
@@ -216,8 +185,8 @@
    }
   },
   {
-   "rank": 4,
-   "sourceRank": 6,
+   "rank": 3,
+   "sourceRank": 10,
    "key": "반도체",
    "keyword": "반도체",
    "keywordKo": "반도체",
@@ -226,13 +195,13 @@
     "en": "Semiconductors",
     "zh": "半导体"
    },
-   "score": 6580,
-   "delta": 3204,
-   "rankDelta": 16,
+   "score": 5807,
+   "delta": -773,
+   "rankDelta": -4,
    "category": "stock",
-   "topSource": "Google News KR 톱스토리",
-   "topSourceShare": 0.569,
-   "news": "김민석 \"반도체 초과세수 활용해 국민소득 늘릴 특단 대책 필요\"",
+   "topSource": "연합뉴스 경제 RSS",
+   "topSourceShare": 0.497,
+   "news": "美 상원, 대중 AI 반도체 수출통제 강화…韓도 영향권",
    "mapping": {
     "id": "blog-semiconductor-tax-surplus-2026",
     "type": "blog",
@@ -247,8 +216,39 @@
    }
   },
   {
+   "rank": 4,
+   "sourceRank": 12,
+   "key": "한은",
+   "keyword": "한은",
+   "keywordKo": "한은",
+   "keywordI18n": {
+    "ko": "한은",
+    "en": "Bank of Korea",
+    "zh": "韩国银行"
+   },
+   "score": 5676,
+   "delta": -3079,
+   "rankDelta": -9,
+   "category": "stock",
+   "topSource": "연합뉴스 경제 RSS",
+   "topSourceShare": 0.896,
+   "news": "한은, 위조지폐 4천여장 유통 막은 구미경찰서 포상",
+   "mapping": {
+    "id": "tool-dsr",
+    "type": "tool",
+    "typeLabel": "무료 웹툴",
+    "badge": "무료 계산기",
+    "title": "DSR·주담대 상환액 계산기",
+    "desc": "한은의 기준금리 결정은 내 주담대에 바로 꽂힙니다. 연소득·대출·금리를 넣으면 월 상환액과 DSR 40% 한도, 스트레스 DSR 심사비율까지 계산합니다.",
+    "cta": "주담대 부담 계산하기 →",
+    "url": "https://john-korea.github.io/dsr/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
    "rank": 5,
-   "sourceRank": 10,
+   "sourceRank": 24,
    "key": "주식",
    "keyword": "주식",
    "keywordKo": "주식",
@@ -257,13 +257,13 @@
     "en": "Stocks",
     "zh": "股票"
    },
-   "score": 4568,
-   "delta": -140,
-   "rankDelta": 3,
+   "score": 3544,
+   "delta": -1024,
+   "rankDelta": -14,
    "category": "stock",
-   "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.641,
-   "news": "[뉴욕마켓워치] 산타랠리로 기우는 월가…주식·달러↑채권↓",
+   "topSource": "Google News KR 경제",
+   "topSourceShare": 0.361,
+   "news": "눈뜨고 코 베이면 안돼! '파인(FINE)'으로 지키는 내 주식 자산",
    "mapping": {
     "id": "blog-market-trends-guide-2026",
     "type": "blog",
@@ -279,8 +279,8 @@
   },
   {
    "rank": 6,
-   "sourceRank": 20,
-   "key": "아파트값",
+   "sourceRank": 44,
+   "key": "아파트",
    "keyword": "아파트",
    "keywordKo": "아파트",
    "keywordI18n": {
@@ -288,13 +288,13 @@
     "en": "Apartments",
     "zh": "公寓"
    },
-   "score": 3336,
-   "delta": -653,
-   "rankDelta": -3,
+   "score": 2368,
+   "delta": 1143,
+   "rankDelta": 20,
    "category": "realestate",
    "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.9,
-   "news": "정부 이어 민간 통계서도 서울 아파트값 내림세 전환",
+   "topSourceShare": 0.51,
+   "news": "“음식배달 OK, 오토바이는 출입금지”...아파트·기사 갈등, 정부가 중재",
    "mapping": {
     "id": "tool-rent-tax",
     "type": "tool",
@@ -310,7 +310,38 @@
   },
   {
    "rank": 7,
-   "sourceRank": 27,
+   "sourceRank": 51,
+   "key": "세금",
+   "keyword": "세금",
+   "keywordKo": "세금",
+   "keywordI18n": {
+    "ko": "세금",
+    "en": "Taxes",
+    "zh": "税金"
+   },
+   "score": 1972,
+   "delta": 945,
+   "rankDelta": 25,
+   "category": "realestate",
+   "topSource": "Google News KR 경제",
+   "topSourceShare": 0.649,
+   "news": "세금에도 글로벌 국룰이 있다?! 디지털세와 글로벌 최저한세 15% - 영상 | 멀티미디어",
+   "mapping": {
+    "id": "tool-tax",
+    "type": "tool",
+    "typeLabel": "무료 웹툴",
+    "badge": "무료 계산기",
+    "title": "부가세·종합소득세 간편 예측기",
+    "desc": "매출과 매입만 넣으면 부가세(일반·간이과세)와 종합소득세를 함께 예측합니다. 단순경비율·기준경비율·장부 방식을 비교하고 8단계 누진세율과 지방소득세까지 한 화면에.",
+    "cta": "내 세금 예측하기 →",
+    "url": "https://john-korea.github.io/tax/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 8,
+   "sourceRank": 86,
    "key": "산타랠리",
    "keyword": "산타랠리",
    "keywordKo": "산타랠리",
@@ -319,13 +350,13 @@
     "en": "Santa Claus rally",
     "zh": "圣诞行情"
    },
-   "score": 2706,
-   "delta": -1392,
-   "rankDelta": -11,
+   "score": 1477,
+   "delta": -1229,
+   "rankDelta": -59,
    "category": "stock",
    "topSource": "Google News KR 주식·증시",
-   "topSourceShare": 0.606,
-   "news": "외국인 12조 팔아치웠다…개미가 버틴 코스피, 산타랠리 진입할까",
+   "topSourceShare": 0.602,
+   "news": "산타랠리, 코스피 말고 코스닥으로 오나…20년간 17번 앞섰다",
    "mapping": {
     "id": "blog-santa-rally-2026",
     "type": "blog",
@@ -340,39 +371,8 @@
    }
   },
   {
-   "rank": 8,
-   "sourceRank": 42,
-   "key": "집값",
-   "keyword": "집값",
-   "keywordKo": "집값",
-   "keywordI18n": {
-    "ko": "집값",
-    "en": "Home prices",
-    "zh": "房价"
-   },
-   "score": 2203,
-   "delta": -163,
-   "rankDelta": -9,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 0.856,
-   "news": "[현장 칼럼] 집값 따라 평가 달라지는 부동산 기자의 숙명",
-   "mapping": {
-    "id": "blog-stress-dsr-2026",
-    "type": "blog",
-    "typeLabel": "SEO 블로그",
-    "badge": "무료 가이드",
-    "title": "2026 스트레스 DSR 3단계 — 같은 소득·금리에도 한도가 9,500만 원 갈리는 이유",
-    "desc": "집값이 꺾여도 대출 한도는 그대로가 아닙니다. 수도권 변동형 2억 4,554만 원 vs 순수 고정형 3억 4,082만 원 — 2026년 하반기 스트레스 금리로 내 한도를 먼저 확인하세요.",
-    "cta": "대출 한도 가이드 읽기 →",
-    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
    "rank": 9,
-   "sourceRank": 51,
+   "sourceRank": 95,
    "key": "종부세",
    "keyword": "종부세",
    "keywordKo": "종부세",
@@ -381,12 +381,12 @@
     "en": "Comprehensive real estate tax",
     "zh": "综合不动产税"
    },
-   "score": 1735,
-   "delta": -1484,
-   "rankDelta": -28,
+   "score": 1348,
+   "delta": -387,
+   "rankDelta": -44,
    "category": "realestate",
    "topSource": "매일경제 경제 RSS",
-   "topSourceShare": 0.592,
+   "topSourceShare": 0.743,
    "news": "종부세 개편 시 5년간 세수 5.2조원 증가...“2주택자 2.7조원 부담”",
    "mapping": {
     "id": "blog-comprehensive-real-estate-tax-2026",
@@ -403,31 +403,31 @@
   },
   {
    "rank": 10,
-   "sourceRank": 76,
-   "key": "세금",
-   "keyword": "세금",
-   "keywordKo": "세금",
+   "sourceRank": 117,
+   "key": "매출",
+   "keyword": "매출",
+   "keywordKo": "매출",
    "keywordI18n": {
-    "ko": "세금",
-    "en": "Taxes",
-    "zh": "税金"
+    "ko": "매출",
+    "en": "Revenue",
+    "zh": "营收"
    },
-   "score": 1027,
-   "delta": 159,
-   "rankDelta": 39,
-   "category": "realestate",
+   "score": 1031,
+   "delta": null,
+   "rankDelta": null,
+   "category": "stock",
    "topSource": "연합뉴스 경제 RSS",
-   "topSourceShare": 0.619,
-   "news": "[윤준의 부동산수첩] 다주택자의 남은 2년, 매도 순서에 세금 달라져",
+   "topSourceShare": 0.789,
+   "news": "[가든라움 부동산금맥] 공인중개업 사업체 늘고 매출 줄었다…2025년 부동산서비스산업 실태조사",
    "mapping": {
-    "id": "tool-tax",
-    "type": "tool",
-    "typeLabel": "무료 웹툴",
-    "badge": "무료 계산기",
-    "title": "부가세·종합소득세 간편 예측기",
-    "desc": "매출과 매입만 넣으면 부가세(일반·간이과세)와 종합소득세를 함께 예측합니다. 단순경비율·기준경비율·장부 방식을 비교하고 8단계 누진세율과 지방소득세까지 한 화면에.",
-    "cta": "내 세금 예측하기 →",
-    "url": "https://john-korea.github.io/tax/",
+    "id": "kmong-917947",
+    "type": "kmong",
+    "typeLabel": "크몽 상품",
+    "badge": "크몽 · 59,000원~",
+    "title": "엑셀 복붙 야근 끝. 폴더만 고르면 영수증까지 정산",
+    "desc": "매출·거래명세서·영수증이 매달 서너 개 파일로 흩어져 있다면 — 폴더 하나만 고르면 엑셀·CSV·PDF 영수증을 한 표로 합쳐 정산 대시보드까지 만들어 주는 프로그램. 크몽 1호 · 59,000원부터.",
+    "cta": "크몽에서 보기 →",
+    "url": "https://kmong.com/gig/917947",
     "partner": false,
     "disclosure": null
    }
