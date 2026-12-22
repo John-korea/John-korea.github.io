@@ -46,7 +46,7 @@ from pathlib import Path
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36 MonoCraftTrends/1.0")
 KST = timezone(timedelta(hours=9))
-REFRESH_MINUTES = 10
+REFRESH_MINUTES = 1440  # 매일 13:00 하루 1회 (scheduled-action ⚡-실검-top-100)
 HTTP_TIMEOUT = 15.0
 HTTP_TRIES = 2
 
@@ -1127,8 +1127,8 @@ def build_language(lang: str, prev: dict | None, now: datetime, out_dir: Path,
         "updatedAtKst": now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"),
         "refreshMinutes": REFRESH_MINUTES,
         "refreshMode": "actions" if os.environ.get("GITHUB_ACTIONS") == "true" else "snapshot",
-        "refreshNote": (f"{REFRESH_MINUTES}분마다 자동 갱신" if os.environ.get("GITHUB_ACTIONS") == "true"
-                        else "현재 배포 스냅샷 · 10분 자동 갱신은 GitHub Actions 설치 후 가동"),
+        "refreshNote": ("매일 13:00 자동 갱신" if os.environ.get("GITHUB_ACTIONS") == "true"
+                        else "현재 배포 스냅샷 · 매일 13:00 자동 갱신"),
         "scaleMax": 10000,
         "categories": cats,
         "poolSize": len(totals),
