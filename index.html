@@ -45,7 +45,7 @@
   .meta span{border:1px solid var(--faint);padding:5px 10px;border-radius:999px;background:var(--card)}
   .meta span.strong{border-color:var(--accent-l);color:var(--accent);font-weight:700}
 
-  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+  .ad{margin:32px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
     justify-content:center;color:#b3b0aa;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:0 12px}
 
   h2{font:400 clamp(22px,2.6vw,28px)/1.3 "Georgia","Times New Roman","Nanum Myeongjo",serif;margin:0 0 6px;letter-spacing:-.01em}
@@ -81,7 +81,7 @@
   .tool .go{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ink);
     border-bottom:1px solid var(--accent-l);align-self:flex-start;padding-bottom:2px}
   .tool:hover .go{color:var(--accent)}
-  .more-wrap{display:flex;justify-content:center;margin:16px 0 0}
+  .more-wrap{display:flex;justify-content:center;margin:18px 0 32px}
   .more-btn{appearance:none;-webkit-appearance:none;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;
     color:var(--ink);background:var(--card);border:1px solid var(--hair-d);padding:12px 22px;cursor:pointer;
     transition:background .15s ease,color .15s ease,border-color .15s ease}
@@ -128,7 +128,7 @@
   .studio .note em{font-style:normal;white-space:nowrap}
   @media (max-width:480px){.studio li{flex-wrap:wrap}.studio li a{white-space:normal}}
 
-  footer.site{margin-top:64px;padding-top:18px;border-top:1px solid var(--hair);
+  footer.site{margin-top:48px;padding-top:18px;border-top:1px solid var(--hair);
     font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer.site a{text-decoration:none;border-bottom:1px solid var(--faint)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -306,12 +306,13 @@
 
 
   <style>
-    .trendlink{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;margin:0 0 14px;padding:18px 22px;
+    .trendlink{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;margin:0 0 16px;padding:18px 22px;
       border:1px solid var(--accent-l);background:#fdf7f4;text-decoration:none;transition:background .18s ease,box-shadow .18s ease}
     .trendlink:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--accent)}
     .trendlink:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
     .trendlink .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
     .trendlink h2{font:400 24px/1.25 "Georgia","Times New Roman",serif;margin:0 0 6px;letter-spacing:-.01em;color:var(--ink)}
+    .trendlink h2 .nw{white-space:nowrap}
     .trendlink p{margin:0;font-size:13.5px;color:var(--ink-soft);max-width:72ch}
     .trendlink .go{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--accent-l);white-space:nowrap;padding-bottom:2px}
     .trend-top3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;font-size:12.5px;line-height:1.4}
@@ -321,12 +322,12 @@
     .trend-top3 .chip b{font-size:10.5px;color:var(--accent)}
     .trend-top3 .chip span{color:var(--ink);font-weight:700}
     .trend-top3 .tt-time{font-size:11px;color:var(--gray);white-space:nowrap}
-    @media (max-width:640px){.trendlink{grid-template-columns:1fr;padding:18px}}
+    @media (max-width:640px){.trendlink{grid-template-columns:1fr;padding:18px}.trendlink h2{font-size:20px;letter-spacing:-.02em}}
   </style>
   <a class="trendlink" href="market-trends/">
     <div>
       <div class="k">실시간 트렌드</div>
-      <h2>부동산·주식 실검 TOP 100</h2>
+      <h2>부동산·주식 실검 <span class="nw">TOP 100</span></h2>
       <p>공개 검색·뉴스로 뽑은 부동산·주식 키워드 TOP 100 — 10분마다 갱신, 무료.</p>
       <div class="trend-top3" id="trendTop3" aria-live="polite" hidden></div>
     </div>
@@ -380,7 +381,7 @@
 
 <!-- CTA:start -->
   <style>
-    .cta{margin:36px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
+    .cta{margin:32px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
     .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
     .cta h2{font:400 21px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
     .cta p{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--ink-soft,#4a4a4d);max-width:68ch}
@@ -465,7 +466,7 @@
   </details>
 <!-- COUPANG:start -->
   <style>
-    .rec{margin:40px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec{margin:32px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
     .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
     .rec .rec-title{font:400 21px/1.3 "Georgia","Times New Roman",serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
     .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}

@@ -23,7 +23,7 @@
   body{
     background:var(--paper); color:var(--ink);
     font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased;
+    -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere;
   }
   a{color:inherit}
   .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
@@ -91,7 +91,7 @@
   .deadline{margin:26px 0 0;padding:16px 18px;border-left:3px solid var(--accent);background:#fffdf9;
     font-size:14px;line-height:1.65;color:var(--ink-soft)}
   .deadline b{color:var(--ink)}
-  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+  .ad{margin:32px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
     justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
   p,li{color:var(--ink-soft)}
   .src{font-size:12px;color:var(--gray);line-height:1.7}
@@ -129,7 +129,7 @@
   details.fold>ol.check li:last-child,details.fold>ol.check-list li:last-child{border-bottom:0}
   details.fold>p{margin:0;padding:10px 16px 0;font-size:13.5px}
   details.fold>p:last-child{padding-bottom:14px}
-  details.fold.sect-fold{margin-top:14px}
+  details.fold.sect-fold{margin-top:16px}
 </style>
 <!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
 <script type="application/ld+json">
@@ -349,7 +349,7 @@
 
 <!-- CTA:start -->
   <style>
-    .cta{margin:36px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
+    .cta{margin:32px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
     .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
     .cta h2{font:400 21px/1.3 "Georgia","Times New Roman",serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
     .cta p{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--ink-soft,#4a4a4d);max-width:68ch}
@@ -412,7 +412,7 @@
 
 <!-- COUPANG:start -->
   <style>
-    .rec{margin:40px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec{margin:32px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
     .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
     .rec .rec-title{font:400 21px/1.3 "Georgia","Times New Roman",serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
     .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}
