@@ -217,6 +217,37 @@
   },
   {
    "rank": 4,
+   "sourceRank": 11,
+   "key": "공급",
+   "keyword": "공급",
+   "keywordKo": "공급",
+   "keywordI18n": {
+    "ko": "공급",
+    "en": "Housing supply",
+    "zh": "住房供给"
+   },
+   "score": 3847,
+   "delta": 2278,
+   "rankDelta": 65,
+   "category": "realestate",
+   "topSource": "연합뉴스 경제 RSS",
+   "topSourceShare": 0.457,
+   "news": "대출 조이면 '즉효', 공급은 '시차'…\"집값 상승기엔 함께 써야\"",
+   "mapping": {
+    "id": "blog-housing-supply-lag-2026",
+    "type": "blog",
+    "typeLabel": "SEO 블로그",
+    "badge": "무료 가이드",
+    "title": "대출 조이면 '즉효', 공급은 '시차' — 3~5년 걸리는 주택 공급, 2026~2028년 숫자로 읽기",
+    "desc": "국토연구원은 12월 22일 행위자 기반 시뮬레이션으로 대출 규제는 즉각, 공급 확대는 물량이 누적된 중장기에야 효과가 난다고 밝혔습니다. 인허가→입주 3~5년 시차, 2026년 1~10월 인허가·착공·준공, 2027~2028년 입주 물량을 숫자로 정리했습니다.",
+    "cta": "공급 시차·입주 물량 정리 읽기 →",
+    "url": "https://john-korea.github.io/blog/housing-supply-lag-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 5,
    "sourceRank": 14,
    "key": "한은",
    "keyword": "한은",
@@ -247,7 +278,7 @@
    }
   },
   {
-   "rank": 5,
+   "rank": 6,
    "sourceRank": 18,
    "key": "주식",
    "keyword": "주식",
@@ -278,7 +309,7 @@
    }
   },
   {
-   "rank": 6,
+   "rank": 7,
    "sourceRank": 20,
    "key": "아파트",
    "keyword": "아파트",
@@ -309,7 +340,7 @@
    }
   },
   {
-   "rank": 7,
+   "rank": 8,
    "sourceRank": 38,
    "key": "월세",
    "keyword": "월세",
@@ -340,7 +371,7 @@
    }
   },
   {
-   "rank": 8,
+   "rank": 9,
    "sourceRank": 47,
    "key": "세금",
    "keyword": "세금",
@@ -371,7 +402,7 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "sourceRank": 59,
    "key": "매출",
    "keyword": "매출",
@@ -397,37 +428,6 @@
     "desc": "매출·거래명세서·영수증이 매달 서너 개 파일로 흩어져 있다면 — 폴더 하나만 고르면 엑셀·CSV·PDF 영수증을 한 표로 합쳐 정산 대시보드까지 만들어 주는 프로그램. 크몽 1호 · 59,000원부터.",
     "cta": "크몽에서 보기 →",
     "url": "https://kmong.com/gig/917947",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 82,
-   "key": "집값",
-   "keyword": "집값",
-   "keywordKo": "집값",
-   "keywordI18n": {
-    "ko": "집값",
-    "en": "Home prices",
-    "zh": "房价"
-   },
-   "score": 935,
-   "delta": 113,
-   "rankDelta": 50,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 1.0,
-   "news": "대출 조이면 '즉효', 공급은 '시차'…\"집값 상승기엔 함께 써야\"",
-   "mapping": {
-    "id": "blog-stress-dsr-2026",
-    "type": "blog",
-    "typeLabel": "SEO 블로그",
-    "badge": "무료 가이드",
-    "title": "2026 스트레스 DSR 3단계 — 같은 소득·금리에도 한도가 9,500만 원 갈리는 이유",
-    "desc": "집값이 꺾여도 대출 한도는 그대로가 아닙니다. 수도권 변동형 2억 4,554만 원 vs 순수 고정형 3억 4,082만 원 — 2026년 하반기 스트레스 금리로 내 한도를 먼저 확인하세요.",
-    "cta": "대출 한도 가이드 읽기 →",
-    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
     "partner": false,
     "disclosure": null
    }

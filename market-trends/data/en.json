@@ -210,6 +210,37 @@
   },
   {
    "rank": 4,
+   "sourceRank": 11,
+   "key": "공급",
+   "keyword": "Housing supply",
+   "keywordKo": "공급",
+   "keywordI18n": {
+    "ko": "공급",
+    "en": "Housing supply",
+    "zh": "住房供给"
+   },
+   "score": 3847,
+   "delta": 2278,
+   "rankDelta": 65,
+   "category": "realestate",
+   "topSource": "연합뉴스 경제 RSS",
+   "topSourceShare": 0.457,
+   "news": "대출 조이면 '즉효', 공급은 '시차'…\"집값 상승기엔 함께 써야\"",
+   "mapping": {
+    "id": "blog-housing-supply-lag-2026",
+    "type": "blog",
+    "typeLabel": "SEO blog",
+    "badge": "Free guide",
+    "title": "Why housing supply lags: Korea's 2026–28 supply pipeline in numbers",
+    "desc": "KRIHS simulated that loan curbs bite immediately while housing supply acts with a lag. The 3–5 year pipeline, 2026 housing permits, starts and completions, and 2027–28 move-in forecasts in numbers.",
+    "cta": "Read the supply guide →",
+    "url": "https://john-korea.github.io/blog/housing-supply-lag-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 5,
    "sourceRank": 14,
    "key": "한은",
    "keyword": "Bank of Korea",
@@ -240,7 +271,7 @@
    }
   },
   {
-   "rank": 5,
+   "rank": 6,
    "sourceRank": 18,
    "key": "주식",
    "keyword": "Stocks",
@@ -271,7 +302,7 @@
    }
   },
   {
-   "rank": 6,
+   "rank": 7,
    "sourceRank": 20,
    "key": "아파트",
    "keyword": "Apartments",
@@ -302,7 +333,7 @@
    }
   },
   {
-   "rank": 7,
+   "rank": 8,
    "sourceRank": 38,
    "key": "월세",
    "keyword": "Monthly rent",
@@ -333,7 +364,7 @@
    }
   },
   {
-   "rank": 8,
+   "rank": 9,
    "sourceRank": 47,
    "key": "세금",
    "keyword": "Taxes",
@@ -364,7 +395,7 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "sourceRank": 59,
    "key": "매출",
    "keyword": "Revenue",
@@ -390,37 +421,6 @@
     "desc": "If monthly revenue, statements and receipts are scattered across files, one folder pick merges Excel·CSV·PDF receipts into one table and a settlement dashboard. Kmong #917947, from ₩59,000.",
     "cta": "View on Kmong →",
     "url": "https://kmong.com/gig/917947",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 82,
-   "key": "집값",
-   "keyword": "Home prices",
-   "keywordKo": "집값",
-   "keywordI18n": {
-    "ko": "집값",
-    "en": "Home prices",
-    "zh": "房价"
-   },
-   "score": 935,
-   "delta": 113,
-   "rankDelta": 50,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 1.0,
-   "news": "대출 조이면 '즉효', 공급은 '시차'…\"집값 상승기엔 함께 써야\"",
-   "mapping": {
-    "id": "blog-stress-dsr-2026",
-    "type": "blog",
-    "typeLabel": "SEO blog",
-    "badge": "Free guide",
-    "title": "2026 stress DSR, step 3: why the same income and rate can differ by ₩95m in loan limit",
-    "desc": "Even when home prices dip, mortgage limits move. Floating-rate metro: ₩245.5m vs pure fixed: ₩340.8m — check your limit with the 2026 H2 stress rate.",
-    "cta": "Read the limit guide →",
-    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
     "partner": false,
     "disclosure": null
    }

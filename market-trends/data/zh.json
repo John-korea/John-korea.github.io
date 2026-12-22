@@ -210,6 +210,37 @@
   },
   {
    "rank": 4,
+   "sourceRank": 11,
+   "key": "공급",
+   "keyword": "住房供给",
+   "keywordKo": "공급",
+   "keywordI18n": {
+    "ko": "공급",
+    "en": "Housing supply",
+    "zh": "住房供给"
+   },
+   "score": 3847,
+   "delta": 2278,
+   "rankDelta": 65,
+   "category": "realestate",
+   "topSource": "연합뉴스 경제 RSS",
+   "topSourceShare": 0.457,
+   "news": "대출 조이면 '즉효', 공급은 '시차'…\"집값 상승기엔 함께 써야\"",
+   "mapping": {
+    "id": "blog-housing-supply-lag-2026",
+    "type": "blog",
+    "typeLabel": "SEO 博客",
+    "badge": "免费指南",
+    "title": "韩国住房供给的时滞：2026–2028 年许可·开工·入住数据整理",
+    "desc": "韩国国土研究院 12 月 22 日的行为主体模拟显示，贷款收紧立竿见影，扩大供给则要等房源累积后才会在中长期见效。从许可到入住的 3~5 年时滞、2026 年 1~10 月许可·开工·竣工统计，以及 2027~2028 年入住量一览。",
+    "cta": "阅读供给时滞整理 →",
+    "url": "https://john-korea.github.io/blog/housing-supply-lag-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 5,
    "sourceRank": 14,
    "key": "한은",
    "keyword": "韩国银行",
@@ -240,7 +271,7 @@
    }
   },
   {
-   "rank": 5,
+   "rank": 6,
    "sourceRank": 18,
    "key": "주식",
    "keyword": "股票",
@@ -271,7 +302,7 @@
    }
   },
   {
-   "rank": 6,
+   "rank": 7,
    "sourceRank": 20,
    "key": "아파트",
    "keyword": "公寓",
@@ -302,7 +333,7 @@
    }
   },
   {
-   "rank": 7,
+   "rank": 8,
    "sourceRank": 38,
    "key": "월세",
    "keyword": "月租",
@@ -333,7 +364,7 @@
    }
   },
   {
-   "rank": 8,
+   "rank": 9,
    "sourceRank": 47,
    "key": "세금",
    "keyword": "税金",
@@ -364,7 +395,7 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "sourceRank": 59,
    "key": "매출",
    "keyword": "营收",
@@ -390,37 +421,6 @@
     "desc": "每月营收、交易明细与收据散在多个文件里？只选一个文件夹，就把 Excel·CSV·PDF 收据合成一张表并生成对账仪表盘。Kmong 1 号，59,000 韩元起。",
     "cta": "在 Kmong 查看 →",
     "url": "https://kmong.com/gig/917947",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 82,
-   "key": "집값",
-   "keyword": "房价",
-   "keywordKo": "집값",
-   "keywordI18n": {
-    "ko": "집값",
-    "en": "Home prices",
-    "zh": "房价"
-   },
-   "score": 935,
-   "delta": 113,
-   "rankDelta": 50,
-   "category": "realestate",
-   "topSource": "Google News KR 부동산",
-   "topSourceShare": 1.0,
-   "news": "대출 조이면 '즉효', 공급은 '시차'…\"집값 상승기엔 함께 써야\"",
-   "mapping": {
-    "id": "blog-stress-dsr-2026",
-    "type": "blog",
-    "typeLabel": "SEO 博客",
-    "badge": "免费指南",
-    "title": "2026 压力 DSR 第 3 阶段：同样收入与利率，额度为何差 9,500 万韩元",
-    "desc": "房价回落，贷款额度却未必相同。首都圈浮动型 2.45 亿 vs 纯固定型 3.41 亿韩元——先用 2026 下半年压力利率确认你的额度。",
-    "cta": "阅读额度指南 →",
-    "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
     "partner": false,
     "disclosure": null
    }
