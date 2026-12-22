@@ -814,8 +814,8 @@
       return t.length ? t.join(" · ") : "없음";
     }
     var d = "";
-    d += '<tr><td>부양가족</td><td class="n">' + famText(pBest.childA, pBest.eligA, pBest.parA, pBest.senA)
-      + '</td><td class="n">' + famText(n - pBest.childA, k - pBest.eligA, p - pBest.parA, q - pBest.senA) + '</td></tr>';
+    d += '<tr><td>부양가족</td><td>' + famText(pBest.childA, pBest.eligA, pBest.parA, pBest.senA)
+      + '</td><td>' + famText(n - pBest.childA, k - pBest.eligA, p - pBest.parA, q - pBest.senA) + '</td></tr>';
     d += '<tr><td>기본공제 (본인 포함)</td><td class="n">' + fmt(best.pdA.basic) + '원</td><td class="n">' + fmt(best.pdB.basic) + '원</td></tr>';
     d += '<tr><td>추가공제 (경로우대 70세 이상)</td><td class="n">' + fmt(best.pdA.extra) + '원</td><td class="n">' + fmt(best.pdB.extra) + '원</td></tr>';
     d += '<tr><td>자녀세액공제</td><td class="n">' + fmt(best.ccA) + '원</td><td class="n">' + fmt(best.ccB) + '원</td></tr>';
