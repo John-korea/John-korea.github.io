@@ -74,6 +74,7 @@
   .tool:hover{background:#fffdf9;box-shadow:inset 0 0 0 1px var(--accent-l)}
   .tool:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .tool[hidden]{display:none}
+  .tool[data-fold="1"]{display:none}
   .tool .no{font:400 11px/1 "Georgia",serif;letter-spacing:.2em;color:var(--accent)}
   .tool h3{font:700 18px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0;letter-spacing:-.02em}
   .tool h3 .en{display:block;font:400 11.5px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--gray);margin-top:5px;letter-spacing:0}
@@ -83,6 +84,23 @@
   .tool .go{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ink);
     border-bottom:1px solid var(--accent-l);align-self:flex-start;padding-bottom:2px}
   .tool:hover .go{color:var(--accent)}
+  .more-wrap{display:flex;justify-content:center;margin:16px 0 0}
+  .more-btn{appearance:none;-webkit-appearance:none;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;
+    color:var(--ink);background:var(--card);border:1px solid var(--hair-d);padding:12px 22px;cursor:pointer;
+    transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .more-btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .more-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .more-btn[hidden]{display:none}
+  @media (max-width:600px){
+    .tool{min-height:auto;padding:14px 16px;gap:5px}
+    .tool h3{font-size:16px;line-height:1.34}
+    .tool h3 .en{font-size:10.5px;line-height:1.35;margin-top:2px}
+    .tool p{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .tool .tags{font-size:10px;gap:4px}
+    .tool .tags span{padding:2px 6px}
+    .tool .go{font-size:11.5px;padding-bottom:1px}
+    .more-btn{font-size:13px;padding:11px 18px}
+  }
 
   .cols{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;margin-top:12px}
   @media (max-width:820px){.cols{grid-template-columns:1fr;gap:28px}}
@@ -142,150 +160,151 @@
 
     <div class="cats" role="group" aria-label="주제별 계산기 필터">
       <button type="button" data-cat="all" aria-pressed="true">전체 <span class="n">(17)</span></button>
-      <button type="button" data-cat="tax" aria-pressed="false">연말정산·세금 <span class="n">(6)</span></button>
       <button type="button" data-cat="invest" aria-pressed="false">미국주식·배당·건보 <span class="n">(3)</span></button>
+      <button type="button" data-cat="tax" aria-pressed="false">연말정산·세금 <span class="n">(6)</span></button>
       <button type="button" data-cat="estate" aria-pressed="false">부동산·경매 <span class="n">(2)</span></button>
       <button type="button" data-cat="work" aria-pressed="false">실무·PDF·자동화 <span class="n">(6)</span></button>
     </div>
-    <p class="cats-note">주제를 누르면 해당 계산기만 보입니다. <b id="toolCount" aria-live="polite">17개 표시</b></p>
+    <p class="cats-note">주제를 누르면 해당 계산기만 보입니다. <b id="toolCount" aria-live="polite">3개 표시 · 전체 17종</b></p>
 
-    <div class="tools">
-      <a class="tool" href="print-scale/" data-cat="work">
-        <span class="no">01</span>
-        <h3>A4 ↔ US Letter 인쇄 배율 계산기<span class="en">Print scale calculator</span></h3>
-        <p>A4 문서를 Letter 용지에, 또는 Letter를 A4에 인쇄할 정확한 배율(%)과 프린터가 실제로 못 찍는 여백까지.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
-      <a class="tool" href="dsr/" data-cat="estate">
-        <span class="no">02</span>
-        <h3>DSR·주담대 상환액 계산기<span class="en">DSR &amp; mortgage payment</span></h3>
-        <p>원리금균등·원금균등·이자만 상환액, DSR 40% 한도, 스트레스 DSR 금리, 경매 때 필요한 현금까지.</p>
-        <div class="tags"><span>부동산·경매</span><span>KO</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
-      <a class="tool" href="pdf/" data-cat="work">
-        <span class="no">03</span>
-        <h3>PDF 분할·병합·페이지 추출<span class="en">PDF split · merge · extract</span></h3>
-        <p>200쪽 PDF에서 필요한 3쪽만 빼내거나 5개 파일을 하나로 — 파일은 브라우저 밖으로 나가지 않습니다.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
-      <a class="tool" href="tax/" data-cat="tax">
-        <span class="no">04</span>
-        <h3>부가세·종합소득세 예측기<span class="en">VAT &amp; income tax estimate</span></h3>
-        <p>매출과 매입을 한 번 입력하면 부가세(일반·간이)와 종합소득세를 나란히, 경비율을 바꿀 때 달라지는 금액까지.</p>
-        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
-      <a class="tool" href="resume-check/" data-cat="work">
-        <span class="no">05</span>
-        <h3>영문 이력서·ATS 체크<span class="en">Résumé &amp; ATS check</span></h3>
-        <p>단어·글자 수, 가독성, 채용공고 대비 키워드 밀도 — 서류를 사람이 읽을지 결정하는 네 가지 숫자.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
-      <a class="tool" href="timezone/" data-cat="work">
-        <span class="no">06</span>
-        <h3>타임존 회의 일정 변환기<span class="en">Time-zone meeting planner</span></h3>
-        <p>여러 도시를 한 눈금에 놓고 아무도 새벽 3시에 일어나지 않는 회의 시간을 찾습니다. 서머타임 주간까지.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
-      <a class="tool" href="yearend-tax/" data-cat="tax">
-        <span class="no">07</span>
-        <h3>2026 연말정산 환급 계산기<span class="en">Year-end tax refund calculator</span></h3>
-        <p>연금저축·IRP 추가 납입, 고향사랑기부, 이번 달 체크카드 전환까지 — 12월 31일 전에 더 돌려받는 금액.</p>
-        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
-      <a class="tool" href="auction-tax/" data-cat="estate">
-        <span class="no">08</span>
-        <h3>경매 취득세 · 실질 수익률 계산기<span class="en">Auction tax &amp; real return</span></h3>
-        <p>낙찰가에 붙는 취득세 1~3% 또는 8~12%(가구 수·지역별), 중개·법무 비용, 내 투입 자본의 세후 현금흐름까지.</p>
-        <div class="tags"><span>부동산·경매</span><span>KO</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
-      <a class="tool" href="yearend-refund/" data-cat="tax">
-        <span class="no">09</span>
-        <h3>10초 연말정산 환급 계산기<span class="en">10-second year-end refund check</span></h3>
-        <p>연봉, 기납부세액, 부양가족, 카드 사용액, 연금 납입만 넣고 2026년이 환급인지 추가납부인지 바로 확인.</p>
-        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
-      <a class="tool" href="rent-tax/" data-cat="tax">
-        <span class="no">10</span>
-        <h3>월세·주담대 이자 세액공제 계산기<span class="en">Rent &amp; mortgage interest tax credit (2026)</span></h3>
-        <p>월세 세액공제(연 1,000만 원의 17%·15%)와 현금영수증 30% 소득공제를 소득구간별로 비교, 2026 요건 체크리스트 포함.</p>
-        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
-      <a class="tool" href="margin-calc/" data-cat="work">
-        <span class="no">11</span>
-        <h3>10초 배달앱·마진율 계산기<span class="en">Delivery-app margin &amp; fee calculator</span></h3>
-        <p>배달의민족·쿠팡이츠·요기요·스마트스토어·카드 수수료, 배달비·부가세 뗀 진짜 마진과 채널별 비교.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>KO</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
-      <a class="tool" href="salary-budget/" data-cat="work">
-        <span class="no">12</span>
-        <h3>월급날 1분 컷 가계부 계산기<span class="en">Salary-day budget splitter</span></h3>
-        <p>실수령 월급을 네 통장(고정비·생활비·저축·비상금)으로 자동 배분, 저축률 신호등과 1억 모으기 D-Day까지.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>KO</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
+    <div class="tools" id="toolsGrid">
       <a class="tool" href="us-stock-tax/" data-cat="invest">
-        <span class="no">13</span>
+        <span class="no">01</span>
         <h3>미국주식 양도소득세 250만 원 공제·연말 손익통산 계산기<span class="en">US-stock capital gains tax &amp; year-end loss harvesting</span></h3>
         <p>실현이익·손실과 보유 평가손익을 넣으면 250만 원 공제 후 22% 예상세금, 절세액, 최적 손절 규모가 바로 나옵니다.</p>
         <div class="tags"><span>미국주식·배당·건보</span><span>KO</span></div>
         <span class="go">계산기 열기 →</span>
       </a>
 
-      <a class="tool" href="health-insurance/" data-cat="invest">
-        <span class="no">14</span>
-        <h3>2027 건강보험료 &amp; 피부양자 유지·탈락 계산기<span class="en">2027 health insurance &amp; dependent-status check</span></h3>
-        <p>2027년 요율(7.19% + 장기요양 13.90%) 기준 월 보험료와 피부양자 유지·탈락(합산소득 2,000만 원·재산 5.4억 원) 여부.</p>
+      <a class="tool" href="dividend-tax/" data-cat="invest">
+        <span class="no">02</span>
+        <h3>배당·이자 2,000만 금융소득종합과세 &amp; 건보료 계산기<span class="en">Dividend &amp; interest ₩20m financial-income tax &amp; health-insurance premium</span></h3>
+        <p>국내외 배당·이자와 연봉을 넣으면 2,000만 원 초과분 종합과세(비교과세)·5월 추가 납부액·월 건보료·피부양자 탈락을 계산합니다.</p>
         <div class="tags"><span>미국주식·배당·건보</span><span>KO</span></div>
         <span class="go">계산기 열기 →</span>
       </a>
 
-      <a class="tool" href="severance-tax/" data-cat="tax">
-        <span class="no">15</span>
-        <h3>2026~2027 퇴직금 실수령액 &amp; 퇴직소득세·IRP 계산기<span class="en">Severance pay, severance income tax &amp; IRP</span></h3>
-        <p>근속연수·평균월급으로 퇴직금과 6단계 퇴직소득세, 실수령액, IRP로 이연할 때 절세액(30%·40%·50%)까지.</p>
-        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
-        <span class="go">계산기 열기 →</span>
-      </a>
-
       <a class="tool" href="dual-income-tax/" data-cat="tax">
-        <span class="no">16</span>
+        <span class="no">03</span>
         <h3>맞벌이 부부 연말정산 몰아주기 계산기<span class="en">Dual-income year-end tax splitter</span></h3>
         <p>부부 연봉, 자녀·부모님 수, 카드·의료비를 넣으면 2026년 세율과 문턱(카드 25%·의료비 3%)을 반영해 누구 앞으로 몰아줄지 비교합니다.</p>
         <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
         <span class="go">계산기 열기 →</span>
       </a>
 
-      <a class="tool" href="dividend-tax/" data-cat="invest">
-        <span class="no">17</span>
-        <h3>배당·이자 2,000만 금융소득종합과세 &amp; 건보료 계산기<span class="en">Dividend &amp; interest ₩20m financial-income tax &amp; health-insurance premium</span></h3>
-        <p>국내외 배당·이자와 연봉을 넣으면 2,000만 원 초과분 종합과세(비교과세)·5월 추가 납부액·월 건보료·피부양자 탈락을 계산합니다.</p>
+      <a class="tool" href="yearend-refund/" data-cat="tax" data-fold="1">
+        <span class="no">04</span>
+        <h3>10초 연말정산 환급 계산기<span class="en">10-second year-end refund check</span></h3>
+        <p>연봉, 기납부세액, 부양가족, 카드 사용액, 연금 납입만 넣고 2026년이 환급인지 추가납부인지 바로 확인.</p>
+        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="yearend-tax/" data-cat="tax" data-fold="1">
+        <span class="no">05</span>
+        <h3>2026 연말정산 환급 계산기<span class="en">Year-end tax refund calculator</span></h3>
+        <p>연금저축·IRP 추가 납입, 고향사랑기부, 이번 달 체크카드 전환까지 — 12월 31일 전에 더 돌려받는 금액.</p>
+        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="health-insurance/" data-cat="invest" data-fold="1">
+        <span class="no">06</span>
+        <h3>2027 건강보험료 &amp; 피부양자 유지·탈락 계산기<span class="en">2027 health insurance &amp; dependent-status check</span></h3>
+        <p>2027년 요율(7.19% + 장기요양 13.90%) 기준 월 보험료와 피부양자 유지·탈락(합산소득 2,000만 원·재산 5.4억 원) 여부.</p>
         <div class="tags"><span>미국주식·배당·건보</span><span>KO</span></div>
         <span class="go">계산기 열기 →</span>
       </a>
+
+      <a class="tool" href="severance-tax/" data-cat="tax" data-fold="1">
+        <span class="no">07</span>
+        <h3>2026~2027 퇴직금 실수령액 &amp; 퇴직소득세·IRP 계산기<span class="en">Severance pay, severance income tax &amp; IRP</span></h3>
+        <p>근속연수·평균월급으로 퇴직금과 6단계 퇴직소득세, 실수령액, IRP로 이연할 때 절세액(30%·40%·50%)까지.</p>
+        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="rent-tax/" data-cat="tax" data-fold="1">
+        <span class="no">08</span>
+        <h3>월세·주담대 이자 세액공제 계산기<span class="en">Rent &amp; mortgage interest tax credit (2026)</span></h3>
+        <p>월세 세액공제(연 1,000만 원의 17%·15%)와 현금영수증 30% 소득공제를 소득구간별로 비교, 2026 요건 체크리스트 포함.</p>
+        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="dsr/" data-cat="estate" data-fold="1">
+        <span class="no">09</span>
+        <h3>DSR·주담대 상환액 계산기<span class="en">DSR &amp; mortgage payment</span></h3>
+        <p>원리금균등·원금균등·이자만 상환액, DSR 40% 한도, 스트레스 DSR 금리, 경매 때 필요한 현금까지.</p>
+        <div class="tags"><span>부동산·경매</span><span>KO</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="auction-tax/" data-cat="estate" data-fold="1">
+        <span class="no">10</span>
+        <h3>경매 취득세 · 실질 수익률 계산기<span class="en">Auction tax &amp; real return</span></h3>
+        <p>낙찰가에 붙는 취득세 1~3% 또는 8~12%(가구 수·지역별), 중개·법무 비용, 내 투입 자본의 세후 현금흐름까지.</p>
+        <div class="tags"><span>부동산·경매</span><span>KO</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="salary-budget/" data-cat="work" data-fold="1">
+        <span class="no">11</span>
+        <h3>월급날 1분 컷 가계부 계산기<span class="en">Salary-day budget splitter</span></h3>
+        <p>실수령 월급을 네 통장(고정비·생활비·저축·비상금)으로 자동 배분, 저축률 신호등과 1억 모으기 D-Day까지.</p>
+        <div class="tags"><span>실무·PDF·자동화</span><span>KO</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="margin-calc/" data-cat="work" data-fold="1">
+        <span class="no">12</span>
+        <h3>10초 배달앱·마진율 계산기<span class="en">Delivery-app margin &amp; fee calculator</span></h3>
+        <p>배달의민족·쿠팡이츠·요기요·스마트스토어·카드 수수료, 배달비·부가세 뗀 진짜 마진과 채널별 비교.</p>
+        <div class="tags"><span>실무·PDF·자동화</span><span>KO</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="tax/" data-cat="tax" data-fold="1">
+        <span class="no">13</span>
+        <h3>부가세·종합소득세 예측기<span class="en">VAT &amp; income tax estimate</span></h3>
+        <p>매출과 매입을 한 번 입력하면 부가세(일반·간이)와 종합소득세를 나란히, 경비율을 바꿀 때 달라지는 금액까지.</p>
+        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="pdf/" data-cat="work" data-fold="1">
+        <span class="no">14</span>
+        <h3>PDF 분할·병합·페이지 추출<span class="en">PDF split · merge · extract</span></h3>
+        <p>200쪽 PDF에서 필요한 3쪽만 빼내거나 5개 파일을 하나로 — 파일은 브라우저 밖으로 나가지 않습니다.</p>
+        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="timezone/" data-cat="work" data-fold="1">
+        <span class="no">15</span>
+        <h3>타임존 회의 일정 변환기<span class="en">Time-zone meeting planner</span></h3>
+        <p>여러 도시를 한 눈금에 놓고 아무도 새벽 3시에 일어나지 않는 회의 시간을 찾습니다. 서머타임 주간까지.</p>
+        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="resume-check/" data-cat="work" data-fold="1">
+        <span class="no">16</span>
+        <h3>영문 이력서·ATS 체크<span class="en">Résumé &amp; ATS check</span></h3>
+        <p>단어·글자 수, 가독성, 채용공고 대비 키워드 밀도 — 서류를 사람이 읽을지 결정하는 네 가지 숫자.</p>
+        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
+
+      <a class="tool" href="print-scale/" data-cat="work" data-fold="1">
+        <span class="no">17</span>
+        <h3>A4 ↔ US Letter 인쇄 배율 계산기<span class="en">Print scale calculator</span></h3>
+        <p>A4 문서를 Letter 용지에, 또는 Letter를 A4에 인쇄할 정확한 배율(%)과 프린터가 실제로 못 찍는 여백까지.</p>
+        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
+        <span class="go">계산기 열기 →</span>
+      </a>
     </div>
+    <div class="more-wrap"><button type="button" class="more-btn" id="moreTools" aria-expanded="false" aria-controls="toolsGrid">나머지 14개 계산기 더 보기 (전체 17종) ▾</button></div>
   </section>
 
   <style>
@@ -504,18 +523,40 @@
   var btns = Array.prototype.slice.call(bar.querySelectorAll('button[data-cat]'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('#tools .tool'));
   var live = document.getElementById('toolCount');
-  function apply(cat){
+  var more = document.getElementById('moreTools');
+  var TOP = 3;
+  var cat = 'all';
+  var expanded = false;
+  function render(){
     var shown = 0;
-    cards.forEach(function(c){
+    cards.forEach(function(c, i){
       var hit = (cat === 'all' || c.getAttribute('data-cat') === cat);
-      if(hit){ c.removeAttribute('hidden'); shown++; } else { c.setAttribute('hidden',''); }
+      var folded = (cat === 'all' && !expanded && i >= TOP);
+      if(hit && !folded){ c.removeAttribute('hidden'); c.removeAttribute('data-fold'); shown++; }
+      else if(hit){ c.removeAttribute('hidden'); c.setAttribute('data-fold','1'); }
+      else { c.setAttribute('hidden',''); c.removeAttribute('data-fold'); }
     });
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-cat') === cat ? 'true' : 'false'); });
-    if(live) live.textContent = shown + '개 표시';
+    if(live){
+      live.textContent = (cat === 'all' && !expanded)
+        ? (TOP + '개 표시 · 전체 ' + cards.length + '종')
+        : (shown + '개 표시');
+    }
+    if(more){
+      more.hidden = (cat !== 'all');
+      more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      more.textContent = expanded
+        ? '핵심 ' + TOP + '개만 보기 ▲'
+        : ('나머지 ' + (cards.length - TOP) + '개 계산기 더 보기 (전체 ' + cards.length + '종) ▾');
+    }
   }
   btns.forEach(function(b){
-    b.addEventListener('click', function(){ apply(b.getAttribute('data-cat')); });
+    b.addEventListener('click', function(){ cat = b.getAttribute('data-cat'); if(cat === 'all') expanded = false; render(); });
   });
+  if(more){
+    more.addEventListener('click', function(){ expanded = !expanded; render(); });
+  }
+  render();
 })();
 </script>
 
@@ -529,23 +570,23 @@
   "inLanguage": ["ko", "en"],
   "publisher": { "@type": "Organization", "name": "MonoCraft Studio" },
   "hasPart": [
-    { "@type": "WebApplication", "name": "A4 ↔ US Letter 인쇄 배율 계산기 — Print scale calculator", "url": "https://john-korea.github.io/print-scale/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "DSR·주담대 상환액 계산기 — DSR & mortgage payment calculator", "url": "https://john-korea.github.io/dsr/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "PDF 분할·병합·페이지 추출 — PDF split, merge and page extract", "url": "https://john-korea.github.io/pdf/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "부가세·종합소득세 예측기 — VAT and income tax estimator", "url": "https://john-korea.github.io/tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "영문 이력서·ATS 체크 — Résumé and ATS checker", "url": "https://john-korea.github.io/resume-check/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "타임존 회의 일정 변환기 — Time-zone meeting planner", "url": "https://john-korea.github.io/timezone/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "2026 연말정산 환급 계산기 — Year-end tax refund calculator (2026 Korea)", "url": "https://john-korea.github.io/yearend-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "경매 취득세·실질 수익률 계산기 — Auction acquisition tax and real return calculator (2026 Korea)", "url": "https://john-korea.github.io/auction-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "10초 연말정산 환급 계산기 — 10-second year-end tax refund calculator (2026 Korea)", "url": "https://john-korea.github.io/yearend-refund/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "월세·주담대 이자 세액공제 계산기 — Rent tax credit & mortgage interest calculator (2026 Korea)", "url": "https://john-korea.github.io/rent-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "10초 배달앱·마진율 계산기 — Delivery-app margin & fee calculator (Korea)", "url": "https://john-korea.github.io/margin-calc/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "월급날 1분 컷 가계부 계산기 — Salary-day budget splitter (Korea)", "url": "https://john-korea.github.io/salary-budget/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
     { "@type": "WebApplication", "name": "미국주식 양도소득세 250만 원 공제·연말 손익통산 계산기 — US-stock capital gains tax & year-end loss harvesting calculator (Korea, ₩2.5m deduction, 22%)", "url": "https://john-korea.github.io/us-stock-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "배당·이자 2,000만 금융소득종합과세 & 건보료 계산기 — Dividend & interest ₩20m financial-income tax & health-insurance premium calculator (Korea, 2026–2027)", "url": "https://john-korea.github.io/dividend-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "맞벌이 부부 연말정산 몰아주기 계산기 — Dual-income year-end tax splitter (Korea, 2026 income year)", "url": "https://john-korea.github.io/dual-income-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "10초 연말정산 환급 계산기 — 10-second year-end tax refund calculator (2026 Korea)", "url": "https://john-korea.github.io/yearend-refund/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "2026 연말정산 환급 계산기 — Year-end tax refund calculator (2026 Korea)", "url": "https://john-korea.github.io/yearend-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
     { "@type": "WebApplication", "name": "2027 건강보험료 & 피부양자 유지·탈락 계산기 — 2027 health insurance & dependent-status calculator (Korea)", "url": "https://john-korea.github.io/health-insurance/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
     { "@type": "WebApplication", "name": "2026~2027 퇴직금 실수령액·퇴직소득세·IRP 계산기 — Severance pay, severance income tax & IRP calculator (Korea)", "url": "https://john-korea.github.io/severance-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "맞벌이 부부 연말정산 몰아주기 계산기 — Dual-income year-end tax splitter (Korea, 2026 income year)", "url": "https://john-korea.github.io/dual-income-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "배당·이자 2,000만 금융소득종합과세 & 건보료 계산기 — Dividend & interest ₩20m financial-income tax & health-insurance premium calculator (Korea, 2026–2027)", "url": "https://john-korea.github.io/dividend-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "월세·주담대 이자 세액공제 계산기 — Rent tax credit & mortgage interest calculator (2026 Korea)", "url": "https://john-korea.github.io/rent-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "DSR·주담대 상환액 계산기 — DSR & mortgage payment calculator", "url": "https://john-korea.github.io/dsr/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "경매 취득세·실질 수익률 계산기 — Auction acquisition tax and real return calculator (2026 Korea)", "url": "https://john-korea.github.io/auction-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "월급날 1분 컷 가계부 계산기 — Salary-day budget splitter (Korea)", "url": "https://john-korea.github.io/salary-budget/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "10초 배달앱·마진율 계산기 — Delivery-app margin & fee calculator (Korea)", "url": "https://john-korea.github.io/margin-calc/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "부가세·종합소득세 예측기 — VAT and income tax estimator", "url": "https://john-korea.github.io/tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "PDF 분할·병합·페이지 추출 — PDF split, merge and page extract", "url": "https://john-korea.github.io/pdf/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "타임존 회의 일정 변환기 — Time-zone meeting planner", "url": "https://john-korea.github.io/timezone/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "영문 이력서·ATS 체크 — Résumé and ATS checker", "url": "https://john-korea.github.io/resume-check/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "A4 ↔ US Letter 인쇄 배율 계산기 — Print scale calculator", "url": "https://john-korea.github.io/print-scale/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
     { "@type": "WebApplication", "name": "부동산·주식 실검 TOP 100 (KR·EN·中文) — Real estate & stocks trending board", "url": "https://john-korea.github.io/market-trends/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": ["ko", "en", "zh-Hant"], "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } }
   ]
 }
