@@ -178,7 +178,7 @@
 
   <h1>배당·이자 2,000만 금융소득종합과세 &amp; 건보료 계산기</h1>
   <p class="kicker">2,000만 원 한 푼 차이로 15.4% 분리과세가 6~45% 누진과세·월 건보료·피부양자 탈락으로 바뀝니다</p>
-  <p class="lede">국내 <strong>이자·배당</strong>, 미국·해외 <strong>배당(15% 원천징수)</strong>, <strong>다른 종합소득(연봉 또는 과세표준)</strong>, <strong>건강보험 자격</strong>을 넣으면 2,000만 원 이하 분리과세(<strong>14% + 지방소득세 1.4% = 15.4%</strong>)와 2,000만 원 초과 시 금융소득종합과세(<strong>초과분 누진세율 6~45% + 지방세</strong>, <strong>비교과세</strong> 원리 반영)의 <strong>추가 세액</strong>·<strong>5월 추가 납부액</strong>, 직장가입자 <strong>보수외소득 월 건보료</strong>(7.19% · 장기요양 13.90%), 피부양자 탈락 여부를 한 화면에서 계산합니다. 아래 숫자는 가상의 샘플(국내 1,400만 · 해외 1,200만 · 연봉 1억 · 직장가입자)입니다 — 내 숫자로 바꿔 보세요.</p>
+  <p class="lede">국내외 이자·배당, 연봉, 건보 자격을 넣으면 <strong>2,000만 원 초과분 금융소득종합과세</strong>(비교과세)·<strong>5월 추가 납부액</strong>·<strong>월 건보료</strong>·피부양자 탈락 여부를 바로 계산합니다. 기본값은 가상 샘플입니다.</p>
 
   <main>
     <section class="card" aria-labelledby="in-h">
@@ -289,6 +289,7 @@
     <div class="deadline" id="deadlineBox">
       <b>2026년 귀속 소득 · 2027년 5월 신고 기준</b> — ① 금융소득종합과세 기준금액은 <b>2,000만 원</b>(이자+배당 세전 합계, 본인 소득만)이고, 2,000만 원까지는 원천징수세율 <b>14% + 지방소득세 1.4% = 15.4%</b>입니다. ② 초과분은 다른 종합소득과 합산해 기본세율 <b>6·15·24·35·38·40·42·45%</b>로 과세하되, ① 종합과세 방식과 ② 분리과세 방식 중 큰 금액을 적용하는 <b>비교과세</b>(소득세법 제62조)로 계산합니다. ③ 직장가입자 보수외소득 월 건보료는 <b>7.19%</b>(2026·2027년 동결, 2026-09-08 건정심), 장기요양은 건강보험료의 <b>13.90%</b>(2027년 0.9994%, 2026년은 13.14%)입니다. ④ 피부양자는 합산소득 <b>2,000만 원</b> 초과 시 탈락합니다. ⑤ 신고는 다음 해 <b>5월 1~31일</b>(성실신고확인 대상 6월 30일)입니다.
     </div>
+    <p id="shopBridge" style="margin:16px 0 0;padding:13px 18px;border:1px solid #9e4d33;background:#fdf7f4;font-size:14px;line-height:1.55;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between"><span style="color:#4a4a4d">계산 결과를 저장해 두고 싶다면 —</span><a href="#shop" style="font-weight:700;color:#9e4d33;text-decoration:underline">내 숫자 그대로 엑셀/시트로 관리하기 →</a></p>
 
     <!-- AdSense 슬롯 1 — build_site.py 가 배포 시 로더를 붙입니다. -->
     <div class="ad" aria-hidden="true">Advertisement</div>
@@ -404,25 +405,31 @@
     .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.55}
     .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#4a4a4d)}
     .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
+    .cta a.item.top{border:2px solid var(--accent,#9e4d33);background:#fffdf9;box-shadow:0 0 0 3px rgba(158,77,51,.08)}
+    .cta a.item.top .nm{font-size:16.5px}
+    .cta a.item .badge{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;
+      color:#fff;background:var(--accent,#9e4d33);padding:2px 8px;margin-bottom:2px}
   </style>
   <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
-    <div class="k">From the same studio · 바로 결제 가능한 상품 6개</div>
-    <h2>계산 다음에 필요한 파일, 지금 바로 결제하실 수 있습니다.</h2>
-    <p>아래 6개는 2026-12-20 현재 판매 중인 MonoCraft Studio 상품입니다. 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <div class="k">From the same studio · 직장인·개인투자자용 · 지금 바로 결제 가능한 8개</div>
+    <h2>계산은 끝났고, 이제 내 자료로 1년 내내 관리할 차례입니다.</h2>
+    <p>계산기로 확인한 숫자를 매년 다시 입력하지 않도록 — 엑셀 자동화(59,000원~)와 2027 달력·플래너 PDF(9,000원~), 글로벌 플래너($12)부터 보여 드립니다. 아래 8개는 2026-12-22 현재 판매 중인 상품이고, 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
     <div class="shop">
-      <a class="item" href="https://kmong.com/gig/917947" rel="noopener"><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
-      <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
-      <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
-      <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
-      <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item top" href="https://kmong.com/gig/917947" rel="noopener"><span class="badge">추천 1순위</span><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/918018" rel="noopener"><span class="pf">크몽 2호 · 2027 달력·플래너</span><span class="nm">2027 미니멀 달력·플래너 PDF 세트</span><span class="pr">9,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 Minimal Calendar &amp; Planner</span><span class="pr">$12</span><span class="go">결제하고 바로 받기 →</span></a>
+      <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/951883" rel="noopener"><span class="pf">크몽 11호 · 프리미엄 메뉴판</span><span class="nm">프리미엄 메뉴판 인쇄 디자인 + A3 테이블 플레이트</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
     </div>
     <div class="row">
       <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">심사 중 신상품 — 크몽 @MonoCraftStudio 프로필 →</a>
       <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
     </div>
     <p class="more">같은 스튜디오의 다른 무료 계산기: <a href="/us-stock-tax/">미국주식 양도세·손익통산 계산기 →</a> · <a href="/health-insurance/">2027 건강보험료·피부양자 계산기 →</a> · <a href="/yearend-refund/">10초 연말정산 환급 계산기 →</a></p>
-    <p class="fine">크몽 2호·7~14호는 심사 승인 대기 중이라 판매 페이지가 아직 열리지 않아 링크하지 않았습니다. 승인되는 대로 크몽 프로필에 표시됩니다. · 납품 후 7일 무상 A/S · Gumroad는 즉시 다운로드.</p>
+    <p class="fine">크몽 7~10호·12~14호는 심사 승인 대기 중이라 판매 페이지가 아직 열리지 않아 링크하지 않았습니다. 승인되는 대로 크몽 프로필에 표시됩니다. · 납품 후 7일 무상 A/S · Gumroad는 즉시 다운로드.</p>
   </section>
   <!-- CTA:end -->
 

@@ -165,7 +165,7 @@
 
   <h1>미국주식 양도소득세 계산기</h1>
   <p class="kicker">250만 원 기본공제 · 연말 손익통산 — 12월 30일 마감 전에, 내 세금과 최적 손절 규모부터</p>
-  <p class="lede">올해 미국주식으로 얼마 벌었고, 아직 안 판 종목은 얼마짜리 손익인지 넣어 보세요. 실현 이익에서 실현 손실을 빼고 <strong>250만 원 기본공제</strong>를 적용한 과세표준, <strong>22%</strong>(소득세 20% + 지방소득세 2%) 기준 예상 양도세, 연말 손절·익절로 아낄 수 있는 금액과 <strong>과세표준을 0으로 만드는 최적 손절 규모</strong>가 바로 나옵니다. 아래 기본값은 가상의 투자자(실현이익 850만 · 보유 평가손실 400만) 샘플입니다 — 내 숫자로 바꿔 보세요.</p>
+  <p class="lede">올해 미국주식 실현이익·손실과 보유 평가손익을 넣으면 <strong>250만 원 공제</strong> 후 <strong>22%</strong> 예상 양도세, 절세액, <strong>과세표준을 0으로 만드는 최적 손절 규모</strong>가 바로 나옵니다. 기본값은 가상 샘플입니다.</p>
 
   <main>
     <section class="card" aria-labelledby="in-h">
@@ -267,6 +267,7 @@
     <div class="deadline" id="deadlineBox">
       <b>2026년 귀속 마감 — 체결일이 아니라 결제일입니다.</b> 미국주식은 T+1 결제라, 토스증권 공지(2026-12-09) 기준 2026년 귀속 마지막 매매는 <b>한국시간 2026년 12월 30일 09:50까지</b>(현지 12월 29일 애프터마켓 종료까지)이고 결제일은 <b>12월 31일</b>입니다. 미국 현지 12월 31일 매도는 신정 휴장·주말을 건너 2027년 1월 4일 결제로 넘어가 내년 소득이 됩니다. 증권사마다 전산 마감 시각이 다르니 이용 증권사 공지를 확인하세요. 원화 환산도 결제일의 기준환율을 씁니다(국세청 국제세원-229).
     </div>
+    <p id="shopBridge" style="margin:16px 0 0;padding:13px 18px;border:1px solid #9e4d33;background:#fdf7f4;font-size:14px;line-height:1.55;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between"><span style="color:#4a4a4d">계산 결과를 저장해 두고 싶다면 —</span><a href="#shop" style="font-weight:700;color:#9e4d33;text-decoration:underline">내 숫자 그대로 엑셀/시트로 관리하기 →</a></p>
 
     <!-- AdSense 슬롯 1 — build_site.py 가 배포 시 로더를 붙입니다. -->
     <div class="ad" aria-hidden="true">Advertisement</div>
@@ -349,25 +350,31 @@
     .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.55}
     .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#4a4a4d)}
     .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
+    .cta a.item.top{border:2px solid var(--accent,#9e4d33);background:#fffdf9;box-shadow:0 0 0 3px rgba(158,77,51,.08)}
+    .cta a.item.top .nm{font-size:16.5px}
+    .cta a.item .badge{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;
+      color:#fff;background:var(--accent,#9e4d33);padding:2px 8px;margin-bottom:2px}
   </style>
   <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
-    <div class="k">From the same studio · 바로 결제 가능한 상품 6개</div>
-    <h2>계산 다음에 필요한 파일, 지금 바로 결제하실 수 있습니다.</h2>
-    <p>아래 6개는 2026-12-20 현재 판매 중인 MonoCraft Studio 상품입니다. 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <div class="k">From the same studio · 직장인·개인투자자용 · 지금 바로 결제 가능한 8개</div>
+    <h2>계산은 끝났고, 이제 내 자료로 1년 내내 관리할 차례입니다.</h2>
+    <p>계산기로 확인한 숫자를 매년 다시 입력하지 않도록 — 엑셀 자동화(59,000원~)와 2027 달력·플래너 PDF(9,000원~), 글로벌 플래너($12)부터 보여 드립니다. 아래 8개는 2026-12-22 현재 판매 중인 상품이고, 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
     <div class="shop">
-      <a class="item" href="https://kmong.com/gig/917947" rel="noopener"><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
-      <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
-      <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
-      <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
-      <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item top" href="https://kmong.com/gig/917947" rel="noopener"><span class="badge">추천 1순위</span><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/918018" rel="noopener"><span class="pf">크몽 2호 · 2027 달력·플래너</span><span class="nm">2027 미니멀 달력·플래너 PDF 세트</span><span class="pr">9,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 Minimal Calendar &amp; Planner</span><span class="pr">$12</span><span class="go">결제하고 바로 받기 →</span></a>
+      <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/951883" rel="noopener"><span class="pf">크몽 11호 · 프리미엄 메뉴판</span><span class="nm">프리미엄 메뉴판 인쇄 디자인 + A3 테이블 플레이트</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
     </div>
     <div class="row">
       <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">심사 중 신상품 — 크몽 @MonoCraftStudio 프로필 →</a>
       <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
     </div>
     <p class="more">같은 스튜디오의 다른 무료 계산기: <a href="/yearend-refund/">10초 연말정산 환급 계산기 →</a> · <a href="/salary-budget/">월급날 1분 컷 가계부 계산기 →</a></p>
-    <p class="fine">크몽 2호·7~14호는 심사 승인 대기 중이라 판매 페이지가 아직 열리지 않아 링크하지 않았습니다. 승인되는 대로 크몽 프로필에 표시됩니다. · 납품 후 7일 무상 A/S · Gumroad는 즉시 다운로드.</p>
+    <p class="fine">크몽 7~10호·12~14호는 심사 승인 대기 중이라 판매 페이지가 아직 열리지 않아 링크하지 않았습니다. 승인되는 대로 크몽 프로필에 표시됩니다. · 납품 후 7일 무상 A/S · Gumroad는 즉시 다운로드.</p>
   </section>
   <!-- CTA:end -->
 
