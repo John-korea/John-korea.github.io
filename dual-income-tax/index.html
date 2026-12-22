@@ -260,41 +260,44 @@
           <div class="fact"><div class="k">소득 높은 쪽에 전부 몰아주기 대비</div><div class="v"><span id="outVsHigh">—</span><small>원</small></div></div>
         </div>
 
-        <h3>배분 시나리오 비교 — 예상 소득세 합계 (지방소득세 포함)</h3>
-        <div class="tblwrap">
-        <table>
-          <thead><tr><th>시나리오</th><th class="n">A 과세표준 (한계세율)</th><th class="n">B 과세표준 (한계세율)</th><th class="n">예상 세금 합계</th><th class="n">추천안 대비</th></tr></thead>
-          <tbody id="outScen"></tbody>
-        </table>
-        </div>
-
-        <h3>추천 배분 상세</h3>
-        <div class="tblwrap">
-        <table>
-          <thead><tr><th>구분</th><th class="n">배우자 A</th><th class="n">배우자 B</th></tr></thead>
-          <tbody id="outDetail"></tbody>
-        </table>
-        </div>
-
-        <h3>신용카드 문턱 비교 — 총급여 25% 최저사용금액</h3>
-        <div class="tblwrap">
-        <table>
-          <thead><tr><th>카드 명의</th><th class="n">최저사용금액 (25%)</th><th class="n">카드 사용액</th><th class="n">공제율 적용액</th><th class="n">한도 (자녀 가산)</th><th class="n">소득공제액</th></tr></thead>
-          <tbody id="outCardTable"></tbody>
-        </table>
-        </div>
-
-        <h3>의료비 문턱 비교 — 총급여 3% 기준</h3>
-        <div class="tblwrap">
-        <table>
-          <thead><tr><th>공제받는 사람</th><th class="n">3% 문턱</th><th class="n">의료비</th><th class="n">공제대상 (700만 한도)</th><th class="n">세액공제 (15%)</th></tr></thead>
-          <tbody id="outMedTable"></tbody>
-        </table>
-        </div>
-
         <p class="win" id="outWin"></p>
         <p class="win2" id="outWin2"></p>
         <div class="warnbox" id="outWarn" hidden></div>
+
+        <details class="fold">
+          <summary>상세 계산표 · 구간별 비교 펼치기 <span class="ar">▾</span></summary>
+          <h3>배분 시나리오 비교 — 예상 소득세 합계 (지방소득세 포함)</h3>
+          <div class="tblwrap">
+          <table>
+            <thead><tr><th>시나리오</th><th class="n">A 과세표준 (한계세율)</th><th class="n">B 과세표준 (한계세율)</th><th class="n">예상 세금 합계</th><th class="n">추천안 대비</th></tr></thead>
+            <tbody id="outScen"></tbody>
+          </table>
+          </div>
+
+          <h3>추천 배분 상세</h3>
+          <div class="tblwrap">
+          <table>
+            <thead><tr><th>구분</th><th class="n">배우자 A</th><th class="n">배우자 B</th></tr></thead>
+            <tbody id="outDetail"></tbody>
+          </table>
+          </div>
+
+          <h3>신용카드 문턱 비교 — 총급여 25% 최저사용금액</h3>
+          <div class="tblwrap">
+          <table>
+            <thead><tr><th>카드 명의</th><th class="n">최저사용금액 (25%)</th><th class="n">카드 사용액</th><th class="n">공제율 적용액</th><th class="n">한도 (자녀 가산)</th><th class="n">소득공제액</th></tr></thead>
+            <tbody id="outCardTable"></tbody>
+          </table>
+          </div>
+
+          <h3>의료비 문턱 비교 — 총급여 3% 기준</h3>
+          <div class="tblwrap">
+          <table>
+            <thead><tr><th>공제받는 사람</th><th class="n">3% 문턱</th><th class="n">의료비</th><th class="n">공제대상 (700만 한도)</th><th class="n">세액공제 (15%)</th></tr></thead>
+            <tbody id="outMedTable"></tbody>
+          </table>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -306,8 +309,8 @@
     <!-- AdSense 슬롯 1 — build_site.py 가 배포 시 로더를 붙입니다. -->
     <div class="ad" aria-hidden="true">Advertisement</div>
 
-    <section>
-      <h2 class="sect">누구 앞으로 넣을까 — 이 순서로 확인하세요</h2>
+    <details class="fold sect-fold">
+      <summary>누구 앞으로 넣을까 — 이 순서로 확인하세요 <span class="ar">▾</span></summary>
       <ol class="check-list">
         <li><b>부양가족은 한 명도 빠짐없이, 한 사람에게만</b> — 자녀·부모님 기본공제(1인 150만 원)는 부부·형제자매 중 한 사람만 받습니다. 중복 공제는 나중에 가산세로 돌아옵니다. 배우자끼리는 서로 기본공제를 받을 수 없습니다(소득 요건 초과).</li>
         <li><b>소득공제는 한계세율이 높은 쪽에</b> — 기본공제 150만 원이 줄여 주는 세금은 6% 구간 9만 9,000원, 15% 구간 24만 7,500원, 24% 구간 39만 6,000원(지방소득세 포함). 다만 몰아받아 세율 구간이 한 단계 내려가는지까지 계산기가 확인합니다.</li>
@@ -315,28 +318,28 @@
         <li><b>카드는 총급여 25% 문턱을 넘기는 명의로</b> — 신용카드 15%·체크카드·현금영수증 30%는 같지만, 한 사람에게 소득공제를 몰면 한도(자녀 가산 포함)를 채울 수 있습니다. 단, 카드는 명의자 본인의 사용분만 공제됩니다.</li>
         <li><b>12월 31일 전에 끝내는 공제</b> — 카드 사용액이 25% 문턱을 넘었다면 남은 지출은 체크카드·현금영수증으로, 의료비 3% 문턱이 임박했다면 안경·진료비를 연내에 결제하세요(안경·콘택트렌즈는 1명당 연 50만 원까지 공제).</li>
       </ol>
-    </section>
+    </details>
 
-    <section>
-      <h2 class="sect">이 계산기, 이렇게 씁니다</h2>
+    <details class="fold sect-fold">
+      <summary>이 계산기, 이렇게 씁니다 <span class="ar">▾</span></summary>
       <ol class="check-list">
         <li><b>01 · 두 사람의 총급여</b> — 회사의 '근로소득 원천징수영수증' 또는 급여명세서의 과세대상 급여 합계를 넣습니다. 비과세(식대·차량지원금 등)는 뺀 금액입니다.</li>
         <li><b>02 · 부양가족 수</b> — 자녀 수와 그중 자녀세액공제 대상(2026년 귀속 만 9세 이상), 부모님 수와 그중 만 70세 이상(경로우대)을 넣습니다. 요건(나이·소득 100만 원 이하)은 충족한다고 가정합니다.</li>
         <li><b>03 · 카드·의료비</b> — 가구 전체의 연간 카드 사용액과 실손보험금을 뺀 의료비를 넣습니다. 계산기는 부양가족 배분 × 카드 배분(5% 간격) × 의료비 귀속을 전부 조합해 예상 소득세가 가장 낮은 안을 찾습니다.</li>
       </ol>
-    </section>
+    </details>
 
-    <section>
-      <h2 class="sect">이 계산기에 넣은 것 · 뺀 것</h2>
+    <details class="fold sect-fold">
+      <summary>이 계산기에 넣은 것 · 뺀 것 <span class="ar">▾</span></summary>
       <p><b>넣은 것</b> — 2026년 귀속 근로소득공제(70·40·15·5·2%, 한도 2,000만 원, 소득세법 제47조), 기본공제 1인 150만 원(본인 포함)·경로우대 70세 이상 1인 100만 원(제50조·제51조), 2026년 4대보험료 근로자 부담분 공제 추정(국민연금 4.75%·기준소득월액 상한 659만 원/월, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%), 소득세 기본세율 8구간(6·15·24·35·38·40·42·45%)과 지방소득세 10%, 자녀세액공제(2026년 귀속 대상 9세 이상 — 1명 25만·2명 55만·3명 이상 55만+(n−2)×40만 원, 제59조의2), 신용카드 등 사용금액 소득공제(최저사용금액 총급여 25%, 신용카드 15%·체크카드·현금영수증 30%, 기본한도 300만 원(총급여 7,000만 원 이하)·250만 원(초과) + 자녀 1명 50만 원·2명 이상 100만 원(초과 시 25만·50만 원) 가산, 조세특례제한법 제126조의2), 의료비 세액공제(총급여 3% 초과분, 15%, 일반 부양가족 연 700만 원 한도, 제59조의4), 부양가족 1명은 한쪽만·의료비는 한쪽만 배정(분할 공제 불가), 카드는 0~100% 5% 간격으로 분배.</p>
       <p><b>뺀 것</b> — 표준세액공제 13만 원, 근로소득세액공제, 연금계좌 세액공제, 월세액 세액공제, 주택자금 등 특별소득공제, 기부금·교육비·보험료 세액공제, 전통시장·대중교통·문화체육 추가공제, 의료비 중 한도 없는 항목(본인·6세 이하·65세 이상·장애인·중증질환자)과 미숙아 20%·난임시술 30% 구분(전액 일반 15%·700만 원 한도로 단순화), 장애인 200만 원·부녀자 50만 원·한부모 100만 원 추가공제, 출산·입양 세액공제, 부양가족의 나이·소득 요건 개별 판정, 실손보험금·본인부담상한제 환급금 차감(입력 시 차감했다고 가정), 비과세소득·중도퇴사·결손 이월. 실제 세액은 국세청 홈택스 연말정산 간소화 자료와 회사 원천징수로 확정하세요.</p>
       <p class="src">이 도구는 관리용 계산기이며 세무 조언이 아닙니다. 숫자는 2026년 12월 공개된 소득세법(2026년 시행분)·조세특례제한법 제126조의2·국세청 보도자료(2026-12-16)를 기준으로 한 참고값입니다. 원 단위 반올림으로 실제 원천징수세액과 몇 원 차이가 날 수 있습니다.</p>
       <p class="rel">함께 보기: <a href="/yearend-tax/">12월 31일에 만료되는 연말정산 절세 계산기</a> · <a href="/yearend-refund/">10초 연말정산 환급 계산기</a> · <a href="/rent-tax/">월세 세액공제 계산기</a> · <a href="/blog/dual-income-year-end-2026/">맞벌이 연말정산 몰아주기 전략 (블로그)</a> · <a href="/blog/">전체 글 목록</a></p>
-    </section>
+    </details>
 
     <section>
       <h2 class="sect">자주 묻는 질문</h2>
-      <details open>
+      <details>
         <summary>맞벌이 부부는 서로 배우자 기본공제를 받을 수 있나요?</summary>
         <p>아니요. 배우자 기본공제는 배우자의 연간 소득금액이 100만 원(근로소득만 있으면 총급여 500만 원) 이하여야 합니다. 맞벌이 부부는 소득 요건을 넘으므로 서로 기본공제 대상이 되지 않습니다(소득세법 제50조). 자녀·부모님 같은 부양가족 한 명은 부부 중 한 사람만 기본공제할 수 있습니다.</p>
       </details>
@@ -393,31 +396,45 @@
     .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.55}
     .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#4a4a4d)}
     .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
+    .cta details.shop-more{margin:0 0 14px;border:0;padding:0}
+    .cta details.shop-more>summary{list-style:none;display:inline-block;cursor:pointer;font-size:13px;font-weight:700;
+      color:var(--accent,#9e4d33);border:1px solid var(--accent,#9e4d33);background:#fff;padding:9px 14px;line-height:1.3}
+    .cta details.shop-more>summary::-webkit-details-marker{display:none}
+    .cta details.shop-more[open]>summary{margin-bottom:10px}
+    .cta details.shop-more .when-open{display:none}
+    .cta details.shop-more[open] .when-open{display:inline}
+    .cta details.shop-more[open] .when-closed{display:none}
+    .cta details.shop-more>.shop{margin:0}
     .cta a.item.top{border:2px solid var(--accent,#9e4d33);background:#fffdf9;box-shadow:0 0 0 3px rgba(158,77,51,.08)}
     .cta a.item.top .nm{font-size:16.5px}
     .cta a.item .badge{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;
       color:#fff;background:var(--accent,#9e4d33);padding:2px 8px;margin-bottom:2px}
   </style>
   <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
-    <div class="k">From the same studio · 직장인·개인투자자용 · 지금 바로 결제 가능한 8개</div>
+    <div class="k">MonoCraft Studio · 직장인·개인투자자용 추천 상품</div>
     <h2>계산은 끝났고, 이제 내 자료로 1년 내내 관리할 차례입니다.</h2>
-    <p>계산기로 확인한 숫자를 매년 다시 입력하지 않도록 — 엑셀 자동화(59,000원~)와 2027 달력·플래너 PDF(9,000원~), 글로벌 플래너($12)부터 보여 드립니다. 아래 8개는 2026-12-22 현재 판매 중인 상품이고, 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <p>계산기로 확인한 숫자를 매년 다시 입력하지 않도록 — 엑셀 자동화(59,000원~)와 2027 달력·플래너 PDF(9,000원~), 글로벌 플래너($12)부터 보여 드립니다. 위 추천 3개와 '다른 서비스 5개 더 보기'에 접어 둔 5개, 총 8개 상품이며, 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
     <div class="shop">
       <a class="item top" href="https://kmong.com/gig/917947" rel="noopener"><span class="badge">추천 1순위</span><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/918018" rel="noopener"><span class="pf">크몽 2호 · 2027 달력·플래너</span><span class="nm">2027 미니멀 달력·플래너 PDF 세트</span><span class="pr">9,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 Minimal Calendar &amp; Planner</span><span class="pr">$12</span><span class="go">결제하고 바로 받기 →</span></a>
+    </div>
+    <details class="shop-more">
+      <summary><span class="when-closed">다른 서비스 5개 더 보기 ▾</span><span class="when-open">접기 ▴</span></summary>
+      <div class="shop">
       <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/951883" rel="noopener"><span class="pf">크몽 11호 · 프리미엄 메뉴판</span><span class="nm">프리미엄 메뉴판 인쇄 디자인 + A3 테이블 플레이트</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
-    </div>
+      </div>
+    </details>
     <div class="row">
-      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">심사 중 신상품 — 크몽 @MonoCraftStudio 프로필 →</a>
+      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">크몽 @MonoCraftStudio 신상품 보기 →</a>
       <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
     </div>
     <p class="more">같은 스튜디오의 다른 무료 계산기: <a href="/yearend-tax/">연말정산 막판 절세 계산기 →</a> · <a href="/yearend-refund/">10초 연말정산 환급 계산기 →</a> · <a href="/rent-tax/">월세 세액공제 계산기 →</a></p>
-    <p class="fine">크몽 7~10호·12~14호는 심사 승인 대기 중이라 판매 페이지가 아직 열리지 않아 링크하지 않았습니다. 승인되는 대로 크몽 프로필에 표시됩니다. · 납품 후 7일 무상 A/S · Gumroad는 즉시 다운로드.</p>
+    <p class="fine">결제 후 즉시 다운로드 또는 맞춤 제작 · 납품 후 7일 무상 A/S</p>
   </section>
   <!-- CTA:end -->
 

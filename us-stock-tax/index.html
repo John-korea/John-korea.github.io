@@ -115,6 +115,19 @@
     font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .tblwrap{overflow-x:auto}
+  details.fold{border:1px solid var(--hair);background:var(--paper);padding:0;margin:16px 0 0}
+  details.fold>summary{list-style:none;cursor:pointer;padding:12px 16px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.45}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary .ar{flex:0 0 auto;font-size:11px;color:var(--accent);transition:transform .15s ease}
+  details.fold[open]>summary .ar{transform:rotate(180deg)}
+  details.fold[open]>summary{border-bottom:1px solid var(--hair);background:var(--card)}
+  details.fold>h3{margin:14px 16px 6px;padding:0;font-size:14px}
+  details.fold>.tblwrap{padding:0 16px 12px}
+  details.fold>ol.check,details.fold>ol.check-list{margin:0;padding:6px 16px 8px}
+  details.fold>ol.check li:last-child,details.fold>ol.check-list li:last-child{border-bottom:0}
+  details.fold>p{margin:0;padding:10px 16px 0;font-size:13.5px}
+  details.fold>p:last-child{padding-bottom:14px}
+  details.fold.sect-fold{margin-top:14px}
 </style>
 <!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
 <script type="application/ld+json">
@@ -234,33 +247,36 @@
           <div class="fact"><div class="k">최적 손절 규모</div><div class="v"><span id="outOptLoss">—</span><small>원</small></div></div>
         </div>
 
-        <h3>계산 단계 — 지금 실현 손익 기준 (원)</h3>
-        <div class="tblwrap">
-        <table>
-          <thead><tr><th>단계</th><th class="n">금액 (원)</th><th>계산식</th></tr></thead>
-          <tbody id="outSteps"></tbody>
-        </table>
-        </div>
-
-        <h3>연말 시나리오 5가지 — 같은 손익, 다른 세금</h3>
-        <div class="tblwrap">
-        <table>
-          <thead><tr><th>시나리오</th><th class="n">추가 손절</th><th class="n">추가 익절</th><th class="n">순손익</th><th class="n">과세표준</th><th class="n">예상 양도세</th><th class="n">지금 대비 절세</th><th class="n">세후 순수익</th></tr></thead>
-          <tbody id="outScen"></tbody>
-        </table>
-        </div>
-
-        <h3>손절 금액을 바꾸면? — 보유 평가손실의 0% → 100%</h3>
-        <div class="tblwrap">
-        <table>
-          <thead><tr><th class="n">손절 비율</th><th class="n">손절 금액 (원)</th><th class="n">순손익 (원)</th><th class="n">과세표준 (원)</th><th class="n">예상 양도세 (원)</th><th class="n">지금 대비 절세 (원)</th></tr></thead>
-          <tbody id="outSweep"></tbody>
-        </table>
-        </div>
-
         <p class="win" id="outHead"></p>
 
         <div class="warnbox" id="outWarn" hidden></div>
+
+        <details class="fold">
+          <summary>상세 계산표 · 구간별 비교 펼치기 <span class="ar">▾</span></summary>
+          <h3>계산 단계 — 지금 실현 손익 기준 (원)</h3>
+          <div class="tblwrap">
+          <table>
+            <thead><tr><th>단계</th><th class="n">금액 (원)</th><th>계산식</th></tr></thead>
+            <tbody id="outSteps"></tbody>
+          </table>
+          </div>
+
+          <h3>연말 시나리오 5가지 — 같은 손익, 다른 세금</h3>
+          <div class="tblwrap">
+          <table>
+            <thead><tr><th>시나리오</th><th class="n">추가 손절</th><th class="n">추가 익절</th><th class="n">순손익</th><th class="n">과세표준</th><th class="n">예상 양도세</th><th class="n">지금 대비 절세</th><th class="n">세후 순수익</th></tr></thead>
+            <tbody id="outScen"></tbody>
+          </table>
+          </div>
+
+          <h3>손절 금액을 바꾸면? — 보유 평가손실의 0% → 100%</h3>
+          <div class="tblwrap">
+          <table>
+            <thead><tr><th class="n">손절 비율</th><th class="n">손절 금액 (원)</th><th class="n">순손익 (원)</th><th class="n">과세표준 (원)</th><th class="n">예상 양도세 (원)</th><th class="n">지금 대비 절세 (원)</th></tr></thead>
+            <tbody id="outSweep"></tbody>
+          </table>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -272,35 +288,35 @@
     <!-- AdSense 슬롯 1 — build_site.py 가 배포 시 로더를 붙입니다. -->
     <div class="ad" aria-hidden="true">Advertisement</div>
 
-    <section>
-      <h2 class="sect">연말 손익통산, 이 순서로 확인하세요</h2>
+    <details class="fold sect-fold">
+      <summary>연말 손익통산, 이 순서로 확인하세요 <span class="ar">▾</span></summary>
       <ol class="check">
         <li><b>실현 손익 합산</b> — 2026년에 결제된 미국주식 매도의 이익과 손실을 전 증권사 통틀어 합산합니다. 01에 실현 이익·손실을 넣으면 250만 원 공제 후 과세표준과 22% 세금이 나옵니다.</li>
         <li><b>세금 0으로 만드는 최소 손절</b> — 과세표준이 남아 있으면, 보유 평가손실 중 <strong>(순손익 − 250만 원)</strong>만큼만 매도해도 과세표준이 0이 됩니다. 위 ‘최적 손절 규모’가 그 금액이고, 보유 손실이 부족하면 부족분만큼 세금이 남습니다.</li>
         <li><b>250만 원 공제 여유만큼 익절</b> — 실현 순손익이 250만 원보다 작다면 그 차이만큼은 올해 안에 추가 익절해도 세금이 0원입니다. 03의 익절 금액을 바꿔 시나리오 표에서 확인하세요.</li>
         <li><b>손실 이월은 없습니다</b> — 해외주식 양도소득 손실은 같은 해 이익과만 통산되고 다음 해로 넘어가지 않습니다. 평가손실도 매도해 실현해야만 쓸 수 있습니다. 재매수는 취득가액 산정 방식(선입선출·이동평균 등)과 당일 체결 합산 여부를 확인해 다음 영업일에 하는 편이 깔끔합니다.</li>
       </ol>
-    </section>
+    </details>
 
-    <section>
-      <h2 class="sect">이 계산기, 이렇게 씁니다</h2>
+    <details class="fold sect-fold">
+      <summary>이 계산기, 이렇게 씁니다 <span class="ar">▾</span></summary>
       <ol class="check">
         <li><b>01 · 실현 손익</b> — 증권사 앱의 ‘2026년 해외주식 양도소득세’ 화면에서 실현 이익·손실(원화 환산)을 확인해 합산해 넣습니다. 다른 증권사 계좌가 있으면 함께 더합니다.</li>
         <li><b>02 · 보유 평가손익</b> — 아직 안 판 종목의 평가이익·평가손실을 넣습니다. 달러 평가손익이 아니라 원화 환산(현재 환율) 기준으로 대략 잡고, 실제 신고는 결제일 기준환율로 확정됩니다.</li>
         <li><b>03 · 시뮬레이션</b> — 손절·익절 금액을 바꾸면서 시나리오 표와 손절 금액표를 봅니다. ‘최적 손절 규모’는 세금을 0으로 만드는 최소 손절액이지, 손절을 권하는 금액은 아닙니다.</li>
       </ol>
-    </section>
+    </details>
 
-    <section>
-      <h2 class="sect">이 계산기에 넣은 것 · 뺀 것</h2>
+    <details class="fold sect-fold">
+      <summary>이 계산기에 넣은 것 · 뺀 것 <span class="ar">▾</span></summary>
       <p><b>넣은 것</b> — 손익통산(실현이익 − 실현손실), 250만 원 기본공제(1인 1회), 22%(소득세 20% + 지방소득세 = 소득세의 10%), 과세표준을 0으로 만드는 최적 손절 규모와 부족분, 공제 여유 내 세금 0 익절 한도, 손절 금액별 세금표(보유 평가손실의 0~100%), 시나리오 5종 비교.</p>
       <p><b>뺀 것</b> — 매매수수료·제비용, 결제일 기준환율 변동에 따른 원화 손익 차이, 과세 대상 국내주식 양도소득과의 통산·기본공제 중복 여부, 배당소득세·금융소득종합과세, 대주주 여부, 무신고 가산세. 실제 신고 세액은 증권사의 ‘양도소득금액 계산보조자료’와 홈택스·세무 전문가 확인으로 확정하세요.</p>
       <p class="src">이 도구는 관리용 계산기이며 세무·투자 조언이 아닙니다. 숫자는 2026년 12월 공개된 국세청 안내·증권사 공지·보도를 기준으로 한 참고값이고, 세법·시행령이 바뀌면 달라질 수 있습니다. 손절·익절은 세금이 아니라 투자 판단이 먼저입니다.</p>
-    </section>
+    </details>
 
     <section>
       <h2 class="sect">자주 묻는 질문</h2>
-      <details open>
+      <details>
         <summary>미국주식 양도소득세는 어떻게 계산하나요?</summary>
         <p>2026년 한 해 동안 판 미국주식의 실현 이익과 실현 손실을 모두 합산(손익통산)하고, 매매수수료 등 필요경비를 뺀 양도소득금액에서 연 250만 원 기본공제를 뺀 과세표준에 22%(소득세 20% + 지방소득세 2%)를 곱합니다. 예를 들어 순이익 600만 원이면 과세표준 350만 원, 세금 77만 원입니다.</p>
       </details>
@@ -350,31 +366,45 @@
     .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.55}
     .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#4a4a4d)}
     .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
+    .cta details.shop-more{margin:0 0 14px;border:0;padding:0}
+    .cta details.shop-more>summary{list-style:none;display:inline-block;cursor:pointer;font-size:13px;font-weight:700;
+      color:var(--accent,#9e4d33);border:1px solid var(--accent,#9e4d33);background:#fff;padding:9px 14px;line-height:1.3}
+    .cta details.shop-more>summary::-webkit-details-marker{display:none}
+    .cta details.shop-more[open]>summary{margin-bottom:10px}
+    .cta details.shop-more .when-open{display:none}
+    .cta details.shop-more[open] .when-open{display:inline}
+    .cta details.shop-more[open] .when-closed{display:none}
+    .cta details.shop-more>.shop{margin:0}
     .cta a.item.top{border:2px solid var(--accent,#9e4d33);background:#fffdf9;box-shadow:0 0 0 3px rgba(158,77,51,.08)}
     .cta a.item.top .nm{font-size:16.5px}
     .cta a.item .badge{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;
       color:#fff;background:var(--accent,#9e4d33);padding:2px 8px;margin-bottom:2px}
   </style>
   <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
-    <div class="k">From the same studio · 직장인·개인투자자용 · 지금 바로 결제 가능한 8개</div>
+    <div class="k">MonoCraft Studio · 직장인·개인투자자용 추천 상품</div>
     <h2>계산은 끝났고, 이제 내 자료로 1년 내내 관리할 차례입니다.</h2>
-    <p>계산기로 확인한 숫자를 매년 다시 입력하지 않도록 — 엑셀 자동화(59,000원~)와 2027 달력·플래너 PDF(9,000원~), 글로벌 플래너($12)부터 보여 드립니다. 아래 8개는 2026-12-22 현재 판매 중인 상품이고, 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <p>계산기로 확인한 숫자를 매년 다시 입력하지 않도록 — 엑셀 자동화(59,000원~)와 2027 달력·플래너 PDF(9,000원~), 글로벌 플래너($12)부터 보여 드립니다. 위 추천 3개와 '다른 서비스 5개 더 보기'에 접어 둔 5개, 총 8개 상품이며, 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
     <div class="shop">
       <a class="item top" href="https://kmong.com/gig/917947" rel="noopener"><span class="badge">추천 1순위</span><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/918018" rel="noopener"><span class="pf">크몽 2호 · 2027 달력·플래너</span><span class="nm">2027 미니멀 달력·플래너 PDF 세트</span><span class="pr">9,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 Minimal Calendar &amp; Planner</span><span class="pr">$12</span><span class="go">결제하고 바로 받기 →</span></a>
+    </div>
+    <details class="shop-more">
+      <summary><span class="when-closed">다른 서비스 5개 더 보기 ▾</span><span class="when-open">접기 ▴</span></summary>
+      <div class="shop">
       <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/951883" rel="noopener"><span class="pf">크몽 11호 · 프리미엄 메뉴판</span><span class="nm">프리미엄 메뉴판 인쇄 디자인 + A3 테이블 플레이트</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
-    </div>
+      </div>
+    </details>
     <div class="row">
-      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">심사 중 신상품 — 크몽 @MonoCraftStudio 프로필 →</a>
+      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">크몽 @MonoCraftStudio 신상품 보기 →</a>
       <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
     </div>
     <p class="more">같은 스튜디오의 다른 무료 계산기: <a href="/yearend-refund/">10초 연말정산 환급 계산기 →</a> · <a href="/salary-budget/">월급날 1분 컷 가계부 계산기 →</a></p>
-    <p class="fine">크몽 7~10호·12~14호는 심사 승인 대기 중이라 판매 페이지가 아직 열리지 않아 링크하지 않았습니다. 승인되는 대로 크몽 프로필에 표시됩니다. · 납품 후 7일 무상 A/S · Gumroad는 즉시 다운로드.</p>
+    <p class="fine">결제 후 즉시 다운로드 또는 맞춤 제작 · 납품 후 7일 무상 A/S</p>
   </section>
   <!-- CTA:end -->
 

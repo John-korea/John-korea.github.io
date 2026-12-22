@@ -76,7 +76,7 @@
 <div class="wrap">
   <header class="site">
     <div class="brand"><a href="/">Mono<span>·</span>Craft Tools</a></div>
-    <nav class="top" aria-label="Sections"><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
+    <nav class="top" aria-label="주요 메뉴"><a href="/">도구</a><a href="/blog/">블로그</a><a href="/about/">소개</a><a href="/privacy/">개인정보</a></nav>
   </header>
   <div class="k" style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9e4d33">생활 · 가계부 · 한국어</div>
 
@@ -226,30 +226,44 @@
     .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.55}
     .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#4a4a4d)}
     .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
+    .cta details.shop-more{margin:0 0 14px;border:0;padding:0}
+    .cta details.shop-more>summary{list-style:none;display:inline-block;cursor:pointer;font-size:13px;font-weight:700;
+      color:var(--accent,#9e4d33);border:1px solid var(--accent,#9e4d33);background:#fff;padding:9px 14px;line-height:1.3}
+    .cta details.shop-more>summary::-webkit-details-marker{display:none}
+    .cta details.shop-more[open]>summary{margin-bottom:10px}
+    .cta details.shop-more .when-open{display:none}
+    .cta details.shop-more[open] .when-open{display:inline}
+    .cta details.shop-more[open] .when-closed{display:none}
+    .cta details.shop-more>.shop{margin:0}
     .cta a.item.top{border:2px solid var(--accent,#9e4d33);background:#fffdf9;box-shadow:0 0 0 3px rgba(158,77,51,.08)}
     .cta a.item.top .nm{font-size:16.5px}
     .cta a.item .badge{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;
       color:#fff;background:var(--accent,#9e4d33);padding:2px 8px;margin-bottom:2px}
   </style>
   <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
-    <div class="k">From the same studio · 바로 결제 가능한 상품 8개</div>
+    <div class="k">MonoCraft Studio · 추천 상품</div>
     <h2>계산 다음에 필요한 파일, 지금 바로 결제하실 수 있습니다.</h2>
-    <p>아래 8개는 2026-12-22 현재 판매 중인 MonoCraft Studio 상품입니다. 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <p>위 추천 3개와 '다른 서비스 5개 더 보기'에 접어 둔 5개, 총 8개는 MonoCraft Studio 상품입니다. 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
     <div class="shop">
       <a class="item" href="https://kmong.com/gig/917947" rel="noopener"><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/918018" rel="noopener"><span class="pf">크몽 2호 · 2027 달력·플래너</span><span class="nm">2027 미니멀 달력·플래너 PDF 세트</span><span class="pr">9,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/951883" rel="noopener"><span class="pf">크몽 11호 · 프리미엄 메뉴판</span><span class="nm">프리미엄 메뉴판 인쇄 디자인 + A3 테이블 플레이트</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+    </div>
+    <details class="shop-more">
+      <summary><span class="when-closed">다른 서비스 5개 더 보기 ▾</span><span class="when-open">접기 ▴</span></summary>
+      <div class="shop">
       <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 Minimal Calendar &amp; Planner</span><span class="pr">$12</span><span class="go">결제하고 바로 받기 →</span></a>
-    </div>
+      </div>
+    </details>
     <div class="row">
-      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">심사 중 신상품 — 크몽 @MonoCraftStudio 프로필 →</a>
+      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">크몽 @MonoCraftStudio 신상품 보기 →</a>
       <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
     </div>
-    <p class="fine">크몽 7~10호·12~14호는 심사 승인 대기 중이라 판매 페이지가 아직 열리지 않아 링크하지 않았습니다. 승인되는 대로 크몽 프로필에 표시됩니다. · 납품 후 7일 무상 A/S · Gumroad는 즉시 다운로드.</p>
+    <p class="fine">결제 후 즉시 다운로드 또는 맞춤 제작 · 납품 후 7일 무상 A/S</p>
   </section>
   <!-- CTA:end -->
 <!-- COUPANG:start -->
@@ -291,8 +305,8 @@
   <!-- COUPANG:end -->
 
   <footer class="site">
-    <div>© 2026 MonoCraft Studio · free to use, no attribution required</div>
-    <div><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/blog/">Blog</a> · <a href="/">All tools</a></div>
+    <div>© 2026 MonoCraft Studio · 무료로 쓸 수 있습니다 · 출처 표기 불필요</div>
+    <div><a href="/about/">스튜디오 소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/blog/">블로그</a> · <a href="/">전체 도구</a></div>
     <div><a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 프로필</a> · <a href="https://jongkwon2.gumroad.com/" rel="noopener">Gumroad 스토어</a></div>
   </footer>
 </div>

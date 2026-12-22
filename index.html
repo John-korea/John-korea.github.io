@@ -69,7 +69,7 @@
   @media (max-width:600px){.tools{grid-template-columns:1fr}}
   .tool{position:relative;display:flex;flex-direction:column;gap:10px;
     border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);
-    padding:22px 20px 20px;background:var(--card);text-decoration:none;min-height:230px;
+    padding:20px 20px 18px;background:var(--card);text-decoration:none;min-height:150px;
     transition:background .18s ease,box-shadow .18s ease}
   .tool:hover{background:#fffdf9;box-shadow:inset 0 0 0 1px var(--accent-l)}
   .tool:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -77,10 +77,7 @@
   .tool[data-fold="1"]{display:none}
   .tool .no{font:400 11px/1 "Georgia",serif;letter-spacing:.2em;color:var(--accent)}
   .tool h3{font:700 18px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0;letter-spacing:-.02em}
-  .tool h3 .en{display:block;font:400 11.5px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--gray);margin-top:5px;letter-spacing:0}
   .tool p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink-soft);flex:1}
-  .tool .tags{display:flex;gap:6px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.02em;color:var(--gray)}
-  .tool .tags span{border:1px solid var(--faint);padding:3px 7px}
   .tool .go{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ink);
     border-bottom:1px solid var(--accent-l);align-self:flex-start;padding-bottom:2px}
   .tool:hover .go{color:var(--accent)}
@@ -94,17 +91,21 @@
   @media (max-width:600px){
     .tool{min-height:auto;padding:14px 16px;gap:5px}
     .tool h3{font-size:16px;line-height:1.34}
-    .tool h3 .en{font-size:10.5px;line-height:1.35;margin-top:2px}
     .tool p{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .tool .tags{font-size:10px;gap:4px}
-    .tool .tags span{padding:2px 6px}
     .tool .go{font-size:11.5px;padding-bottom:1px}
     .more-btn{font-size:13px;padding:11px 18px}
   }
 
   .cols{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;margin-top:12px}
   @media (max-width:820px){.cols{grid-template-columns:1fr;gap:28px}}
-  section.block{margin-top:64px}
+  section.block{margin-top:48px}
+  details.howfold{margin-top:48px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:16px 0}
+  details.howfold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;
+    font:400 clamp(18px,2.2vw,22px)/1.3 "Georgia","Times New Roman","Nanum Myeongjo",serif;color:var(--ink)}
+  details.howfold>summary::-webkit-details-marker{display:none}
+  details.howfold>summary .ar{flex:0 0 auto;font-size:12px;color:var(--accent);transition:transform .15s ease}
+  details.howfold[open]>summary .ar{transform:rotate(180deg)}
+  details.howfold[open]>summary{margin-bottom:16px}
   p,li{color:var(--ink-soft)}
   ul.clean{list-style:none;padding:0;margin:14px 0 0}
   ul.clean li{padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px}
@@ -118,6 +119,13 @@
   .studio li{font-size:14px;padding:6px 0;border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;gap:12px}
   .studio li a{text-decoration:none;border-bottom:1px solid var(--accent-l)}
   .studio li em{font-style:normal;color:var(--gray);font-size:12px;white-space:nowrap}
+  .studio li{flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+  .studio li a{white-space:nowrap}
+  .studio-more{margin:0 0 10px;font-size:13px;line-height:1.7}
+  .studio-more a{text-decoration:none;color:var(--accent);border-bottom:1px solid var(--accent-l)}
+  .studio .note{font-size:12px;color:var(--gray);margin:0}
+  .studio .note em{font-style:normal;white-space:nowrap}
+  @media (max-width:480px){.studio li{flex-wrap:wrap}.studio li a{white-space:normal}}
 
   footer.site{margin-top:64px;padding-top:18px;border-top:1px solid var(--hair);
     font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -137,13 +145,14 @@
       <a href="#studio">스튜디오</a>
       <a href="blog/">블로그</a>
       <a href="about/">소개</a>
+      <a href="privacy/">개인정보처리방침</a>
     </nav>
   </header>
 
-  <p class="hero-kicker">Free Korean calculators · 무료 · 회원가입 없음</p>
+  <p class="hero-kicker">무료 · 회원가입 없음</p>
   <h1>돈·세금·실무 계산, 10초 만에 끝내는 무료 웹툴 17종</h1>
   <p class="lede">연말정산 환급액부터 미국주식 양도세·배당 건보료·경매 취득세·퇴직금까지 — 입력하면 내 브라우저 안에서 바로 계산됩니다.</p>
-  <p class="meta"><span class="strong">무료</span><span>회원가입 없음</span><span>브라우저 내 즉시 계산</span><span>입력값 업로드 없음</span><span>17개 계산기 + 실시간 실검 보드</span></p>
+  <p class="meta"><span class="strong">무료</span><span>회원가입 없음</span><span>입력값 업로드 없음</span><span>17개 계산기</span></p>
 
   <!-- AdSense slot 1 — paste the loader in <head>, then set data-ad-client / data-ad-slot here.
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX" data-ad-slot="0000000000"
@@ -170,174 +179,166 @@
     <div class="tools" id="toolsGrid">
       <a class="tool" href="us-stock-tax/" data-cat="invest">
         <span class="no">01</span>
-        <h3>미국주식 양도소득세 250만 원 공제·연말 손익통산 계산기<span class="en">US-stock capital gains tax &amp; year-end loss harvesting</span></h3>
-        <p>실현이익·손실과 보유 평가손익을 넣으면 250만 원 공제 후 22% 예상세금, 절세액, 최적 손절 규모가 바로 나옵니다.</p>
-        <div class="tags"><span>미국주식·배당·건보</span><span>KO</span></div>
+        <h3>미국주식 양도소득세 250만 원 공제·연말 손익통산 계산기</h3>
+        <p>실현·평가 손익을 넣으면 250만 원 공제 후 22% 양도세와 최적 손절 규모가 바로 나옵니다.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="dividend-tax/" data-cat="invest">
         <span class="no">02</span>
-        <h3>배당·이자 2,000만 금융소득종합과세 &amp; 건보료 계산기<span class="en">Dividend &amp; interest ₩20m financial-income tax &amp; health-insurance premium</span></h3>
-        <p>국내외 배당·이자와 연봉을 넣으면 2,000만 원 초과분 종합과세(비교과세)·5월 추가 납부액·월 건보료·피부양자 탈락을 계산합니다.</p>
-        <div class="tags"><span>미국주식·배당·건보</span><span>KO</span></div>
+        <h3>배당·이자 2,000만 금융소득종합과세 &amp; 건보료 계산기</h3>
+        <p>배당·이자 2,000만 원 초과 시 비교과세·5월 추가 납부액·월 건보료·피부양자 탈락까지.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="dual-income-tax/" data-cat="tax">
         <span class="no">03</span>
-        <h3>맞벌이 부부 연말정산 몰아주기 계산기<span class="en">Dual-income year-end tax splitter</span></h3>
-        <p>부부 연봉, 자녀·부모님 수, 카드·의료비를 넣으면 2026년 세율과 문턱(카드 25%·의료비 3%)을 반영해 누구 앞으로 몰아줄지 비교합니다.</p>
-        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
+        <h3>맞벌이 부부 연말정산 몰아주기 계산기</h3>
+        <p>부양가족·카드·의료비를 누구 앞으로 넣을 때 세금이 가장 적은지 비교합니다.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="yearend-refund/" data-cat="tax" data-fold="1">
         <span class="no">04</span>
-        <h3>10초 연말정산 환급 계산기<span class="en">10-second year-end refund check</span></h3>
-        <p>연봉, 기납부세액, 부양가족, 카드 사용액, 연금 납입만 넣고 2026년이 환급인지 추가납부인지 바로 확인.</p>
-        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
+        <h3>10초 연말정산 환급 계산기</h3>
+        <p>연봉·기납부세액·카드·연금만 넣고 2026년 환급인지 추가납부인지 10초에 확인.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="yearend-tax/" data-cat="tax" data-fold="1">
         <span class="no">05</span>
-        <h3>2026 연말정산 환급 계산기<span class="en">Year-end tax refund calculator</span></h3>
-        <p>연금저축·IRP 추가 납입, 고향사랑기부, 이번 달 체크카드 전환까지 — 12월 31일 전에 더 돌려받는 금액.</p>
-        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
+        <h3>2026 연말정산 환급 계산기</h3>
+        <p>연금저축·IRP·고향사랑기부·체크카드 전환으로 12월 31일 전에 더 돌려받기.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="health-insurance/" data-cat="invest" data-fold="1">
         <span class="no">06</span>
-        <h3>2027 건강보험료 &amp; 피부양자 유지·탈락 계산기<span class="en">2027 health insurance &amp; dependent-status check</span></h3>
-        <p>2027년 요율(7.19% + 장기요양 13.90%) 기준 월 보험료와 피부양자 유지·탈락(합산소득 2,000만 원·재산 5.4억 원) 여부.</p>
-        <div class="tags"><span>미국주식·배당·건보</span><span>KO</span></div>
+        <h3>2027 건강보험료 &amp; 피부양자 유지·탈락 계산기</h3>
+        <p>2027년 요율(7.19%) 기준 월 보험료와 피부양자 유지·탈락(2,000만 원·5.4억 원) 여부.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="severance-tax/" data-cat="tax" data-fold="1">
         <span class="no">07</span>
-        <h3>2026~2027 퇴직금 실수령액 &amp; 퇴직소득세·IRP 계산기<span class="en">Severance pay, severance income tax &amp; IRP</span></h3>
-        <p>근속연수·평균월급으로 퇴직금과 6단계 퇴직소득세, 실수령액, IRP로 이연할 때 절세액(30%·40%·50%)까지.</p>
-        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
+        <h3>2026~2027 퇴직금 실수령액 &amp; 퇴직소득세·IRP 계산기</h3>
+        <p>근속·평균월급으로 퇴직금·퇴직소득세·실수령액, IRP 이연 절세액까지.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="rent-tax/" data-cat="tax" data-fold="1">
         <span class="no">08</span>
-        <h3>월세·주담대 이자 세액공제 계산기<span class="en">Rent &amp; mortgage interest tax credit (2026)</span></h3>
-        <p>월세 세액공제(연 1,000만 원의 17%·15%)와 현금영수증 30% 소득공제를 소득구간별로 비교, 2026 요건 체크리스트 포함.</p>
-        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
+        <h3>월세·주담대 이자 세액공제 계산기</h3>
+        <p>월세 세액공제(17%·15%)와 현금영수증 소득공제(30%)를 소득구간별로 비교.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="dsr/" data-cat="estate" data-fold="1">
         <span class="no">09</span>
-        <h3>DSR·주담대 상환액 계산기<span class="en">DSR &amp; mortgage payment</span></h3>
-        <p>원리금균등·원금균등·이자만 상환액, DSR 40% 한도, 스트레스 DSR 금리, 경매 때 필요한 현금까지.</p>
-        <div class="tags"><span>부동산·경매</span><span>KO</span></div>
+        <h3>DSR·주담대 상환액 계산기</h3>
+        <p>원리금 상환액, DSR 40% 한도, 스트레스 DSR 금리, 경매 때 필요한 현금까지.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="auction-tax/" data-cat="estate" data-fold="1">
         <span class="no">10</span>
-        <h3>경매 취득세 · 실질 수익률 계산기<span class="en">Auction tax &amp; real return</span></h3>
-        <p>낙찰가에 붙는 취득세 1~3% 또는 8~12%(가구 수·지역별), 중개·법무 비용, 내 투입 자본의 세후 현금흐름까지.</p>
-        <div class="tags"><span>부동산·경매</span><span>KO</span></div>
+        <h3>경매 취득세 · 실질 수익률 계산기</h3>
+        <p>낙찰가에 붙는 취득세(1~3% 또는 8~12%)와 비용, 세후 현금흐름까지.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="salary-budget/" data-cat="work" data-fold="1">
         <span class="no">11</span>
-        <h3>월급날 1분 컷 가계부 계산기<span class="en">Salary-day budget splitter</span></h3>
-        <p>실수령 월급을 네 통장(고정비·생활비·저축·비상금)으로 자동 배분, 저축률 신호등과 1억 모으기 D-Day까지.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>KO</span></div>
+        <h3>월급날 1분 컷 가계부 계산기</h3>
+        <p>실수령 월급을 네 통장으로 자동 배분, 저축률과 1억 모으기 D-Day까지.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="margin-calc/" data-cat="work" data-fold="1">
         <span class="no">12</span>
-        <h3>10초 배달앱·마진율 계산기<span class="en">Delivery-app margin &amp; fee calculator</span></h3>
-        <p>배달의민족·쿠팡이츠·요기요·스마트스토어·카드 수수료, 배달비·부가세 뗀 진짜 마진과 채널별 비교.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>KO</span></div>
+        <h3>10초 배달앱·마진율 계산기</h3>
+        <p>배달앱·스토어·카드 수수료와 배달비·부가세 뗀 진짜 마진, 채널별 비교.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="tax/" data-cat="tax" data-fold="1">
         <span class="no">13</span>
-        <h3>부가세·종합소득세 예측기<span class="en">VAT &amp; income tax estimate</span></h3>
-        <p>매출과 매입을 한 번 입력하면 부가세(일반·간이)와 종합소득세를 나란히, 경비율을 바꿀 때 달라지는 금액까지.</p>
-        <div class="tags"><span>연말정산·세금</span><span>KO</span></div>
+        <h3>부가세·종합소득세 예측기</h3>
+        <p>매출·매입 한 번으로 부가세(일반·간이)와 종합소득세를 나란히.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="pdf/" data-cat="work" data-fold="1">
         <span class="no">14</span>
-        <h3>PDF 분할·병합·페이지 추출<span class="en">PDF split · merge · extract</span></h3>
-        <p>200쪽 PDF에서 필요한 3쪽만 빼내거나 5개 파일을 하나로 — 파일은 브라우저 밖으로 나가지 않습니다.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
+        <h3>PDF 분할·병합·페이지 추출</h3>
+        <p>200쪽 PDF에서 필요한 3쪽만 빼거나 5개 파일을 하나로 — 파일은 브라우저 밖으로 안 나갑니다.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="timezone/" data-cat="work" data-fold="1">
         <span class="no">15</span>
-        <h3>타임존 회의 일정 변환기<span class="en">Time-zone meeting planner</span></h3>
-        <p>여러 도시를 한 눈금에 놓고 아무도 새벽 3시에 일어나지 않는 회의 시간을 찾습니다. 서머타임 주간까지.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
+        <h3>타임존 회의 일정 변환기</h3>
+        <p>여러 도시를 한 눈금에 놓고 아무도 새벽에 일어나지 않는 회의 시간을 찾습니다.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="resume-check/" data-cat="work" data-fold="1">
         <span class="no">16</span>
-        <h3>영문 이력서·ATS 체크<span class="en">Résumé &amp; ATS check</span></h3>
-        <p>단어·글자 수, 가독성, 채용공고 대비 키워드 밀도 — 서류를 사람이 읽을지 결정하는 네 가지 숫자.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
+        <h3>영문 이력서·ATS 체크</h3>
+        <p>단어·글자 수, 가독성, 채용공고 대비 키워드 밀도 — 서류가 읽힐지 가르는 네 가지 숫자.</p>
         <span class="go">계산기 열기 →</span>
       </a>
 
       <a class="tool" href="print-scale/" data-cat="work" data-fold="1">
         <span class="no">17</span>
-        <h3>A4 ↔ US Letter 인쇄 배율 계산기<span class="en">Print scale calculator</span></h3>
-        <p>A4 문서를 Letter 용지에, 또는 Letter를 A4에 인쇄할 정확한 배율(%)과 프린터가 실제로 못 찍는 여백까지.</p>
-        <div class="tags"><span>실무·PDF·자동화</span><span>EN</span></div>
+        <h3>A4 ↔ US Letter 인쇄 배율 계산기</h3>
+        <p>A4를 Letter에, Letter를 A4에 인쇄할 정확한 배율(%)과 프린터 여백까지.</p>
         <span class="go">계산기 열기 →</span>
       </a>
     </div>
     <div class="more-wrap"><button type="button" class="more-btn" id="moreTools" aria-expanded="false" aria-controls="toolsGrid">나머지 14개 계산기 더 보기 (전체 17종) ▾</button></div>
   </section>
 
+
+
+
+
+
   <style>
-    .trendlink{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center;margin:0 0 42px;padding:22px 24px;
+    .trendlink{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;margin:0 0 14px;padding:18px 22px;
       border:1px solid var(--accent-l);background:#fdf7f4;text-decoration:none;transition:background .18s ease,box-shadow .18s ease}
     .trendlink:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--accent)}
     .trendlink:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
     .trendlink .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
     .trendlink h2{font:400 24px/1.25 "Georgia","Times New Roman",serif;margin:0 0 6px;letter-spacing:-.01em;color:var(--ink)}
-    .trendlink h2 .ko{display:block;font:400 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--gray);margin-top:4px;letter-spacing:0}
     .trendlink p{margin:0;font-size:13.5px;color:var(--ink-soft);max-width:72ch}
     .trendlink .go{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--accent-l);white-space:nowrap;padding-bottom:2px}
+    .trend-top3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;font-size:12.5px;line-height:1.4}
+    .trend-top3[hidden]{display:none}
+    .trend-top3 .tt-label{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);white-space:nowrap}
+    .trend-top3 .chip{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--hair);background:var(--card);padding:4px 9px;white-space:nowrap}
+    .trend-top3 .chip b{font-size:10.5px;color:var(--accent)}
+    .trend-top3 .chip span{color:var(--ink);font-weight:700}
+    .trend-top3 .tt-time{font-size:11px;color:var(--gray);white-space:nowrap}
     @media (max-width:640px){.trendlink{grid-template-columns:1fr;padding:18px}}
   </style>
   <a class="trendlink" href="market-trends/">
     <div>
-      <div class="k">Live board · 부동산 × 주식 × 한·영·중</div>
-      <h2>부동산·주식 실검 TOP 100<span class="ko">Market Trends — 한국어 · English · 中文 · 10,000점 만점 · 10분마다 자동 갱신</span></h2>
-      <p>한국어·English·中文 공개 실시간 검색과 뉴스 헤드라인을 합산해 부동산·주식 키워드를 TOP 100으로 정리한 무료 트렌드 보드. 10,000점 만점 점수·상승폭·소스별 비중, 전체·부동산·주식 필터, 라이트·다크 테마.</p>
+      <div class="k">실시간 실검 보드</div>
+      <h2>부동산·주식 실검 TOP 100</h2>
+      <p>공개 검색·뉴스로 뽑은 부동산·주식 키워드 TOP 100 — 10분마다 갱신, 무료.</p>
+      <div class="trend-top3" id="trendTop3" aria-live="polite" hidden></div>
     </div>
     <span class="go">실시간 보드 열기 →</span>
   </a>
 
 <!-- PICKLE-MINIAPP:start -->
   <style>
-    .miniapp{display:grid;grid-template-columns:1fr auto;gap:14px 28px;align-items:center;margin:44px 0 0;padding:24px 26px;
+    .miniapp{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center;margin:0;padding:18px 22px;
       border:1px solid var(--hair);border-left:3px solid var(--accent);background:var(--card)}
     .miniapp .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-    .miniapp h2{font:400 24px/1.25 "Georgia","Times New Roman",serif;margin:0 0 6px;letter-spacing:-.01em;color:var(--ink)}
-    .miniapp h2 .sub{display:block;font:400 13px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--gray);margin-top:4px;letter-spacing:0}
+    .miniapp h2{font:400 20px/1.3 "Georgia","Times New Roman",serif;margin:0 0 4px;letter-spacing:-.01em;color:var(--ink)}
     .miniapp p{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-soft);max-width:70ch}
-    .miniapp p + p{margin-top:8px}
-    .miniapp p.fine{margin-top:10px;font-size:12px;color:var(--gray)}
     .miniapp a.go{display:inline-block;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;padding:11px 16px;
       border:1px solid var(--ink);background:var(--ink);color:#fff;transition:background .15s ease,border-color .15s ease}
     .miniapp a.go:hover{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -346,17 +347,35 @@
   </style>
   <section class="miniapp" id="pickle-app" aria-labelledby="pickle-app-h">
     <div>
-      <div class="k">Pickle 미니앱 · 무료 · 폰에서 바로 열기</div>
-      <h2 id="pickle-app-h">내 정보 털리기 전에 · 원클릭 탈퇴 매니저<span class="sub">Pickle mini app — 안 쓰는 쇼핑몰·앱에 남은 내 연락처와 주소, 버튼 하나로 피클이 대신 탈퇴해 드립니다.</span></h2>
-      <p>잊고 있던 쇼핑·배달·예약 앱 10곳부터 점검하고, <strong>탈퇴 요청</strong> 버튼 한 번이면 복잡한 탈퇴 메뉴를 찾을 필요 없이 피클이 해당 사이트에 들어가 절차를 밟아줍니다. e프라이버시 본인인증 내역 조회와 나만의 앱 추가까지 한 화면에서 — 지운 계정은 체크하며 디지털 발자국을 비웁니다.</p>
-      <p class="fine">미니앱 자체는 외부 서버에 접속하지 않으며, 탈퇴 요청 시 피클이 브라우저로 해당 사이트의 탈퇴 절차를 단계별로 진행합니다(휴대폰 본인인증만 직접 확인).</p>
+      <div class="k">Pickle 미니앱 · 무료</div>
+      <h2 id="pickle-app-h">내 정보 털리기 전에 · 원클릭 탈퇴 매니저</h2>
+      <p>안 쓰는 쇼핑·배달·예약 앱 10곳을 점검하고, 버튼 한 번으로 탈퇴 요청까지 대신합니다.</p>
     </div>
-    <a class="go" href="https://pickle.com/s/o2f7f2V0FSfTHKoZWCLKDw" target="_blank" rel="noopener">Pickle에서 미니앱 열기 →</a>
+    <a class="go" href="https://pickle.com/s/o2f7f2V0FSfTHKoZWCLKDw" target="_blank" rel="noopener">Pickle에서 열기 →</a>
   </section>
   <!-- PICKLE-MINIAPP:end -->
 
-  <!-- AdSense slot 2 — second and last slot on the page. Resist adding a third. -->
-  <div class="ad" aria-hidden="true">Advertisement</div>
+  <section class="block" id="studio" aria-labelledby="studio-h">
+    <div class="sec-head">
+      <h2 id="studio-h">같은 스튜디오의 템플릿·디자인</h2>
+      <span class="note">무료 계산기는 그대로 무료 · 필요할 때만 결제</span>
+    </div>
+    <div class="cols">
+      <div>
+        <p>계산한 숫자를 1년 내내 관리하고 싶다면 — 달력·플래너 PDF, 엑셀 자동 정산, 매장 메뉴판·회사소개서 디자인까지 MonoCraft Studio가 직접 만듭니다. 결제 후 즉시 다운로드 또는 맞춤 제작 · 납품 후 7일 무상 A/S.</p>
+      </div>
+      <div class="studio">
+        <div class="k">MonoCraft Studio · 추천 TOP 3</div>
+        <ul>
+          <li><a href="https://kmong.com/gig/917947">엑셀/CSV 자동 정산 툴</a><em>59,000원~</em></li>
+          <li><a href="https://kmong.com/gig/918018">2027 미니멀 달력·플래너 PDF</a><em>9,000원~</em></li>
+          <li><a href="https://jongkwon2.gumroad.com/l/2027-calendar-planner">2027 미니멀 달력·플래너 영문판</a><em>$12</em></li>
+        </ul>
+        <p class="studio-more"><a href="https://kmong.com/@MonoCraftStudio">크몽 @MonoCraftStudio 상품 전체 보기 →</a> · <a href="https://soomgo.com/profile/users/18115668">숨고 고수 프로필 →</a></p>
+        <p class="note">All-in-One Life OS <em>$19 · 준비 중</em></p>
+      </div>
+    </div>
+  </section>
 
 <!-- CTA:start -->
   <style>
@@ -379,83 +398,70 @@
     .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#8c8b87);line-height:1.55}
     .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#4a4a4d)}
     .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
+    .cta details.shop-more{margin:0 0 14px;border:0;padding:0}
+    .cta details.shop-more>summary{list-style:none;display:inline-block;cursor:pointer;font-size:13px;font-weight:700;
+      color:var(--accent,#9e4d33);border:1px solid var(--accent,#9e4d33);background:#fff;padding:9px 14px;line-height:1.3}
+    .cta details.shop-more>summary::-webkit-details-marker{display:none}
+    .cta details.shop-more[open]>summary{margin-bottom:10px}
+    .cta details.shop-more .when-open{display:none}
+    .cta details.shop-more[open] .when-open{display:inline}
+    .cta details.shop-more[open] .when-closed{display:none}
+    .cta details.shop-more>.shop{margin:0}
     .cta a.item.top{border:2px solid var(--accent,#9e4d33);background:#fffdf9;box-shadow:0 0 0 3px rgba(158,77,51,.08)}
     .cta a.item.top .nm{font-size:16.5px}
     .cta a.item .badge{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;
       color:#fff;background:var(--accent,#9e4d33);padding:2px 8px;margin-bottom:2px}
   </style>
   <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
-    <div class="k">From the same studio · 바로 결제 가능한 상품 8개</div>
+    <div class="k">MonoCraft Studio · 추천 상품</div>
     <h2>계산 다음에 필요한 파일, 지금 바로 결제하실 수 있습니다.</h2>
-    <p>아래 8개는 2026-12-22 현재 판매 중인 MonoCraft Studio 상품입니다. 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <p>위 추천 3개와 '다른 서비스 5개 더 보기'에 접어 둔 5개, 총 8개는 MonoCraft Studio 상품입니다. 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
     <div class="shop">
       <a class="item" href="https://kmong.com/gig/917947" rel="noopener"><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/918018" rel="noopener"><span class="pf">크몽 2호 · 2027 달력·플래너</span><span class="nm">2027 미니멀 달력·플래너 PDF 세트</span><span class="pr">9,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/951883" rel="noopener"><span class="pf">크몽 11호 · 프리미엄 메뉴판</span><span class="nm">프리미엄 메뉴판 인쇄 디자인 + A3 테이블 플레이트</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+    </div>
+    <details class="shop-more">
+      <summary><span class="when-closed">다른 서비스 5개 더 보기 ▾</span><span class="when-open">접기 ▴</span></summary>
+      <div class="shop">
       <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
       <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 Minimal Calendar &amp; Planner</span><span class="pr">$12</span><span class="go">결제하고 바로 받기 →</span></a>
-    </div>
+      </div>
+    </details>
     <div class="row">
-      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">심사 중 신상품 — 크몽 @MonoCraftStudio 프로필 →</a>
+      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">크몽 @MonoCraftStudio 신상품 보기 →</a>
       <a class="btn" href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고 고수 프로필 →</a>
     </div>
-    <p class="fine">크몽 7~10호·12~14호는 심사 승인 대기 중이라 판매 페이지가 아직 열리지 않아 링크하지 않았습니다. 승인되는 대로 크몽 프로필에 표시됩니다. · 납품 후 7일 무상 A/S · Gumroad는 즉시 다운로드.</p>
+    <p class="fine">결제 후 즉시 다운로드 또는 맞춤 제작 · 납품 후 7일 무상 A/S</p>
   </section>
   <!-- CTA:end -->
 
-  <section class="block" id="how" aria-labelledby="how-h">
+  <!-- AdSense slot 2 — second and last slot on the page. Resist adding a third. -->
+  <div class="ad" aria-hidden="true">Advertisement</div>
+
+  <details class="howfold" id="how">
+    <summary>이용 방법 · 이 계산기들은 왜 가볍고 안전한가 <span class="ar">▾</span></summary>
     <div class="cols">
       <div>
-        <h2 id="how-h">왜 이 계산기들은 로딩이 즉시이고 개인정보를 묻지 않을까</h2>
-        <p>대부분의 “무료 온라인 계산기”는 남의 서버에 있는 입력폼입니다. 통장 내역이나 이력서를 붙여 넣으면 어디론가 전송되고, 잘 되기를 바라는 수밖에 없죠. 이 페이지의 도구들은 구조부터 그 반대입니다.</p>
+        <h2>이 계산기들이 안전한 이유</h2>
+        <p>입력값을 서버로 보내지 않고, 계산기 하나가 CSS·JavaScript를 모두 담은 HTML 한 장입니다.</p>
         <ul class="clean">
-          <li><b>단일 파일, 외부 라이브러리 없음.</b> 계산기 하나당 HTML 한 장에 CSS와 JavaScript가 함께 있습니다. CDN도, 폰트 다운로드도 없습니다. 광고가 켜진 뒤에도 바깥으로 나가는 요청은 광고 슬롯 하나뿐입니다.</li>
-          <li><b>숫자는 탭 안에만 머뭅니다.</b> 모든 계산은 내 브라우저에서 실행됩니다. 새로고침하면 사라지고, 저장하고 싶어도 서버에 남길 수 없습니다.</li>
-          <li><b>숫자를 직접 검증할 수 있습니다.</b> 각 계산기는 쓰는 세율·구간·공식을 확인한 날짜와 함께 적어 둡니다. 블랙박스를 믿는 대신 국세청 자료와 대조해 보세요.</li>
-          <li><b>질문 하나를 위한 도구.</b> 회원가입 없이, “내보내기는 유료” 없이, 5단계 마법사 없이. 답은 첫 화면에 나옵니다.</li>
+          <li><b>단일 파일, 외부 라이브러리 없음.</b> CDN도 웹 폰트도 없이 계산기 하나가 HTML 한 장입니다.</li>
+          <li><b>숫자는 탭 안에만 머뭅니다.</b> 계산은 내 브라우저에서만 실행되고, 새로고침하면 사라집니다.</li>
+          <li><b>숫자를 직접 검증할 수 있습니다.</b> 쓰는 세율·공식과 확인한 날짜를 페이지에 적어 둡니다.</li>
+          <li><b>질문 하나를 위한 도구.</b> 회원가입·유료 내보내기·5단계 마법사 없이, 답은 첫 화면에 나옵니다.</li>
         </ul>
       </div>
       <div>
         <h2>이 계산기가 하지 않는 일</h2>
-        <p>계산기는 조언이 아닙니다. 세금·대출 페이지는 공개된 세율과 공식을 따르지만, 최종 신고와 심사는 국세청·은행·프린터 드라이버가 합니다. 중요한 숫자는 돈을 실제로 받거나 내는 쪽에 확인하세요.</p>
-        <p>KO로 표시된 페이지는 한국 제도(2026~2027년 귀속 세율·요율, DSR 규제)를 따릅니다. EN 페이지는 어느 나라에서나 쓰는 언어 중립 계산기입니다.</p>
-        <p>광고 슬롯 두 곳은 광고가 켜지기 전까지 비어 있습니다. 켜지면 Google이 광고를 게재하고 해당 광고에 대해서만 자체 쿠키를 설정할 수 있습니다 — 이 페이지들이 관여하는 유일한 제3자이며, 저희가 직접 설정하는 쿠키는 없습니다.</p>
+        <p>계산기는 조언이 아닙니다. 세율·공식은 공개 자료를 따르지만, 최종 신고와 심사는 국세청·은행·프린터가 합니다.</p>
+        <p>광고 슬롯 두 곳은 광고가 켜지기 전까지 비어 있고, 켜지면 Google이 게재합니다 — 이 페이지들이 관여하는 유일한 제3자입니다.</p>
       </div>
     </div>
-  </section>
-
-  <section class="block" id="studio" aria-labelledby="studio-h">
-    <div class="sec-head">
-      <h2 id="studio-h">같은 스튜디오의 템플릿·디자인</h2>
-      <span class="note">무료 계산기는 그대로 무료 · 필요할 때만 결제</span>
-    </div>
-    <div class="cols">
-      <div>
-        <p>위 무료 계산기 17종은 앞으로도 무료입니다. 계산한 숫자를 1년 내내 굴리고 싶다면 — 2027 미니멀 달력·플래너 PDF(9,000원~ · Gumroad $12), 엑셀·CSV 자동 정산(59,000원~), 매장 메뉴판·회사소개서 디자인까지 MonoCraft Studio가 직접 만듭니다.</p>
-        <p>모든 상품은 즉시 다운로드 PDF 또는 맞춤 제작이며, 아래 링크는 2026-12-22 현재 실제 판매 중인 크몽·Gumroad 결제 페이지로 바로 연결됩니다.</p>
-      </div>
-      <div class="studio">
-        <div class="k">Gumroad · 즉시 다운로드</div>
-        <h3>2027 Minimal Calendar &amp; Planner</h3>
-        <p class="price">$12 · 영문판 3종 ZIP</p>
-        <ul>
-          <li><a href="https://jongkwon2.gumroad.com/l/2027-calendar-planner">2027 Minimal Calendar &amp; Planner — 바로 구매</a><em>$12</em></li>
-          <li>All-in-One Life OS <em>$19 · 준비 중</em></li>
-        </ul>
-        <div class="k">한국 · 크몽 판매 중</div>
-        <ul>
-          <li><a href="https://kmong.com/gig/918018">2027 미니멀 달력·플래너 PDF 세트</a><em>9,000원~</em></li>
-          <li><a href="https://kmong.com/gig/917947">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</a><em>59,000원~</em></li>
-          <li><a href="https://kmong.com/gig/951883">프리미엄 메뉴판 + A3 테이블 플레이트</a><em>59,000원~</em></li>
-          <li><a href="https://kmong.com/@MonoCraftStudio">크몽 @MonoCraftStudio — 판매 중 상품 전체 보기</a><em>7종</em></li>
-          <li><a href="https://soomgo.com/profile/users/18115668">숨고 고수 프로필 — 맞춤 디자인·자동화</a><em>견적</em></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  </details>
 <!-- COUPANG:start -->
   <style>
     .rec{margin:40px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
@@ -512,7 +518,7 @@
 
   <footer class="site">
     <div>© 2026 MonoCraft Studio · 계산기는 누구나 무료로 쓸 수 있습니다</div>
-    <div><a href="about/">소개</a> · <a href="privacy/">개인정보</a> · <a href="blog/">블로그</a> · <a href="https://kmong.com/@MonoCraftStudio" rel="noopener">크몽</a> · <a href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고</a> · <a href="https://jongkwon2.gumroad.com/" rel="noopener">Gumroad</a> · <a href="https://pickle.com/s/o2f7f2V0FSfTHKoZWCLKDw" rel="noopener">Pickle 미니앱</a> · 자체 분석 도구 없음 · 자체 설정 쿠키 없음, 광고가 켜지면 Google이 게재</div>
+    <div><a href="about/">소개</a> · <a href="privacy/">개인정보처리방침</a> · <a href="blog/">블로그</a> · <a href="https://kmong.com/@MonoCraftStudio" rel="noopener">크몽</a> · <a href="https://soomgo.com/profile/users/18115668" rel="noopener">숨고</a> · <a href="https://jongkwon2.gumroad.com/" rel="noopener">Gumroad</a> · <a href="https://pickle.com/s/o2f7f2V0FSfTHKoZWCLKDw" rel="noopener">Pickle 미니앱</a> · 자체 분석 도구 없음 · 자체 설정 쿠키 없음, 광고가 켜지면 Google이 게재</div>
   </footer>
 </div>
 
@@ -590,6 +596,40 @@
     { "@type": "WebApplication", "name": "부동산·주식 실검 TOP 100 (KR·EN·中文) — Real estate & stocks trending board", "url": "https://john-korea.github.io/market-trends/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": ["ko", "en", "zh-Hant"], "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } }
   ]
 }
+</script>
+<script>
+(function(){
+  "use strict";
+  // 허브 실검 배너 카드 — market-trends/data/ko.json 을 가볍게 fetch 해 TOP 3 키워드 칩을 미리 보여준다.
+  // 실패하면 숨김 상태 그대로 두어 빈 공간이 생기지 않는다.
+  var box = document.getElementById("trendTop3");
+  if (!box || !window.fetch) return;
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+  fetch("market-trends/data/ko.json", {cache: "no-store"})
+    .then(function(r){ return r && r.ok ? r.json() : null; })
+    .then(function(d){
+      var items = (d && Array.isArray(d.items)) ? d.items.slice() : [];
+      if (!items.length) return;
+      items.sort(function(a, b){ return (a.rank || 99) - (b.rank || 99); });
+      var html = '<span class="tt-label">지금 실검 TOP 3</span>';
+      var n = 0;
+      for (var i = 0; i < items.length && n < 3; i++){
+        var k = items[i].keywordKo || items[i].keyword || items[i].key || "";
+        if (!k) continue;
+        n++;
+        html += '<span class="chip"><b>' + n + '위</b><span>' + esc(k) + '</span></span>';
+      }
+      if (!n) return;
+      if (d.updatedAtKst) html += '<span class="tt-time">' + esc(d.updatedAtKst) + ' 기준</span>';
+      box.innerHTML = html;
+      box.hidden = false;
+    })
+    .catch(function(){ /* 가져오기 실패 시 숨김 유지 */ });
+})();
 </script>
 </body>
 </html>
