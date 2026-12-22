@@ -119,6 +119,7 @@
   details.fold{border:1px solid var(--hair);background:var(--paper);padding:0;margin:16px 0 0}
   details.fold>summary{list-style:none;cursor:pointer;padding:12px 16px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.45}
   details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary::marker{content:""}
   details.fold>summary .ar{flex:0 0 auto;font-size:11px;color:var(--accent);transition:transform .15s ease}
   details.fold[open]>summary .ar{transform:rotate(180deg)}
   details.fold[open]>summary{border-bottom:1px solid var(--hair);background:var(--card)}
