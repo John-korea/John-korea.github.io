@@ -85,6 +85,78 @@
     font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "DSR·주담대 상환액 계산기 — 스트레스 DSR·경락잔금대출 한도 (2026년 기준)",
+      "url": "https://john-korea.github.io/dsr/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "연소득·기존대출·금리·기간을 넣으면 원리금균등·원금균등·거치식 월 상환액과 총 이자, DSR 40% 한도, 스트레스 DSR 심사비율, LTV 기준 자기자금을 계산합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonoCraft Studio"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "DSR 40%면 연봉의 40%까지 빌릴 수 있다는 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 1년에 갚는 원금과 이자의 합이 연소득의 40%를 넘지 않는다는 뜻입니다. 그래서 금리가 높거나 기간이 짧을수록 같은 상한에서 빌릴 수 있는 원금이 줄어듭니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스트레스 금리를 더하면 실제 이자도 오르나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "오르지 않습니다. 심사할 때만 쓰는 가상의 가산금리입니다. 실제 월 납입액은 약정금리로 계산해야 하며, 이 계산기도 두 가지를 나눠 보여줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기존 대출은 어떤 금액을 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "향후 1년 동안 실제로 갚는 원금과 이자의 합입니다. 원리금균등 대출은 12개월치, 만기일시 신용대출·마이너스통장은 잔액을 5년으로 나눈 원금에 1년 이자를 더한 금액으로 잡습니다. 이 계산기에서는 기존대출의 연 원리금을 직접 넣으면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지방 주담대는 언제까지 0.75%p인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 31일까지이며, 2026-12-10 금융위 발표로 2027년 상반기에도 2단계(0.75%p)가 유지됩니다. 2027년 7월 이후는 공시된 바가 없어, 실제 심사 전에 은행 창구나 금융위 공고를 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과와 은행 한도가 왜 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "은행은 여기에 더해 (1) 스트레스 금리 적용비율, (2) 신용대출 잔액 1억 원 초과 여부, (3) 규제지역 LTV·주택가격별 한도, (4) 신용평가·소득 인정방식(사업소득은 평균·최근 소득 중 낮은 값 등)을 함께 봅니다. 이 계산기는 (1)~(3)까지만 단순화해 반영합니다."
+          }
+        }
+      ],
+      "inLanguage": "ko"
+    }
+  ]
+}
+</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
 </head>
 <body>

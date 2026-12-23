@@ -76,6 +76,70 @@
   .copy:active{transform:translateY(1px)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Print Scale Calculator — A4 ↔ US Letter (exact %)",
+      "url": "https://john-korea.github.io/print-scale/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "description": "Free print scaling calculator: exact percentage to print an A4 PDF on US Letter paper (or Letter on A4), including printer margins, so nothing gets clipped.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonoCraft Studio"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does “fit to page” in the print dialog do the same thing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly, but it fits the page to the printable area the driver reports, which is often larger than what the printer can physically reach. That is the usual reason a fitted page still loses its last 3 mm. Using the percentage above gives you a number you can type in and repeat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I print A4 on Letter at 100% by rotating the page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if the content is landscape. Rotating a portrait A4 page 90° gives you 297 mm of width on 279.4 mm of paper — worse. For portrait pages, scale is the only option."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my PDF print smaller than the percentage says?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two common causes: the PDF page already contains a margin (the “paper” is bigger than the content), or the printer driver applies “shrink to fit” on top of your scale. Turn driver scaling off (choose “Actual size” or “100%” in the driver, then apply this percentage inside the PDF reader’s scale box)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this work for photos and posters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — the geometry is the same. For posters, set the printer margin to 0 and choose a large target size; the calculator will tell you the scale and the final printed size."
+          }
+        }
+      ],
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
 </head>
 <body>

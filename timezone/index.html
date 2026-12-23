@@ -81,6 +81,70 @@
     font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Time Zone Meeting Planner — find the best overlap across cities",
+      "url": "https://john-korea.github.io/timezone/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "description": "Pick your city and time, add the other attendees' cities, and see every local time plus the best overlapping working hours for a 30–90 minute meeting. Handles daylight saving automatically.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonoCraft Studio"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the meeting saved or sent anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything runs in the page: no server call, no cookie, no analytics. You can also save the page and open it offline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my city show an offset I did not expect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the offset depends on the date, not just the city. Places that use daylight saving shift by an hour in March, April, September, October or November. Pick a different date and the offset changes with it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about half-hour and 45-minute offsets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "India is UTC+5:30, Nepal UTC+5:45, parts of Australia UTC+8:45 and UTC+9:30, and the Chatham Islands UTC+12:45. The planner displays the real offset for each city, so a \"9:00\" in Mumbai is 12:30 in Seoul — not 12:00."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I plan a recurring meeting across a DST change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, one occurrence at a time: check the date of the first session and the date after each DST change. Calendars usually keep the meeting fixed in the organiser's zone, which is why a 09:00 Seoul standup quietly becomes 10:00 for the Berlin team in April."
+          }
+        }
+      ],
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
 </head>
 <body>

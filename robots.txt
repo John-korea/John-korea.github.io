@@ -1,5 +1,6 @@
 # MonoCraft Tools — crawl rules
-# Replace john-korea.github.io with the live domain in the Sitemap line below.
+# Every page is a public tool, guide or product link. No private paths, no login.
+# Machine-readable summary for AI agents: https://john-korea.github.io/llms.txt (full: /llms-full.txt)
 
 User-agent: *
 Allow: /
@@ -10,6 +11,46 @@ User-agent: Mediapartners-Google
 Allow: /
 
 User-agent: AdsBot-Google
+Allow: /
+
+# AI search & assistant crawlers — explicitly allowed (no Disallow anywhere on this site)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: meta-externalagent
 Allow: /
 
 Sitemap: https://john-korea.github.io/sitemap.xml

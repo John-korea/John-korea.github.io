@@ -187,6 +187,82 @@
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media print{.theme-btn,.lang-tabs,.seg{display:none}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "한국 부동산·주식 실검 TOP 10 — 도구·콘텐츠 1:1 매핑 (MonoCraft Trends)",
+      "url": "https://john-korea.github.io/market-trends/",
+      "description": "한국 실검 TOP 100에서 뽑은 부동산·주식 키워드 TOP 10을 10,000점 만점 점수·상승폭·출처와 함께 무료 웹툴·SEO 블로그·크몽 상품에 1:1로 연결한 무료 보드. 한국어·English·中文 전환, 라이트·다크 테마.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": [
+        "ko",
+        "en",
+        "zh-Hant"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonoCraft Studio"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ko",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "어떻게 10개를 고르고 1:1로 잇나",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 화면에는 한국 부동산·주식 TOP 10만 렌더링합니다. 전체 TOP 100 원본 스냅샷과 11~100위 급상승·공백 분석은 내부 원장에만 쌓습니다. 10개 매핑은 모두 실제 라이브 URL(무료 웹툴·SEO 블로그·크몽 상품)이며 빈 링크는 없습니다. 제휴 링크를 쓸 경우 링크 바로 위에 공정위 대가성 문구를 답니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "점수는 이렇게 계산합니다",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "점수 = 10,000 × (키워드 원점수 ÷ 1위 원점수), 원점수 = Σ 소스별 [가중치 × (소스 내 정규화값)]. 소스마다 원점수를 최댓값 1로 정규화한 뒤 가중치(합 100)를 곱해 더합니다. 뉴스 소스는 헤드라인에서 사전·빈도로 뽑은 용어의 등장 빈도(최신성 가중)이고, Google Trends는 검색량 순위 곡선을 씁니다. 상승폭은 직전 스냅샷 때의 점수와 비교한 ±점수이며, 최초 수집이거나 직전 스냅샷에 없던 키워드는 NEW로 표시합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사용 중인 공개 소스는 무엇인가요",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무료 공개 소스 7개를 사용합니다: Google Trends KR(가중치 22), Google News KR 부동산(18), Google News KR 주식·증시(18), 연합뉴스 경제 RSS(14), Google News KR 톱스토리(12), Google News KR 경제(10), 매일경제 경제 RSS(6). API 키·로그인이 필요 없는 공개 RSS/HTML만 씁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "제외한 미제공 소스는 무엇인가요",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네이버 실시간 검색어(공개 API 없음), 네이트 실검(공개 API·RSS 없음), 줌(ZUM) 실검(공개 API 없음), X(트위터) 트렌드(유료 API·로그인 필요), YouTube 인기 피드(비로그인 요청 400/빈 홈 피드)는 공개 수집이 불가해 제외했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 페이지는 투자 조언인가요",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 페이지는 공개 RSS·HTML 피드를 기계적으로 집계한 참고용 자료이며 투자 조언·매매 권유가 아닙니다. 수치는 갱신 시점 기준이고 원문은 각 소스에서 확인하세요. 매핑된 유료 상품은 크몽·Gumroad에서 거래되며, 쿠팡 파트너스 링크에는 대가성 문구가 붙습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
 </head>
 <body>

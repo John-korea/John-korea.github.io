@@ -116,6 +116,70 @@
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "10초 연말정산 환급 계산기 — 2026년 귀속 예상 환급액 바로 확인",
+      "url": "https://john-korea.github.io/yearend-refund/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "총급여·기납부세액·부양가족·카드·연금저축·IRP만 넣으면 10초 안에 2026년 귀속 연말정산 예상 환급액(또는 추가납부액)과 12월 31일 전 막차 절세 힌트를 보여 줍니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonoCraft Studio"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "환급이 아니라 추가납부가 나오는데요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "그래도 이 계산기의 ‘12월 막차 절세 힌트’에 나온 금액만큼 더 넣으면 추가납부액이 줄어듭니다. 연금계좌·고향사랑기부금·월세·카드 문턱처럼 12월 31일 전에 결정되는 항목이 대상입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "국민연금·건강보험료는 왜 자동으로 추정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "빠르게 방향을 보려고 총급여에 2026년 근로자 부담률(국민연금 4.75%, 건강 3.595% + 장기요양 0.4724% + 고용 0.9%)을 곱해 추정합니다. 원천징수영수증의 정확한 보험료를 알고 있다면 ‘더 정확하게’에 넣으세요. 다만 보수월액 기준이라 실제와 몇 % 차이가 날 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 급여·납입액이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 계산은 브라우저 안에서 끝나고 새로고침하면 입력값은 사라집니다. 외부 요청은 광고 슬롯뿐입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연금저축에 900만원을 넣었는데 왜 600만원만 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연금저축 단독 한도가 600만원이기 때문입니다. 합산 900만원을 채우려면 300만원은 IRP나 DC형 퇴직연금 본인 추가납입으로 넣어야 합니다."
+          }
+        }
+      ],
+      "inLanguage": "ko"
+    }
+  ]
+}
+</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
 </head>
 <body>

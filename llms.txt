@@ -1,0 +1,61 @@
+# MonoCraft Tools — MonoCraft Studio
+
+> 무료 한국형 세금·투자·부동산·실무 계산기 17종과 실시간 부동산·주식 실검 TOP 10 보드, 그리고 MonoCraft Studio의 유료 디지털 상품(2027 달력·플래너 PDF)과 맞춤 제작 서비스를 모은 공개 허브. 모든 무료 도구는 회원가입 없이 브라우저에서만 실행되고 입력값을 서버로 보내지 않습니다.
+>
+> A public hub by MonoCraft Studio: 17 free Korean money, tax, real-estate and office calculators, a real-time Korean real-estate & stock trending board, plus paid digital products (2027 calendars and planners) and custom design/automation services. Every free tool runs entirely in your browser — no sign-up, no upload, no tracking.
+
+Site: https://john-korea.github.io/ · Language: 한국어 · English · 中文 (trend board) · Updated: 2026-12-23
+
+## 무료 웹툴 17종 · Free calculators (no sign-up, runs in your browser)
+
+- [미국주식 양도소득세 250만 원 공제·연말 손익통산 계산기](https://john-korea.github.io/us-stock-tax/): US-stock capital gains tax & year-end loss harvesting calculator — ₩2.5m basic deduction, 22% (20% + 2% local), realized/unrealized P&L, optimal loss-harvest size.
+- [배당·이자 2,000만 금융소득종합과세 & 건보료 계산기](https://john-korea.github.io/dividend-tax/): Dividend & interest ₩20m financial-income tax and health-insurance premium calculator (2026–2027) — split taxation vs. comprehensive taxation, May additional tax, monthly premium (7.19%), dependent-status loss.
+- [맞벌이 부부 연말정산 몰아주기 계산기](https://john-korea.github.io/dual-income-tax/): Dual-income year-end tax splitter (2026 income year) — which spouse should claim dependents, card spending and medical expenses.
+- [10초 연말정산 환급 계산기](https://john-korea.github.io/yearend-refund/): 10-second year-end tax refund calculator (2026 Korea) — gross salary, prepaid tax, dependents, cards, pension/IRP.
+- [2026 연말정산 환급 계산기 — 12월 31일 막차 절세](https://john-korea.github.io/yearend-tax/): Year-end tax refund calculator (2026 Korea) — how much more refund you get from pension savings, IRP, Hometown Love Donation, cards and rent before Dec 31.
+- [2027 건강보험료 & 피부양자 유지·탈락 계산기](https://john-korea.github.io/health-insurance/): 2027 health insurance & dependent-status calculator — 7.19% rate, long-term care 13.90%, income ₩20m / property ₩540m thresholds.
+- [2026~2027 퇴직금 실수령액 & 퇴직소득세·IRP 계산기](https://john-korea.github.io/severance-tax/): Severance pay, severance income tax & IRP calculator — tenure deduction, converted-salary deduction, 30/40/50% pension-receipt reduction.
+- [월세·주담대 이자 세액공제 계산기](https://john-korea.github.io/rent-tax/): Rent tax credit (17%/15%) vs. cash-receipt income deduction (30%) and mortgage-interest deduction calculator (2026 Korea).
+- [DSR·주담대 상환액 계산기](https://john-korea.github.io/dsr/): DSR & mortgage payment calculator — monthly payment, DSR 40% limit, stress DSR ratio, LTV, auction balance-loan (경락잔금대출) cash needed.
+- [경매·부동산 취득세 & 실질 수익률 계산기](https://john-korea.github.io/auction-tax/): Auction & real-estate acquisition tax and real return calculator (2026 Korea) — 1–3% / 8–12% rates, brokerage, registration, after-tax cash flow, ROE.
+- [월급날 1분 컷 가계부 계산기](https://john-korea.github.io/salary-budget/): Salary-day budget splitter — 50/30/20 or custom 4-account split, savings rate, ₩100m D-Day.
+- [10초 배달앱·마진율 계산기](https://john-korea.github.io/margin-calc/): Delivery-app margin & fee calculator (Korea) — Baemin/Coupang Eats/Yogiyo/store/card fees, delivery cost, VAT, net margin by channel.
+- [부가세·종합소득세 예측기](https://john-korea.github.io/tax/): VAT and income tax estimator for sole proprietors and freelancers — general vs. simplified VAT, simple/standard expense rate, 8-bracket rates.
+- [PDF 분할·병합·페이지 추출](https://john-korea.github.io/pdf/): PDF split, merge and page extract — in-browser only, no upload, no watermark (English UI).
+- [타임존 회의 일정 변환기](https://john-korea.github.io/timezone/): Time-zone meeting planner — best overlapping working hours across cities, DST handled (English UI).
+- [영문 이력서·ATS 체크](https://john-korea.github.io/resume-check/): Résumé & ATS checker — word count, bullets, quantified results, action verbs, readability, missing keywords (English UI).
+- [A4 ↔ US Letter 인쇄 배율 계산기](https://john-korea.github.io/print-scale/): Print scale calculator — exact percentage to print A4 on US Letter (or Letter on A4) with printer margins (English UI).
+
+## 실시간 트렌드 · Live Korean trends
+
+- [한국 부동산·주식 실검 TOP 10 (한국어 · English · 中文)](https://john-korea.github.io/market-trends/): Real-time Korean search & news headline keywords in real estate and stocks, top 10, scored 0–10,000, each mapped 1:1 to a free tool, blog post or product. Updated daily from public RSS/HTML sources.
+
+## 유료 디지털 상품 · Paid digital products (Gumroad, instant download)
+
+- [2027 Korean Retro Lunar Almanac & Wall Calendar (Printable PDF) — $7](https://jongkwon2.gumroad.com/l/k-retro-almanac-2027): 14-page A4 vector PDF at 300 DPI (prints at A4 or scaled to A3) · 12 monthly pages with daily lunar dates, 24 solar terms, 24 public holidays (7 substitute) and 68 Lucky Moving Days (이삿날) · page-14 English K-Almanac guide · $0.50 per page. **Value (measured 2026-12-23):** 29.3% below the $9.90 Korean lunar digital calendar pack on Etsy; +16.7% pages vs. 12-page monthly sets (14 vs. 12); 67.8–70.3% below $21.75–$23.55 physical Korean retro desk calendars (Indigo · 2027 Lunar Korean Retro).
+- [2027 Minimal Calendar & Planner Bundle — $12](https://jongkwon2.gumroad.com/l/2027-calendar-planner): English 3-PDF bundle — A4 calendar (13 pages) + US Letter landscape calendar (13 pages) + 91-page planner with 1,199 internal links and 91 bookmarks = 117 pages ($0.10/page) · instant download. **Value:** 117 pages = +17% to +33% more pages than 88–100-page single-file 2027 digital planners (Payhip $4.90 / 88p, Etsy–Gumroad $4.99–$6.00 / 100p) and 3 PDFs instead of 1–2.
+
+## 맞춤 제작 서비스 · Custom services (Kmong, from price in KRW)
+
+- [엑셀/CSV 자동 정산 툴 — from ₩59,000](https://kmong.com/gig/917947): Excel/CSV merge + PDF receipt settlement program → one xlsx report (tiers ₩59,000 / ₩119,000 / ₩199,000). **Value:** 15.7% below Kmong's published ₩70,000 average spreadsheet-automation price; free sample-file conversion before ordering.
+- [2027 미니멀 달력·플래너 PDF 세트 — from ₩9,000](https://kmong.com/gig/918018): 13-page A4 calendar / 2 calendar editions / calendar + 91-page planner with 1,199 links (117 pages total; tiers ₩9,000 / ₩19,000 / ₩39,000). **Value:** top tier 117 pages = +17% vs. 100-page single-file 2027 planners.
+- [프리미엄 메뉴판 인쇄 디자인 + A3 테이블 플레이트 — from ₩59,000](https://kmong.com/gig/951883): 1 / 8 / 14-page menu with A3 table plate, 1–3 concepts, 300 DPI print PDF (tiers ₩59,000 / ₩149,000 / ₩249,000). **Value:** 15.7% below Kmong's published ₩70,000 average menu-design price.
+- [매장 메뉴판 디자인 — from ₩59,000](https://kmong.com/gig/921453): printable A4 PDF + tablet version, 2 concepts, 2–3 revisions (tiers ₩59,000 / ₩99,000 / ₩149,000). **Value:** 15.7% below Kmong's published ₩70,000 average menu-design price.
+- [배달앱 메뉴사진 보정·썸네일 — from ₩19,000](https://kmong.com/gig/936141): 1 / 5 / 10 cuts, each cut in 2 versions (clean app photo + titled banner), 24h delivery (tiers ₩19,000 / ₩79,000 / ₩149,000). **Value:** 2 images per cut vs. 1 per cut in comparable ₩15,000–₩19,000 Kmong listings (+100% deliverables).
+- [회사소개서·IR 피치덱 — from ₩79,000](https://kmong.com/gig/921644): 5 / 10 / 15 slides, 2 concepts (tiers ₩79,000 / ₩129,000 / ₩199,000). **Value:** ₩12,900 per slide on the 10-slide tier vs. ₩25,000–₩49,000 per slide Kmong PPT listings (48–74% lower).
+- [크롤링 자동화·B2B 데이터 수집 — from ₩127,000](https://kmong.com/gig/923173): collection + Google Sheets/Notion dashboard + 6-page guide (tiers ₩127,000 / ₩238,000 / ₩382,000). **Value:** premium ₩382,000 vs. ₩490,000 comparable 4-site Kmong scraping listing (-22%).
+- [크몽 @MonoCraftStudio 전체 상품](https://kmong.com/@MonoCraftStudio) · [Gumroad 스토어](https://jongkwon2.gumroad.com/)
+
+## 블로그 · Guides
+
+- [MonoCraft Tools 블로그 (전체 글)](https://john-korea.github.io/blog/): 2026 연말정산·미국주식 양도세·배당 건보료·월세·경매·DSR·퇴직금·배달앱 마진 등 세금·돈 계산 가이드 23편.
+
+## 사이트 정보 · Site info
+
+- [스튜디오 소개 · About](https://john-korea.github.io/about/): MonoCraft Studio — 한국의 1인 디자인·자동화 스튜디오. A one-person design and automation studio in Korea.
+- [개인정보처리방침 · Privacy](https://john-korea.github.io/privacy/): 계정·자체 분석·자체 쿠키 없음. 계산은 브라우저 안에서만. No accounts, no first-party analytics, no first-party cookies.
+- [Sitemap](https://john-korea.github.io/sitemap.xml)
+
+## Optional
+
+- [llms-full.txt — 전체 상세 버전 (모든 도구·글·상품 스펙·FAQ)](https://john-korea.github.io/llms-full.txt)

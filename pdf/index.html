@@ -81,6 +81,86 @@
     font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PDF Split & Merge — page extractor that never uploads your file",
+      "url": "https://john-korea.github.io/pdf/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "description": "Split a PDF into single pages, extract a page range, or merge several PDFs — entirely inside your browser. No upload, no sign-up, no watermark.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonoCraft Studio"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there a page or file size limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no server limit. The practical limit is your device's memory: a few hundred megabytes of PDF is fine on a desktop, while a phone starts to struggle past 50–100 MB. If a very large file stalls, close other tabs and try again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I reorder pages inside one PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — list the file more than once with different ranges, in the order you want. For example 1 then 3-2 produces page 1 followed by pages 3 and 2."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my scanned PDF come out blank?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It should not: scanned pages are images, and images are copied byte for byte. A blank result usually means the file uses an unusual filter or is damaged. Open it in a reader first to confirm it renders, then try again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did the split save several files at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is what splitting a PDF is: one file per page. Chrome and Edge ask once for permission to download multiple files — allow it and they all land in your download folder. If you meant to keep a range together, use Merge & download instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work on a phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes in Chrome, Safari and Firefox on iOS and Android, as long as the browser can open the file picker. Very large files may be slow on older phones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the output resolution?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unchanged. Nothing is rasterised, so vector text, embedded fonts and 300 dpi images stay exactly as they were."
+          }
+        }
+      ],
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
 </head>
 <body>
