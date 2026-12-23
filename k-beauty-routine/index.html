@@ -104,6 +104,7 @@
   .totalbar .tv{font-size:20px;font-weight:800;letter-spacing:-.02em}
   .totalbar .tsub{font-size:11px;color:var(--gray);margin-left:6px}
   .totalbar .tlinks{display:flex;gap:6px;flex-wrap:wrap}
+  .amzdiscl{font-size:11px;line-height:1.5;color:var(--gray);margin:8px 2px 0}
   .block{margin-top:14px;border:1px solid var(--hair);background:var(--card);padding:12px 14px 10px}
   .block h3{font-size:15px;display:flex;align-items:center;gap:6px;margin:0 0 8px}
   .confl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -268,10 +269,11 @@
             <span class="tsub">4 products · Olive Young Global sale prices (USD)</span>
           </div>
           <div class="tlinks">
-            <a class="btn amz" id="amzAll" href="https://www.amazon.com/s?k=k+beauty+skincare+routine" target="_blank" rel="noopener">Buy all on Amazon (US)</a>
+            <a class="btn amz" id="amzAll" href="https://www.amazon.com/s?k=k+beauty+skincare+routine&amp;tag=monocraftstud-20" target="_blank" rel="noopener">Buy all on Amazon (US)</a>
             <a class="btn oy" id="oyAll" href="https://global.oliveyoung.com/display/page/best-seller" target="_blank" rel="noopener">Olive Young Global (SG · MY · HK · Worldwide)</a>
           </div>
         </div>
+        <p class="amzdiscl">As an Amazon Associate, MonoCraft Studio earns from qualifying purchases.</p>
 
         <div class="block" id="confBlock">
           <h3>⏱ 1-second ingredient check</h3>
@@ -696,7 +698,7 @@
       "</div>" +
       "<div class=\"pbuy\">" +
         "<div class=\"pprice\">$" + Math.round(p.price) + "</div>" +
-        "<a class=\"btn amz\" target=\"_blank\" rel=\"noopener\" href=\"https://www.amazon.com/s?k=" + encodeURIComponent(p.amazon) + "\">Buy on Amazon (US)</a>" +
+        "<a class=\"btn amz\" target=\"_blank\" rel=\"noopener\" href=\"https://www.amazon.com/s?k=" + encodeURIComponent(p.amazon) + "&tag=monocraftstud-20\">Buy on Amazon (US)</a>" +
         "<a class=\"btn oy\" target=\"_blank\" rel=\"noopener\" href=\"https://global.oliveyoung.com/product/detail?prdtNo=" + encodeURIComponent(p.prdtNo) + "\">Olive Young Global ↗</a>" +
       "</div>" +
     "</article>";
