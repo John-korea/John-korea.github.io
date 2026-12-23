@@ -88,9 +88,9 @@ All 18 tools are free, require no sign-up or login, and run entirely in the brow
 
 ### 2.4 K-뷰티 · K-Beauty (English UI)
 
-18. **K-Beauty Routine & Ingredient Conflict Checker** — https://john-korea.github.io/k-beauty-routine/
-    - English-only free tool for global K-beauty beginners: tap a skin type (Dry / Oily / Combination / Sensitive) and a concern (Acne / Dark Spots / Glass Skin / Anti-aging).
-    - Outputs: (1) a 4-step morning routine (cleanser → toner → serum → sunscreen SPF 50+ PA++++) and a 4-step night routine (double cleanse → toner → treatment → moisturizer); (2) ingredient conflict warnings — retinol + AHA/BHA never the same night, benzoyl peroxide + retinol, benzoyl peroxide + vitamin C, vitamin C + acids, retinoids in pregnancy, daily exfoliation, plus a "niacinamide + vitamin C is fine" myth-buster; (3) a K-beauty key-ingredient guide — PDRN, Centella/Cica, snail mucin, rice + niacinamide, mugwort (ssuk) and hyaluronic acid; (4) a printable one-page routine checklist (print / save as PDF). Links to the $2.98 K-Retro 2027 calendar and reserves an affiliate slot. Disclaimer: cosmetic education, not medical advice. No sign-up, no upload.
+18. **K-Beauty Routine Finder** — https://john-korea.github.io/k-beauty-routine/
+    - English-only free tool for US, Singapore, Malaysia and Hong Kong shoppers: tap a skin type (Dry / Oily / Combination / Sensitive) and a concern (Acne / Dark Spots / Glass Skin / Anti-aging).
+    - Outputs: (1) a 4-step routine of real 2026 Olive Young bestsellers — Cleanse → Tone & prep → Treat → Seal — each a 1-line product card with brand, product name, key ingredient, texture badge, USD price and buy links (Amazon US + Olive Young Global); (2) Est. Routine Total (sum of the 4 prices); (3) a 1-second ingredient clash check — ✅ Safe vs ❌ Don't Mix (retinol + AHA/BHA, benzoyl peroxide + retinol or vitamin C, retinoids in pregnancy, acids without SPF, daily scrub), based on AAD & KDA layering safety guidelines; (4) live Olive Young Korea (getBestList.do) and Global (best-seller) Top 10 read from data/oliveyoung_top.json, refreshed weekly by scripts/update_oliveyoung_top.py; (5) official badges only — 2026 Olive Young Awards, Dermatologist-Tested, MFDS Functional. Links to the $2.98 K-Retro 2027 calendar. Disclaimer: cosmetic education, not medical advice. No sign-up, no upload.
 
 
 ---
