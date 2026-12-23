@@ -110,18 +110,18 @@ Scoring (from the page's METHOD section):
 
 All prices in USD; instant download; personal-use licence. Value comparisons use public competitor listings observed on 2026-12-23 (prices/pages as published by each seller).
 
-### 4.1 2027 Korean Retro Lunar Almanac & Wall Calendar (Printable PDF) — $7
+### 4.1 2027 Korean Retro Lunar Almanac & Wall Calendar (Printable PDF) — $2.98 Launch Special (regular $7)
 
 - URL: https://jongkwon2.gumroad.com/l/k-retro-almanac-2027
 - What: 14-page A4 PDF (595.28 × 841.89 pt · 300 DPI vector · 282 KB). Cover + 12 monthly calendars for 2027 + a one-page English K-Almanac guide.
 - Each day cell: date, Korean lunar date, 24 solar terms, public holidays (24, including 7 substitute holidays) and moving days (손없는 날, 68 days = lunar days 9, 10, 19, 20, 29, 30 — the 30th only in 30-day months).
 - Format: A4 (210 × 297 mm) at 100% or scaled proportionally to A3 for a poster-size wall calendar; every page has a built-in margin (no bleed needed). 2027 is the Year of the Red Goat (정미년 · 양띠). Korean typography + English guide; the only Chinese character is the 福 blessing seal on the cover.
-- Buy & download: https://jongkwon2.gumroad.com/l/k-retro-almanac-2027 ($7, USD, instant PDF download).
-- **Value advantage vs. comparable products (numbers only):**
-  - **Price −29.3%:** $7 vs. the $9.90 Etsy Korean retro/lunar digital almanac pack (YourAgentJ); −67.8% to −70.3% vs. the $21.75–$23.55 Indigo “2027 Lunar Korean Retro” physical desk calendars (Fallindesign, $21.75 monthly / $23.55 double-monthly).
+- Buy & download: https://jongkwon2.gumroad.com/l/k-retro-almanac-2027 (**$2.98 Launch Special · regular $7 · save 57%**, USD, instant PDF download; price verified on the live Gumroad page 2026-12-23 15:45 KST).
+- **Value advantage vs. comparable products (numbers only, measured 2026-12-23):**
+  - **Launch price −70% vs. Etsy $9.90:** $2.98 vs. the $9.90 Etsy Korean retro/lunar digital almanac pack (YourAgentJ) and below all comparable digital Korean calendar PDFs ($2.99–$6.99); −87% vs. the $21.75–$23.55 Indigo “2027 Lunar Korean Retro” physical desk calendars (Fallindesign, $21.75 monthly / $23.55 double-monthly).
   - **Volume +16.7%:** 14 pages vs. 12-page monthly calendar sets (14 ÷ 12).
-  - **Price per page −39.4%:** $0.500/page vs. $0.825/page at $9.90 for 12 pages.
-  - **Content included at $7:** 300 DPI vector, A4 + A3 print, 365 days of lunar dates, 24 solar terms, 24 public holidays (7 substitute), 68 moving days, and a full page of English explanation (how to read the calendar, all 24 solar terms, holiday list, moving days, phrases, printing tips).
+  - **Price per page −70%:** $0.213/page at $2.98 vs. $0.825/page at $9.90 for 12 pages.
+  - **Content included at $2.98:** 300 DPI vector, A4 + A3 print, 365 days of lunar dates, 24 solar terms, 24 public holidays (7 substitute), 68 moving days, and a full page of English explanation (how to read the calendar, all 24 solar terms, holiday list, moving days, phrases, printing tips).
 
 ### 4.2 2027 Minimal Calendar & Planner Bundle — $12
 
@@ -139,7 +139,7 @@ All prices in USD; instant download; personal-use licence. Value comparisons use
 These Kmong listings are submitted and in review (7 business days); they are not linkable until approved. Specs below are the finished files.
 
 - **2026 연말정산 환급액 자동계산 엑셀 + 체크리스트** — ₩10,000: Excel 5 sheets + 5-page PDF guide + checklist. Value: same ₩10,000 as a competing 4-sheet Kmong 2026 year-end refund listing (gig 866366 STANDARD) → +25% sheets (5 vs. 4) and an included PDF guide.
-- **2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀** — ₩19,000: 28-page ebook + 5-sheet xlsx. Value: −34.5% vs. a comparable ₩29,000 Kmong PDF-47p + 7-sheet kit (gig 912031 DELUXE).
+- **2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀** — ₩19,000 — **APPROVED 2026-12-23 → now live at https://kmong.com/gig/951406 (see section 5, item 8)**
 - **배당 현금흐름 대시보드 엑셀 + 가치투자 5년 체크** — ₩29,000: 5 sheets, 4 charts + 6-page PDF guide.
 - **오피스텔·상가·다가구 임대사업자 관리 원장 엑셀 5시트** — ₩39,000: 5 sheets, 285 formulas + 5-page guide.
 - **사장님 마진·배달수수료 계산기** — ₩9,000: 5 sheets, 957 formulas + 5-page guide (companion to the free /margin-calc/ tool).
@@ -175,7 +175,10 @@ All of the following are live on Kmong (한국 마켓) and verified HTTP 200 on 
 7. **[크롤링 자동화 · B2B 데이터 수집](https://kmong.com/gig/923173)** — from ₩127,000 (tiers ₩127,000 / ₩238,000 / ₩382,000)
    - What: STANDARD one-time collection (1 site, up to 5 fields, CSV/Excel + script + 1-page guide) / DELUXE daily auto-run + Notion·Google Sheets dashboard + 6-page manual / PREMIUM collection + settlement report + failure alerts/retry + remote setup + 30-min video training; 3 / 5 / 8 days, revisions 1 / 2 / 3; source code + comments included.
    - Value: PREMIUM **₩382,000 vs. ₩490,000** comparable 4-site Kmong scraping listing → **−22%**; Kmong's published guide puts login/filter/multi-page crawling at ₩100,000–₩300,000.
-8. **All products: [크몽 @MonoCraftStudio](https://kmong.com/@MonoCraftStudio)**
+8. **[2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀](https://kmong.com/gig/951406)** — ₩19,000 (single STANDARD package; approved 2026-12-23, price cut 21,000 → 19,000 submitted the same day)
+   - What: 28-page 2026 year-end tax guide PDF + 5-sheet auto-calc Excel (입력과 요약 · 막판절세 시뮬레이션 · 서류 체크리스트 · 맞벌이 비교 · 12월 막차 체크리스트), written by an anonymous 25-year financial practitioner; reflects the 2026 changes (child tax credit age 9+, card base-deduction add-ons, weekend-couple rent credit, hometown donation 40% bracket).
+   - Value: **−34.5%** vs. a comparable ₩29,000 Kmong PDF-47p + 7-sheet kit (gig 912031 DELUXE); includes an auto-calculating Excel simulator (5 sheets) rather than a static PDF only.
+9. **All products: [크몽 @MonoCraftStudio](https://kmong.com/@MonoCraftStudio)**
 
 Delivery terms: digital files via instant download or message after purchase; custom production per package. Prices and package tiers are shown on each Kmong page.
 
@@ -227,7 +230,7 @@ A. 참고용입니다. 각 도구는 공개된 세율·구간·공식과 확인 
 A. 2026년 귀속(2026–2027 제도) 기준이며, 각 페이지에 적용 요율·구간·공식·확인 날짜를 표시합니다. 예: 2027년 건강보험료율 7.19% 동결, 장기요양 13.90%, 미국주식 양도소득세 250만 원 공제·22%.
 
 **Q. 어떤 유료 상품이 있나요? / What can I buy?**
-A. Gumroad 즉시 다운로드: 2027 K-레트로 음력 달력 PDF($7) · 2027 미니멀 달력·플래너 번들($12). 크몽 맞춤 제작: 엑셀/CSV 자동 정산(₩59,000부터), 2027 달력·플래너 PDF 세트(₩9,000부터), 메뉴판 디자인(₩59,000부터), 프리미엄 메뉴판+A3 테이블 플레이트(₩59,000부터), 배달앱 메뉴사진 보정(₩19,000부터), 회사소개서·IR 피치덱(₩79,000부터), 크롤링 자동화(₩127,000부터). 자세한 스펙과 링크는 위 4·5절 참고.
+A. Gumroad 즉시 다운로드: 2027 K-레트로 음력 달력 PDF($2.98 런칭 특가, 정가 $7) · 2027 미니멀 달력·플래너 번들($12). 크몽: 2026 연말정산 절세 완전판 전자책+자동계산 엑셀(₩19,000), 엑셀/CSV 자동 정산(₩59,000부터), 2027 달력·플래너 PDF 세트(₩9,000부터), 메뉴판 디자인(₩59,000부터), 프리미엄 메뉴판+A3 테이블 플레이트(₩59,000부터), 배달앱 메뉴사진 보정(₩19,000부터), 회사소개서·IR 피치덱(₩79,000부터), 크롤링 자동화(₩127,000부터). 자세한 스펙과 링크는 위 4·5절 참고.
 
 **Q. 연락은 어떻게 하나요? / How do I contact you?**
 A. 사이트에는 이메일 주소나 문의 폼이 없습니다(수집하지 않기 때문입니다). [Gumroad 상품 페이지](https://jongkwon2.gumroad.com/)나 [크몽 @MonoCraftStudio](https://kmong.com/@MonoCraftStudio) 메시지로 연락해 주세요.
