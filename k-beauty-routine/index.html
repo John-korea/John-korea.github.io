@@ -137,7 +137,7 @@
   .oygrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:700px){.oygrid{grid-template-columns:1fr}}
   .oycol{border:1px solid var(--hair);background:var(--card);padding:10px 12px}
-  .oycol h3{font-size:13px;margin:0 0 6px}
+  .oycol h3,.oycol h4{font-size:13px;margin:0 0 6px}
   .oylist{list-style:none;margin:0;padding:0}
   .oylist li{display:grid;grid-template-columns:26px 1fr auto;gap:2px 8px;padding:4px 0;border-top:1px solid var(--hair);font-size:12px;line-height:1.4}
   .oylist li:first-child{border-top:0}
@@ -153,6 +153,29 @@
   footer.site{margin-top:40px;padding-top:14px;border-top:1px solid var(--hair);
     font-size:11.5px;color:var(--gray);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tabs{display:flex;margin:12px 0 0;border:1px solid var(--ink);background:var(--card)}
+  .tab{appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;flex:1 1 0;min-width:0;
+    padding:9px 4px;border:0;border-right:1px solid var(--hair-d);background:var(--paper);color:var(--ink-soft);
+    font-size:clamp(10px,2.85vw,12.5px);font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;text-align:center}
+  .tab:last-child{border-right:0}
+  .tab:hover{color:var(--pink)}
+  .tab:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .tab[aria-selected="true"]:hover{color:var(--paper)}
+  .tabpanel{margin-top:12px}
+  .tabpanel[hidden]{display:none}
+  .guide{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media (max-width:700px){.guide{grid-template-columns:1fr}}
+  .guide li{padding:6px 0;border-top:1px solid var(--hair);font-size:12.5px;line-height:1.45}
+  .guide li:first-child{border-top:0}
+  @media (max-width:700px){.guide li:nth-child(2){border-top:1px solid var(--hair)}}
+  .guide li b{display:block;font-size:13px;margin-bottom:1px}
+  .guide li span{color:var(--gray)}
+  @media print{
+    .tabs{display:none !important}
+    .tabpanel{display:none !important}
+    #panel1{display:block !important}
+  }
   @media (prefers-color-scheme: dark){
     :root{--ink:#f2f0ec;--ink-soft:#c4c1bb;--gray:#95928c;--faint:#3a3a40;--hair:#34343a;--hair-d:#4c4c55;
       --accent:#dc9273;--accent-l:#9c634d;--paper:#131315;--card:#1b1b1f;--ok:#7cc7b7;--ok-l:#1c3833;
@@ -205,7 +228,7 @@
         {
           "@type": "Question",
           "name": "How are the products and prices chosen?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The four products come from Olive Young's live Korea and Global bestseller lists (oliveyoung.co.kr getBestList.do and global.oliveyoung.com best-seller), refreshed weekly into data/oliveyoung_top.json. Prices are the listed sale prices on Olive Young Global in USD on the update date. Badges such as 2026 Olive Young Awards, Dermatologist-Tested and MFDS Functional are shown only when the brand or listing states them." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The four products come from Olive Young's weekly Korea and Global bestseller rankings. Prices are the listed sale prices on Olive Young Global in USD on the update date. Badges such as 2026 Olive Young Awards, Dermatologist-Tested and MFDS Functional are shown only when the brand or listing states them." }
         },
         {
           "@type": "Question",
@@ -261,34 +284,75 @@
           <span class="note" id="priceNote">Olive Young Global prices</span>
         </div>
 
-        <div class="plist" id="stepList"></div>
-
-        <div class="totalbar" id="totalBar">
-          <div>
-            <span class="tk">Est. Routine Total</span><span class="tv" id="estTotal2">~$114</span>
-            <span class="tsub">4 products · Olive Young Global sale prices (USD)</span>
-          </div>
-          <div class="tlinks">
-            <a class="btn amz" id="amzAll" href="https://www.amazon.com/s?k=k+beauty+skincare+routine&amp;tag=monocraftstud-20" target="_blank" rel="noopener">Buy all on Amazon (US)</a>
-            <a class="btn oy" id="oyAll" href="https://global.oliveyoung.com/display/page/best-seller" target="_blank" rel="noopener">Olive Young Global (SG · MY · HK · Worldwide)</a>
-          </div>
+        <div class="tabs" role="tablist" aria-label="Routine results">
+          <button type="button" class="tab" id="tab1" role="tab" aria-selected="true" aria-controls="panel1" tabindex="0">1. My 4 Products</button>
+          <button type="button" class="tab" id="tab2" role="tab" aria-selected="false" aria-controls="panel2" tabindex="-1">2. ❌ Don't Mix</button>
+          <button type="button" class="tab" id="tab3" role="tab" aria-selected="false" aria-controls="panel3" tabindex="-1">3. 🔥 Olive Young Top 10</button>
         </div>
-        <p class="amzdiscl">As an Amazon Associate, MonoCraft Studio earns from qualifying purchases.</p>
 
-        <div class="block" id="confBlock">
-          <h3>⏱ 1-second ingredient check</h3>
-          <div class="confl">
-            <div class="confcol">
-              <h4 class="bad">❌ Don't Mix</h4>
-              <ul class="clist" id="dontList"></ul>
+        <section class="tabpanel" id="panel1" role="tabpanel" aria-labelledby="tab1">
+          <div class="plist" id="stepList"></div>
+
+          <div class="totalbar" id="totalBar">
+            <div>
+              <span class="tk">Est. Routine Total</span><span class="tv" id="estTotal2">~$114</span>
+              <span class="tsub">4 products · Olive Young Global sale prices (USD)</span>
             </div>
-            <div class="confcol">
-              <h4 class="good">✅ Safe</h4>
-              <ul class="clist" id="safeList"></ul>
+            <div class="tlinks">
+              <a class="btn amz" id="amzAll" href="https://www.amazon.com/s?k=k+beauty+skincare+routine&amp;tag=monocraftstud-20" target="_blank" rel="noopener">Buy all on Amazon (US)</a>
+              <a class="btn oy" id="oyAll" href="https://global.oliveyoung.com/display/page/best-seller" target="_blank" rel="noopener">Olive Young Global (SG · MY · HK · Worldwide)</a>
             </div>
           </div>
-          <p class="srcline">Based on AAD (American Academy of Dermatology) &amp; KDA layering safety guidelines.</p>
-        </div>
+          <p class="amzdiscl">As an Amazon Associate, MonoCraft Studio earns from qualifying purchases.</p>
+        </section>
+
+        <section class="tabpanel" id="panel2" role="tabpanel" aria-labelledby="tab2" hidden>
+          <div class="block" id="confBlock">
+            <h3>⏱ 1-second ingredient check</h3>
+            <div class="confl">
+              <div class="confcol">
+                <h4 class="bad">❌ Don't Mix</h4>
+                <ul class="clist" id="dontList"></ul>
+              </div>
+              <div class="confcol">
+                <h4 class="good">✅ Safe</h4>
+                <ul class="clist" id="safeList"></ul>
+              </div>
+            </div>
+            <p class="srcline">Based on AAD (American Academy of Dermatology) &amp; KDA layering safety guidelines.</p>
+          </div>
+
+          <div class="block" id="guideBlock">
+            <h3>🇰🇷 Ingredient guide — what each active does</h3>
+            <ul class="guide" id="guideList">
+              <li><b>Retinal / Retinol</b><span>Vitamin A for fine lines and texture. Start 2 nights a week; never with AHA/BHA the same night; skip while pregnant or nursing.</span></li>
+              <li><b>PDRN</b><span>Salmon-derived repair fragment in serums and ampoules. Layer after toner, before moisturizer. Skip if you have a fish or shellfish allergy.</span></li>
+              <li><b>Niacinamide</b><span>2–10% for oil, dark marks and the barrier. Safe to layer with vitamin C and retinoids under daily SPF.</span></li>
+              <li><b>Hyaluronic acid</b><span>Humectant that holds water — apply to damp skin, then seal with moisturizer or SPF.</span></li>
+              <li><b>Centella (Cica)</b><span>Calming healer for redness and barrier care. Safe to layer with almost every active, AM and PM.</span></li>
+              <li><b>Ceramides</b><span>Barrier lipids that buffer retinoids and acids — moisturizer first, active second, moisturizer after.</span></li>
+            </ul>
+            <p class="srcline">Patch-test 48 h on the jaw before a new active. General cosmetic education, not medical advice.</p>
+          </div>
+        </section>
+
+        <section class="tabpanel" id="panel3" role="tabpanel" aria-labelledby="tab3" hidden>
+          <div class="block" id="oyBlock">
+            <h3>🔥 Olive Young — today's Top 10</h3>
+            <p class="oynote" id="oyUpdated">Updated weekly from Olive Young Korea &amp; Global rankings · 2026-12-23</p>
+            <div class="oygrid">
+              <div class="oycol">
+                <h4>Olive Young Global — Best Sellers (USD)</h4>
+                <ol class="oylist" id="oyGlobalList"></ol>
+              </div>
+              <div class="oycol">
+                <h4>Olive Young Korea — Today's Ranking (KRW)</h4>
+                <ol class="oylist" id="oyKrList"></ol>
+              </div>
+            </div>
+            <p class="src" style="margin-top:8px">Badges (2026 Olive Young Awards) appear only when the brand or Olive Young listing states them.</p>
+          </div>
+        </section>
 
         <div class="kretro" id="kretro">
           <div>
@@ -309,22 +373,6 @@
 
     <div class="ad" aria-hidden="true">Advertisement</div>
 
-    <section class="oysec" id="oyTop" aria-labelledby="oyh">
-      <h2 class="sect" id="oyh">Live from Olive Young — today's Top 10</h2>
-      <p class="oynote" id="oyUpdated">Olive Young Korea (getBestList.do) and Olive Young Global (best-seller), refreshed weekly from data/oliveyoung_top.json.</p>
-      <div class="oygrid">
-        <div class="oycol">
-          <h3>Olive Young Global — Best Sellers (USD)</h3>
-          <ol class="oylist" id="oyGlobalList"></ol>
-        </div>
-        <div class="oycol">
-          <h3>Olive Young Korea — Today's Ranking (KRW)</h3>
-          <ol class="oylist" id="oyKrList"></ol>
-        </div>
-      </div>
-      <p class="src" style="margin-top:8px">Badges (2026 Olive Young Awards) are read from the listings themselves. Update script: studio-zero/ad-revenue/scripts/update_oliveyoung_top.py.</p>
-    </section>
-
     <section>
       <h2 class="sect">What actually makes glass skin</h2>
       <ul class="tips">
@@ -343,11 +391,11 @@
       <details><summary>How long does glass skin take?</summary>
         <p>Hydration looks brighter within a few days; texture and dark spots usually take 8–12 weeks of a consistent routine with daily sunscreen. Exfoliating more often does not speed it up — it breaks the barrier.</p></details>
       <details><summary>How are the products and prices chosen?</summary>
-        <p>The four products come from Olive Young's live Korea and Global bestseller lists (oliveyoung.co.kr getBestList.do and global.oliveyoung.com best-seller), refreshed weekly into data/oliveyoung_top.json. Prices are the listed sale prices on Olive Young Global in USD on the update date. Badges such as 2026 Olive Young Awards, Dermatologist-Tested and MFDS Functional are shown only when the brand or listing states them.</p></details>
+        <p>The four products come from Olive Young's weekly Korea and Global bestseller rankings. Prices are the listed sale prices on Olive Young Global in USD on the update date. Badges such as 2026 Olive Young Awards, Dermatologist-Tested and MFDS Functional are shown only when the brand or listing states them.</p></details>
       <details><summary>Is this a diagnosis or medical advice?</summary>
         <p>No. This tool gives general cosmetic skincare education. It does not diagnose or treat acne, melasma or any skin condition. Ask a dermatologist if you have painful acne, sudden pigment changes, or you are pregnant, nursing or using prescription retinoids.</p></details>
 
-      <p class="src" style="margin-top:16px">Sources: AAD and KDA layering safety guidance; Olive Young Korea today's ranking (getBestList.do) and Olive Young Global bestseller list (global.oliveyoung.com), fetched 2026-12-23. Nothing on this page is stored or sent anywhere.</p>
+      <p class="src" style="margin-top:16px">Sources: AAD and KDA layering safety guidance; Olive Young Korea and Olive Young Global bestseller rankings, updated 2026-12-23. Nothing on this page is stored or sent anywhere.</p>
     </section>
   </main>
 
@@ -741,7 +789,7 @@
     if (gEl && d.global) gEl.innerHTML = oyListHtml(d.global, "global");
     if (kEl && d.kr) kEl.innerHTML = oyListHtml(d.kr, "kr");
     if (upEl && d.updated) {
-      upEl.textContent = "Olive Young Korea (getBestList.do) · Olive Young Global (best-seller) · updated " + String(d.updated).slice(0, 10) + ". Auto-refreshed weekly from data/oliveyoung_top.json.";
+      upEl.textContent = "Updated weekly from Olive Young Korea & Global rankings · " + String(d.updated).slice(0, 10);
     }
   }
 
@@ -794,14 +842,50 @@
     })(optBtns[i]);
   }
 
+  var TAB_IDS = ["tab1", "tab2", "tab3"];
+  var PANEL_IDS = ["panel1", "panel2", "panel3"];
+  var currentTab = 1;
+  function showTab(n) {
+    n = (n === 2 || n === 3) ? n : 1;
+    currentTab = n;
+    for (var i = 0; i < 3; i++) {
+      var btn = $(TAB_IDS[i]), pnl = $(PANEL_IDS[i]), on = (i + 1 === n);
+      if (btn) {
+        if (btn.setAttribute) btn.setAttribute("aria-selected", on ? "true" : "false");
+        if (btn.setAttribute) btn.setAttribute("tabindex", on ? "0" : "-1");
+      }
+      if (pnl) pnl.hidden = !on;
+    }
+    return n;
+  }
+  for (var ti = 0; ti < 3; ti++) {
+    (function (idx) {
+      var tb = $(TAB_IDS[idx]);
+      if (tb && tb.addEventListener) {
+        tb.addEventListener("click", function () { showTab(idx + 1); });
+        tb.addEventListener("keydown", function (ev) {
+          var k = ev && ev.key;
+          if (k === "ArrowRight" || k === "ArrowLeft") {
+            var next = (idx + (k === "ArrowRight" ? 1 : 2)) % 3 + 1;
+            showTab(next);
+            var nb = $(TAB_IDS[next - 1]);
+            if (nb && nb.focus) nb.focus();
+          }
+        });
+      }
+    })(ti);
+  }
+
   window.__kb = { compute: kbCompute, render: render, state: state, skins: KB.skins, concerns: KB.concerns,
-                  setOy: applyOyPayload, oy: function () { return oyData; } };
+                  setOy: applyOyPayload, oy: function () { return oyData; },
+                  setTab: showTab, tab: function () { return currentTab; } };
   renderOy();
   render();
+  showTab(1);
 
   if (typeof fetch === "function") {
     try {
-      fetch("data/oliveyoung_top.json").then(function (r) { return r.ok ? r.json() : null; })
+      fetch("data/top10.json").then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) { if (d && d.global_top) applyOyPayload(d); }).catch(function () {});
     } catch (e) {}
   }
