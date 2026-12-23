@@ -146,7 +146,7 @@ All prices in USD; instant download; personal-use licence. Value comparisons use
 These Kmong listings are submitted and in review (7 business days); they are not linkable until approved. Specs below are the finished files.
 
 - **2026 연말정산 환급액 자동계산 엑셀 + 체크리스트** — ₩10,000: Excel 5 sheets + 5-page PDF guide + checklist. Value: same ₩10,000 as a competing 4-sheet Kmong 2026 year-end refund listing (gig 866366 STANDARD) → +25% sheets (5 vs. 4) and an included PDF guide.
-- **2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀** — ₩19,000 — **APPROVED 2026-12-23 → now live at https://kmong.com/gig/951406 (see section 5, item 8)**
+- **2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀** — ₩10,000 (런칭 특가) — **APPROVED 2026-12-23 → now live at https://kmong.com/gig/951406 (see section 5, item 8)**
 - **배당 현금흐름 대시보드 엑셀 + 가치투자 5년 체크** — ₩29,000: 5 sheets, 4 charts + 6-page PDF guide.
 - **오피스텔·상가·다가구 임대사업자 관리 원장 엑셀 5시트** — ₩39,000: 5 sheets, 285 formulas + 5-page guide.
 - **사장님 마진·배달수수료 계산기** — ₩9,000: 5 sheets, 957 formulas + 5-page guide (companion to the free /margin-calc/ tool).
@@ -182,7 +182,7 @@ All of the following are live on Kmong (한국 마켓) and verified HTTP 200 on 
 7. **[크롤링 자동화 · B2B 데이터 수집](https://kmong.com/gig/923173)** — from ₩127,000 (tiers ₩127,000 / ₩238,000 / ₩382,000)
    - What: STANDARD one-time collection (1 site, up to 5 fields, CSV/Excel + script + 1-page guide) / DELUXE daily auto-run + Notion·Google Sheets dashboard + 6-page manual / PREMIUM collection + settlement report + failure alerts/retry + remote setup + 30-min video training; 3 / 5 / 8 days, revisions 1 / 2 / 3; source code + comments included.
    - Value: PREMIUM **₩382,000 vs. ₩490,000** comparable 4-site Kmong scraping listing → **−22%**; Kmong's published guide puts login/filter/multi-page crawling at ₩100,000–₩300,000.
-8. **[2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀](https://kmong.com/gig/951406)** — ₩19,000 (single STANDARD package; approved 2026-12-23, price cut 21,000 → 19,000 submitted the same day)
+8. **[2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀](https://kmong.com/gig/951406)** — ₩10,000 (런칭 특가; single STANDARD package; approved 2026-12-23; price cut 21,000 → 19,000 → 10,000 launch special submitted 2026-12-24, Kmong e-book floor)
    - What: 28-page 2026 year-end tax guide PDF + 5-sheet auto-calc Excel (입력과 요약 · 막판절세 시뮬레이션 · 서류 체크리스트 · 맞벌이 비교 · 12월 막차 체크리스트), written by an anonymous 25-year financial practitioner; reflects the 2026 changes (child tax credit age 9+, card base-deduction add-ons, weekend-couple rent credit, hometown donation 40% bracket).
    - Value: **−34.5%** vs. a comparable ₩29,000 Kmong PDF-47p + 7-sheet kit (gig 912031 DELUXE); includes an auto-calculating Excel simulator (5 sheets) rather than a static PDF only.
 9. **All products: [크몽 @MonoCraftStudio](https://kmong.com/@MonoCraftStudio)**
