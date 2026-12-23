@@ -1,12 +1,12 @@
 # MonoCraft Tools — MonoCraft Studio
 
-> 무료 한국형 세금·투자·부동산·실무 계산기 17종과 실시간 부동산·주식 실검 TOP 10 보드, 그리고 MonoCraft Studio의 유료 디지털 상품(2027 달력·플래너 PDF)과 맞춤 제작 서비스를 모은 공개 허브. 모든 무료 도구는 회원가입 없이 브라우저에서만 실행되고 입력값을 서버로 보내지 않습니다.
+> 무료 한국형 세금·투자·부동산·실무 계산기와 영문 K-뷰티 루틴·성분 충돌 체커 등 무료 웹툴 18종, 실시간 부동산·주식 실검 TOP 10 보드, 그리고 MonoCraft Studio의 유료 디지털 상품(2027 달력·플래너 PDF)과 맞춤 제작 서비스를 모은 공개 허브. 모든 무료 도구는 회원가입 없이 브라우저에서만 실행되고 입력값을 서버로 보내지 않습니다.
 >
-> A public hub by MonoCraft Studio: 17 free Korean money, tax, real-estate and office calculators, a real-time Korean real-estate & stock trending board, plus paid digital products (2027 calendars and planners) and custom design/automation services. Every free tool runs entirely in your browser — no sign-up, no upload, no tracking.
+> A public hub by MonoCraft Studio: 18 free browser tools — Korean money, tax, real-estate and office calculators plus an English K-beauty routine & ingredient-conflict checker — a real-time Korean real-estate & stock trending board, and paid digital products (2027 calendars and planners) and custom design/automation services. Every free tool runs entirely in your browser — no sign-up, no upload, no tracking.
 
 Site: https://john-korea.github.io/ · Language: 한국어 · English · 中文 (trend board) · Updated: 2026-12-23
 
-## 무료 웹툴 17종 · Free calculators (no sign-up, runs in your browser)
+## 무료 웹툴 18종 · Free calculators (no sign-up, runs in your browser)
 
 - [미국주식 양도소득세 250만 원 공제·연말 손익통산 계산기](https://john-korea.github.io/us-stock-tax/): US-stock capital gains tax & year-end loss harvesting calculator — ₩2.5m basic deduction, 22% (20% + 2% local), realized/unrealized P&L, optimal loss-harvest size.
 - [배당·이자 2,000만 금융소득종합과세 & 건보료 계산기](https://john-korea.github.io/dividend-tax/): Dividend & interest ₩20m financial-income tax and health-insurance premium calculator (2026–2027) — split taxation vs. comprehensive taxation, May additional tax, monthly premium (7.19%), dependent-status loss.
@@ -25,6 +25,7 @@ Site: https://john-korea.github.io/ · Language: 한국어 · English · 中文 
 - [타임존 회의 일정 변환기](https://john-korea.github.io/timezone/): Time-zone meeting planner — best overlapping working hours across cities, DST handled (English UI).
 - [영문 이력서·ATS 체크](https://john-korea.github.io/resume-check/): Résumé & ATS checker — word count, bullets, quantified results, action verbs, readability, missing keywords (English UI).
 - [A4 ↔ US Letter 인쇄 배율 계산기](https://john-korea.github.io/print-scale/): Print scale calculator — exact percentage to print A4 on US Letter (or Letter on A4) with printer margins (English UI).
+- [K-Beauty Routine & Ingredient Conflict Checker (English)](https://john-korea.github.io/k-beauty-routine/): Pick a skin type (Dry / Oily / Combination / Sensitive) and a concern (Acne / Dark Spots / Glass Skin / Anti-aging) → a 4-step AM & PM routine, ingredient conflict warnings (retinol + AHA/BHA, benzoyl peroxide + retinol or vitamin C, acids + vitamin C), a guide to PDRN, Centella/Cica, snail mucin, rice + niacinamide, mugwort and hyaluronic acid, and a printable routine card (English UI).
 
 ## 실시간 트렌드 · Live Korean trends
 

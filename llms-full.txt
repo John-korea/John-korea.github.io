@@ -1,8 +1,8 @@
 # MonoCraft Tools — MonoCraft Studio (Full)
 
-> MonoCraft Studio가 운영하는 공개 웹 허브. 무료 한국형 세금·투자·부동산·실무 계산기 17종, 실시간 부동산·주식 실검 TOP 10 보드, 세금·돈 가이드 블로그 23편, 그리고 유료 디지털 상품(2027 달력·플래너 PDF)과 맞춤 제작 서비스. 무료 도구는 회원가입 없이 브라우저에서만 실행되며 입력값을 서버로 보내지 않습니다.
+> MonoCraft Studio가 운영하는 공개 웹 허브. 무료 한국형 세금·투자·부동산·실무 계산기와 영문 K-뷰티 루틴 체커 18종, 실시간 부동산·주식 실검 TOP 10 보드, 세금·돈 가이드 블로그 23편, 그리고 유료 디지털 상품(2027 달력·플래너 PDF)과 맞춤 제작 서비스. 무료 도구는 회원가입 없이 브라우저에서만 실행되며 입력값을 서버로 보내지 않습니다.
 >
-> A public hub by MonoCraft Studio (Korea): 17 free browser-based calculators for money, tax, real estate and office work, a real-time Korean real-estate & stock trending board, 23 in-depth guides, plus paid digital products (2027 calendars and planners) and custom design/automation services. No sign-up, no upload, no tracking.
+> A public hub by MonoCraft Studio (Korea): 18 free browser-based calculators for money, tax, real estate, office work and K-beauty routines (one English-only), a real-time Korean real-estate & stock trending board, 23 in-depth guides, plus paid digital products (2027 calendars and planners) and custom design/automation services. No sign-up, no upload, no tracking.
 
 Site root: https://john-korea.github.io/
 Short version: https://john-korea.github.io/llms.txt
@@ -26,9 +26,9 @@ How the site is built: each tool is a single self-contained HTML file with its o
 
 ---
 
-## 2. 무료 웹툴 17종 · Free calculators (17)
+## 2. 무료 웹툴 18종 · Free calculators (18)
 
-All 17 tools are free, require no sign-up or login, and run entirely in the browser. Inputs are never sent to a server.
+All 18 tools are free, require no sign-up or login, and run entirely in the browser. Inputs are never sent to a server.
 
 ### 2.1 돈·세금·투자 · Money, tax & investing
 
@@ -85,6 +85,13 @@ All 17 tools are free, require no sign-up or login, and run entirely in the brow
     - Resume & cover letter checker: word count, bullet quality, quantified achievements, action verbs, Flesch readability, structure/contact details, and ATS keyword coverage against a job description, with the exact missing keywords. 100-point heuristic score: keywords 30, quantified bullets 20, action verbs 15, length 10, readability 10, structure/contact 15. Nothing leaves your browser.
 17. **A4 ↔ US Letter 인쇄 배율 계산기** — https://john-korea.github.io/print-scale/
     - Print scale calculator: the exact percentage to print an A4 document on US Letter paper — or Letter on A4 — including the printer margins drivers refuse to print on. Also covers poster/photo scaling and common conversions.
+
+### 2.4 K-뷰티 · K-Beauty (English UI)
+
+18. **K-Beauty Routine & Ingredient Conflict Checker** — https://john-korea.github.io/k-beauty-routine/
+    - English-only free tool for global K-beauty beginners: tap a skin type (Dry / Oily / Combination / Sensitive) and a concern (Acne / Dark Spots / Glass Skin / Anti-aging).
+    - Outputs: (1) a 4-step morning routine (cleanser → toner → serum → sunscreen SPF 50+ PA++++) and a 4-step night routine (double cleanse → toner → treatment → moisturizer); (2) ingredient conflict warnings — retinol + AHA/BHA never the same night, benzoyl peroxide + retinol, benzoyl peroxide + vitamin C, vitamin C + acids, retinoids in pregnancy, daily exfoliation, plus a "niacinamide + vitamin C is fine" myth-buster; (3) a K-beauty key-ingredient guide — PDRN, Centella/Cica, snail mucin, rice + niacinamide, mugwort (ssuk) and hyaluronic acid; (4) a printable one-page routine checklist (print / save as PDF). Links to the $2.98 K-Retro 2027 calendar and reserves an affiliate slot. Disclaimer: cosmetic education, not medical advice. No sign-up, no upload.
+
 
 ---
 
@@ -218,7 +225,7 @@ Tax, investing and real-estate guides (Korean):
 ## 7. 자주 묻는 질문 · FAQ
 
 **Q. 무료 도구는 정말 무료인가요? / Are the tools really free?**
-A. 네. 17종 모두 무료이고 회원가입·로그인이 없습니다. Would-be ads are reserved in two slots per page (empty until enabled) and paid products/services fund the studio.
+A. 네. 18종 모두 무료이고 회원가입·로그인이 없습니다. Would-be ads are reserved in two slots per page (empty until enabled) and paid products/services fund the studio.
 
 **Q. 입력한 숫자나 PDF가 서버로 전송되나요? / Is my input uploaded?**
 A. 아니요. 계산과 PDF 처리는 브라우저 안에서만 실행되고, 새로고침하거나 탭을 닫으면 입력값은 사라집니다. 계정·자체 분석 도구·자체 쿠키가 없습니다. 사이트는 GitHub Pages가 정적 파일로 제공하며, 광고가 켜지면 Google AdSense가 광고 쿠키를 사용할 수 있습니다. 자세한 내용은 [개인정보처리방침](https://john-korea.github.io/privacy/)에 있습니다.
