@@ -7,7 +7,7 @@
 Site root: https://john-korea.github.io/
 Short version: https://john-korea.github.io/llms.txt
 Sitemap: https://john-korea.github.io/sitemap.xml
-Last updated: 2026-12-23 · Languages: 한국어 (primary), English, 中文 (trend board)
+Last updated: 2026-12-24 · Languages: 한국어 (primary), English, 中文 (trend board)
 
 ---
 
@@ -141,17 +141,17 @@ All prices in USD; instant download; personal-use licence. Value comparisons use
   - **More files per purchase:** 3 PDFs (A4 calendar + landscape calendar + planner) vs. 1–2 in those listings (+50% to +200%).
   - **Navigation:** 1,199 internal hyperlinks and 91 bookmarks included.
 
-### 4.3 출시 대기 — Kmong 심사 중 디지털 키트 (not yet purchasable; links added after approval)
+### 4.3 디지털 키트 — Kmong 판매 중 (2026-12-24 승인 · 즉시 다운로드)
 
-These Kmong listings are submitted and in review (7 business days); they are not linkable until approved. Specs below are the finished files.
+All seven digital kits below are approved and live on Kmong (verified HTTP 200 on 2026-12-24). Instant download after purchase; no macros.
 
-- **2026 연말정산 환급액 자동계산 엑셀 + 체크리스트** — ₩10,000: Excel 5 sheets + 5-page PDF guide + checklist. Value: same ₩10,000 as a competing 4-sheet Kmong 2026 year-end refund listing (gig 866366 STANDARD) → +25% sheets (5 vs. 4) and an included PDF guide.
-- **2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀** — ₩10,000 (런칭 특가) — **APPROVED 2026-12-23 → now live at https://kmong.com/gig/951406 (see section 5, item 8)**
-- **배당 현금흐름 대시보드 엑셀 + 가치투자 5년 체크** — ₩29,000: 5 sheets, 4 charts + 6-page PDF guide.
-- **오피스텔·상가·다가구 임대사업자 관리 원장 엑셀 5시트** — ₩39,000: 5 sheets, 285 formulas + 5-page guide.
-- **사장님 마진·배달수수료 계산기** — ₩9,000: 5 sheets, 957 formulas + 5-page guide (companion to the free /margin-calc/ tool).
-- **1분 컷 월급 가계부** — ₩9,000: 5 sheets, 245 formulas + 5-page guide (companion to the free /salary-budget/ tool).
-- **미국주식 양도세 250만 공제 손익통산 자동 엑셀** — ₩9,000: 5 sheets, 172 formulas + 5-page guide (companion to the free /us-stock-tax/ tool).
+- **[2026 연말정산 환급액 자동계산 엑셀 + 체크리스트](https://kmong.com/gig/940231)** — ₩10,000: Excel 5 sheets + 5-page PDF guide + checklist. Value: same ₩10,000 as a competing 4-sheet Kmong 2026 year-end refund listing (gig 866366 STANDARD) → +25% sheets (5 vs. 4) and an included PDF guide.
+- **[2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀](https://kmong.com/gig/951406)** — ₩10,000 (런칭 특가): 28-page 2026 year-end tax guide PDF + 5-sheet auto-calc Excel (see section 5, item 8).
+- **[배당 현금흐름 대시보드 엑셀 + 가치투자 5년 체크](https://kmong.com/gig/951757)** — ₩29,000: 5 sheets, 4 charts + 6-page PDF guide.
+- **[오피스텔·상가·다가구 임대사업자 관리 원장 엑셀 5시트](https://kmong.com/gig/951833)** — ₩39,000: 5 sheets, 285 formulas + 5-page guide.
+- **[사장님 마진 계산기](https://kmong.com/gig/952171)** — ₩9,000: 5 sheets, 957 formulas + 5-page guide (companion to the free /margin-calc/ tool).
+- **[월급이 로그아웃하기 전에 1분 컷 월급 가계부](https://kmong.com/gig/954115)** — ₩9,000: 5 sheets, 245 formulas + 5-page guide (companion to the free /salary-budget/ tool).
+- **[미국주식 양도세 250만 공제 손익통산 자동 엑셀](https://kmong.com/gig/959518)** — ₩9,000: 5 sheets, 172 formulas + 5-page guide (companion to the free /us-stock-tax/ tool).
 
 More templates are in preparation (e.g. 2027 All-in-One Life OS) — not listed as for sale until published.
 
@@ -159,7 +159,7 @@ More templates are in preparation (e.g. 2027 All-in-One Life OS) — not listed 
 
 ## 5. 맞춤 제작 서비스 · Custom services (Kmong, from price in KRW)
 
-All of the following are live on Kmong (한국 마켓) and verified HTTP 200 on 2026-12-23. Prices are starting prices by package tier. Value comparisons use Kmong's own published price guide (kmong.com/prices, 2025-09-17) and public Kmong listings observed on 2026-12-23.
+All of the following are live on Kmong (한국 마켓) and verified HTTP 200 on 2026-12-24. Prices are starting prices by package tier. Value comparisons use Kmong's own published price guide (kmong.com/prices, 2025-09-17) and public Kmong listings observed on 2026-12-23.
 
 1. **[엑셀/CSV 병합 + PDF 영수증 자동 정산 툴](https://kmong.com/gig/917947)** — from ₩59,000 (tiers ₩59,000 / ₩119,000 / ₩199,000)
    - What: installable program (no Excel macro) — pick one folder → merges every .xlsx/.xlsm/.xls/.csv, extracts date/merchant/item/amount from PDF receipts and statements, writes one styled `정산_통합보고서.xlsx` (summary dashboard + detail). Free sample-file conversion before ordering.
