@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-23T04:05:25Z",
- "updatedAtKst": "2026-12-23 13:05 KST",
+ "updatedAt": "2026-12-24T04:05:38Z",
+ "updatedAtKst": "2026-12-24 13:05 KST",
  "langs": {
   "ko": {
    "ok": true,
@@ -8,21 +8,21 @@
    "top3": [
     {
      "rank": 1,
-     "keyword": "코스피",
-     "score": 7029,
-     "mappedTo": "kmong-923173"
+     "keyword": "반도체",
+     "score": 9524,
+     "mappedTo": "blog-semiconductor-tax-surplus-2026"
     },
     {
      "rank": 2,
-     "keyword": "한은",
-     "score": 6904,
-     "mappedTo": "tool-dsr"
+     "keyword": "부동산",
+     "score": 8298,
+     "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 3,
-     "keyword": "반도체",
-     "score": 5560,
-     "mappedTo": "blog-semiconductor-tax-surplus-2026"
+     "keyword": "코스피",
+     "score": 7289,
+     "mappedTo": "kmong-923173"
     }
    ]
   },
@@ -32,21 +32,21 @@
    "top3": [
     {
      "rank": 1,
-     "keyword": "KOSPI",
-     "score": 7029,
-     "mappedTo": "kmong-923173"
+     "keyword": "Semiconductors",
+     "score": 9524,
+     "mappedTo": "blog-semiconductor-tax-surplus-2026"
     },
     {
      "rank": 2,
-     "keyword": "Bank of Korea",
-     "score": 6904,
-     "mappedTo": "tool-dsr"
+     "keyword": "Real estate",
+     "score": 8298,
+     "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 3,
-     "keyword": "Semiconductors",
-     "score": 5560,
-     "mappedTo": "blog-semiconductor-tax-surplus-2026"
+     "keyword": "KOSPI",
+     "score": 7289,
+     "mappedTo": "kmong-923173"
     }
    ]
   },
@@ -56,21 +56,21 @@
    "top3": [
     {
      "rank": 1,
-     "keyword": "KOSPI 指数",
-     "score": 7029,
-     "mappedTo": "kmong-923173"
+     "keyword": "半导体",
+     "score": 9524,
+     "mappedTo": "blog-semiconductor-tax-surplus-2026"
     },
     {
      "rank": 2,
-     "keyword": "韩国银行",
-     "score": 6904,
-     "mappedTo": "tool-dsr"
+     "keyword": "房地产",
+     "score": 8298,
+     "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 3,
-     "keyword": "半导体",
-     "score": 5560,
-     "mappedTo": "blog-semiconductor-tax-surplus-2026"
+     "keyword": "KOSPI 指数",
+     "score": 7289,
+     "mappedTo": "kmong-923173"
     }
    ]
   }
