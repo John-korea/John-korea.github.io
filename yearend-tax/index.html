@@ -385,58 +385,93 @@
 
 <!-- CONV:start -->
   <style>
-    .conv{margin:22px 0 0;border:2px solid var(--accent,#9e4d33);background:#fffdf9;padding:18px 20px}
-    .conv .ck{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent,#9e4d33);font-weight:700;margin:0 0 6px}
-    .conv h3{margin:0 0 12px;font-size:18px;line-height:1.45;letter-spacing:-.015em;color:var(--ink,#161618);font-weight:700}
+    .conv{margin:18px 0 0;border:2px solid var(--accent,#9e4d33);background:#fffdf9;padding:18px 20px}
+    .conv .ck{display:inline-block;margin:0 0 10px;padding:4px 10px;background:var(--accent,#9e4d33);color:#fff;
+      font-size:12.5px;font-weight:800;letter-spacing:.01em;line-height:1.45}
+    .conv h3{margin:0 0 6px;font-size:19px;line-height:1.42;letter-spacing:-.015em;color:var(--ink,#161618);font-weight:800}
     .conv h3 em{font-style:normal;color:var(--accent,#9e4d33)}
-    .conv .cg{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin:0 0 14px}
-    @media (max-width:640px){.conv .cg{grid-template-columns:1fr}}
-    .conv .cc{border:1px solid var(--hair,#dad7d0);background:#fff;padding:12px 14px}
-    .conv .cc.paid{border-color:var(--accent,#9e4d33);box-shadow:0 0 0 3px rgba(158,77,51,.08)}
-    .conv .ct{font-size:11.5px;font-weight:700;letter-spacing:.02em;margin:0 0 8px;color:var(--gray,#63625e);line-height:1.5}
-    .conv .cc.paid .ct{color:var(--accent,#9e4d33)}
-    .conv .cc ul{margin:0;padding:0;list-style:none}
-    .conv .cc li{position:relative;padding-left:17px;margin:0 0 6px;font-size:13px;line-height:1.55;color:var(--ink-soft,#343438)}
-    .conv .cc li:last-child{margin-bottom:0}
-    .conv .cc li:before{content:"–";position:absolute;left:0;top:0;color:var(--gray,#63625e)}
-    .conv .cc.paid li:before{content:"✓";color:var(--accent,#9e4d33);font-weight:700}
-    .conv .cc li b{color:var(--ink,#161618)}
+    .conv .sub{margin:0 0 12px;font-size:13.5px;line-height:1.6;color:var(--ink-soft,#343438)}
+    .conv .sub b{color:var(--ink,#161618)}
+    .conv ol.cmp{list-style:none;margin:0 0 10px;padding:0;border-top:1px solid var(--hair,#dad7d0)}
+    .conv ol.cmp li{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--hair,#dad7d0)}
+    .conv ol.cmp .no{grid-row:1 / span 3;font-size:21px;font-weight:800;line-height:1.25;color:var(--accent,#9e4d33)}
+    .conv ol.cmp .pt{margin:0;font-size:15px;font-weight:700;line-height:1.48;color:var(--ink,#161618);letter-spacing:-.01em}
+    .conv ol.cmp .pt .lab{display:inline-block;margin-right:6px;padding:1px 7px;background:var(--accent,#9e4d33);color:#fff;
+      font-size:10.5px;font-weight:800;letter-spacing:.03em;vertical-align:2px}
+    .conv ol.cmp .fr{margin:2px 0 0;font-size:12.5px;line-height:1.55;color:var(--gray,#63625e)}
+    .conv ol.cmp .fr .lab2{display:inline-block;margin-right:6px;padding:1px 7px;border:1px solid var(--hair-d,#b8b4ac);color:var(--gray,#63625e);
+      font-size:10.5px;font-weight:700;letter-spacing:.03em;vertical-align:1px}
+    .conv ol.cmp .dt{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-soft,#343438)}
+    .conv .plus{margin:0 0 12px;padding:10px 12px;border:1px dashed var(--accent-l,#cc9479);background:#fff;
+      font-size:12.5px;line-height:1.65;color:var(--ink-soft,#343438)}
+    .conv .plus b{color:var(--ink,#161618)}
+    .conv .caution{margin:0 0 12px;font-size:12px;line-height:1.6;color:var(--gray,#63625e)}
     .conv .cf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
     .conv a.cbtn{display:inline-block;text-decoration:none;background:var(--accent,#9e4d33);color:#fff;
-      font-size:15px;font-weight:700;padding:13px 20px;border:1px solid var(--accent,#9e4d33);line-height:1.3;
-      transition:background .15s ease}
+      font-size:16px;font-weight:800;padding:14px 22px;border:1px solid var(--accent,#9e4d33);line-height:1.3;
+      letter-spacing:-.01em;transition:background .15s ease}
     .conv a.cbtn:hover{background:#7d3a26}
     .conv a.cbtn:focus-visible{outline:2px solid var(--ink,#161618);outline-offset:2px}
     .conv .cn{font-size:12px;color:var(--gray,#63625e);line-height:1.5}
-    @media (max-width:480px){.conv{padding:16px}.conv a.cbtn{display:block;text-align:center}}
+    .conv .dday{font-weight:800;color:var(--accent,#9e4d33)}
+    @media (max-width:480px){
+      .conv{margin-top:14px;padding:14px 13px}
+      .conv h3{font-size:17px}
+      .conv .sub{font-size:13px}
+      .conv ol.cmp li{grid-template-columns:24px 1fr;gap:2px 8px;padding:10px 0}
+      .conv ol.cmp .no{font-size:19px}
+      .conv ol.cmp .pt{font-size:14.5px}
+      .conv ol.cmp .fr,.conv ol.cmp .dt{font-size:12.5px}
+      .conv .plus{padding:9px 10px}
+      .conv .cf{gap:8px}
+      .conv a.cbtn{display:block;width:100%;text-align:center;font-size:15.5px;padding:14px 10px}
+      .conv .cn{display:block;text-align:center}
+    }
   </style>
   <section class="conv" id="paidCompare" aria-labelledby="paidCompare-h">
-    <p class="ck">무료 계산 vs 유료 엑셀</p>
-    <h3 id="paidCompare-h">여기까지가 <em>무료 1회성 단순 계산</em>입니다. 내 공제항목을 저장하고 절세 시뮬레이션·한눈 리포트까지 받으려면 <em>엑셀</em> 한 파일로 →</h3>
-    <div class="cg">
-      <div class="cc free">
-        <p class="ct">무료 · 지금 이 계산기</p>
-        <ul>
-          <li>1회성 단순 계산 — 지금 한 번 진단하고 끝</li>
-          <li>입력값 저장 없음 — 새로고침하면 사라집니다</li>
-          <li>지금 숫자만 — 항목별 관리·내년 비교 없음</li>
-        </ul>
-      </div>
-      <div class="cc paid">
-        <p class="ct">유료 · 2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀 · 10,000원</p>
-        <ul>
-          <li><b>공제항목별 저장</b> — 연금·IRP·고향사랑·카드·월세를 내 숫자로 5시트에 입력하면 그대로 남습니다</li>
-          <li><b>절세 시뮬레이션</b> — 추가 납입·기부·체크카드 전환액을 바꿔 가며 절세액과 환급액 비교</li>
-          <li><b>한눈 리포트</b> — 예상 환급액·실효세율·한계세율 + 맞벌이 몰아주기 비교까지</li>
-          <li><b>가이드 PDF 28쪽</b> — 2026 개정 9가지·12월 막차 체크리스트·FAQ</li>
-        </ul>
-      </div>
-    </div>
+    <p class="ck">지금 보신 건 단순 예상치입니다</p>
+    <h3 id="paidCompare-h">같은 금액을 넣어도 <em>3가지를 더 계산</em>하면 결과가 달라집니다 — 무료 웹 vs 10,000원 엑셀</h3>
+    <p class="sub">위 숫자는 지금 화면에서 한 번 계산한 <b>1회성 단순 계산</b>입니다. 새로고침하면 입력값이 사라집니다. 유료 엑셀(10,000원)은 내 숫자를 저장해 두고 아래 3가지를 자동으로 계산합니다.</p>
+    <ol class="cmp" aria-label="무료 웹 계산기와 유료 엑셀의 결정적 차이 3가지">
+      <li>
+        <span class="no" aria-hidden="true">1</span>
+        <p class="pt"><span class="lab">유료 엑셀</span>맞벌이 부부 <b>인적공제·의료비 몰아주기</b> — 남편(A안) vs 아내(B안) 합계 환급액 자동 비교</p>
+        <p class="fr"><span class="lab2">무료 웹</span>한 사람 기준으로만 계산 — 부부 합계와 유리한 쪽은 알려 주지 않습니다</p>
+        <p class="dt">기본공제·자녀세액·카드 한도 자녀 가산을 누구에게 몰아줄지 합계 환급액으로 비교하고, 의료비·교육비는 ‘결제한 사람 몫’이라 누구 카드로 냈는지까지 체크합니다.</p>
+      </li>
+      <li>
+        <span class="no" aria-hidden="true">2</span>
+        <p class="pt"><span class="lab">유료 엑셀</span>신용카드 vs 체크카드 <b>황금비율</b> — 12/31 16시 마감(<span class="dday" id="convDday">D-6</span>), 얼마를 체크카드로 옮길지 자동 계산</p>
+        <p class="fr"><span class="lab2">무료 웹</span>추가 결제 금액만 계산 — 이미 쓴 신용카드를 체크카드로 옮기는 계산은 없습니다</p>
+        <p class="dt">총급여 25% 문턱까지 남은 돈과 기본한도 잔여를 넣으면, 신용카드(15%)를 체크카드(30%)로 옮길 금액과 늘어나는 소득공제·세금 감소 효과가 자동으로 나옵니다.</p>
+      </li>
+      <li>
+        <span class="no" aria-hidden="true">3</span>
+        <p class="pt"><span class="lab">유료 엑셀</span>회사 제출 전 <b>놓친 공제 18항목</b> 최종 체크리스트</p>
+        <p class="fr"><span class="lab2">무료 웹</span>연금·카드·월세 등 일부만 계산 — 의료비·교육비·보험료·기부금처럼 빠진 공제는 알려 주지 않습니다</p>
+        <p class="dt">소득공제 8항목 + 세액공제 10항목 = 18개 공제 항목 한 장 정리 + 회사 제출 전 서류 체크리스트 31항목(간소화에 안 나오는 영수증 8종 포함).</p>
+      </li>
+    </ol>
+    <p class="plus">그 밖에 유료 엑셀에만 있는 것 — <b>공제항목별 저장</b> · <b>절세 시뮬레이션</b>(연금·고향사랑·카드 전환 금액 바꿔 보기) · <b>한눈 리포트</b>(예상 환급액·실효세율·한계세율) · <b>가이드 PDF 28쪽</b> + 자동계산 엑셀 5시트</p>
     <div class="cf">
-      <a class="cbtn" href="https://kmong.com/gig/951406" rel="noopener">엑셀 + 가이드 PDF, 크몽에서 10,000원에 받기 →</a>
-      <span class="cn">결제 후 크몽 메시지로 전달 · 엑셀 5시트(수식 포함) + PDF 28쪽</span>
+      <a class="cbtn" href="https://kmong.com/gig/951406" rel="noopener">내 세금 더 아끼는 엑셀 바로 받기 (10,000원) →</a>
+      <span class="cn">크몽 8호 · 결제 후 크몽 메시지로 전달 · 자동계산 엑셀 5시트(수식 포함) + 전자책 PDF 28쪽</span>
     </div>
   </section>
+  <script>
+  (function(){
+    var el = document.getElementById("convDday");
+    if (!el) return;
+    function tick(){
+      var end = Date.UTC(2026, 11, 31, 7, 0, 0);
+      var left = end - Date.now();
+      if (left <= 0) { el.textContent = "마감"; return; }
+      el.textContent = "D-" + Math.ceil(left / 86400000);
+    }
+    tick();
+    if (typeof setInterval === "function") setInterval(tick, 60000);
+  })();
+  </script>
   <!-- CONV:end -->
 
     <!-- AdSense 슬롯 1 — <head>에 로더를 붙이고, 여기에 data-ad-client / data-ad-slot 을 지정합니다. -->
