@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>13월의 월급, 12월 31일에 만료됩니다 — 2026 연말정산 환급 계산기</title>
-<meta name="description" content="13월의 월급, 가만히 있으면 12월 31일에 만료됩니다. 총급여와 연금저축·IRP, 고향사랑기부금, 카드, 월세를 넣으면 12월 31일 전에 채웠을 때 늘어나는 환급액을 지방소득세까지 원 단위로 계산합니다.">
+<title>2026 연말정산 환급 계산기 — 13월의 월급, 12월 31일에 만료됩니다</title>
+<meta name="description" content="12월 31일 16시 전, 2026 연말정산 환급 계산기. 직장인·맞벌이 부부가 총급여·연금저축·IRP·카드·월세를 넣으면 12월 31일 전에 채웠을 때 늘어나는 추가 환급액과 절세액을 지방소득세까지 원 단위로 계산합니다.">
 <link rel="canonical" href="https://john-korea.github.io/yearend-tax/">
-<meta property="og:title" content="13월의 월급, 12월 31일에 만료됩니다 — 2026 연말정산 환급 계산기">
+<meta property="og:title" content="2026 연말정산 환급 계산기 — 13월의 월급, 12월 31일에 만료됩니다">
 <meta property="og:description" content="연금저축·IRP 900만원, 고향사랑 40%, 카드 25% 문턱, 월세 1,000만원 — 12월 31일 전에 채우면 얼마가 더 돌아오는지 3분이면 나옵니다.">
 <meta property="og:type" content="website">
 <style>
@@ -101,6 +101,13 @@
   footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
     font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .y4{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);background:#fff;margin:0 0 18px}
+  .y4>div{padding:12px 14px;border-right:1px solid var(--hair)}
+  .y4>div:last-child{border-right:0}
+  .y4 .q{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#b3261e;margin-bottom:3px}
+  .y4 b{display:block;font-size:15px;line-height:1.35;color:var(--ink);letter-spacing:-.01em}
+  .y4 small{display:block;font-size:11.5px;line-height:1.45;color:var(--gray);margin-top:2px}
+  @media (max-width:760px){.y4{grid-template-columns:1fr 1fr}.y4>div:nth-child(2){border-right:0}.y4>div:nth-child(-n+2){border-bottom:1px solid var(--hair)}.y4 small{display:none}.y4 b{font-size:13.5px}.y4>div{padding:9px 11px}}
 </style>
 <script type="application/ld+json">
 {
@@ -211,12 +218,19 @@
     <div class="tag">무료 · 회원가입 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
   </header>
 
-  <h1>13월의 월급,<br>12월 31일에 만료됩니다</h1>
-  <p class="kicker">지나면 내 돈을 국세청 인심에 맡기는 셈입니다</p>
+  <h1>2026 연말정산 환급 계산기<br>13월의 월급, 12월 31일에 만료됩니다</h1>
+  <p class="kicker">12월 31일 16시 전 — 지나면 내 돈을 국세청 인심에 맡기는 셈입니다</p>
   <p class="lede">연금저축·IRP 추가 납입, 고향사랑기부, 카드 결제, 월세. 2026년 귀속 연말정산에서 12월 31일에 닫히는 항목만 골라 “지금 상태”와 “채운 뒤”의 결정세액을 각각 계산해, 늘어나는 환급액을 지방소득세까지 원 단위로 보여 줍니다.</p>
   <div class="deadline"><b>마감</b> 2026년 12월 31일 입금·결제·지급분까지 2026년 귀속 · 2027년 1~2월 연말정산에 반영</div>
 
   <main>
+    <section class="y4" aria-label="이 계산기 한눈에 — 누가, 언제까지, 무엇을 넣으면, 어떤 숫자가 나오는지">
+      <div><span class="q">누가</span><b>직장인 · 맞벌이 부부</b><small>2026년 귀속 연말정산</small></div>
+      <div><span class="q">언제까지</span><b>12월 31일 16시 전</b><small>연금·IRP 입금, 카드·월세 결제</small></div>
+      <div><span class="q">무엇을 넣으면</span><b>총급여 · 연금 · 카드 · 월세</b><small>원천징수영수증 숫자만</small></div>
+      <div><span class="q">어떤 숫자가 나오는지</span><b>추가 환급액 · 절세액</b><small>지방소득세까지 원 단위</small></div>
+    </section>
+
     <section class="card" aria-labelledby="in-h">
       <h2 id="in-h" class="sr">입력</h2>
 
