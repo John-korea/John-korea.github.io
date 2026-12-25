@@ -415,41 +415,44 @@
     .conv .cn{font-size:12px;color:var(--gray,#63625e);line-height:1.5}
     .conv .dday{font-weight:800;color:var(--accent,#9e4d33)}
     @media (max-width:480px){
-      .conv{margin-top:14px;padding:14px 13px}
-      .conv h3{font-size:17px}
-      .conv .sub{font-size:13px}
-      .conv ol.cmp li{grid-template-columns:24px 1fr;gap:2px 8px;padding:10px 0}
-      .conv ol.cmp .no{font-size:19px}
-      .conv ol.cmp .pt{font-size:14.5px}
-      .conv ol.cmp .fr,.conv ol.cmp .dt{font-size:12.5px}
-      .conv .plus{padding:9px 10px}
+      .conv{margin-top:14px;padding:13px 13px 12px}
+      .conv .ck{margin-bottom:8px;font-size:12px}
+      .conv h3{font-size:16.5px;line-height:1.38}
+      .conv .sub{font-size:12.5px;line-height:1.52;margin-bottom:8px}
+      .conv ol.cmp li{grid-template-columns:22px 1fr;gap:1px 7px;padding:8px 0}
+      .conv ol.cmp .no{font-size:18px}
+      .conv ol.cmp .pt{font-size:14px;line-height:1.42}
+      .conv ol.cmp .fr{font-size:12px;line-height:1.45}
+      .conv ol.cmp .dt{display:none}
+      .conv .plus{padding:8px 10px;font-size:12px;line-height:1.5;margin-bottom:8px}
+      .conv .caution{font-size:11px;line-height:1.45;margin-bottom:8px}
       .conv .cf{gap:8px}
-      .conv a.cbtn{display:block;width:100%;text-align:center;font-size:15.5px;padding:14px 10px}
-      .conv .cn{display:block;text-align:center}
+      .conv a.cbtn{display:block;width:100%;text-align:center;font-size:15.5px;padding:13px 10px}
+      .conv .cn{display:block;text-align:center;font-size:11.5px}
     }
   </style>
   <section class="conv" id="paidCompare" aria-labelledby="paidCompare-h">
     <p class="ck">지금 보신 건 단순 예상치입니다</p>
     <h3 id="paidCompare-h">같은 금액을 넣어도 <em>3가지를 더 계산</em>하면 결과가 달라집니다 — 무료 웹 vs 10,000원 엑셀</h3>
-    <p class="sub">위 숫자는 지금 화면에서 한 번 계산한 <b>1회성 단순 계산</b>입니다. 새로고침하면 입력값이 사라집니다. 유료 엑셀(10,000원)은 내 숫자를 저장해 두고 아래 3가지를 자동으로 계산합니다.</p>
+    <p class="sub">위 숫자는 <b>1회성 단순 계산</b>입니다 — 새로고침하면 입력값이 사라집니다. 유료 엑셀(10,000원)은 내 숫자를 저장하고 아래 3가지를 자동 계산합니다.</p>
     <ol class="cmp" aria-label="무료 웹 계산기와 유료 엑셀의 결정적 차이 3가지">
       <li>
         <span class="no" aria-hidden="true">1</span>
         <p class="pt"><span class="lab">유료 엑셀</span>맞벌이 부부 <b>인적공제·의료비 몰아주기</b> — 남편(A안) vs 아내(B안) 합계 환급액 자동 비교</p>
-        <p class="fr"><span class="lab2">무료 웹</span>한 사람 기준으로만 계산 — 부부 합계와 유리한 쪽은 알려 주지 않습니다</p>
-        <p class="dt">기본공제·자녀세액·카드 한도 자녀 가산을 누구에게 몰아줄지 합계 환급액으로 비교하고, 의료비·교육비는 ‘결제한 사람 몫’이라 누구 카드로 냈는지까지 체크합니다.</p>
+        <p class="fr"><span class="lab2">무료 웹</span>한 사람 기준만 계산 — 부부 합계·유리한 쪽은 알려 주지 않음</p>
+        <p class="dt">기본공제·자녀세액·카드 한도 자녀 가산을 누구에게 몰아줄지 합계 환급으로 비교 + 의료비·교육비 ‘결제한 사람 몫’ 체크</p>
       </li>
       <li>
         <span class="no" aria-hidden="true">2</span>
-        <p class="pt"><span class="lab">유료 엑셀</span>신용카드 vs 체크카드 <b>황금비율</b> — 12/31 16시 마감(<span class="dday" id="convDday">D-6</span>), 얼마를 체크카드로 옮길지 자동 계산</p>
-        <p class="fr"><span class="lab2">무료 웹</span>추가 결제 금액만 계산 — 이미 쓴 신용카드를 체크카드로 옮기는 계산은 없습니다</p>
-        <p class="dt">총급여 25% 문턱까지 남은 돈과 기본한도 잔여를 넣으면, 신용카드(15%)를 체크카드(30%)로 옮길 금액과 늘어나는 소득공제·세금 감소 효과가 자동으로 나옵니다.</p>
+        <p class="pt"><span class="lab">유료 엑셀</span>신용카드 vs 체크카드 <b>황금비율</b> — 12/31 16시 마감(<span class="dday" id="convDday">D-6</span>), 체크카드로 얼마를 옮길지 자동 계산</p>
+        <p class="fr"><span class="lab2">무료 웹</span>추가 결제 금액만 계산 — 이미 쓴 신용카드를 체크로 바꾸는 계산은 없음</p>
+        <p class="dt">총급여 25% 문턱까지 남은 돈·기본한도 잔여를 넣으면 늘어나는 소득공제·세금 감소 효과가 나옵니다</p>
       </li>
       <li>
         <span class="no" aria-hidden="true">3</span>
         <p class="pt"><span class="lab">유료 엑셀</span>회사 제출 전 <b>놓친 공제 18항목</b> 최종 체크리스트</p>
-        <p class="fr"><span class="lab2">무료 웹</span>연금·카드·월세 등 일부만 계산 — 의료비·교육비·보험료·기부금처럼 빠진 공제는 알려 주지 않습니다</p>
-        <p class="dt">소득공제 8항목 + 세액공제 10항목 = 18개 공제 항목 한 장 정리 + 회사 제출 전 서류 체크리스트 31항목(간소화에 안 나오는 영수증 8종 포함).</p>
+        <p class="fr"><span class="lab2">무료 웹</span>연금·카드·월세 일부만 계산 — 의료비·교육비·보험료·기부금은 빠짐</p>
+        <p class="dt">소득공제 8 + 세액공제 10 = 18개 공제 항목 정리 + 서류 체크리스트 31항목(간소화에 안 나오는 영수증 8종)</p>
       </li>
     </ol>
     <p class="plus">그 밖에 유료 엑셀에만 있는 것 — <b>공제항목별 저장</b> · <b>절세 시뮬레이션</b>(연금·고향사랑·카드 전환 금액 바꿔 보기) · <b>한눈 리포트</b>(예상 환급액·실효세율·한계세율) · <b>가이드 PDF 28쪽</b> + 자동계산 엑셀 5시트</p>
