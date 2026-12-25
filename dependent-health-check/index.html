@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>건보료 피부양자 &amp; 연말정산 부양가족 판독기 — 소득 2,000만·재산 5.4억·공제 100만 | MonoCraft Tools</title>
+<meta name="description" content="근로·연금, 이자·배당, 사업·임대 소득과 재산세 과세표준을 넣으면 건보료 피부양자 유지·위험·탈락과 연말정산 부양가족 기본공제 가능·불가를 한 번에 판정합니다. 기준은 합산소득 2,000만 원·재산 과표 5.4억 원·소득금액 100만 원. 입력값은 브라우저 안에서만 계산됩니다.">
+<link rel="canonical" href="https://john-korea.github.io/dependent-health-check/">
+<meta property="og:title" content="건보료 피부양자 &amp; 연말정산 부양가족 판독기 — 두 기준을 한 번에">
+<meta property="og:description" content="소득 2,000만 원·재산 5.4억 원(건보 피부양자)과 소득금액 100만 원(연말정산 부양가족 공제). 숫자 4개만 넣으면 두 판정이 동시에 나옵니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://john-korea.github.io/dependent-health-check/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#343438; --gray:#63625e; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.14em;color:var(--gray)}
+  h1{font:800 38px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 10px;letter-spacing:-.035em}
+  .kicker{font-size:15px;font-weight:700;color:#7d3a26;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:780px;margin:0 0 20px}
+  .oneline{margin:0 0 24px;padding:14px 18px;border-left:3px solid var(--accent);background:#fffdf9;
+    font-size:15px;line-height:1.65;color:var(--ink-soft)}
+  .oneline strong{color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px}
+  .card + .card{margin-top:26px}
+  h2{font:700 22px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 12px;letter-spacing:-.02em}
+  h2.sect{margin:46px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .grp{border-top:1px solid var(--hair);padding-top:18px;margin-top:20px}
+  .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .grp .ttl{display:flex;gap:10px;align-items:baseline;margin-bottom:14px;flex-wrap:wrap}
+  .grp .no{font:400 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:.16em;color:var(--accent)}
+  .grp .nm{font-size:15px;font-weight:700}
+  .grp .sm{font-size:11.5px;color:var(--gray)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:860px){.grid,.grid.three{grid-template-columns:repeat(2,1fr)} h1{font-size:27px}}
+  @media (max-width:480px){.grid,.grid.two,.grid.three{grid-template-columns:1fr}}
+  label{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--gray);margin-bottom:6px}
+  select,input[type=number]{
+    width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums
+  }
+  input[type=number]{text-align:right}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.5}
+  .hintbox{border:1px dashed var(--hair-d);padding:9px 11px;font-size:11.5px;color:var(--gray);line-height:1.55}
+  .checkrow{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--ink-soft);margin-top:12px;line-height:1.5}
+  .checkrow input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent)}
+  .judge-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--hair)}
+  button.judge{font:800 17px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    padding:15px 28px;background:var(--accent);color:#fff;border:1px solid var(--accent);cursor:pointer;letter-spacing:-.01em}
+  button.judge:hover{background:#7d3a26}
+  button.judge:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .judge-note{font-size:12px;color:var(--gray);line-height:1.5}
+  .result{margin-top:26px;border-top:2px solid var(--ink);padding-top:22px}
+  .verdicts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:700px){.verdicts{grid-template-columns:1fr}}
+  .vcard{border:1px solid var(--hair);padding:18px 18px 16px;background:#fff}
+  .vcard.ok{border-top:3px solid var(--ok)}
+  .vcard.warn{border-top:3px solid #b58a1a}
+  .vcard.bad{border-top:3px solid var(--warn)}
+  .vcard .vk{font-size:11.5px;letter-spacing:.04em;color:var(--gray);margin-bottom:8px}
+  .vcard .vrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .vcard .vhead{font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.3}
+  .vcard .vdesc{font-size:13.5px;margin:8px 0 0;line-height:1.6;color:var(--ink-soft)}
+  .vreasons{list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;line-height:1.55}
+  .vreasons li{position:relative;padding:3px 0 3px 12px;color:var(--ink-soft)}
+  .vreasons li:before{content:"·";position:absolute;left:0;color:var(--accent)}
+  .badge{display:inline-block;font-size:14px;font-weight:800;padding:5px 12px;border:1px solid var(--faint);
+    letter-spacing:.02em;line-height:1.4}
+  .badge.ok{color:var(--ok);border-color:#9bbf9f;background:#eef5ee}
+  .badge.warn{color:#6e5a00;border-color:#d9c46a;background:#fbf5d9}
+  .badge.bad{color:var(--warn);border-color:var(--accent-l);background:#fdf1ec}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;color:var(--gray)}
+  .fact .v{font:400 21px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;margin-top:2px}
+  .fact .v small{font-size:12px;color:var(--gray);margin-left:3px}
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  th,td{padding:8px 7px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle}
+  th{font-size:11px;letter-spacing:.02em;color:var(--gray);font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tbody tr.now td{background:#fff8e6;font-weight:600}
+  tbody tr.best td{background:#f1f7f1;font-weight:600}
+  tbody tr.total td{border-top:2px solid var(--ink);font-weight:600}
+  .win{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--ink);line-height:1.6}
+  .win2{margin:10px 0 0;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+  .warnbox{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;
+    color:#7d3a26;font-size:13.5px;line-height:1.6}
+  .deadline{margin:26px 0 0;padding:16px 18px;border-left:3px solid var(--accent);background:#fffdf9;
+    font-size:14px;line-height:1.65;color:var(--ink-soft)}
+  .deadline b{color:var(--ink)}
+  .ad{margin:32px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.7}
+  ol.check-list{list-style:none;counter-reset:c;padding:0;margin:18px 0 0}
+  ol.check-list li{counter-increment:c;position:relative;padding:12px 0 12px 42px;border-bottom:1px solid var(--hair);font-size:14px}
+  ol.check-list li:before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font:400 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:.12em;color:var(--accent)}
+  ol.check-list b{color:var(--ink);font-weight:600}
+  ol.check-list li>b:first-child{display:block;margin-bottom:4px}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tblwrap{overflow-x:auto}
+  .rel{margin:14px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.7}
+  .rel a{color:var(--accent);text-decoration:underline}
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#f2f0ec;--ink-soft:#c4c1bb;--gray:#95928c;--faint:#3a3a40;--hair:#34343a;--hair-d:#4c4c55;
+      --accent:#dc9273;--accent-l:#9c634d;--paper:#131315;--card:#1b1b1f;--ok:#8fcf9c;--warn:#ee9c85}
+    select,input[type=number]{background:#24242a;color:var(--ink)}
+    .kicker{color:#e0a184}
+    .oneline{background:#1e1c18}
+    .vcard{background:#1b1b1f}
+    .badge.ok{background:#1d2c20;border-color:#3f6b4a;color:#a5d8ad}
+    .badge.warn{background:#2e2a16;border-color:#7a6a2a;color:#e8d68a}
+    .badge.bad{background:#33201a;border-color:#9c634d;color:#f0b39d}
+    tbody tr.now td{background:#2a2617}
+    tbody tr.best td{background:#1c2a1f}
+    .warnbox{background:#2a1c17;border-color:#9c634d;color:#f0b39d}
+    .deadline{background:#1e1c18;border-left-color:var(--accent)}
+    .deadline b{color:var(--ink)}
+  }
+  details.fold{border:1px solid var(--hair);background:var(--paper);padding:0;margin:16px 0 0}
+  details.fold>summary{list-style:none;cursor:pointer;padding:12px 16px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.45}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary::marker{content:""}
+  details.fold>summary .ar{flex:0 0 auto;font-size:11px;color:var(--accent);transition:transform .15s ease}
+  details.fold[open]>summary .ar{transform:rotate(180deg)}
+  details.fold[open]>summary{border-bottom:1px solid var(--hair);background:var(--card)}
+  details.fold>h3{margin:14px 16px 6px;padding:0;font-size:14px}
+  details.fold>.tblwrap{padding:0 16px 12px}
+  details.fold>ol.check,details.fold>ol.check-list{margin:0;padding:6px 16px 8px}
+  details.fold>ol.check li:last-child,details.fold>ol.check-list li:last-child{border-bottom:0}
+  details.fold>p{margin:0;padding:10px 16px 0;font-size:13.5px}
+  details.fold>p:last-child{padding-bottom:14px}
+  details.fold.sect-fold{margin-top:16px}
+</style>
+<!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "건보료 피부양자 & 연말정산 부양가족 판독기",
+      "url": "https://john-korea.github.io/dependent-health-check/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "근로·연금, 이자·배당, 사업·임대 소득과 재산세 과세표준을 넣으면 건보료 피부양자 유지·위험·탈락과 연말정산 부양가족 기본공제 가능·불가를 한 번에 판정하는 무료 도구. 기준은 합산소득 2,000만 원·재산세 과세표준 5.4억 원·소득금액 100만 원.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "MonoCraft Studio" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "피부양자 소득 기준 2,000만 원에는 어떤 소득이 들어가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "근로소득, 공적연금소득, 이자·배당소득, 사업소득, 기타소득을 모두 합친 연간 합산소득이 2,000만 원 이하여야 합니다. 보험료를 매길 때는 근로·연금소득을 50%만 보지만 피부양자 판정은 전액 합산합니다. 기혼자는 부부 모두 각자 충족해야 합니다." } },
+        { "@type": "Question", "name": "재산세 과세표준 5.4억 원은 공시가격인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 재산세 고지서의 과세표준 합계(토지·건축물·주택·선박·항공기)입니다. 공시가격이나 시세가 아닙니다. 5.4억 원 이하이면 소득 2,000만 원 이하 조건으로 유지되고, 5.4억 원 초과 9억 원 이하이면 소득 1,000만 원 이하일 때만 유지되며, 9억 원을 넘으면 소득과 관계없이 탈락합니다. 형제·자매는 1.8억 원 이하입니다." } },
+        { "@type": "Question", "name": "사업소득이 조금 있으면 무조건 탈락인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 사업자등록이 있으면 사업소득이 0원이어야 하지만, 사업자등록이 없으면 사업소득이 연 500만 원 이하인 경우에만 사업소득이 없는 것으로 봅니다. 다만 주택임대소득은 사업자등록 여부와 관계없이 소득이 있으면 예외가 적용되지 않습니다. 장애인·국가유공자·보훈보상대상자는 등록 여부와 관계없이 500만 원 이하까지 인정됩니다." } },
+        { "@type": "Question", "name": "연말정산 부양가족 공제는 소득이 얼마 이하여야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "부양가족의 연간 소득금액 합계가 100만 원 이하여야 합니다. 근로소득만 있는 경우에는 총급여 500만 원 이하까지 인정됩니다. 비과세소득과 분리과세소득은 소득금액 합산에서 빠집니다. 공제액은 1인당 연 150만 원이고, 부모 60세 이상·자녀 20세 이하 같은 나이 요건과 생계 요건, 형제자매 중복공제 금지를 함께 확인해야 합니다." } },
+        { "@type": "Question", "name": "이자·배당 2,000만 원 이하는 연말정산에서 빠지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이자·배당 합계가 연 2,000만 원 이하이면 분리과세소득으로 원천징수로 납세가 끝나 연말정산 부양가족 공제의 소득금액 합산에서 제외됩니다. 2,000만 원을 넘으면 금융소득종합과세 대상이 되어 이자·배당 전액이 합산되어 기본공제를 받을 수 없게 됩니다." } },
+        { "@type": "Question", "name": "건보료 피부양자와 연말정산 부양가족 공제 결과가 왜 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "두 제도의 기준이 다릅니다. 건보료 피부양자는 이자·배당소득도 전액 합산해 연 2,000만 원 이하인지 보고 재산세 과세표준도 봅니다. 연말정산 부양가족 공제는 분리과세 이자·배당(연 2,000만 원 이하)을 빼고 소득금액 합계 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하)인지 봅니다. 그래서 건보는 유지되는데 연말정산 공제는 안 되는 경우가 생깁니다." } },
+        { "@type": "Question", "name": "부모님을 형제가 둘 다 공제받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 같은 부양가족을 여러 자녀가 중복으로 공제받을 수 없습니다. 부모님은 한 명의 자녀(또는 그 배우자)만 기본공제 대상으로 넣을 수 있고, 누구에게 넣을 때 세금이 가장 적은지는 소득이 높은 쪽이 유리합니다. 서로 중복 신고하면 나중에 가산세가 붙을 수 있습니다." } },
+        { "@type": "Question", "name": "이 판독기 결과가 실제 자격·공제와 똑같나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 판독기는 소득·재산 요건만 보는 참고용 도구입니다. 나이(직계존속 60세 이상·직계비속 20세 이하), 생계 요건, 부양요건(가족 관계·생계), 형제자매 중복공제, 장애인·국가유공자 예외, 사적연금·퇴직소득·양도소득, 재산 반영 시기 등은 반영하지 않았습니다. 실제 자격은 국민건강보험공단(1577-1000)과 회사 연말정산 담당자에게 확인하세요." } }
+      ]
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KZ7709KJ2F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KZ7709KJ2F');
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      var host = (a.hostname || "").toLowerCase().replace(/^www\./, "");
+      var ch = null;
+      if (/(^|\.)kmong\.com$/.test(host)) ch = "kmong";
+      else if (/(^|\.)gumroad\.com$/.test(host)) ch = "gumroad";
+      else if (/(^|\.)amazon\.com$/.test(host)) ch = "amazon";
+      else if (/(^|\.)oliveyoung\.com$/.test(host)) ch = "oliveyoung";
+      if (!ch) return;
+      gtag("event", "outbound_cta_click", {cta_channel: ch, link_url: a.href, page_path: location.pathname});
+    }, true);
+  </script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">무료 · 회원가입 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
+  </header>
+
+  <h1>건보료 피부양자 &amp; 연말정산 부양가족 판독기</h1>
+  <p class="kicker">소득 2,000만 원·재산 5.4억 원(건보) / 소득금액 100만 원(연말정산) — 두 기준을 한 번에</p>
+  <p class="lede">헷갈리는 두 제도를 한 화면에서 봅니다. <strong>건보료 피부양자</strong>는 부모님이나 배우자를 회사 건강보험에 올려 두는 기준이고, <strong>연말정산 부양가족 공제</strong>는 내가 낸 세금에서 가족 1명당 150만 원을 빼 주는 기준입니다. 숫자 4칸만 넣고 버튼 한 번을 누르면 두 판정이 동시에 나옵니다. 아래 숫자는 가상 샘플입니다 — 내 숫자로 바꿔 보세요.</p>
+
+  <p class="oneline"><strong>한 줄 요약</strong> — 건보료 피부양자는 <b>합산소득 연 2,000만 원 이하 + 재산세 과세표준 5.4억 원 이하</b>, 연말정산 부양가족 공제는 <b>소득금액 100만 원 이하</b>(근로소득만 있으면 총급여 500만 원 이하)면 됩니다.</p>
+
+  <main>
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">입력</h2>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">01</span><span class="nm">근로·연금 소득</span><span class="sm">연간 · 원 단위 · 두 칸 모두 입력</span></div>
+        <div class="grid two">
+          <div>
+            <label for="grossSalary">근로소득 — 연간 총급여 (원)</label>
+            <input id="grossSalary" type="number" value="0" min="0" step="1000000">
+            <div class="hint">비과세를 뺀 회사 총급여. 근로소득만 있으면 연말정산은 총급여 <b>500만 원 이하</b>가 기준입니다</div>
+          </div>
+          <div>
+            <label for="pension">공적연금소득 — 연간 총연금액 (원)</label>
+            <input id="pension" type="number" value="5400000" min="0" step="1000000">
+            <div class="hint">국민연금·공무원연금 등 그해 받은 금액 전액. 건보는 전액 합산, 연말정산은 연금소득공제를 뺀 소득금액으로 봅니다</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">02</span><span class="nm">이자·배당 소득</span><span class="sm">연간 · 세전 합계</span></div>
+        <div class="grid two">
+          <div>
+            <label for="fin">이자·배당소득 (연간, 세전, 원)</label>
+            <input id="fin" type="number" value="8000000" min="0" step="1000000">
+            <div class="hint">예금·채권 이자, 국내외 주식·펀드 배당의 <b>세전</b> 합계. 15.4% 원천징수 후 금액이 아닙니다</div>
+          </div>
+          <div>
+            <div class="hintbox"><b>두 제도를 가르는 숫자</b><br>· 건보 피부양자 — 이자·배당도 <b>전액 합산</b>해 2,000만 원 기준을 봅니다.<br>· 연말정산 — 이자·배당이 <b>2,000만 원 이하</b>면 분리과세라 소득금액 합산에서 빠집니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">03</span><span class="nm">사업·임대 소득</span><span class="sm">연간 · 필요경비를 뺀 소득금액</span></div>
+        <div class="grid two">
+          <div>
+            <label for="biz">사업·임대 소득금액 (연간, 원)</label>
+            <input id="biz" type="number" value="0" min="0" step="1000000">
+            <div class="hint">매출이 아니라 <b>필요경비를 뺀 소득금액</b>. 프리랜서 3.3% 소득도 여기에 넣습니다</div>
+          </div>
+          <div>
+            <label for="bizReg">사업자등록 여부</label>
+            <select id="bizReg">
+              <option value="no" selected>사업자등록 없음</option>
+              <option value="yes">사업자등록 있음</option>
+            </select>
+            <div class="hint">사업자등록이 있으면 사업소득은 <b>0원</b>이어야 합니다. 등록이 없으면 <b>연 500만 원 이하</b>까지 예외입니다</div>
+          </div>
+        </div>
+        <label class="checkrow" for="rental"><input id="rental" type="checkbox"> 이 사업·임대 소득 중 <b>주택임대소득</b>이 있습니다 — 주택임대소득은 금액과 관계없이 사업소득 예외가 없습니다</label>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">04</span><span class="nm">재산세 과세표준</span><span class="sm">재산세 고지서의 과표 합계 · 공시가격 아님</span></div>
+        <div class="grid two">
+          <div>
+            <label for="asset">재산세 과세표준 합계 (원)</label>
+            <input id="asset" type="number" value="300000000" min="0" step="10000000">
+            <div class="hint">토지·건축물·주택·선박·항공기의 재산세 고지서 과세표준 합계. <b>공시가격이나 시세로 넣지 마세요</b></div>
+          </div>
+          <div>
+            <label for="relation">직장가입자와의 관계</label>
+            <select id="relation">
+              <option value="self" selected>배우자 · 직계존비속 (배우자 쪽 포함)</option>
+              <option value="sibling">형제 · 자매 (재산 기준 1.8억 원)</option>
+            </select>
+            <div class="hint">형제·자매는 재산세 과세표준 <b>1.8억 원 이하</b>의 별도 기준을 적용받습니다</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="judge-row">
+        <button type="button" id="judgeBtn" class="judge">1초 판독하기</button>
+        <span class="judge-note">입력하는 대로 아래 결과도 바로 바뀝니다 · 입력값 저장·전송 없음 · 광고는 Google이 게재합니다</span>
+      </div>
+
+      <div class="result" id="result">
+        <h2 class="sr">결과</h2>
+
+        <div class="verdicts">
+          <div class="vcard" id="hiCard">
+            <div class="vk">① 건보료 피부양자</div>
+            <div class="vrow"><span class="badge" id="hiBadge">—</span><span class="vhead" id="hiVerdict">—</span></div>
+            <p class="vdesc" id="hiDesc">—</p>
+            <ul class="vreasons" id="hiReasons"></ul>
+          </div>
+          <div class="vcard" id="taxCard">
+            <div class="vk">② 연말정산 부양가족 기본공제</div>
+            <div class="vrow"><span class="badge" id="taxBadge">—</span><span class="vhead" id="taxVerdict">—</span></div>
+            <p class="vdesc" id="taxDesc">—</p>
+            <ul class="vreasons" id="taxReasons"></ul>
+          </div>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">건보 합산소득</div><div class="v"><span id="outIncome">—</span><small id="outIncomeSub">—</small></div></div>
+          <div class="fact"><div class="k">재산세 과세표준</div><div class="v"><span id="outAsset">—</span><small id="outAssetSub">—</small></div></div>
+          <div class="fact"><div class="k">연말정산 소득금액</div><div class="v"><span id="outTaxIncome">—</span><small id="outTaxIncomeSub">—</small></div></div>
+          <div class="fact"><div class="k">기본공제 1인당</div><div class="v"><span id="outDed">—</span><small id="outDedSub">—</small></div></div>
+        </div>
+
+        <p class="win" id="outWin"></p>
+        <p class="win2" id="outWin2"></p>
+        <div class="warnbox" id="outWarn" hidden></div>
+
+        <details class="fold">
+          <summary>상세 계산표 펼치기 — 건보·연말정산 각각의 숫자 <span class="ar">▾</span></summary>
+          <h3>① 건보료 피부양자 — 소득·재산·사업소득 요건</h3>
+          <div class="tblwrap">
+          <table>
+            <thead><tr><th>항목</th><th class="n">금액 · 판정</th><th>기준 · 계산</th></tr></thead>
+            <tbody id="outHiTable"></tbody>
+          </table>
+          </div>
+
+          <h3>② 연말정산 부양가족 기본공제 — 소득금액 계산</h3>
+          <div class="tblwrap">
+          <table>
+            <thead><tr><th>항목</th><th class="n">금액 · 판정</th><th>기준 · 계산</th></tr></thead>
+            <tbody id="outTaxTable"></tbody>
+          </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+<!-- CONV:start -->
+  <style>
+    .conv{margin:18px 0 0;border:2px solid var(--accent,#9e4d33);background:#fffdf9;padding:18px 20px}
+    .conv .ck{display:inline-block;margin:0 0 10px;padding:4px 10px;background:var(--accent,#9e4d33);color:#fff;
+      font-size:12.5px;font-weight:800;letter-spacing:.01em;line-height:1.45}
+    .conv h3{margin:0 0 6px;font-size:19px;line-height:1.42;letter-spacing:-.015em;color:var(--ink,#161618);font-weight:800}
+    .conv h3 em{font-style:normal;color:var(--accent,#9e4d33)}
+    .conv .sub{margin:0 0 12px;font-size:13.5px;line-height:1.6;color:var(--ink-soft,#343438)}
+    .conv .sub b{color:var(--ink,#161618)}
+    .conv ol.cmp{list-style:none;margin:0 0 10px;padding:0;border-top:1px solid var(--hair,#dad7d0)}
+    .conv ol.cmp li{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--hair,#dad7d0)}
+    .conv ol.cmp .no{grid-row:1 / span 3;font-size:21px;font-weight:800;line-height:1.25;color:var(--accent,#9e4d33)}
+    .conv ol.cmp .pt{margin:0;font-size:15px;font-weight:700;line-height:1.48;color:var(--ink,#161618);letter-spacing:-.01em}
+    .conv ol.cmp .pt .lab{display:inline-block;margin-right:6px;padding:1px 7px;background:var(--accent,#9e4d33);color:#fff;
+      font-size:10.5px;font-weight:800;letter-spacing:.03em;vertical-align:2px}
+    .conv ol.cmp .fr{margin:2px 0 0;font-size:12.5px;line-height:1.55;color:var(--gray,#63625e)}
+    .conv ol.cmp .fr .lab2{display:inline-block;margin-right:6px;padding:1px 7px;border:1px solid var(--hair-d,#b8b4ac);color:var(--gray,#63625e);
+      font-size:10.5px;font-weight:700;letter-spacing:.03em;vertical-align:1px}
+    .conv ol.cmp .dt{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-soft,#343438)}
+    .conv .plus{margin:0 0 12px;padding:10px 12px;border:1px dashed var(--accent-l,#cc9479);background:#fff;
+      font-size:12.5px;line-height:1.65;color:var(--ink-soft,#343438)}
+    .conv .plus b{color:var(--ink,#161618)}
+    .conv .caution{margin:0 0 12px;font-size:12px;line-height:1.6;color:var(--gray,#63625e)}
+    .conv .cf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+    .conv a.cbtn{display:inline-block;text-decoration:none;background:var(--accent,#9e4d33);color:#fff;
+      font-size:16px;font-weight:800;padding:14px 22px;border:1px solid var(--accent,#9e4d33);line-height:1.3;
+      letter-spacing:-.01em;transition:background .15s ease}
+    .conv a.cbtn:hover{background:#7d3a26}
+    .conv a.cbtn:focus-visible{outline:2px solid var(--ink,#161618);outline-offset:2px}
+    .conv a.cbtn2{display:inline-block;text-decoration:none;background:#fff;color:var(--accent,#9e4d33);
+      font-size:15px;font-weight:800;padding:13px 20px;border:1px solid var(--accent,#9e4d33);line-height:1.3;
+      letter-spacing:-.01em;transition:background .15s ease}
+    .conv a.cbtn2:hover{background:#fdf1ec}
+    .conv a.cbtn2:focus-visible{outline:2px solid var(--ink,#161618);outline-offset:2px}
+    .conv .cn{font-size:12px;color:var(--gray,#63625e);line-height:1.5}
+    .conv .dday{font-weight:800;color:var(--accent,#9e4d33)}
+    @media (max-width:480px){
+      .conv{margin-top:14px;padding:12px 13px 11px}
+      .conv .ck{margin-bottom:6px;font-size:11.5px;padding:3px 9px}
+      .conv h3{font-size:16px;line-height:1.36}
+      .conv .sub{font-size:12px;line-height:1.45;margin-bottom:6px}
+      .conv ol.cmp li{grid-template-columns:22px 1fr;gap:1px 7px;padding:7px 0}
+      .conv ol.cmp .no{font-size:17px}
+      .conv ol.cmp .pt{font-size:13.5px;line-height:1.4}
+      .conv ol.cmp .fr{font-size:11.5px;line-height:1.42}
+      .conv ol.cmp .dt{display:none}
+      .conv .plus{padding:7px 9px;font-size:11.5px;line-height:1.45;margin-bottom:7px}
+      .conv .caution{font-size:10.5px;line-height:1.4;margin:6px 0 0;order:9}
+      .conv{display:flex;flex-direction:column}
+      .conv .plus{order:5}
+      .conv .cf{gap:6px;order:8}
+      .conv a.cbtn,.conv a.cbtn2{display:block;width:100%;text-align:center;font-size:14px;padding:12px 10px}
+      .conv .cn{display:block;text-align:center;font-size:11px}
+    }
+  </style>
+  <section class="conv" id="paidCompare" aria-labelledby="paidCompare-h">
+    <p class="ck">지금 보신 건 단순 예상치입니다</p>
+    <h3 id="paidCompare-h">같은 숫자라도 <em>3가지를 더 계산</em>하면 결과가 달라집니다 — 무료 웹 vs 10,000원·9,000원 엑셀</h3>
+    <p class="sub">위 판정은 <b>1회성 단순 계산</b>입니다 — 새로고침하면 입력값이 사라지고, 부양가족 1명의 소득요건만 봅니다. 유료 엑셀 2종은 내 숫자를 저장하고 아래 3가지를 자동 계산합니다.</p>
+    <ol class="cmp" aria-label="무료 웹 계산기와 유료 엑셀의 결정적 차이 3가지">
+      <li>
+        <span class="no" aria-hidden="true">1</span>
+        <p class="pt"><span class="lab">유료 엑셀</span>연말정산 부양가족·<b>맞벌이 인적공제 몰아주기</b> — 남편(A안) vs 아내(B안) 합계 환급액 자동 비교</p>
+        <p class="fr"><span class="lab2">무료 웹</span>부양가족 1명만 판정 — 부부 합계와 유리한 쪽은 알려 주지 않음</p>
+        <p class="dt">기본공제·자녀세액·카드 한도 자녀 가산을 누구에게 몰아줄지 합계 환급으로 비교 + 의료비·교육비 ‘결제한 사람 몫’ 체크</p>
+      </li>
+      <li>
+        <span class="no" aria-hidden="true">2</span>
+        <p class="pt"><span class="lab">유료 엑셀</span>배당·이자 <b>2,000만 원 금융소득종합과세·배당소득세</b> 자동 판정</p>
+        <p class="fr"><span class="lab2">무료 웹</span>2,000만 원 초과 시 전액 합산만 반영 — 5월 추가 납부액·외국납부세액공제 정산은 없음</p>
+        <p class="dt">국내·미국 배당(15% 원천징수), 외국납부세액공제 한도, 종목별 매매내역 장부, 250만 원 공제·손익통산 시뮬레이션</p>
+      </li>
+      <li>
+        <span class="no" aria-hidden="true">3</span>
+        <p class="pt"><span class="lab">유료 엑셀</span>회사 제출 전 <b>놓친 공제 18항목</b> 최종 체크리스트</p>
+        <p class="fr"><span class="lab2">무료 웹</span>부양가족 소득요건만 판정 — 연금·카드·월세·의료비·교육비 공제는 빠짐</p>
+        <p class="dt">소득공제 8 + 세액공제 10 = 18개 공제 항목 정리 + 서류 체크리스트 31항목(간소화에 안 나오는 영수증 8종)</p>
+      </li>
+    </ol>
+    <p class="plus">그 밖에 유료 엑셀에만 있는 것 — <b>공제항목별 저장</b> · <b>절세 시뮬레이션</b>(연금·고향사랑·카드 전환 금액 바꿔 보기) · <b>한눈 리포트</b>(예상 환급액·실효세율·한계세율) · <b>가이드 PDF</b></p>
+    <p class="caution">※ 크몽 8호는 연말정산 절세 전자책(28쪽) + 자동계산 엑셀 5시트, 크몽 14호는 미국주식 양도세·배당세 엑셀 5시트 + 가이드 PDF 5쪽입니다.</p>
+    <div class="cf">
+      <a class="cbtn" href="https://kmong.com/gig/951406" rel="noopener">내 연말정산 더 아끼는 엑셀 바로 받기 (10,000원) →</a>
+      <span class="cn">크몽 8호 · 결제 후 크몽 메시지로 전달 · 자동계산 엑셀 5시트(수식 포함) + 전자책 PDF 28쪽</span>
+      <a class="cbtn2" href="https://kmong.com/gig/959518" rel="noopener">배당·미국주식 양도세 엑셀 바로 받기 (9,000원) →</a>
+      <span class="cn">크몽 14호 · 결제 후 즉시 다운로드 · 엑셀 5시트(수식 172개) + 가이드 PDF 5쪽</span>
+    </div>
+  </section>
+  <!-- CONV:end -->
+
+    <div class="deadline" id="deadlineBox">
+      <b>법정 기준 한 줄 정리</b> — ① 건보료 피부양자: 합산소득 <b>연 2,000만 원 이하</b> + 재산세 과세표준 <b>5.4억 원 이하</b>(5.4억 초과~9억 이하이면 소득 1,000만 원 이하, 9억 초과면 탈락, 형제·자매는 1.8억 원 이하) + 사업소득은 원칙적으로 0원(사업자등록이 없으면 500만 원 이하까지, 주택임대소득은 예외 없음). ② 연말정산 부양가족 기본공제: 소득금액 합계 <b>100만 원 이하</b>(근로소득만 있으면 총급여 <b>500만 원 이하</b>), 1인당 <b>150만 원</b> 소득공제 — 이자·배당 2,000만 원 이하 분리과세는 합산 제외, 나이(직계존속 60세 이상·직계비속 20세 이하)·생계·중복공제 요건은 별도.
+    </div>
+
+    <!-- AdSense 슬롯 1 — build_site.py 가 배포 시 로더를 붙입니다. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <details class="fold sect-fold">
+      <summary>두 기준 한눈에 비교 — 건보료 피부양자 vs 연말정산 부양가족 공제 <span class="ar">▾</span></summary>
+      <div class="tblwrap">
+      <table>
+        <thead><tr><th>구분</th><th>건보료 피부양자</th><th>연말정산 부양가족 기본공제</th></tr></thead>
+        <tbody>
+          <tr><td><b>소득 기준</b></td><td>합산소득 연 <b>2,000만 원 이하</b> — 근로·연금·이자·배당·사업·기타 전액 합산</td><td>소득금액 합계 연 <b>100만 원 이하</b> — 근로소득만 있으면 총급여 500만 원 이하</td></tr>
+          <tr><td><b>이자·배당</b></td><td>전액 합산 (시행규칙 제44조 1,000만 원 이하 제외 조항의 피부양자 적용은 다툼 — 보수적으로 전액)</td><td>연 2,000만 원 이하 분리과세는 합산 제외, 초과 시 전액 합산</td></tr>
+          <tr><td><b>사업·임대</b></td><td>사업자등록 있으면 사업소득 0원 / 등록 없으면 500만 원 이하 예외 / 주택임대소득은 예외 없음</td><td>필요경비를 뺀 소득금액을 합산</td></tr>
+          <tr><td><b>재산</b></td><td>재산세 과세표준 5.4억 원 이하 (5.4~9억은 소득 1,000만 원 이하, 9억 초과 탈락) · 형제·자매 1.8억 원 이하</td><td>재산 요건 없음</td></tr>
+          <tr><td><b>나이·관계</b></td><td>배우자, 직계존비속(배우자 쪽 포함)과 그 배우자, 요건을 갖춘 형제·자매</td><td>직계존속 60세 이상, 직계비속 20세 이하, 형제자매 60세 이상·20세 이하, 장애인은 나이 무관</td></tr>
+          <tr><td><b>효과</b></td><td>보험료 0원 (직장가입자에게 생계를 의존)</td><td>1인당 150만 원 소득공제 — 경로우대·장애인 등 추가공제와 의료비·교육비 공제의 발판</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </details>
+
+    <details class="fold sect-fold">
+      <summary>이 판독기, 이렇게 씁니다 <span class="ar">▾</span></summary>
+      <ol class="check-list">
+        <li><b>01 · 근로·연금 소득</b>회사 '근로소득 원천징수영수증'의 총급여(비과세 제외)와 국민연금 등 공적연금의 그해 총연금액을 넣습니다. 건보는 전액 합산, 연말정산은 근로소득공제·연금소득공제를 뺀 소득금액으로 봅니다.</li>
+        <li><b>02 · 이자·배당 소득</b>은행·증권사에서 받은 이자·배당의 <b>세전</b> 연간 합계를 넣습니다. 건보는 전액 합산하고, 연말정산은 2,000만 원 이하 분리과세면 합산에서 뺍니다.</li>
+        <li><b>03 · 사업·임대 소득</b>매출이 아니라 필요경비를 뺀 소득금액을 넣습니다. 사업자등록 여부와 주택임대소득 해당 여부를 함께 고릅니다 — 이 두 가지가 사업소득 예외(500만 원)를 가릅니다.</li>
+        <li><b>04 · 재산세 과세표준</b>재산세 고지서의 과세표준 합계(토지·건축물·주택·선박·항공기)를 넣습니다. 공시가격이나 시세가 아닙니다. 형제·자매이면 관계를 '형제·자매'로 바꿉니다.</li>
+      </ol>
+    </details>
+
+    <details class="fold sect-fold">
+      <summary>이 판독기에 넣은 것 · 뺀 것 <span class="ar">▾</span></summary>
+      <p><b>넣은 것</b> — 건보료 피부양자: 합산소득 2,000만 원 기준, 재산세 과세표준 5.4억 원 / 5.4억 초과~9억 이하 소득 1,000만 원 기준 / 9억 원 초과 탈락, 형제·자매 1.8억 원, 사업자등록 여부·주택임대소득 제외·사업자등록 없는 경우 500만 원 이하 예외, 기혼자 부부 각자 기준(본인 1명 판정). 연말정산 부양가족 기본공제: 소득금액 합계 100만 원 기준, 근로소득만 있는 경우 총급여 500만 원 기준, 근로소득공제(소득세법 제47조)와 연금소득공제(제47조의2), 분리과세 이자·배당 2,000만 원 이하 합산 제외, 1인당 150만 원 공제액.</p>
+      <p><b>뺀 것</b> — 나이·생계·동거·형제자매 중복공제, 장애인·국가유공자·보훈보상대상자 예외(사업소득 500만 원), 주택재건축사업 사업소득 특례, 기혼자 부부 합산 판정(본인만 판정), 사적연금(연 1,500만 원 이하 분리과세 선택)·퇴직소득·양도소득·일용근로소득·기타소득, 비과세 소득, 사업소득 실제 필요경비 산정, 재산의 반영 시기(매년 6월 1일 기준 → 그해 11월~다음 해 10월), 실제 지역가입자 전환 시 월 보험료. 실제 자격·공제는 국민건강보험공단(1577-1000)과 회사 연말정산 담당자에게 확인하세요.</p>
+      <p class="src">이 도구는 관리용 판독기이며 세무·보험 조언이 아닙니다. 「국민건강보험법 시행규칙」 제2조·별표 1의2(2025.4.23 개정)·제44조, 「소득세법」 제50조·제47조·제47조의2, 국민건강보험공단 피부양자 자격 인정기준, 국세청 2026년 연말정산 신고안내를 근거로 한 2026년 12월 기준 참고값입니다.</p>
+      <p class="rel">함께 보기: <a href="/health-insurance/">2027 건강보험료 &amp; 피부양자 유지·탈락 10초 계산기</a> · <a href="/dividend-tax/">배당·이자 2,000만 금융소득종합과세 &amp; 건보료 계산기</a> · <a href="/yearend-tax/">2026 연말정산 환급 계산기</a> · <a href="/dual-income-tax/">맞벌이 부부 연말정산 몰아주기 계산기</a> · <a href="/blog/dependent-health-check-2026/">연말정산 부양가족 공제와 건보료 피부양자 탈락 기준 한 번에 정리 (블로그)</a> · <a href="/blog/">전체 글 목록</a></p>
+    </details>
+
+    <section>
+      <h2 class="sect">자주 묻는 질문</h2>
+      <details>
+        <summary>피부양자 소득 기준 2,000만 원에는 어떤 소득이 들어가나요?</summary>
+        <p>근로소득, 공적연금소득, 이자·배당소득, 사업소득, 기타소득을 모두 합친 연간 합산소득이 2,000만 원 이하여야 합니다. 보험료를 매길 때는 근로·연금소득을 50%만 보지만 피부양자 판정은 전액 합산합니다. 기혼자는 부부 모두 각자 충족해야 합니다.</p>
+      </details>
+      <details>
+        <summary>재산세 과세표준 5.4억 원은 공시가격인가요?</summary>
+        <p>아니요. 재산세 고지서의 과세표준 합계(토지·건축물·주택·선박·항공기)입니다. 공시가격이나 시세가 아닙니다. 5.4억 원 이하이면 소득 2,000만 원 이하 조건으로 유지되고, 5.4억 원 초과 9억 원 이하이면 소득 1,000만 원 이하일 때만 유지되며, 9억 원을 넘으면 소득과 관계없이 탈락합니다. 형제·자매는 1.8억 원 이하입니다.</p>
+      </details>
+      <details>
+        <summary>사업소득이 조금 있으면 무조건 탈락인가요?</summary>
+        <p>아닙니다. 사업자등록이 있으면 사업소득이 0원이어야 하지만, 사업자등록이 없으면 사업소득이 연 500만 원 이하인 경우에만 사업소득이 없는 것으로 봅니다. 다만 주택임대소득은 사업자등록 여부와 관계없이 소득이 있으면 예외가 적용되지 않습니다. 장애인·국가유공자·보훈보상대상자는 등록 여부와 관계없이 500만 원 이하까지 인정됩니다.</p>
+      </details>
+      <details>
+        <summary>연말정산 부양가족 공제는 소득이 얼마 이하여야 하나요?</summary>
+        <p>부양가족의 연간 소득금액 합계가 100만 원 이하여야 합니다. 근로소득만 있는 경우에는 총급여 500만 원 이하까지 인정됩니다. 비과세소득과 분리과세소득은 소득금액 합산에서 빠집니다. 공제액은 1인당 연 150만 원이고, 부모 60세 이상·자녀 20세 이하 같은 나이 요건과 생계 요건, 형제자매 중복공제 금지를 함께 확인해야 합니다.</p>
+      </details>
+      <details>
+        <summary>이자·배당 2,000만 원 이하는 연말정산에서 빠지나요?</summary>
+        <p>이자·배당 합계가 연 2,000만 원 이하이면 분리과세소득으로 원천징수로 납세가 끝나 연말정산 부양가족 공제의 소득금액 합산에서 제외됩니다. 2,000만 원을 넘으면 금융소득종합과세 대상이 되어 이자·배당 전액이 합산되어 기본공제를 받을 수 없게 됩니다.</p>
+      </details>
+      <details>
+        <summary>건보료 피부양자와 연말정산 부양가족 공제 결과가 왜 다른가요?</summary>
+        <p>두 제도의 기준이 다릅니다. 건보료 피부양자는 이자·배당소득도 전액 합산해 연 2,000만 원 이하인지 보고 재산세 과세표준도 봅니다. 연말정산 부양가족 공제는 분리과세 이자·배당(연 2,000만 원 이하)을 빼고 소득금액 합계 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하)인지 봅니다. 그래서 건보는 유지되는데 연말정산 공제는 안 되는 경우가 생깁니다.</p>
+      </details>
+      <details>
+        <summary>부모님을 형제가 둘 다 공제받을 수 있나요?</summary>
+        <p>아니요. 같은 부양가족을 여러 자녀가 중복으로 공제받을 수 없습니다. 부모님은 한 명의 자녀(또는 그 배우자)만 기본공제 대상으로 넣을 수 있고, 누구에게 넣을 때 세금이 가장 적은지는 소득이 높은 쪽이 유리합니다. 서로 중복 신고하면 나중에 가산세가 붙을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>이 판독기 결과가 실제 자격·공제와 똑같나요?</summary>
+        <p>아니요. 이 판독기는 소득·재산 요건만 보는 참고용 도구입니다. 나이(직계존속 60세 이상·직계비속 20세 이하), 생계 요건, 부양요건(가족 관계·생계), 형제자매 중복공제, 장애인·국가유공자 예외, 사적연금·퇴직소득·양도소득, 재산 반영 시기 등은 반영하지 않았습니다. 실제 자격은 국민건강보험공단(1577-1000)과 회사 연말정산 담당자에게 확인하세요.</p>
+      </details>
+    </section>
+
+    <!-- AdSense slot 2 — second and last slot on the page. Resist adding a third. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+  </main>
+
+
+<!-- CTA:start -->
+  <style>
+    .cta{margin:32px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
+    .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
+    .cta h2{font:400 21px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
+    .cta p{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--ink-soft,#343438);max-width:68ch}
+    .cta .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 14px}
+    .cta a.item{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--hair,#dad7d0);
+      background:var(--paper,#fbfaf7);padding:12px 14px;transition:border-color .15s ease,background .15s ease}
+    .cta a.item:hover{border-color:var(--accent,#9e4d33);background:#fff}
+    .cta a.item .pf{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .cta a.item .nm{font-size:14px;font-weight:700;color:var(--ink,#161618);line-height:1.45}
+    .cta a.item .pr{font-size:12.5px;color:var(--ink-soft,#343438)}
+    .cta a.item .go{font-size:12.5px;font-weight:700;color:var(--accent,#9e4d33);margin-top:2px}
+    .cta .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .cta a.btn{display:inline-block;text-decoration:none;font-size:13px;padding:10px 15px;
+      border:1px solid var(--ink,#161618);color:var(--ink,#161618);background:#fff;transition:background .15s ease,color .15s ease}
+    .cta a.btn:hover{background:var(--ink,#161618);color:#fff}
+    .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#63625e);line-height:1.55}
+    .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#343438)}
+    .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
+    .cta details.shop-more{margin:0 0 14px;border:0;padding:0}
+    .cta details.shop-more>summary{list-style:none;display:inline-block;cursor:pointer;font-size:13px;font-weight:700;
+      color:var(--accent,#9e4d33);border:1px solid var(--accent,#9e4d33);background:#fff;padding:9px 14px;line-height:1.3}
+    .cta details.shop-more>summary::-webkit-details-marker{display:none}
+    .cta details.shop-more[open]>summary{margin-bottom:10px}
+    .cta details.shop-more .when-open{display:none}
+    .cta details.shop-more[open] .when-open{display:inline}
+    .cta details.shop-more[open] .when-closed{display:none}
+    .cta details.shop-more>.shop{margin:0}
+    .cta a.item.top{border:2px solid var(--accent,#9e4d33);background:#fffdf9;box-shadow:0 0 0 3px rgba(158,77,51,.08)}
+    .cta a.item.top .nm{font-size:16.5px}
+    .cta a.item .badge{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;
+      color:#fff;background:var(--accent,#9e4d33);padding:2px 8px;margin-bottom:2px}
+  </style>
+  <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
+    <div class="k">MonoCraft Studio · 직장인·개인투자자용 추천 상품</div>
+    <h2>계산은 끝났고, 이제 내 자료로 1년 내내 관리할 차례입니다.</h2>
+    <p>계산기로 확인한 숫자를 매년 다시 입력하지 않도록 — 연말정산 절세 완전판 전자책(런칭 특가 10,000원)과 엑셀 자동화(59,000원~), 2027 달력·플래너 PDF(9,000원~), K-레트로 달력($2.98)·글로벌 플래너($12)부터 보여 드립니다. 위 추천 3개와 '다른 서비스 13개 더 보기'에 접어 둔 13개, 총 16개 상품이며, 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <div class="shop">
+      <a class="item top" href="https://kmong.com/gig/951406" rel="noopener"><span class="badge">추천 1순위</span><span class="pf">크몽 8호 · 연말정산 전자책</span><span class="nm">2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀</span><span class="pr">런칭 특가 10,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/917947" rel="noopener"><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/918018" rel="noopener"><span class="pf">크몽 2호 · 2027 달력·플래너</span><span class="nm">2027 미니멀 달력·플래너 PDF 세트</span><span class="pr">9,000원~</span><span class="go">결제 페이지로 →</span></a>
+    </div>
+    <details class="shop-more">
+      <summary><span class="when-closed">다른 서비스 13개 더 보기 ▾</span><span class="when-open">접기 ▴</span></summary>
+      <div class="shop">
+      <a class="item" href="https://kmong.com/gig/959518" rel="noopener"><span class="pf">크몽 14호 · 미국주식 양도세</span><span class="nm">미국주식 양도세 250만 공제 손익통산 자동 엑셀</span><span class="pr">9,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/954115" rel="noopener"><span class="pf">크몽 13호 · 1분 컷 월급 가계부</span><span class="nm">월급이 로그아웃하기 전에 1분 컷 월급 가계부</span><span class="pr">9,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/940231" rel="noopener"><span class="pf">크몽 7호 · 연말정산 환급 엑셀</span><span class="nm">2026 연말정산 환급액 자동계산 엑셀+체크리스트</span><span class="pr">10,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/952171" rel="noopener"><span class="pf">크몽 12호 · 사장님 마진 계산기</span><span class="nm">팔수록 마이너스인지 10초 확인 - 사장님 마진 계산기</span><span class="pr">9,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/951757" rel="noopener"><span class="pf">크몽 9호 · 배당 현금흐름 대시보드</span><span class="nm">배당 현금흐름 대시보드 엑셀 + 가치투자 5년 체크</span><span class="pr">29,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/951833" rel="noopener"><span class="pf">크몽 10호 · 임대사업자 관리 원장</span><span class="nm">오피스텔 상가 다가구 임대사업자 관리 원장 엑셀 5시트</span><span class="pr">39,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://jongkwon2.gumroad.com/l/k-retro-almanac-2027" rel="noopener"><span class="pf">Gumroad · K-레트로 달력 $2.98</span><span class="nm">2027 K-레트로 음력 달력 PDF (런칭 특가 · 정가 $7)</span><span class="pr">$2.98</span><span class="go">결제하고 바로 받기 →</span></a>
+      <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 미니멀 달력·플래너 (영문판)</span><span class="pr">$12</span><span class="go">결제하고 바로 받기 →</span></a>
+      <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/951883" rel="noopener"><span class="pf">크몽 11호 · 프리미엄 메뉴판</span><span class="nm">프리미엄 메뉴판 인쇄 디자인 + A3 테이블 플레이트</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
+      </div>
+    </details>
+    <div class="row">
+      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">크몽 @MonoCraftStudio 신상품 보기 →</a>
+      <a class="btn" href="https://jongkwon2.gumroad.com/l/k-retro-almanac-2027" rel="noopener">K-레트로 2027 달력 $2.98 런칭 특가 →</a>
+    </div>
+    <p class="more">같은 스튜디오의 다른 무료 계산기: <a href="/health-insurance/">2027 건강보험료·피부양자 계산기 →</a> · <a href="/dividend-tax/">배당·이자 2,000만 금융소득종합과세 계산기 →</a> · <a href="/yearend-tax/">2026 연말정산 환급 계산기 →</a> · <a href="/dual-income-tax/">맞벌이 부부 연말정산 몰아주기 계산기 →</a></p>
+    <p class="fine">결제 후 즉시 다운로드 또는 맞춤 제작 · 납품 후 7일 무상 A/S</p>
+  </section>
+  <!-- CTA:end -->
+
+<!-- COUPANG:start -->
+  <style>
+    .rec{margin:32px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+    .rec .rec-title{font:400 21px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
+    .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .rec .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .rec .rec-card{display:flex;flex-direction:column;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:18px 20px}
+    .rec .rec-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#9e4d33);margin:0 0 6px}
+    .rec .rec-card h3{font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.4;margin:0 0 4px;color:var(--ink,#161618)}
+    .rec .rec-meta{margin:0 0 8px;font-size:12px;color:var(--gray,#63625e);line-height:1.5}
+    .rec .rec-desc{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft,#343438);line-height:1.65}
+    .rec .rec-disc{margin:auto 0 8px;padding-top:10px;border-top:1px solid var(--hair,#dad7d0);font-size:11.5px;color:var(--gray,#63625e);line-height:1.55}
+    .rec .rec-disc span{display:block;font-size:11px}
+    .rec a.rec-btn{display:inline-block;align-self:flex-start;text-decoration:none;font-size:13px;font-weight:600;padding:10px 15px;
+      border:1px solid var(--ink,#161618);background:var(--ink,#161618);color:#fff;transition:background .15s ease,border-color .15s ease}
+    .rec a.rec-btn:hover{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .rec a.rec-btn:focus-visible{outline:2px solid var(--accent,#9e4d33);outline-offset:2px}
+    @media (max-width:480px){.rec{padding-top:16px}.rec .rec-card{padding:16px}}
+  </style>
+  <section class="rec" aria-labelledby="rec-h">
+    <div class="rec-head">
+      <h2 class="rec-title" id="rec-h">함께 보면 좋은 추천</h2>
+      <span class="rec-kicker">쿠팡 파트너스 · 추천</span>
+    </div>
+    <div class="rec-grid">
+      <article class="rec-card">
+        <div class="rec-tag">연금 · 절세</div>
+        <h3>연금 절세 공식</h3>
+        <p class="rec-meta">알에이치코리아 · 김규현 · 20,700원</p>
+        <p class="rec-desc">연금저축·IRP·퇴직연금을 세금 관점에서 정리하는 책. 연말정산·연금계좌 세액공제를 계산한 다음에 이어 보기 좋습니다.</p>
+        <p class="rec-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <a class="rec-btn" href="https://link.coupang.com/a/jBkGapJgLA" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+      </article>
+    </div>
+  </section>
+  <!-- COUPANG:end -->
+
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · 건보료 피부양자 &amp; 연말정산 부양가족 판독기 v1.0 · <a href="../" style="color:inherit">← 도구 전체 보기</a> · <a href="/blog/" style="color:inherit">블로그</a></div>
+    <div>입력값 저장·전송 없음 · 광고는 Google이 게재합니다</div>
+    <div class="cta-links">이 도구는 무료입니다 · 유료 작업: <a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="/about/">스튜디오 소개</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (순수 함수 · Python 검증 대상) =====
+  // 금액 단위: 원. 비율: 소수 (0.14 = 14%).
+  // 근거: 국민건강보험법 시행규칙 제2조·별표 1의2(2025.4.23 개정), 소득세법 제50조·제47조·제47조의2.
+  var CORE = {
+    DEP_INCOME: 20000000,           // 피부양자 합산소득 기준 2,000만 원
+    DEP_INCOME_HIGH_ASSET: 10000000,// 재산 과표 5.4억 초과 9억 이하일 때 소득 기준 1,000만 원
+    DEP_ASSET: 540000000,           // 재산세 과세표준 5.4억 원
+    DEP_ASSET_MAX: 900000000,       // 9억 원 초과 → 소득과 관계없이 탈락
+    DEP_ASSET_SIBLING: 180000000,   // 형제·자매 1.8억 원
+    BIZ_EXCEPT: 5000000,            // 사업자등록 없는 경우 사업소득 500만 원 이하 예외
+    DEDUCT_INCOME: 1000000,         // 연말정산 기본공제 소득금액 합계 100만 원 이하
+    DEDUCT_SALARY_ONLY: 5000000,    // 근로소득만 있는 경우 총급여 500만 원 이하
+    BASIC_DEDUCTION: 1500000,       // 1인당 기본공제 150만 원
+    FIN_EXCLUDE: 20000000,          // 분리과세 이자·배당 2,000만 원 이하 → 연말정산 합산 제외
+    xround: function(x){ return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); },
+    // 근로소득공제 (소득세법 제47조, 한도 2,000만 원)
+    earnedIncomeDeduction: function(gross){
+      var g = Math.max(0, gross), d;
+      if (g <= 5000000) d = g * 0.70;
+      else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.40;
+      else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
+      else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
+      else d = 14750000 + (g - 100000000) * 0.02;
+      return Math.min(d, 20000000, g);
+    },
+    // 연금소득공제 (소득세법 제47조의2)
+    pensionIncomeDeduction: function(total){
+      var t = Math.max(0, total), d;
+      if (t <= 3500000) d = t;
+      else if (t <= 7000000) d = 3500000 + (t - 3500000) * 0.40;
+      else if (t <= 14000000) d = 4900000 + (t - 7000000) * 0.20;
+      else if (t <= 28000000) d = 6300000 + (t - 14000000) * 0.10;
+      else d = 7700000 + (t - 28000000) * 0.02;
+      return Math.min(d, t);
+    },
+    // ① 건보료 피부양자 판정
+    dependent: function(inp){
+      var salary = Math.max(0, inp.salary || 0), pension = Math.max(0, inp.pension || 0);
+      var fin = Math.max(0, inp.fin || 0), biz = Math.max(0, inp.biz || 0);
+      var asset = Math.max(0, inp.asset || 0);
+      var sibling = inp.relation === "sibling";
+      var bizReg = inp.bizReg === "yes";
+      var rental = !!inp.rental;
+      var income = salary + pension + fin + biz;
+
+      var assetBaseLimit = sibling ? CORE.DEP_ASSET_SIBLING : CORE.DEP_ASSET;
+      var incomeLimit;
+      if (sibling) incomeLimit = CORE.DEP_INCOME;
+      else if (asset > CORE.DEP_ASSET) incomeLimit = CORE.DEP_INCOME_HIGH_ASSET;
+      else incomeLimit = CORE.DEP_INCOME;
+
+      var bizStatus = "ok";
+      if (biz > 0){
+        if (rental) bizStatus = "fail_rental";
+        else if (bizReg) bizStatus = "fail_reg";
+        else if (biz <= CORE.BIZ_EXCEPT) bizStatus = "exception";
+        else bizStatus = "fail_limit";
+      }
+      var assetOver = sibling ? asset > CORE.DEP_ASSET_SIBLING : asset > CORE.DEP_ASSET_MAX;
+      var incomeOver = income > incomeLimit;
+      var bizFail = bizStatus === "fail_rental" || bizStatus === "fail_reg" || bizStatus === "fail_limit";
+      var hardFail = assetOver || incomeOver || bizFail;
+
+      var warn = [];
+      if (!hardFail){
+        if (income >= incomeLimit * 0.9) warn.push("income_near");
+        if (sibling){
+          if (asset >= CORE.DEP_ASSET_SIBLING * 0.9) warn.push("asset_near");
+        } else if (asset > CORE.DEP_ASSET){
+          warn.push("high_asset_rule");
+        } else {
+          if (asset >= CORE.DEP_ASSET * 0.9) warn.push("asset_near");
+        }
+        if (bizStatus === "exception") warn.push("biz_exception");
+      }
+      var status = hardFail ? "fail" : (warn.length ? "warn" : "ok");
+      return {
+        income: income, incomeLimit: incomeLimit, incomeOver: incomeOver,
+        excess: Math.max(0, income - incomeLimit), room: Math.max(0, incomeLimit - income),
+        asset: asset, assetBaseLimit: assetBaseLimit, assetOver: assetOver,
+        assetMax: sibling ? CORE.DEP_ASSET_SIBLING : CORE.DEP_ASSET_MAX,
+        sibling: sibling, biz: biz, bizStatus: bizStatus, bizFail: bizFail,
+        hardFail: hardFail, warn: warn, status: status
+      };
+    },
+    // ② 연말정산 부양가족 기본공제 판정
+    taxDependent: function(inp){
+      var salary = Math.max(0, inp.salary || 0), pension = Math.max(0, inp.pension || 0);
+      var fin = Math.max(0, inp.fin || 0), biz = Math.max(0, inp.biz || 0);
+      var earned = Math.max(0, salary - CORE.earnedIncomeDeduction(salary));
+      var pensionIncome = Math.max(0, pension - CORE.pensionIncomeDeduction(pension));
+      var finCounted = fin > CORE.FIN_EXCLUDE ? fin : 0;
+      var incomeSum = earned + pensionIncome + finCounted + biz;
+      var salaryOnly = (pension === 0 && biz === 0 && fin <= CORE.FIN_EXCLUDE);
+      var pass, threshold, basis;
+      if (salaryOnly && salary > 0){
+        pass = salary <= CORE.DEDUCT_SALARY_ONLY;
+        threshold = CORE.DEDUCT_SALARY_ONLY;
+        basis = "salary";
+      } else {
+        pass = incomeSum <= CORE.DEDUCT_INCOME;
+        threshold = CORE.DEDUCT_INCOME;
+        basis = "income";
+      }
+      var measured = basis === "salary" ? salary : incomeSum;
+      return {
+        earned: earned, pensionIncome: pensionIncome, finCounted: finCounted,
+        incomeSum: incomeSum, salaryOnly: salaryOnly, pass: pass,
+        threshold: threshold, basis: basis, measured: measured,
+        room: Math.max(0, threshold - measured),
+        excess: Math.max(0, measured - threshold)
+      };
+    },
+    // 전체 계산 — 화면과 검증이 같은 함수를 쓴다
+    calc: function(inp){
+      return { dep: CORE.dependent(inp), tax: CORE.taxDependent(inp) };
+    }
+  };
+  // ===== CORE END =====
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function sel(id){ var e = $(id); return e ? e.value : ""; }
+  function chk(id){ var e = $(id); return !!(e && e.checked); }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  var DEP_LABEL = { ok: "유지", warn: "위험", fail: "탈락" };
+  var DEP_CLASS = { ok: "ok", warn: "warn", fail: "bad" };
+  var BIZ_LABEL = {
+    ok: "사업소득 없음 — 통과",
+    exception: "사업자등록 없는 사업소득 500만 원 이하 — 예외 적용",
+    fail_rental: "주택임대소득 있음 — 예외 없음 (탈락)",
+    fail_reg: "사업자등록 있음 + 사업소득 있음 — 탈락",
+    fail_limit: "사업자등록 없는 사업소득 500만 원 초과 — 탈락"
+  };
+
+  function hiReasons(r){
+    var out = [];
+    if (r.incomeOver){
+      out.push("합산소득 " + fmt(r.income) + "원이 기준 " + fmt(r.incomeLimit) + "원을 " + fmt(r.excess) + "원 초과했습니다.");
+    }
+    if (r.assetOver){
+      if (r.sibling) out.push("형제·자매 재산세 과표 " + fmt(r.asset) + "원이 1억 8,000만 원을 넘습니다.");
+      else out.push("재산세 과표 " + fmt(r.asset) + "원이 9억 원을 넘어 소득과 관계없이 탈락합니다.");
+    }
+    if (r.bizStatus === "fail_rental") out.push("주택임대소득이 있습니다 — 주택임대소득은 금액과 관계없이 사업소득 예외가 없습니다.");
+    if (r.bizStatus === "fail_reg") out.push("사업자등록이 있고 사업소득이 있습니다 — 사업자등록이 있으면 사업소득은 0원이어야 합니다.");
+    if (r.bizStatus === "fail_limit") out.push("사업자등록이 없어도 사업소득이 500만 원을 넘습니다.");
+    if (!r.hardFail){
+      for (var i = 0; i < r.warn.length; i++){
+        var w = r.warn[i];
+        if (w === "income_near") out.push("합산소득이 기준선의 90% 이상 — 남은 여유 " + fmt(r.room) + "원.");
+        else if (w === "asset_near") out.push(r.sibling
+          ? "형제·자매 재산세 과표가 1.8억 원의 90% 이상 — 남은 여유 " + fmt(Math.max(0, r.assetBaseLimit - r.asset)) + "원."
+          : "재산세 과표가 5.4억 원의 90% 이상 — 남은 여유 " + fmt(Math.max(0, r.assetBaseLimit - r.asset)) + "원.");
+        else if (w === "high_asset_rule") out.push("재산세 과표가 5.4억 원을 넘어 소득 기준이 1,000만 원으로 낮아졌습니다 (5.4억 초과~9억 이하).");
+        else if (w === "biz_exception") out.push("사업자등록 없는 사업소득 " + fmt(r.biz) + "원 — 500만 원 이하 예외 적용 중 (한도까지 " + fmt(Math.max(0, CORE.BIZ_EXCEPT - r.biz)) + "원).");
+      }
+    }
+    if (!out.length) out.push("합산소득·재산세 과표·사업소득 요건을 모두 충족합니다.");
+    return out;
+  }
+
+  function taxReasons(r, inp){
+    var out = [];
+    var fin = Math.max(0, inp.fin || 0);
+    if (fin > 0 && fin <= CORE.FIN_EXCLUDE){
+      out.push("이자·배당 " + fmt(fin) + "원은 2,000만 원 이하 분리과세라 소득금액 합산에서 제외됩니다.");
+    }
+    if (r.finCounted > 0){
+      out.push("이자·배당 " + fmt(fin) + "원이 2,000만 원을 넘어 전액 합산됩니다 (금융소득종합과세).");
+    }
+    if (inp.salary > 0) out.push("근로소득금액 " + fmt(r.earned) + "원 (총급여 " + fmt(inp.salary) + "원 − 근로소득공제).");
+    if (inp.pension > 0) out.push("연금소득금액 " + fmt(r.pensionIncome) + "원 (총연금 " + fmt(inp.pension) + "원 − 연금소득공제).");
+    if (inp.biz > 0) out.push("사업·임대 소득금액 " + fmt(inp.biz) + "원.");
+    if (r.pass){
+      out.push(r.basis === "salary"
+        ? "근로소득만 있으므로 총급여 기준(500만 원 이하) 적용 — 남은 여유 " + fmt(r.room) + "원."
+        : "소득금액 합계 기준(100만 원 이하) 적용 — 남은 여유 " + fmt(r.room) + "원.");
+      out.push("공제 시 1인당 150만 원 소득공제 — 나이·생계·중복공제 요건은 별도 확인.");
+    } else {
+      out.push(r.basis === "salary"
+        ? "총급여 " + fmt(inp.salary) + "원이 기준 500만 원을 " + fmt(r.excess) + "원 초과했습니다."
+        : "소득금액 합계 " + fmt(r.incomeSum) + "원이 기준 100만 원을 " + fmt(r.excess) + "원 초과했습니다.");
+    }
+    return out;
+  }
+
+  function li(items){
+    var h = "";
+    for (var i = 0; i < items.length; i++){
+      h += "<li>" + items[i].replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</li>";
+    }
+    return h;
+  }
+
+  function render(){
+    var inp = {
+      salary: Math.max(0, num("grossSalary")),
+      pension: Math.max(0, num("pension")),
+      fin: Math.max(0, num("fin")),
+      biz: Math.max(0, num("biz")),
+      asset: Math.max(0, num("asset")),
+      relation: sel("relation"),
+      bizReg: sel("bizReg"),
+      rental: chk("rental")
+    };
+    var r = CORE.calc(inp);
+    var d = r.dep, t = r.tax;
+
+    // ── ① 건보료 피부양자 ─────────────────────────────────────
+    $("hiBadge").textContent = DEP_LABEL[d.status];
+    $("hiBadge").className = "badge " + DEP_CLASS[d.status];
+    $("hiCard").className = "vcard " + DEP_CLASS[d.status];
+    $("hiVerdict").textContent = "건보료 피부양자: " + DEP_LABEL[d.status];
+    if (d.status === "fail"){
+      $("hiDesc").textContent = "요건을 충족하지 못해 지역가입자로 전환됩니다 — 아래 이유를 확인하세요.";
+    } else if (d.status === "warn"){
+      $("hiDesc").textContent = "요건은 충족하지만 기준선에 가깝거나 조건이 바뀌면 탈락할 수 있습니다 — 아래 이유를 확인하세요.";
+    } else {
+      $("hiDesc").textContent = "합산소득 " + fmt(d.income) + "원 ≤ 기준 " + fmt(d.incomeLimit) + "원, 재산세 과표 " + fmt(d.asset) + "원 ≤ " + (d.sibling ? "1.8억 원" : "5.4억 원") + " — 요건 충족. 부양요건(가족 관계·생계)도 맞아야 합니다.";
+    }
+    $("hiReasons").innerHTML = li(hiReasons(d));
+
+    // ── ② 연말정산 부양가족 기본공제 ─────────────────────────
+    $("taxBadge").textContent = t.pass ? "가능" : "불가";
+    $("taxBadge").className = "badge " + (t.pass ? "ok" : "bad");
+    $("taxCard").className = "vcard " + (t.pass ? "ok" : "bad");
+    $("taxVerdict").textContent = "연말정산 부양가족 공제: " + (t.pass ? "가능" : "불가");
+    if (t.pass){
+      $("taxDesc").textContent = (t.basis === "salary"
+        ? "근로소득만 있으므로 총급여 " + fmt(inp.salary) + "원 ≤ 500만 원 — 소득요건 충족."
+        : "소득금액 합계 " + fmt(t.incomeSum) + "원 ≤ 100만 원 — 소득요건 충족.") + " 나이·생계·중복공제 요건을 확인하세요.";
+    } else {
+      $("taxDesc").textContent = t.basis === "salary"
+        ? "근로소득만 있는 경우 총급여 " + fmt(inp.salary) + "원 > 500만 원 — 기본공제 대상이 아닙니다."
+        : "소득금액 합계 " + fmt(t.incomeSum) + "원 > 100만 원 — 기본공제 대상이 아닙니다.";
+    }
+    $("taxReasons").innerHTML = li(taxReasons(t, inp));
+
+    // ── 핵심 숫자 4개 ────────────────────────────────────────
+    $("outIncome").textContent = fmt(d.income);
+    $("outIncomeSub").textContent = "원 · 기준 " + fmt(d.incomeLimit) + "원 " + (d.incomeOver ? "초과 " + fmt(d.excess) : "여유 " + fmt(d.room));
+    $("outAsset").textContent = fmt(d.asset);
+    $("outAssetSub").textContent = "원 · 기준 " + fmt(d.assetBaseLimit) + "원 " + (d.assetOver ? "초과" : "이하");
+    $("outTaxIncome").textContent = fmt(t.incomeSum);
+    $("outTaxIncomeSub").textContent = (t.basis === "salary" && inp.salary > 0)
+      ? "원 · 근로만 있어 총급여 " + fmt(inp.salary) + "원 기준(500만 원)"
+      : "원 · 기준 1,000,000원 " + (t.basis === "income" ? (t.pass ? "이하" : "초과") : "");
+    $("outDed").textContent = fmt(CORE.BASIC_DEDUCTION);
+    $("outDedSub").textContent = "원 · 1인당 기본공제 (" + (t.pass ? "가능" : "불가") + ")";
+
+    // ── 상세 계산표 ① 건보 ──────────────────────────────────
+    var h = "";
+    h += '<tr><td>합산소득 (근로 ' + fmt(inp.salary) + ' + 연금 ' + fmt(inp.pension) + ' + 이자·배당 ' + fmt(inp.fin) + ' + 사업·임대 ' + fmt(inp.biz) + ')</td><td class="n">' + fmt(d.income) + '원</td><td>기준 ' + fmt(d.incomeLimit) + '원 이하</td></tr>';
+    h += '<tr' + (d.incomeOver ? ' class="now"' : '') + '><td>소득요건</td><td class="n">' + (d.incomeOver ? '초과' : '충족') + '</td><td>' + (d.incomeOver ? '초과 ' + fmt(d.excess) + '원' : '여유 ' + fmt(d.room) + '원') + '</td></tr>';
+    h += '<tr' + (d.assetOver ? ' class="now"' : '') + '><td>재산세 과세표준</td><td class="n">' + fmt(d.asset) + '원</td><td>기준 ' + fmt(d.assetBaseLimit) + '원 이하' + (d.assetOver ? ' — 초과' : '') + '</td></tr>';
+    h += '<tr' + (d.bizFail ? ' class="now"' : '') + '><td>사업소득</td><td class="n">' + (d.bizFail ? '탈락' : '통과') + '</td><td>' + BIZ_LABEL[d.bizStatus] + '</td></tr>';
+    h += '<tr class="total"><td>최종 판정</td><td class="n">' + DEP_LABEL[d.status] + '</td><td>' + (d.status === "fail" ? '지역가입자로 전환' : (d.status === "warn" ? '요건 충족 · 주의' : '요건 충족')) + (d.sibling ? ' · 형제·자매 기준' : '') + '</td></tr>';
+    $("outHiTable").innerHTML = h;
+
+    // ── 상세 계산표 ② 연말정산 ──────────────────────────────
+    var x = "";
+    x += '<tr><td>근로소득 — 총급여</td><td class="n">' + fmt(inp.salary) + '원</td><td>비과세 제외</td></tr>';
+    x += '<tr><td>− 근로소득공제</td><td class="n">' + fmt(Math.max(0, inp.salary - t.earned)) + '원</td><td>소득세법 제47조 (한도 2,000만 원)</td></tr>';
+    x += '<tr><td>근로소득금액</td><td class="n">' + fmt(t.earned) + '원</td><td>총급여 − 근로소득공제</td></tr>';
+    x += '<tr><td>연금소득 — 총연금액</td><td class="n">' + fmt(inp.pension) + '원</td><td>공적연금</td></tr>';
+    x += '<tr><td>연금소득금액</td><td class="n">' + fmt(t.pensionIncome) + '원</td><td>총연금 − 연금소득공제 (소득세법 제47조의2)</td></tr>';
+    x += '<tr><td>이자·배당</td><td class="n">' + (t.finCounted > 0 ? fmt(t.finCounted) + '원' : '0원') + '</td><td>' + (inp.fin > CORE.FIN_EXCLUDE ? '2,000만 원 초과 → 전액 합산' : (inp.fin > 0 ? '2,000만 원 이하 분리과세 → 합산 제외' : '없음')) + '</td></tr>';
+    x += '<tr><td>사업·임대 소득금액</td><td class="n">' + fmt(inp.biz) + '원</td><td>필요경비 뺀 소득금액</td></tr>';
+    x += '<tr class="best"><td>소득금액 합계</td><td class="n">' + fmt(t.incomeSum) + '원</td><td>기준 ' + (t.basis === "salary" ? '총급여 5,000,000원' : '1,000,000원') + ' 이하</td></tr>';
+    x += '<tr class="' + (t.pass ? 'best' : 'now') + '"><td>최종 판정</td><td class="n">' + (t.pass ? '가능' : '불가') + '</td><td>' + (t.basis === "salary" ? '근로소득만 있는 경우 총급여 500만 원 이하' : '소득금액 합계 100만 원 이하') + '</td></tr>';
+    $("outTaxTable").innerHTML = x;
+
+    // ── 결론 한 줄 ──────────────────────────────────────────
+    $("outWin").textContent = "결론: 건보료 피부양자 " + DEP_LABEL[d.status] + " · 연말정산 부양가족 공제 " + (t.pass ? "가능" : "불가") + " — 건보는 합산소득 2,000만 원 이하·재산 5.4억 원 이하, 연말정산은 소득금액 100만 원 이하(근로만 총급여 500만 원 이하)입니다.";
+    $("outWin2").textContent = "두 제도는 보는 숫자가 다릅니다. 건보료 피부양자는 이자·배당도 전액 합산해 2,000만 원을 보고 재산세 과표도 봅니다. 연말정산은 분리과세 이자·배당(2,000만 원 이하)을 빼고 소득금액 100만 원을 봅니다. 그래서 건보는 유지되는데 연말정산 공제는 안 되는 경우가 생깁니다.";
+
+    // ── 경고·안내 ───────────────────────────────────────────
+    var warn = [];
+    if (!d.sibling && d.asset > CORE.DEP_ASSET && !d.assetOver) warn.push("재산세 과표가 5.4억 원을 넘어 소득 기준이 1,000만 원으로 낮아졌습니다. 9억 원을 넘으면 소득과 관계없이 탈락합니다.");
+    if (!d.sibling && d.asset <= CORE.DEP_ASSET && d.income > CORE.DEP_INCOME_HIGH_ASSET && !d.hardFail) warn.push("합산소득이 1,000만 원을 넘습니다 — 재산세 과표가 5.4억 원을 넘는 순간 소득 기준이 1,000만 원으로 낮아져 탈락합니다. 재산 변동을 주의하세요.");
+    if (inp.rental && inp.biz > 0) warn.push("주택임대소득은 사업자등록 여부와 관계없이 소득이 있으면 피부양자 사업소득 예외가 없습니다.");
+    if (t.salaryOnly && inp.salary > 0) warn.push("근로소득만 있어 연말정산은 총급여 500만 원 기준을 적용했습니다. 다른 소득이 섞이면 소득금액 100만 원 기준으로 바뀝니다.");
+    if (inp.fin > 0 && inp.fin <= CORE.FIN_EXCLUDE) warn.push("이자·배당 2,000만 원 이하 분리과세 소득은 연말정산 소득금액에서 빠지지만, 건보료 피부양자 합산소득에는 전액 들어갑니다.");
+    if (inp.fin > CORE.FIN_EXCLUDE) warn.push("이자·배당이 2,000만 원을 넘어 연말정산에서 전액 합산되고 금융소득종합과세 대상입니다.");
+    warn.push("나이(직계존속 60세 이상·직계비속 20세 이하)·생계·중복공제와 피부양자 부양요건(가족 관계·생계)은 별도로 확인해야 합니다.");
+    warn.push("이자·배당 1,000만 원 이하 합산 제외 조항(시행규칙 제44조)이 피부양자 소득요건에도 적용되는지는 공단 안내가 엇갈립니다 — 이 판독기는 보수적으로 전액 합산합니다.");
+    warn.push("이 판독기는 소득·재산 요건만 봅니다. 실제 자격은 국민건강보험공단(1577-1000), 공제는 회사 연말정산 담당자에게 확인하세요.");
+    var wEl = $("outWarn");
+    wEl.hidden = false;
+    wEl.innerHTML = warn.join("<br>");
+  }
+
+  var ids = ["grossSalary", "pension", "fin", "biz", "asset", "relation", "bizReg", "rental"];
+  for (var i = 0; i < ids.length; i++){
+    var el = $(ids[i]);
+    if (el && el.addEventListener){ el.addEventListener("input", render); el.addEventListener("change", render); }
+  }
+  var btn = $("judgeBtn");
+  if (btn && btn.addEventListener){
+    btn.addEventListener("click", function(){
+      render();
+      var res = $("result");
+      if (res && res.scrollIntoView) res.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # MonoCraft Tools — MonoCraft Studio (Full)
 
-> MonoCraft Studio가 운영하는 공개 웹 허브. 무료 한국형 세금·투자·부동산·실무 계산기와 영문 K-뷰티 루틴 체커 18종, 실시간 부동산·주식 실검 TOP 10 보드, 세금·돈 가이드 블로그 24편, 그리고 유료 디지털 상품(2027 달력·플래너 PDF)과 맞춤 제작 서비스. 무료 도구는 회원가입 없이 브라우저에서만 실행되며 입력값을 서버로 보내지 않습니다.
+> MonoCraft Studio가 운영하는 공개 웹 허브. 무료 한국형 세금·투자·부동산·실무 계산기와 영문 K-뷰티 루틴 체커 19종, 실시간 부동산·주식 실검 TOP 10 보드, 세금·돈 가이드 블로그 25편, 그리고 유료 디지털 상품(2027 달력·플래너 PDF)과 맞춤 제작 서비스. 무료 도구는 회원가입 없이 브라우저에서만 실행되며 입력값을 서버로 보내지 않습니다.
 >
 > A public hub by MonoCraft Studio (Korea): 18 free browser-based calculators for money, tax, real estate, office work and K-beauty routines (one English-only), a real-time Korean real-estate & stock trending board, 24 in-depth guides, plus paid digital products (2027 calendars and planners) and custom design/automation services. No sign-up, no upload, no tracking.
 
@@ -26,9 +26,9 @@ How the site is built: each tool is a single self-contained HTML file with its o
 
 ---
 
-## 2. 무료 웹툴 18종 · Free calculators (18)
+## 2. 무료 웹툴 19종 · Free calculators (19)
 
-All 18 tools are free, require no sign-up or login, and run entirely in the browser. Inputs are never sent to a server.
+All 19 tools are free, require no sign-up or login, and run entirely in the browser. Inputs are never sent to a server.
 
 ### 2.1 돈·세금·투자 · Money, tax & investing
 
@@ -92,6 +92,13 @@ All 18 tools are free, require no sign-up or login, and run entirely in the brow
     - English-only free tool for US, Singapore, Malaysia and Hong Kong shoppers: tap a skin type (Dry / Oily / Combination / Sensitive) and a concern (Acne / Dark Spots / Glass Skin / Anti-aging).
     - Outputs: (1) a 4-step routine of real 2026 Olive Young bestsellers — Cleanse → Tone & prep → Treat → Seal — each a 1-line product card with brand, product name, key ingredient, texture badge, USD price and buy links (Amazon US + Olive Young Global); (2) Est. Routine Total (sum of the 4 prices); (3) a 1-second ingredient clash check — ✅ Safe vs ❌ Don't Mix (retinol + AHA/BHA, benzoyl peroxide + retinol or vitamin C, retinoids in pregnancy, acids without SPF, daily scrub), based on AAD & KDA layering safety guidelines; (4) live Olive Young Korea (getBestList.do) and Global (best-seller) Top 10 read from data/oliveyoung_top.json, refreshed weekly by scripts/update_oliveyoung_top.py; (5) official badges only — 2026 Olive Young Awards, Dermatologist-Tested, MFDS Functional. Links to the $2.98 K-Retro 2027 calendar. Disclaimer: cosmetic education, not medical advice. No sign-up, no upload.
 
+
+### 2.5 건보료 피부양자·연말정산 부양가족 판독기 (Korean UI)
+
+19. **건보료 피부양자 & 연말정산 부양가족 판독기** — https://john-korea.github.io/dependent-health-check/
+    - Health-insurance dependent & year-end family deduction checker (Korea, 2026). Two verdicts at once from four inputs.
+    - Inputs: salary (gross), public pension, interest & dividends (pre-tax), business/rental income with business-registration and rental-income flags, property tax base, relationship (spouse/lineal vs sibling).
+    - Outputs: ① health-insurance dependent status — keep / at risk / lose — against combined income ₩20m, property tax base ₩540m (₩10m income limit above ₩540m to ₩900m; lose above ₩900m; sibling ₩180m) and the business-income rules (registered → ₩0; unregistered → up to ₩5m; rental income never excepted); ② year-end basic deduction for a dependent — eligible / not — against income amount ₩1m (gross salary ₩5m when salary only), with the 2,000만 원 separate-taxation interest/dividend exclusion.
 
 ---
 
@@ -191,7 +198,7 @@ Delivery terms: digital files via instant download or message after purchase; cu
 
 ---
 
-## 6. 블로그 가이드 24편 · Guides (blog)
+## 6. 블로그 가이드 25편 · Guides (blog)
 
 Index: https://john-korea.github.io/blog/
 
@@ -220,13 +227,14 @@ Tax, investing and real-estate guides (Korean):
 22. [배당·이자 2,000만 원 넘으면 세금·건보료 얼마나 늘까 — 2026 금융소득종합과세와 12월 말 실전 대응법](https://john-korea.github.io/blog/dividend-20m-health-insurance-2026/)
 23. [공공기관 2차 이전 174개 기관 — 세종 27개·대전 19개, 수혜 지역과 임대·세금 체크리스트](https://john-korea.github.io/blog/public-institution-relocation-2026/)
 24. [환율 1,330원대 — 미국주식 양도세는 달러가 아니라 환율이 가른다 (12월 30일 09:50 마감)](https://john-korea.github.io/blog/fx-us-stock-tax-2026/)
+25. [2026 연말정산 부양가족 공제와 건보료 피부양자 탈락 기준 한 번에 정리 (배당·임대 2,000만 원 기준)](https://john-korea.github.io/blog/dependent-health-check-2026/)
 
 ---
 
 ## 7. 자주 묻는 질문 · FAQ
 
 **Q. 무료 도구는 정말 무료인가요? / Are the tools really free?**
-A. 네. 18종 모두 무료이고 회원가입·로그인이 없습니다. Would-be ads are reserved in two slots per page (empty until enabled) and paid products/services fund the studio.
+A. 네. 19종 모두 무료이고 회원가입·로그인이 없습니다. Would-be ads are reserved in two slots per page (empty until enabled) and paid products/services fund the studio.
 
 **Q. 입력한 숫자나 PDF가 서버로 전송되나요? / Is my input uploaded?**
 A. 아니요. 계산과 PDF 처리는 브라우저 안에서만 실행되고, 새로고침하거나 탭을 닫으면 입력값은 사라집니다. 계정·자체 분석 도구·자체 쿠키가 없습니다. 사이트는 GitHub Pages가 정적 파일로 제공하며, 광고가 켜지면 Google AdSense가 광고 쿠키를 사용할 수 있습니다. 자세한 내용은 [개인정보처리방침](https://john-korea.github.io/privacy/)에 있습니다.
