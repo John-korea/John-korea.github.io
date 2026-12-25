@@ -121,6 +121,15 @@
   .y4 b{display:block;font-size:15px;line-height:1.35;color:var(--ink);letter-spacing:-.01em}
   .y4 small{display:block;font-size:11.5px;line-height:1.45;color:var(--gray);margin-top:2px}
   @media (max-width:760px){.y4{grid-template-columns:1fr 1fr}.y4>div:nth-child(2){border-right:0}.y4>div:nth-child(-n+2){border-bottom:1px solid var(--hair)}.y4 small{display:none}.y4 b{font-size:13.5px}.y4>div{padding:9px 11px}}
+  @media (max-width:480px){
+    .wrap{padding:14px 14px 48px}
+    header.site{margin-bottom:12px;padding-bottom:10px;gap:6px}
+    h1{font-size:24px;margin-bottom:6px}
+    .kicker{font-size:13.5px;margin-bottom:7px}
+    .lede{font-size:14px;line-height:1.55;margin-bottom:9px}
+    .deadline{display:flex;margin-bottom:10px;padding:6px 10px;font-size:12px;line-height:1.45}
+    .y4{margin-bottom:12px}
+  }
 </style>
 <!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
 <script type="application/ld+json">
