@@ -11,8 +11,8 @@
  "poolSize": 155,
  "categories": {
   "all": 10,
-  "realestate": 5,
-  "stock": 5
+  "realestate": 4,
+  "stock": 6
  },
  "selectionNote": "From the Korean real-time TOP 100, we publish the ten real-estate and stock keywords that our free tools, blogs or paid products answer one-to-one — ranked by score (synonyms and generic terms skipped).",
  "sourcesUsed": [
@@ -110,8 +110,8 @@
   }
  ],
  "mappingSummary": {
-  "tool": 4,
-  "blog": 4,
+  "tool": 3,
+  "blog": 5,
   "kmong": 2
  },
  "items": [
@@ -334,6 +334,37 @@
   },
   {
    "rank": 8,
+   "sourceRank": 40,
+   "key": "환율",
+   "keyword": "KRW/USD exchange rate",
+   "keywordKo": "환율",
+   "keywordI18n": {
+    "ko": "환율",
+    "en": "KRW/USD exchange rate",
+    "zh": "韩元/美元汇率"
+   },
+   "score": 2186,
+   "delta": 1036,
+   "rankDelta": 39,
+   "category": "stock",
+   "topSource": "연합뉴스 경제 RSS",
+   "topSourceShare": 1.0,
+   "news": "원/달러 환율, 연휴 앞두고 1,330원대 중반 하락",
+   "mapping": {
+    "id": "blog-fx-us-stock-tax-2026",
+    "type": "blog",
+    "typeLabel": "SEO blog",
+    "badge": "Free guide",
+    "title": "KRW/USD at 1,330 — the exchange rate, not the dollar gain, decides Korea's US-stock capital gains tax (30 Dec 09:50 KST deadline)",
+    "desc": "Korea taxes US-stock gains in won, converted at the settlement-date base rate for the purchase and the sale. Even a dollar break-even can trigger tax when the won weakens. 2026 deadline: 30 Dec 09:50 KST.",
+    "cta": "Read the FX × US-stock tax guide →",
+    "url": "https://john-korea.github.io/blog/fx-us-stock-tax-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 9,
    "sourceRank": 62,
    "key": "매출",
    "keyword": "Revenue",
@@ -364,7 +395,7 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "sourceRank": 79,
    "key": "집값",
    "keyword": "Home prices",
@@ -390,37 +421,6 @@
     "desc": "Even when home prices dip, mortgage limits move. Floating-rate metro: ₩245.5m vs pure fixed: ₩340.8m — check your limit with the 2026 H2 stress rate.",
     "cta": "Read the limit guide →",
     "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 93,
-   "key": "세금",
-   "keyword": "Taxes",
-   "keywordKo": "세금",
-   "keywordI18n": {
-    "ko": "세금",
-    "en": "Taxes",
-    "zh": "税金"
-   },
-   "score": 1158,
-   "delta": 99,
-   "rankDelta": -7,
-   "category": "realestate",
-   "topSource": "연합뉴스 경제 RSS",
-   "topSourceShare": 0.674,
-   "news": "\"국적 바꿔도 세금 못 피해\"…中, 1.6조원 부동산 재벌 실명 공개",
-   "mapping": {
-    "id": "tool-tax",
-    "type": "tool",
-    "typeLabel": "Free tool",
-    "badge": "Free calculator",
-    "title": "VAT & income tax estimator (freelancers, sole proprietors)",
-    "desc": "Enter revenue and purchases to estimate Korea VAT (general or simplified) and income tax, comparing simplified-rate, standard-rate and bookkeeping methods.",
-    "cta": "Estimate my tax →",
-    "url": "https://john-korea.github.io/tax/",
     "partner": false,
     "disclosure": null
    }

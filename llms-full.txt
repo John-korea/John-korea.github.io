@@ -1,8 +1,8 @@
 # MonoCraft Tools — MonoCraft Studio (Full)
 
-> MonoCraft Studio가 운영하는 공개 웹 허브. 무료 한국형 세금·투자·부동산·실무 계산기와 영문 K-뷰티 루틴 체커 18종, 실시간 부동산·주식 실검 TOP 10 보드, 세금·돈 가이드 블로그 23편, 그리고 유료 디지털 상품(2027 달력·플래너 PDF)과 맞춤 제작 서비스. 무료 도구는 회원가입 없이 브라우저에서만 실행되며 입력값을 서버로 보내지 않습니다.
+> MonoCraft Studio가 운영하는 공개 웹 허브. 무료 한국형 세금·투자·부동산·실무 계산기와 영문 K-뷰티 루틴 체커 18종, 실시간 부동산·주식 실검 TOP 10 보드, 세금·돈 가이드 블로그 24편, 그리고 유료 디지털 상품(2027 달력·플래너 PDF)과 맞춤 제작 서비스. 무료 도구는 회원가입 없이 브라우저에서만 실행되며 입력값을 서버로 보내지 않습니다.
 >
-> A public hub by MonoCraft Studio (Korea): 18 free browser-based calculators for money, tax, real estate, office work and K-beauty routines (one English-only), a real-time Korean real-estate & stock trending board, 23 in-depth guides, plus paid digital products (2027 calendars and planners) and custom design/automation services. No sign-up, no upload, no tracking.
+> A public hub by MonoCraft Studio (Korea): 18 free browser-based calculators for money, tax, real estate, office work and K-beauty routines (one English-only), a real-time Korean real-estate & stock trending board, 24 in-depth guides, plus paid digital products (2027 calendars and planners) and custom design/automation services. No sign-up, no upload, no tracking.
 
 Site root: https://john-korea.github.io/
 Short version: https://john-korea.github.io/llms.txt
@@ -191,7 +191,7 @@ Delivery terms: digital files via instant download or message after purchase; cu
 
 ---
 
-## 6. 블로그 가이드 23편 · Guides (blog)
+## 6. 블로그 가이드 24편 · Guides (blog)
 
 Index: https://john-korea.github.io/blog/
 
@@ -219,6 +219,7 @@ Tax, investing and real-estate guides (Korean):
 21. [2026년 귀속 맞벌이 부부 연말정산 몰아주기 전략 — 인적공제·의료비·신용카드 누구 앞으로 넣을까?](https://john-korea.github.io/blog/dual-income-year-end-2026/)
 22. [배당·이자 2,000만 원 넘으면 세금·건보료 얼마나 늘까 — 2026 금융소득종합과세와 12월 말 실전 대응법](https://john-korea.github.io/blog/dividend-20m-health-insurance-2026/)
 23. [공공기관 2차 이전 174개 기관 — 세종 27개·대전 19개, 수혜 지역과 임대·세금 체크리스트](https://john-korea.github.io/blog/public-institution-relocation-2026/)
+24. [환율 1,330원대 — 미국주식 양도세는 달러가 아니라 환율이 가른다 (12월 30일 09:50 마감)](https://john-korea.github.io/blog/fx-us-stock-tax-2026/)
 
 ---
 

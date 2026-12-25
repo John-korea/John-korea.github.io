@@ -11,8 +11,8 @@
  "poolSize": 155,
  "categories": {
   "all": 10,
-  "realestate": 5,
-  "stock": 5
+  "realestate": 4,
+  "stock": 6
  },
  "selectionNote": "从韩国实时热搜 TOP 100 的房地产·股票关键词中，选出我们的免费工具、博客或付费产品能一对一作答的 10 个，按分数公布（重复近义词与一般词已剔除）。",
  "sourcesUsed": [
@@ -110,8 +110,8 @@
   }
  ],
  "mappingSummary": {
-  "tool": 4,
-  "blog": 4,
+  "tool": 3,
+  "blog": 5,
   "kmong": 2
  },
  "items": [
@@ -334,6 +334,37 @@
   },
   {
    "rank": 8,
+   "sourceRank": 40,
+   "key": "환율",
+   "keyword": "韩元/美元汇率",
+   "keywordKo": "환율",
+   "keywordI18n": {
+    "ko": "환율",
+    "en": "KRW/USD exchange rate",
+    "zh": "韩元/美元汇率"
+   },
+   "score": 2186,
+   "delta": 1036,
+   "rankDelta": 39,
+   "category": "stock",
+   "topSource": "연합뉴스 경제 RSS",
+   "topSourceShare": 1.0,
+   "news": "원/달러 환율, 연휴 앞두고 1,330원대 중반 하락",
+   "mapping": {
+    "id": "blog-fx-us-stock-tax-2026",
+    "type": "blog",
+    "typeLabel": "SEO 博客",
+    "badge": "免费指南",
+    "title": "韩元/美元 1,330 区间 — 决定韩国投资人美股转让所得税的是汇率而非美元收益（12 月 30 日 09:50 截止）",
+    "desc": "韩国对美股转让收益按买入、卖出结算日的基准汇率分别换算为韩元，扣除 250 万韩元后按 22% 课税。即使美元收益为零，汇率上涨也可能产生税款。2026 年归属截止为 12 月 30 日 09:50。",
+    "cta": "阅读汇率×美股转让税整理 →",
+    "url": "https://john-korea.github.io/blog/fx-us-stock-tax-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 9,
    "sourceRank": 62,
    "key": "매출",
    "keyword": "营收",
@@ -364,7 +395,7 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "sourceRank": 79,
    "key": "집값",
    "keyword": "房价",
@@ -390,37 +421,6 @@
     "desc": "房价回落，贷款额度却未必相同。首都圈浮动型 2.45 亿 vs 纯固定型 3.41 亿韩元——先用 2026 下半年压力利率确认你的额度。",
     "cta": "阅读额度指南 →",
     "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 93,
-   "key": "세금",
-   "keyword": "税金",
-   "keywordKo": "세금",
-   "keywordI18n": {
-    "ko": "세금",
-    "en": "Taxes",
-    "zh": "税金"
-   },
-   "score": 1158,
-   "delta": 99,
-   "rankDelta": -7,
-   "category": "realestate",
-   "topSource": "연합뉴스 경제 RSS",
-   "topSourceShare": 0.674,
-   "news": "\"국적 바꿔도 세금 못 피해\"…中, 1.6조원 부동산 재벌 실명 공개",
-   "mapping": {
-    "id": "tool-tax",
-    "type": "tool",
-    "typeLabel": "免费工具",
-    "badge": "免费计算器",
-    "title": "增值税·综合所得税简易预测器",
-    "desc": "只需输入销售额与采购额，同时预测增值税（一般·简易）与综合所得税，比较简易费率、基准费率与记账方式。",
-    "cta": "预测我的税金 →",
-    "url": "https://john-korea.github.io/tax/",
     "partner": false,
     "disclosure": null
    }

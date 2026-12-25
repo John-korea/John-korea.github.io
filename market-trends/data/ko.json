@@ -11,8 +11,8 @@
  "poolSize": 155,
  "categories": {
   "all": 10,
-  "realestate": 5,
-  "stock": 5
+  "realestate": 4,
+  "stock": 6
  },
  "selectionNote": "한국어 실검 TOP 100에서 부동산·주식 카테고리 상위 키워드 가운데, 우리 무료 도구·블로그·유료 상품이 1:1로 바로 답할 수 있는 10개를 점수순으로 공개합니다(같은 상품에 겹치는 유사어·일반어는 제외).",
  "sourcesUsed": [
@@ -117,8 +117,8 @@
   }
  ],
  "mappingSummary": {
-  "tool": 4,
-  "blog": 4,
+  "tool": 3,
+  "blog": 5,
   "kmong": 2
  },
  "items": [
@@ -341,6 +341,37 @@
   },
   {
    "rank": 8,
+   "sourceRank": 40,
+   "key": "환율",
+   "keyword": "환율",
+   "keywordKo": "환율",
+   "keywordI18n": {
+    "ko": "환율",
+    "en": "KRW/USD exchange rate",
+    "zh": "韩元/美元汇率"
+   },
+   "score": 2186,
+   "delta": 1036,
+   "rankDelta": 39,
+   "category": "stock",
+   "topSource": "연합뉴스 경제 RSS",
+   "topSourceShare": 1.0,
+   "news": "원/달러 환율, 연휴 앞두고 1,330원대 중반 하락",
+   "mapping": {
+    "id": "blog-fx-us-stock-tax-2026",
+    "type": "blog",
+    "typeLabel": "SEO 블로그",
+    "badge": "무료 가이드",
+    "title": "환율 1,330원대 — 미국주식 양도세는 달러가 아니라 환율이 가른다 (12월 30일 09:50 마감)",
+    "desc": "원/달러 환율이 오르면 달러로 본전이어도 미국주식 양도세가 나옵니다. 매수·매도 결제일 기준환율로 원화 환산, 250만 원 공제, 12월 30일 09:50 마감을 숫자로 정리했습니다.",
+    "cta": "환율×미국주식 양도세 정리 읽기 →",
+    "url": "https://john-korea.github.io/blog/fx-us-stock-tax-2026/",
+    "partner": false,
+    "disclosure": null
+   }
+  },
+  {
+   "rank": 9,
    "sourceRank": 62,
    "key": "매출",
    "keyword": "매출",
@@ -371,7 +402,7 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "sourceRank": 79,
    "key": "집값",
    "keyword": "집값",
@@ -397,37 +428,6 @@
     "desc": "집값이 꺾여도 대출 한도는 그대로가 아닙니다. 수도권 변동형 2억 4,554만 원 vs 순수 고정형 3억 4,082만 원 — 2026년 하반기 스트레스 금리로 내 한도를 먼저 확인하세요.",
     "cta": "대출 한도 가이드 읽기 →",
     "url": "https://john-korea.github.io/blog/stress-dsr-2026-mortgage-guide/",
-    "partner": false,
-    "disclosure": null
-   }
-  },
-  {
-   "rank": 10,
-   "sourceRank": 93,
-   "key": "세금",
-   "keyword": "세금",
-   "keywordKo": "세금",
-   "keywordI18n": {
-    "ko": "세금",
-    "en": "Taxes",
-    "zh": "税金"
-   },
-   "score": 1158,
-   "delta": 99,
-   "rankDelta": -7,
-   "category": "realestate",
-   "topSource": "연합뉴스 경제 RSS",
-   "topSourceShare": 0.674,
-   "news": "\"국적 바꿔도 세금 못 피해\"…中, 1.6조원 부동산 재벌 실명 공개",
-   "mapping": {
-    "id": "tool-tax",
-    "type": "tool",
-    "typeLabel": "무료 웹툴",
-    "badge": "무료 계산기",
-    "title": "부가세·종합소득세 간편 예측기",
-    "desc": "매출과 매입만 넣으면 부가세(일반·간이과세)와 종합소득세를 함께 예측합니다. 단순경비율·기준경비율·장부 방식을 비교하고 8단계 누진세율과 지방소득세까지 한 화면에.",
-    "cta": "내 세금 예측하기 →",
-    "url": "https://john-korea.github.io/tax/",
     "partner": false,
     "disclosure": null
    }

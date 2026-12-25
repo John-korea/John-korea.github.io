@@ -4,7 +4,7 @@
 >
 > A public hub by MonoCraft Studio: 18 free browser tools — Korean money, tax, real-estate and office calculators plus an English K-beauty routine & ingredient-conflict checker — a real-time Korean real-estate & stock trending board, and paid digital products (2027 calendars and planners) and custom design/automation services. Every free tool runs entirely in your browser — no sign-up, no upload, no tracking.
 
-Site: https://john-korea.github.io/ · Language: 한국어 · English · 中文 (trend board) · Updated: 2026-12-24
+Site: https://john-korea.github.io/ · Language: 한국어 · English · 中文 (trend board) · Updated: 2026-12-25
 
 ## 무료 웹툴 18종 · Free calculators (no sign-up, runs in your browser)
 
@@ -56,7 +56,7 @@ Site: https://john-korea.github.io/ · Language: 한국어 · English · 中文 
 
 ## 블로그 · Guides
 
-- [MonoCraft Tools 블로그 (전체 글)](https://john-korea.github.io/blog/): 2026 연말정산·미국주식 양도세·배당 건보료·월세·경매·DSR·퇴직금·배달앱 마진 등 세금·돈 계산 가이드 23편.
+- [MonoCraft Tools 블로그 (전체 글)](https://john-korea.github.io/blog/): 2026 연말정산·미국주식 양도세·배당 건보료·월세·경매·DSR·퇴직금·배달앱 마진 등 세금·돈 계산 가이드 24편.
 
 ## 사이트 정보 · Site info
 
