@@ -472,11 +472,13 @@
   (function(){
     var el = document.getElementById("convDday");
     if (!el) return;
+    var end = Date.UTC(2026, 11, 31, 7, 0, 0); // 마감 시각(UTC)
+    var KST = 9 * 3600000, DAY = 86400000;
     function tick(){
-      var end = Date.UTC(2026, 11, 31, 7, 0, 0);
-      var left = end - Date.now();
-      if (left <= 0) { el.textContent = "마감"; return; }
-      el.textContent = "D-" + Math.ceil(left / 86400000);
+      var now = Date.now();
+      if (now >= end) { el.textContent = "마감"; return; }
+      var days = Math.floor((end + KST) / DAY) - Math.floor((now + KST) / DAY); // KST 달력 날짜 차이
+      el.textContent = days > 0 ? "D-" + days : "D-day";
     }
     tick();
     if (typeof setInterval === "function") setInterval(tick, 60000);
