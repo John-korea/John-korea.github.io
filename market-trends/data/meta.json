@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-26T04:02:18Z",
- "updatedAtKst": "2026-12-26 13:02 KST",
+ "updatedAt": "2026-12-27T04:04:36Z",
+ "updatedAtKst": "2026-12-27 13:04 KST",
  "langs": {
   "ko": {
    "ok": true,
@@ -8,21 +8,21 @@
    "top3": [
     {
      "rank": 1,
-     "keyword": "코스피",
+     "keyword": "부동산",
      "score": 10000,
-     "mappedTo": "kmong-923173"
+     "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 2,
      "keyword": "반도체",
-     "score": 8084,
+     "score": 9518,
      "mappedTo": "blog-semiconductor-tax-surplus-2026"
     },
     {
      "rank": 3,
-     "keyword": "부동산",
-     "score": 7319,
-     "mappedTo": "tool-auction-tax"
+     "keyword": "한은",
+     "score": 6928,
+     "mappedTo": "tool-dsr"
     }
    ]
   },
@@ -32,21 +32,21 @@
    "top3": [
     {
      "rank": 1,
-     "keyword": "KOSPI",
+     "keyword": "Real estate",
      "score": 10000,
-     "mappedTo": "kmong-923173"
+     "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 2,
      "keyword": "Semiconductors",
-     "score": 8084,
+     "score": 9518,
      "mappedTo": "blog-semiconductor-tax-surplus-2026"
     },
     {
      "rank": 3,
-     "keyword": "Real estate",
-     "score": 7319,
-     "mappedTo": "tool-auction-tax"
+     "keyword": "Bank of Korea",
+     "score": 6928,
+     "mappedTo": "tool-dsr"
     }
    ]
   },
@@ -56,21 +56,21 @@
    "top3": [
     {
      "rank": 1,
-     "keyword": "KOSPI 指数",
+     "keyword": "房地产",
      "score": 10000,
-     "mappedTo": "kmong-923173"
+     "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 2,
      "keyword": "半导体",
-     "score": 8084,
+     "score": 9518,
      "mappedTo": "blog-semiconductor-tax-surplus-2026"
     },
     {
      "rank": 3,
-     "keyword": "房地产",
-     "score": 7319,
-     "mappedTo": "tool-auction-tax"
+     "keyword": "韩国银行",
+     "score": 6928,
+     "mappedTo": "tool-dsr"
     }
    ]
   }
