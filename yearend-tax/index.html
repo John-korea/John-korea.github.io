@@ -393,6 +393,9 @@
     .conv h3 em{font-style:normal;color:var(--accent,#9e4d33)}
     .conv .sub{margin:0 0 12px;font-size:13.5px;line-height:1.6;color:var(--ink-soft,#343438)}
     .conv .sub b{color:var(--ink,#161618)}
+    .conv .gain{margin:0 0 12px;padding:10px 12px;background:#fdf1ec;border-left:4px solid var(--accent,#9e4d33);
+      font-size:14.5px;font-weight:700;line-height:1.5;color:var(--ink,#161618);letter-spacing:-.01em}
+    .conv .gain b{color:var(--accent,#9e4d33);font-weight:800}
     .conv ol.cmp{list-style:none;margin:0 0 10px;padding:0;border-top:1px solid var(--hair,#dad7d0)}
     .conv ol.cmp li{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--hair,#dad7d0)}
     .conv ol.cmp .no{grid-row:1 / span 3;font-size:21px;font-weight:800;line-height:1.25;color:var(--accent,#9e4d33)}
@@ -425,6 +428,7 @@
       .conv .ck{margin-bottom:6px;font-size:11.5px;padding:3px 9px}
       .conv h3{font-size:16px;line-height:1.36}
       .conv .sub{font-size:12px;line-height:1.45;margin-bottom:6px}
+      .conv .gain{padding:7px 9px;font-size:12.5px;line-height:1.42;margin-bottom:7px}
       .conv ol.cmp li{grid-template-columns:22px 1fr;gap:1px 7px;padding:7px 0}
       .conv ol.cmp .no{font-size:17px}
       .conv ol.cmp .pt{font-size:13.5px;line-height:1.4}
@@ -440,32 +444,33 @@
     }
   </style>
   <section class="conv" id="paidCompare" aria-labelledby="paidCompare-h">
-    <p class="ck">지금 보신 건 단순 예상치입니다</p>
-    <h3 id="paidCompare-h">같은 금액을 넣어도 <em>3가지를 더 계산</em>하면 결과가 달라집니다 — 무료 웹 vs 10,000원 엑셀</h3>
-    <p class="sub">위 숫자는 <b>1회성 단순 계산</b>입니다 — 새로고침하면 입력값이 사라집니다. 유료 엑셀(10,000원)은 내 숫자를 저장하고 아래 3가지를 자동 계산합니다.</p>
+    <p class="ck">지금 보신 건 단순 예상치입니다 · 12/31 16시 마감 <span class="dday" id="convDday">D-3</span></p>
+    <h3 id="paidCompare-h">12/31 마감 전, <em>놓치면 날아가는 환급</em>이 남아 있습니다 — 10,000원 엑셀+체크리스트</h3>
+    <p class="sub">위 <b id="convAdd">+544,500원</b>은 연금·고향사랑·카드·월세 <b>4개 항목만</b> 계산한 1회성 단순 계산입니다 — 새로고침하면 입력값이 사라집니다. 10,000원 엑셀은 내 원천징수영수증 숫자를 저장하고 아래 3가지를 자동으로 계산합니다.</p>
+    <p class="gain">12/31 마감 전에 <b>추가로 환급 챙기는 항목 자동 체크</b> + <b>증빙 서류 체크리스트</b> — 자동계산 엑셀 5시트 · 전자책 28쪽 · 서류 31항목</p>
     <ol class="cmp" aria-label="무료 웹 계산기와 유료 엑셀의 결정적 차이 3가지">
       <li>
         <span class="no" aria-hidden="true">1</span>
-        <p class="pt"><span class="lab">유료 엑셀</span>맞벌이 부부 <b>인적공제·의료비 몰아주기</b> — 남편(A안) vs 아내(B안) 합계 환급액 자동 비교</p>
+        <p class="pt"><span class="lab">유료 엑셀</span>맞벌이 부부 <b>공제 몰아주기</b> — 남편(A안) vs 아내(B안) 합계 환급액 자동 비교</p>
         <p class="fr"><span class="lab2">무료 웹</span>한 사람 기준만 계산 — 부부 합계·유리한 쪽은 알려 주지 않음</p>
-        <p class="dt">기본공제·자녀세액·카드 한도 자녀 가산을 누구에게 몰아줄지 합계 환급으로 비교 + 의료비·교육비 ‘결제한 사람 몫’ 체크</p>
+        <p class="dt">기본공제(인적공제)·자녀세액·카드 한도 자녀 가산을 누구에게 몰아줄지 합계 환급으로 비교 + 의료비·교육비 ‘결제한 사람 몫’ 체크</p>
       </li>
       <li>
         <span class="no" aria-hidden="true">2</span>
-        <p class="pt"><span class="lab">유료 엑셀</span>신용카드 vs 체크카드 <b>황금비율</b> — 12/31 16시 마감(<span class="dday" id="convDday">D-6</span>), 체크카드로 얼마를 옮길지 자동 계산</p>
+        <p class="pt"><span class="lab">유료 엑셀</span>신용카드 vs 체크카드 <b>황금비율</b> — 이미 쓴 신용카드를 체크카드로 옮기면 얼마 더 돌려받는지 자동 계산</p>
         <p class="fr"><span class="lab2">무료 웹</span>추가 결제 금액만 계산 — 이미 쓴 신용카드를 체크로 바꾸는 계산은 없음</p>
         <p class="dt">총급여 25% 문턱까지 남은 돈·기본한도 잔여를 넣으면 늘어나는 소득공제·세금 감소 효과가 나옵니다</p>
       </li>
       <li>
         <span class="no" aria-hidden="true">3</span>
-        <p class="pt"><span class="lab">유료 엑셀</span>회사 제출 전 <b>놓친 공제 18항목</b> 최종 체크리스트</p>
-        <p class="fr"><span class="lab2">무료 웹</span>연금·카드·월세 일부만 계산 — 의료비·교육비·보험료·기부금은 빠짐</p>
+        <p class="pt"><span class="lab">유료 엑셀</span>회사에 낼 서류 최종 점검 — <b>놓친 공제 18항목</b> + <b>증빙 서류 31항목</b> 체크리스트</p>
+        <p class="fr"><span class="lab2">무료 웹</span>연금·고향사랑·카드·월세 4개만 계산 — 의료비·교육비·보험료·일반 기부금은 빠짐</p>
         <p class="dt">소득공제 8 + 세액공제 10 = 18개 공제 항목 정리 + 서류 체크리스트 31항목(간소화에 안 나오는 영수증 8종)</p>
       </li>
     </ol>
     <p class="plus">그 밖에 유료 엑셀에만 있는 것 — <b>공제항목별 저장</b> · <b>절세 시뮬레이션</b>(연금·고향사랑·카드 전환 금액 바꿔 보기) · <b>한눈 리포트</b>(예상 환급액·실효세율·한계세율) · <b>가이드 PDF 28쪽</b> + 자동계산 엑셀 5시트</p>
     <div class="cf">
-      <a class="cbtn" href="https://kmong.com/gig/951406" rel="noopener">내 세금 더 아끼는 엑셀 바로 받기 (10,000원) →</a>
+      <a class="cbtn" href="https://kmong.com/gig/951406" rel="noopener">12/31 전 내 환급 더 챙기기 — 엑셀+체크리스트 (10,000원) →</a>
       <span class="cn">크몽 8호 · 결제 후 크몽 메시지로 전달 · 자동계산 엑셀 5시트(수식 포함) + 전자책 PDF 28쪽</span>
     </div>
   </section>
@@ -1021,6 +1026,8 @@
     var now = r.now, after = r.after, d = r.diff;
 
     $("outAdd").textContent = "+" + won(r.addTaxSave);
+    var convAdd = $("convAdd");
+    if (convAdd) convAdd.textContent = $("outAdd").textContent;
     $("outTaxNow").textContent = won(now.totalTax);
     $("outTaxAfter").textContent = won(after.totalTax);
     $("outMarginal").textContent = pct(now.marginal);
