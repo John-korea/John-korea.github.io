@@ -57,7 +57,7 @@ Site: https://john-korea.github.io/ · Language: 한국어 · English · 中文 
 
 ## 블로그 · Guides
 
-- [MonoCraft Tools 블로그 (전체 글)](https://john-korea.github.io/blog/): 2026 연말정산·미국주식 양도세·배당 건보료·월세·경매·DSR·퇴직금·배달앱 마진 등 세금·돈 계산 가이드 25편.
+- [MonoCraft Tools 블로그 (전체 글)](https://john-korea.github.io/blog/): 2026 연말정산·미국주식 양도세·배당 건보료·월세·경매·DSR·퇴직금·배달앱 마진 등 세금·돈 계산 가이드 26편.
 
 ## 사이트 정보 · Site info
 
