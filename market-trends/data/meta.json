@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-29T04:04:34Z",
- "updatedAtKst": "2026-12-29 13:04 KST",
+ "updatedAt": "2026-12-30T04:10:26Z",
+ "updatedAtKst": "2026-12-30 13:10 KST",
  "langs": {
   "ko": {
    "ok": true,
@@ -9,19 +9,19 @@
     {
      "rank": 1,
      "keyword": "코스피",
-     "score": 9496,
+     "score": 6684,
      "mappedTo": "kmong-923173"
     },
     {
      "rank": 2,
      "keyword": "부동산",
-     "score": 6419,
+     "score": 4994,
      "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 3,
      "keyword": "반도체",
-     "score": 4114,
+     "score": 3093,
      "mappedTo": "blog-semiconductor-tax-surplus-2026"
     }
    ]
@@ -33,19 +33,19 @@
     {
      "rank": 1,
      "keyword": "KOSPI",
-     "score": 9496,
+     "score": 6684,
      "mappedTo": "kmong-923173"
     },
     {
      "rank": 2,
      "keyword": "Real estate",
-     "score": 6419,
+     "score": 4994,
      "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 3,
      "keyword": "Semiconductors",
-     "score": 4114,
+     "score": 3093,
      "mappedTo": "blog-semiconductor-tax-surplus-2026"
     }
    ]
@@ -57,19 +57,19 @@
     {
      "rank": 1,
      "keyword": "KOSPI 指数",
-     "score": 9496,
+     "score": 6684,
      "mappedTo": "kmong-923173"
     },
     {
      "rank": 2,
      "keyword": "房地产",
-     "score": 6419,
+     "score": 4994,
      "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 3,
      "keyword": "半导体",
-     "score": 4114,
+     "score": 3093,
      "mappedTo": "blog-semiconductor-tax-surplus-2026"
     }
    ]
