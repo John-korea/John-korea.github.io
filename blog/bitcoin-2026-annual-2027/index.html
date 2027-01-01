@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비트코인 17년 만에 첫 2년 연속 하락 — 2026년 −43.64%, &quot;오늘부터 코인 세금&quot;? 2029년 유예 총정리</title>
+<meta name="description" content="비트코인이 2026년 43.64% 하락해 2009년 등장 이후 처음으로 2년 연속 내렸습니다. 2025·2026년 수익률과 4분기 −41%의 이유, 그리고 2027년 1월 1일부터 달라지는 것(코인 세금은 2029년으로 유예, 거래소 자료 제출은 오늘부터)을 숫자로 정리했습니다.">
+<link rel="canonical" href="https://john-korea.github.io/blog/bitcoin-2026-annual-2027/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:title" content="비트코인 17년 만에 첫 2년 연속 하락 — 2026년 −43.64%, &quot;오늘부터 코인 세금&quot;? 2029년 유예 총정리">
+<meta property="og:description" content="비트코인이 2026년 43.64% 하락해 2009년 등장 이후 처음으로 2년 연속 내렸습니다. 2025·2026년 수익률과 4분기 −41%의 이유, 그리고 2027년 1월 1일부터 달라지는 것(코인 세금은 2029년으로 유예, 거래소 자료 제출은 오늘부터)을 숫자로 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://john-korea.github.io/blog/bitcoin-2026-annual-2027/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#343438; --gray:#63625e; --faint:#dad7d0;
+    --hair:#dad7d0; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper); color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:40px;gap:14px;flex-wrap:wrap}
+  .brand{font:600 15px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand a{text-decoration:none}
+  .brand span{color:var(--accent)}
+  nav.top{display:flex;gap:16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+  nav.top a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  nav.top a:hover{color:var(--ink);border-bottom-color:var(--accent-l)}
+  h1{font:400 clamp(28px,3.6vw,38px)/1.18 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0 0 12px;letter-spacing:-.015em}
+  h2{font:400 clamp(21px,2.4vw,26px)/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:40px 0 10px;letter-spacing:-.01em}
+  h3{font:600 17px/1.4 inherit;margin:26px 0 6px}
+  .lede{color:var(--ink-soft);font-size:17px;margin:0 0 22px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 32px;font-size:11px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--gray)}
+  .meta span{border:1px solid var(--faint);padding:5px 9px}
+  p,li{color:var(--ink-soft)}
+  ul,ol{padding-left:22px}
+  li{margin:5px 0}
+  hr{border:0;border-top:1px solid var(--hair);margin:40px 0}
+  strong{color:var(--ink)}
+  li>strong:first-child{display:block;margin-bottom:4px}
+  blockquote{margin:22px 0;padding:14px 18px;border-left:2px solid var(--accent-l);background:#fff;color:var(--ink-soft)}
+  blockquote p{margin:0}
+  code{background:#f2efe9;padding:1px 5px;border-radius:3px;font-size:.92em;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px;background:#fff;table-layout:fixed}
+  th,td{border:1px solid var(--hair);padding:9px 11px;text-align:left;word-break:keep-all;overflow-wrap:normal}
+  th{background:#f6f3ed;font-weight:600;color:var(--ink)}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  td.n,td.nw{white-space:nowrap}
+  p.tnote{font-size:12.5px;color:var(--gray);line-height:1.55;margin:-10px 0 20px}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px 0}
+  .tbl table{margin:0}
+  @media (max-width:480px){
+    table{font-size:12.5px;margin:16px 0}
+    th,td{padding:7px 7px}
+    p.tnote{margin:-8px 0 16px}
+    .tbl{margin:16px 0}
+    .tbl table{min-width:560px;margin:0}
+  }
+  .ad{margin:34px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:0 12px}
+  .key-box{margin:22px 0 30px;padding:20px 22px;border:2px solid var(--ink);background:#fffdf9}
+  .key-box .kb-t{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--accent);margin:0 0 10px}
+  .key-box ul{margin:0;padding-left:20px}
+  .key-box li{margin:8px 0;color:var(--ink);font-weight:600;line-height:1.6}
+  .key-box li strong{font-weight:800}
+  .tool-cta{display:block;border:1px solid var(--accent);background:#fffdf9;padding:18px 20px;margin:22px 0;text-decoration:none}
+  .tool-cta .kk{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+  .tool-cta .tt{font-size:17px;font-weight:700;color:var(--ink);line-height:1.4}
+  .tool-cta p{margin:6px 0 0;font-size:13.5px}
+  footer.site{margin-top:56px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer.site a{text-decoration:none;border-bottom:1px solid var(--faint)}
+  .note{font-size:13px;color:var(--gray)}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "비트코인 17년 만에 첫 2년 연속 하락 — 2026년 −43.64%, \"오늘부터 코인 세금\"? 2029년 유예 총정리",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "ko",
+  "author": {"@type": "Organization", "name": "MonoCraft Studio"},
+  "publisher": {"@type": "Organization", "name": "MonoCraft Studio"},
+  "mainEntityOfPage": "https://john-korea.github.io/blog/bitcoin-2026-annual-2027/"
+}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KZ7709KJ2F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KZ7709KJ2F');
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      var host = (a.hostname || "").toLowerCase().replace(/^www\./, "");
+      var ch = null;
+      if (/(^|\.)kmong\.com$/.test(host)) ch = "kmong";
+      else if (/(^|\.)gumroad\.com$/.test(host)) ch = "gumroad";
+      else if (/(^|\.)amazon\.com$/.test(host)) ch = "amazon";
+      else if (/(^|\.)oliveyoung\.com$/.test(host)) ch = "oliveyoung";
+      if (!ch) return;
+      gtag("event", "outbound_cta_click", {cta_channel: ch, link_url: a.href, page_path: location.pathname});
+    }, true);
+  </script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="brand"><a href="/">Mono<span>·</span>Craft Studio</a></div>
+    <nav class="top" aria-label="주요 메뉴"><a href="/">도구</a><a href="/blog/">블로그</a><a href="/about/">소개</a><a href="/privacy/">개인정보</a></nav>
+  </header>
+
+  <div class="k" style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9e4d33">가상자산 · 비트코인 · 세금 · 한국어</div>
+
+  <h1>비트코인 17년 만에 첫 2년 연속 하락 — 2026년 −43.64%, "오늘부터 코인 세금"? 2029년 유예 총정리</h1>
+  <p class="meta"><span>2027-01-01</span><span>비트코인 · 가상자산 과세 · 2026 결산</span><span>11분</span></p>
+  <p class="lede">2026년 마지막 날, 비트코인은 처음 보는 기록을 남겼습니다. <strong>2년 연속 해마다 내린 것</strong>입니다. 달러로는 −43.64%, 원화로는 −47.9%(업비트 1비트 6,675만 원). 그리고 오늘, 2027년 1월 1일은 많은 분이 “코인 세금이 시작되는 날”로 알고 있던 날입니다. 결론부터 말하면 <strong>과세는 2029년 1월 1일로 2년 유예</strong>됐고, 오늘부터 시작되는 것은 <strong>거래소의 거래자료 제출</strong>입니다. 2026년 결산 숫자와 2027년 1월 1일 달라지는 것을 정리했습니다.</p>
+
+  <div class="key-box" aria-label="핵심 요약">
+    <div class="kb-t">핵심 요약</div>
+    <ul>
+      <li><strong>2년 연속 하락은 처음</strong> — 비트코인은 2026년에 달러로 <strong>43.64%</strong> 내렸습니다. 2025년(−6.34%)에 이어 두 해 연속 마이너스로, 2009년 등장 뒤 처음입니다. 2026년 말 가격은 <strong>4만 9,323달러</strong>입니다.</li>
+      <li><strong>원화로 보면 더 아픕니다(−47.9%)</strong> — 원화가 강해지면서(1,439원 → 1,326원) 업비트 기준 1비트는 1억 2,807만 원에서 <strong>6,675만 원</strong>으로 줄었습니다.</li>
+      <li><strong>“오늘부터 코인 세금”은 사실이 아닙니다</strong> — 가상자산 과세는 2026년 12월 22일 공포된 소득세법 개정으로 <strong>2029년 1월 1일</strong>로 2년 미뤄졌습니다. 다만 거래소가 거래자료를 국세청에 내는 일은 <strong>2027년 1월 1일(오늘)부터</strong> 시작됩니다.</li>
+    </ul>
+  </div>
+
+  <h2>한눈에 보는 숫자 (검증 표)</h2>
+  <table>
+    <colgroup><col style="width:23%"><col style="width:39%"><col style="width:38%"></colgroup>
+    <thead><tr><th>항목</th><th>값</th><th>출처·기준</th></tr></thead>
+    <tbody>
+      <tr><td>2026년 연간 수익률</td><td><strong>−43.64%</strong></td><td>CoinGlass 2027-01-01 결산 · 역대 4번째 낙폭</td></tr>
+      <tr><td>2025년 연간 수익률</td><td><strong>−6.34%</strong></td><td>CoinGlass</td></tr>
+      <tr><td>과거 하락 해</td><td>2014년 −57.53%, 2018년 −73.56%, 2022년 −64.27%</td><td>CoinGlass</td></tr>
+      <tr><td>2026년 말 가격</td><td><strong>$49,323</strong> (UTC 0시 기준)</td><td>CoinGlass·JinaCoin</td></tr>
+      <tr><td>2025년 말 가격</td><td>$87,509</td><td>같음</td></tr>
+      <tr><td>2026년 최고·최저</td><td>$97,964(1월) · $40,788(12월)</td><td>CoinGlass</td></tr>
+      <tr><td>2026년 4분기·12월</td><td>−40.97% · −17.15%</td><td>CoinGlass</td></tr>
+      <tr><td>알트코인 2026년</td><td>이더리움 −46.15%, 리플 −59.0%, 솔라나 −51.9%</td><td>CoinGlass·비즈니스포스트</td></tr>
+      <tr><td>미국 현물 ETF 자금</td><td>2025년 +209억 달러 → 2026년 <strong>−73.3억 달러</strong></td><td>비즈니스포스트(코인베이스)</td></tr>
+      <tr><td>가상자산 시가총액</td><td>2026년 약 <strong>1조 2,000억 달러</strong> 감소</td><td>야후파이낸스(연합인포맥스)</td></tr>
+      <tr><td>업비트 원화 1비트</td><td>2025-12-31 종가 128,067,000원 → 2026-12-31 종가 <strong>66,748,000원</strong> (−47.9%)</td><td>업비트 시세</td></tr>
+      <tr><td>2027-01-01 18시 23분</td><td>업비트 66,758,000원 · 바이낸스 $49,474 (원화가 약 1.1% 높음)</td><td>업비트·바이낸스·코수니</td></tr>
+      <tr><td>가상자산 과세 시행</td><td><strong>2029-01-01</strong> (종전 2027-01-01)</td><td>소득세법 부칙(법률 제22151호, 2026-12-22 공포)</td></tr>
+      <tr><td>세율·공제</td><td>20% + 지방소득세 2% = <strong>22%</strong>, 연 <strong>250만 원</strong> 공제</td><td>소득세법 제64조의3·제84조</td></tr>
+      <tr><td>거래소 자료 제출</td><td><strong>2027-01-01부터</strong> 반기 단위</td><td>소득세법 제164조의4·부칙 제12조</td></tr>
+    </tbody>
+  </table>
+
+  <h2>1. 무슨 일이 일어났나</h2>
+  <p>2026년의 마지막 날, 비트코인은 처음 보는 기록을 남겼습니다. <strong>2년 연속 해마다 내린 것</strong>입니다.</p>
+  <p>2009년 비트코인이 등장한 뒤로, 가격이 떨어진 해는 2014년(마운트곡스 해킹·파산), 2018년(신규 코인 발행 거품 붕괴), 2022년(FTX 파산) 세 번뿐이었습니다. 그리고 그 세 번 모두 <strong>이듬해에 다시 올랐습니다</strong>(상승률 34~156%). “떨어지면 사라”는 말이 시장에 자리 잡은 이유입니다. 그런데 2025년 −6.34%에 이어 2026년에도 −43.64%로 내리면서, 이번에는 그 공식이 깨졌습니다.</p>
+
+  <h3>2026년 한 해 — 9월까지는 반등, 10월부터 무너졌다</h3>
+  <table>
+    <colgroup><col style="width:26%"><col style="width:20%"><col style="width:54%"></colgroup>
+    <thead><tr><th>시점</th><th class="n">가격(달러)</th><th>그 해 흐름</th></tr></thead>
+    <tbody>
+      <tr><td>2025년 말</td><td class="n">87,509</td><td>2025년 −6.34%</td></tr>
+      <tr><td>2026년 6월 말</td><td class="n">58,559</td><td>상반기 −33.1%</td></tr>
+      <tr><td>2026년 9월 말</td><td class="n">83,554</td><td>7~9월 +42.68%, 여기까지는 −4.5%</td></tr>
+      <tr><td>2026년 12월 말</td><td class="n">49,323</td><td>4분기 −40.97%, 12월 −17.15%</td></tr>
+    </tbody>
+  </table>
+  <p>1월에 9만 7,964달러까지 올랐다가 12월에는 4만 788달러까지 내렸습니다. 고점과 저점의 차이가 1년 안에 절반이 넘었습니다.</p>
+
+  <h3>왜 10월부터 무너졌나 — 세 가지가 겹쳤다</h3>
+  <ul>
+    <li><strong>규제 기대가 꺾였다</strong>가상자산 시장 규제 체계를 명확히 하는 미국의 클래리티(Clarity) 법안이 10월 말 상원에서 부결됐습니다. 기관투자자들의 시장 참여 확대 기대가 한풀 꺾였습니다.</li>
+    <li><strong>금리가 올랐다</strong>미국 연준이 12월 9일 기준금리를 0.25%포인트 올려 연 4.00~4.25%로 정했습니다. 금리가 오르면 이자를 주지 않는 비트코인의 매력은 낮아집니다. 12월 30일 공개된 연준 회의록에서는 위원 대부분이 <strong>내년(2027년) 추가 인상</strong>에 무게를 실었습니다.</li>
+    <li><strong>AI·양자컴퓨터 해킹 우려</strong>12월에는 “AI와 양자컴퓨터가 비트코인의 암호 체계를 예상보다 빨리 무력화할 수 있다”는 공포가 번졌습니다. 비트코인은 이달 초 4만 달러대 초반까지 밀렸고, 12월 한 달에만 17% 넘게 빠졌습니다.</li>
+  </ul>
+  <p>여기에 <strong>미국 비트코인 현물 ETF에서 돈이 빠져나온 것</strong>도 하락을 키웠습니다. 2025년에는 209억 달러가 들어왔는데, 2026년에는 73억 3,000만 달러가 순유출됐습니다. 2024년 1월 ETF 출시 뒤 첫 연간 순유출입니다. 11월 한 달에만 65억 달러가 빠져나가며 월간 기준 최대 순유출을 기록했습니다.</p>
+  <p>그 결과 2026년 한 해 가상자산 시장에서 사라진 시가총액은 약 <strong>1조 2,000억 달러</strong>로 추산됩니다. 이더리움(−46.15%)·리플(−59.0%)·솔라나(−51.9%)는 비트코인보다 더 많이 빠졌습니다.</p>
+
+  <h3>원화로 보면 −47.9% — 환율이 낙폭을 4%포인트 더 키웠다</h3>
+  <p>같은 비트코인이라도 원화로 보면 낙폭이 더 큽니다.</p>
+  <div class="tbl">
+  <table>
+    <colgroup><col style="width:26%"><col style="width:24%"><col style="width:24%"><col style="width:26%"></colgroup>
+    <thead><tr><th>구분</th><th class="n">2025년 12월 31일</th><th class="n">2026년 12월 31일</th><th class="n">한 해 변화</th></tr></thead>
+    <tbody>
+      <tr><td>달러 가격</td><td class="n">$87,509</td><td class="n">$49,323</td><td class="n">−43.64%</td></tr>
+      <tr><td>원/달러 환율</td><td class="n">1,439.0원</td><td class="n">1,325.9원</td><td class="n">−7.9% (원화 강세)</td></tr>
+      <tr><td>업비트 원화 1비트</td><td class="n">128,067,000원</td><td class="n">66,748,000원</td><td class="n"><strong>−47.9%</strong> (−6,131만 원)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>달러로는 43.64% 내렸는데, 원화가 달러보다 8.5% 강해진 탓에 원화로 바꾸면 47.9% 하락입니다. 미국주식 양도세를 계산할 때 결제일 환율이 세금을 가르는 것처럼(<a href="/blog/fx-us-stock-tax-2026/">환율과 미국주식 양도세</a>), 코인도 원화 시세로 계산하면 이 환율 효과가 그대로 들어옵니다.</p>
+
+
+  <h2>2. 내게 미치는 영향 — 세금: 2027년에는 코인 세금이 0원이다</h2>
+  <p>지금 검색이 몰리는 가장 큰 이유는 <strong>“올해 1월 1일부터 코인에 세금이 붙는다”</strong>는 기억 때문입니다. 이 기억은 2026년 12월 22일에 바뀌었습니다.</p>
+
+  <h3>결론 — 과세는 2029년 1월 1일부터</h3>
+  <p>국회는 2026년 12월 2일 본회의에서 가상자산 소득 과세를 2년 더 미루는 소득세법 개정안을 통과시켰고, <strong>2026년 12월 22일 공포(법률 제22151호)</strong>됐습니다. 과세 시행일은 2027년 1월 1일에서 <strong>2029년 1월 1일</strong>로 바뀌었습니다. 개인지방소득세도 같은 날 <strong>지방세법 개정(법률 제22177호, 2026년 12월 31일 공포)</strong>으로 2029년 1월 1일로 미뤄졌습니다. 2022년 시행 예정이었던 것이 2023년, 2025년, 2027년을 거쳐 <strong>네 번째 유예</strong>입니다.</p>
+  <table>
+    <colgroup><col style="width:32%"><col style="width:68%"></colgroup>
+    <thead><tr><th>항목</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>과세 시작</td><td><strong>2029년 1월 1일 이후</strong> 양도·대여분부터</td></tr>
+      <tr><td>세율</td><td>소득세 20% + 지방소득세 2% = <strong>22%</strong>, 분리과세(근로소득과 합산 안 함)</td></tr>
+      <tr><td>기본공제</td><td>연 <strong>250만 원</strong> (2029년 이후에도 유지)</td></tr>
+      <tr><td>신고</td><td>판 다음 해 5월 1~31일 확정신고 (<strong>첫 신고는 2030년 5월</strong>)</td></tr>
+      <tr><td>손실</td><td>같은 해 이익과 통산. <strong>2029년부터 생긴 손실</strong>은 3년 이월공제</td></tr>
+      <tr><td>과세 전 보유분 취득가액</td><td><strong>2028년 12월 31일 시가</strong>와 실제 취득가액 중 <strong>큰 금액</strong></td></tr>
+      <tr><td>취득가액 평가</td><td>거래소·사람별 총평균법</td></tr>
+    </tbody>
+  </table>
+
+  <h3>그러면 2027년 1월 1일부터 달라지는 건 뭔가 — 세금이 아니라 '자료'</h3>
+  <p>세금은 2029년부터지만, <strong>거래소가 국세청에 거래자료를 제출하는 일은 2027년 1월 1일(오늘)부터</strong> 시작됩니다(소득세법 제164조의4, 부칙 제12조).</p>
+  <ul>
+    <li><strong>무엇을</strong>이용자·거래상대방 정보, 거래내역, 거래 후 잔고. 개인을 바로 알 수 없게 <strong>가명처리</strong>하되, 거래소별 자료를 서로 연결·분석할 수 있게 처리합니다.</li>
+    <li><strong>언제</strong>2027~2028년 거래분을 <strong>반기마다</strong>. 2027년 상반기 자료는 8월 말까지, 하반기 자료는 2028년 2월 말까지 냅니다.</li>
+    <li><strong>어디에 쓰나</strong>과세 준비(신고지원 시스템 구축 등)에만 쓰고, <strong>2029년 6월 30일까지 파기</strong>해야 합니다. 미제출 제재는 2030년 1월 1일 이후 거래분부터 적용됩니다.</li>
+    <li><strong>하나 더</strong>2027년 1월 1일부터는 상속·증여세 조사 때 가상자산사업자에게 자료를 일괄 조회할 수 있게 됐습니다(상속세및증여세법 개정, 법률 제22150호).</li>
+  </ul>
+  <p>정부는 2027년 상반기에 제도 개선안을, 2028년 상반기에 세부 과세기준을 내놓겠다고 밝혔습니다. 지금의 숫자는 그때 다시 바뀔 수 있습니다.</p>
+
+  <h3>내 숫자로 보면 — 2029년에 세금이 얼마인가</h3>
+  <p>2029년에 한 해 동안 코인으로 번 돈이 다음과 같다면(취득가액·수수료 반영 후, 다른 손익 없음):</p>
+  <table>
+    <colgroup><col style="width:28%"><col style="width:24%"><col style="width:24%"><col style="width:24%"></colgroup>
+    <thead><tr><th>연간 가상자산소득</th><th class="n">250만 원 공제 후</th><th class="n">세금 22%</th><th class="n">실효세율</th></tr></thead>
+    <tbody>
+      <tr><td>500만 원</td><td class="n">250만 원</td><td class="n">55만 원</td><td class="n">11.0%</td></tr>
+      <tr><td>1,000만 원</td><td class="n">750만 원</td><td class="n">165만 원</td><td class="n">16.5%</td></tr>
+      <tr><td>3,000만 원</td><td class="n">2,750만 원</td><td class="n">605만 원</td><td class="n">20.2%</td></tr>
+      <tr><td>1억 원</td><td class="n">9,750만 원</td><td class="n">2,145만 원</td><td class="n">21.5%</td></tr>
+    </tbody>
+  </table>
+  <p><strong>지금 물려 있는 사람은?</strong> 과세 전부터 갖고 있던 코인의 취득가액은 “2028년 12월 31일 시가”와 “실제로 산 값” 중 <strong>큰 쪽</strong>으로 잡습니다. 예를 들어 2025년 12월 31일 업비트에서 1비트를 1억 2,807만 원에 샀다면, 2026년 말에는 6,675만 원이 되어 평가손실이 6,131만 원입니다. 이 상태로 2029년에 8,000만 원에 팔아도 취득가액은 1억 2,807만 원(둘 중 큰 쪽)이라 <strong>세금은 0원</strong>입니다. 2029년 세금은 산 값(또는 2028년 말 시가)보다 <strong>올라간 부분</strong>에만 붙습니다.</p>
+
+  <h2>3. 확인할 숫자·체크리스트 3가지</h2>
+  <ol>
+    <li><strong>2027년에는 세금 신고 대상이 아닙니다 — 대신 손실 기록을 남겨 두세요</strong>
+      <ul>
+        <li>2027년에 팔든, 환전하든 가상자산소득 신고 대상이 아닙니다.</li>
+        <li>다만 <strong>2026년에 확정한 손실은 나중에 쓸 수 없습니다.</strong> 3년 이월공제는 2029년 1월 1일 이후 과세기간에 생긴 손실부터입니다(부칙 제7조). 손실이 난 해에도 신고할 수 있는 근거(제70조제2항 단서)는 2029년부터 생깁니다.</li>
+        <li>거래소별 거래내역·입출금 내역은 지금부터 내려받아 두세요. 2029년 취득가액(총평균법)을 본인이 확인해야 합니다.</li>
+      </ul>
+    </li>
+    <li><strong>세금 기준선은 '2028년 12월 31일 시가'입니다 — 그 전에 매도할지는 세금이 아니라 투자 판단</strong>
+      <ul>
+        <li>지금 손실 상태라면 2028년 말 시가가 기준이 될 때까지 오르면 오른 만큼만 과세됩니다. 반대로 계속 빠지면 실제 산 값(더 큰 쪽)이 취득가액으로 남아 손실이 보존됩니다.</li>
+        <li>250만 원 공제는 <strong>사람당, 거래소 합산</strong>으로 한 해 한 번입니다. 여러 거래소에 나눠 둬도 공제는 하나입니다.</li>
+      </ul>
+    </li>
+    <li><strong>“거래소가 자료를 낸다”고 오늘 세금이 나오지는 않습니다 — 그래도 자료는 남습니다</strong>
+      <ul>
+        <li>2027~2028년 자료는 가명처리해 과세 준비에만 쓰고 2029년 6월 30일까지 파기합니다.</li>
+        <li>하지만 2029년이 되면 2027년 1월 1일 이후의 거래는 거래소에 그대로 남아 있습니다. “자료는 지워도 내역은 남는다”고 생각하는 편이 안전합니다.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>4. 오해하기 쉬운 점</h2>
+  <ul>
+    <li><strong>“2027년 1월 1일부터 코인 세금 22%”</strong>아닙니다. 2029년 1월 1일 이후 양도·대여분부터입니다. 2026년 12월 22일 공포된 법률 제22151호가 시행일을 2년 미뤘고, 그 전에 “2026년 12월 31일 시가로 취득가액을 의제”하던 기준일도 2028년 12월 31일로 바뀌었습니다.</li>
+    <li><strong>“두 해 연속 빠졌으니 내년에는 오른다”</strong>과거 2014·2018·2022년 다음 해에는 모두 올랐지만, 이번에는 그 공식이 깨졌습니다. 전망도 갈립니다. 스탠다드차타드(SC)는 2027년 말 10만 달러(기존 20만 달러에서 하향), 비트파이넥스는 6만~8만 5,000달러, K33리서치는 “바닥을 찍었다”, NH투자증권은 “보안체계 개선이 순조로우면 저평가가 풀릴 수 있다”고 봤습니다. <strong>어느 것도 확정된 숫자가 아닙니다.</strong></li>
+    <li><strong>“달러로 −43.64%니까 내 손실도 그렇다”</strong>원화로는 −47.9%입니다. 2026년에 원화가 달러보다 8.5% 강해졌기 때문입니다. 반대로 원화가 약해지는 해에는 달러 수익률보다 원화 수익률이 좋아집니다.</li>
+    <li><strong>“거래소가 국세청에 자료를 보내면 바로 과세된다”</strong>그 자료는 가명처리해 과세 준비에만 쓰고 2029년 6월 30일까지 파기합니다. 세금은 2029년부터입니다.</li>
+    <li><strong>“AI·양자컴퓨터 때문에 비트코인은 끝났다”</strong>12월 급락의 직접 원인이었지만, 개발자들은 2027년 1월 말까지 보안체계 개선안을 마련하겠다고 밝혔습니다. 아직 확인되지 않은 전망입니다.</li>
+  </ul>
+
+  <hr>
+  <h2>자주 묻는 질문</h2>
+  <h3>Q1. 2027년에 비트코인을 팔면 세금을 내나요?</h3>
+  <p>아니요. 가상자산 과세는 2029년 1월 1일 이후 양도·대여분부터 시행됩니다(소득세법 부칙, 법률 제22151호). 2027년에 판 차익은 신고 대상이 아닙니다.</p>
+  <h3>Q2. 그럼 코인 세금은 없어지나요?</h3>
+  <p>아닙니다. 2029년 시행 예정으로 공포됐고, 과세 방식도 기타소득 분리과세, 연 250만 원 공제, 20%(지방세 포함 22%) 그대로입니다. 2027년 상반기 제도 개선안, 2028년 상반기 세부 과세기준이 나오면 일부 달라질 수 있습니다.</p>
+  <h3>Q3. 지금 물려 있는데 2029년에 세금이 나오나요?</h3>
+  <p>산 값보다 낮으면 나오지 않습니다. 과세 전 보유분 취득가액을 “2028년 12월 31일 시가”와 “실제 취득가액” 중 큰 금액으로 잡기 때문에, 산 값보다 오른 부분에만 세금이 붙습니다.</p>
+  <h3>Q4. 2026년에 본 손실은 나중에 세금에서 뺄 수 있나요?</h3>
+  <p>없습니다. 결손금 3년 이월공제는 2029년 1월 1일 이후 과세기간에 발생한 손실부터 적용됩니다. 2026년에 확정한 손실은 이월되지 않습니다.</p>
+  <h3>Q5. 비트코인이 17년 만에 2년 연속 하락한 게 맞나요?</h3>
+  <p>맞습니다. 2026년 −43.64%, 2025년 −6.34%로 2009년 등장 이후 처음입니다. 다만 2026년 수익률은 집계 기관·시간대에 따라 −43%대 초반~−45%로 조금씩 다릅니다.</p>
+
+  <hr>
+  <h2>지금 내 숫자 확인하기</h2>
+  <a class="tool-cta" href="/market-trends/">
+    <div class="kk">무료 실검 보드 · MonoCraft Tools</div>
+    <div class="tt">한국 부동산·주식 실검 TOP 10 — 오늘 검색이 몰린 키워드와 연결 글 보기 →</div>
+    <p>한국 실시간 검색과 뉴스 헤드라인을 합산해 부동산·주식 키워드를 정리한 무료 보드입니다. 이 글이 연결된 '비트코인' 흐름도 함께 확인하세요.</p>
+  </a>
+  <ul>
+    <li><a href="/blog/fx-us-stock-tax-2026/">환율 1,330원대 — 미국주식 양도세는 달러가 아니라 환율이 가른다</a> — 환율이 원화 수익률을 어떻게 바꾸는지 같은 방식으로 풀었습니다.</li>
+    <li><a href="/market-trends/">한국 부동산·주식 실검 키워드 보드</a> — 오늘 검색이 몰린 키워드를 한 화면에서 봅니다.</li>
+    <li><a href="/blog/market-trends-guide-2026/">실검 키워드 읽는 법 가이드</a></li>
+  </ul>
+
+  <hr>
+  <h3>참고 자료</h3>
+  <ul>
+    <li>CoinGlass 2026년 연간 수익률(2027-01-01 기준) — BTC −43.64%, 2025년 −6.34%, 2014년 −57.53%·2018년 −73.56%·2022년 −64.27%, 2026년 최고 $97,964(1월)·최저 $40,788(12월), 4분기 −40.97%·12월 −17.15%, 이더리움 −46.15% (JinaCoin·PANews 2027-01-01 인용)</li>
+    <li>매일경제 2026-12-31 「“떨어질 때 사라” 믿었는데…비트코인, 17년 만에 2년 연속 하락 ‘충격’」 — 2025년 6%·2026년 45% 하락 전망, 4만 1,000달러(약 5,500만 원) 아래, 시총 1조 2,000억 달러 감소</li>
+    <li>비즈니스포스트 2026-12-31 「비트코인 2026년 성적표는 '43%' 하락, 사상 첫 2년 연속 내리막」 — 12-31 08시 $49,779, 2025년 말 $87,509, 6월 말 $58,559, 9월 말 $83,554, 4분기 원인(클래리티법안 부결·연준 금리 인상), ETF 2025년 +209억 달러·2026년 −73.3억 달러·11월 −65억 달러, 알트코인 수익률, SC 10만 달러·비트파이넥스 6만~8만 5,000달러 전망, 사상 최고가 $126,080</li>
+    <li>연합인포맥스 2026-12-30 — 비트코인 2025년 6%·2026년 약 45% 하락, 가상자산 시총 1조 2,000억 달러 감소</li>
+    <li>업비트 일별 시세 — 2025-12-31 종가 128,067,000원, 2026-12-31 종가 66,748,000원, 2027-01-01 18:23 66,758,000원 / 바이낸스 $49,474 (1-1 18:15)</li>
+    <li>소득세법 법률 제22151호(2026-12-22 공포) — 부칙 제1조제2호(시행일 2029-01-01), 제37조제5항(과세 전 보유분 취득가액: 2028-12-31 시가와 실제 취득가액 중 큰 금액), 제46조의3(가상자산결손금 3년 이월공제), 제164조의4(거래소 자료 제출), 부칙 제7조·제12조</li>
+    <li>지방세법 법률 제22177호(2026-12-31 공포) — 가상자산소득 개인지방소득세 과세 시행 2029-01-01로 2년 유예</li>
+    <li>상속세 및 증여세법 법률 제22150호(2026-12-22 공포) — 제83조제2항 가상자산사업자 과세자료 일괄조회, 2027-01-01 시행</li>
+    <li>연합뉴스 2026-12-02 「코인 과세 2년 유예…국내 거래소 고객 이탈 우려 덜어」 — 네 번째 유예, 250만 원 공제 유지, 3년 이월공제, 2027년 상반기 제도 개선안·2028년 상반기 세부 기준</li>
+    <li>국세청 「거주자의 가상자산소득 과세 개요」 — 분리과세·250만 원 공제·총평균법·시가 산정 / 테크M 2027-01-01 「세금은 2년 뒤, 거래정보는 지금부터」 — 반기 제출, 2029-06-30 파기, 미제출 제재 2030-01-01</li>
+    <li>Cointelegraph KR 2026-12-28 — 2026년 금 −17% (2013년 이후 최악), 비트코인 2년 연속 손실 전망</li>
+  </ul>
+  <p><em>이 글은 일반 정보이며 투자·세무 조언이 아닙니다. 수치와 세법은 2027년 1월 1일 공개 자료와 공포된 법률 기준입니다. 가상자산 가격은 24시간 움직이고, 과세 세부기준은 2027~2028년 후속 입법·시행령으로 바뀔 수 있습니다. 세금은 개인의 취득가액·거래내역에 따라 달라지므로 국세청 안내와 세무 전문가로 확인하세요.</em></p>
+  <hr>
+  <p class="note">지금 내 숫자부터 확인하려면 <a href="/market-trends/">한국 부동산·주식 실검 TOP 10</a>과 <a href="/blog/fx-us-stock-tax-2026/">환율 1,330원대 — 미국주식 양도세는 달러가 아니라 환율이 가른다</a>, <a href="/blog/">전체 글 목록</a>에서 바로 확인해 보세요.</p>
+  <p class="note">이어서 읽기: <a href="/blog/fx-us-stock-tax-2026/">환율 1,330원대 — 미국주식 양도세는 달러가 아니라 환율이 가른다</a> · <a href="/blog/market-trends-guide-2026/">한·영·중 부동산·주식 실검 키워드 읽는 법</a> · <a href="/blog/samsung-dividend-tax-2026/">삼성전자 4Q 영업익 127조 전망·배당락일</a> · <a href="/blog/jaechohwan-2026/">재초환 강남 1호 반포현대 부과</a> · <a href="/blog/">전체 글 목록</a></p>
+
+
+
+<!-- CTA:start -->
+  <style>
+    .cta{margin:32px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
+    .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
+    .cta h2{font:400 21px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
+    .cta p{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--ink-soft,#343438);max-width:68ch}
+    .cta .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 14px}
+    .cta a.item{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--hair,#dad7d0);
+      background:var(--paper,#fbfaf7);padding:12px 14px;transition:border-color .15s ease,background .15s ease}
+    .cta a.item:hover{border-color:var(--accent,#9e4d33);background:#fff}
+    .cta a.item .pf{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .cta a.item .nm{font-size:14px;font-weight:700;color:var(--ink,#161618);line-height:1.45}
+    .cta a.item .pr{font-size:12.5px;color:var(--ink-soft,#343438)}
+    .cta a.item .go{font-size:12.5px;font-weight:700;color:var(--accent,#9e4d33);margin-top:2px}
+    .cta .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .cta a.btn{display:inline-block;text-decoration:none;font-size:13px;padding:10px 15px;
+      border:1px solid var(--ink,#161618);color:var(--ink,#161618);background:#fff;transition:background .15s ease,color .15s ease}
+    .cta a.btn:hover{background:var(--ink,#161618);color:#fff}
+    .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#63625e);line-height:1.55}
+    .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#343438)}
+    .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
+    .cta details.shop-more{margin:0 0 14px;border:0;padding:0}
+    .cta details.shop-more>summary{list-style:none;display:inline-block;cursor:pointer;font-size:13px;font-weight:700;
+      color:var(--accent,#9e4d33);border:1px solid var(--accent,#9e4d33);background:#fff;padding:9px 14px;line-height:1.3}
+    .cta details.shop-more>summary::-webkit-details-marker{display:none}
+    .cta details.shop-more[open]>summary{margin-bottom:10px}
+    .cta details.shop-more .when-open{display:none}
+    .cta details.shop-more[open] .when-open{display:inline}
+    .cta details.shop-more[open] .when-closed{display:none}
+    .cta details.shop-more>.shop{margin:0}
+    .cta a.item.top{border:2px solid var(--accent,#9e4d33);background:#fffdf9;box-shadow:0 0 0 3px rgba(158,77,51,.08)}
+    .cta a.item.top .nm{font-size:16.5px}
+    .cta a.item .badge{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;
+      color:#fff;background:var(--accent,#9e4d33);padding:2px 8px;margin-bottom:2px}
+  </style>
+  <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
+    <div class="k">MonoCraft Studio · 추천 상품</div>
+    <h2>계산 다음에 필요한 파일, 지금 바로 결제하실 수 있습니다.</h2>
+    <p>위 추천 3개와 '다른 서비스 13개 더 보기'에 접어 둔 13개, 총 16개는 MonoCraft Studio 상품입니다. 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <div class="shop">
+      <a class="item" href="https://kmong.com/gig/951406" rel="noopener"><span class="pf">크몽 8호 · 연말정산 전자책</span><span class="nm">2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀</span><span class="pr">런칭 특가 10,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/917947" rel="noopener"><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/918018" rel="noopener"><span class="pf">크몽 2호 · 2027 달력·플래너</span><span class="nm">2027 미니멀 달력·플래너 PDF 세트</span><span class="pr">9,000원~</span><span class="go">결제 페이지로 →</span></a>
+    </div>
+    <details class="shop-more">
+      <summary><span class="when-closed">다른 서비스 13개 더 보기 ▾</span><span class="when-open">접기 ▴</span></summary>
+      <div class="shop">
+      <a class="item" href="https://kmong.com/gig/940231" rel="noopener"><span class="pf">크몽 7호 · 연말정산 환급 엑셀</span><span class="nm">2026 연말정산 환급액 자동계산 엑셀+체크리스트</span><span class="pr">10,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/959518" rel="noopener"><span class="pf">크몽 14호 · 미국주식 양도세</span><span class="nm">미국주식 양도세 250만 공제 손익통산 자동 엑셀</span><span class="pr">9,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/954115" rel="noopener"><span class="pf">크몽 13호 · 1분 컷 월급 가계부</span><span class="nm">월급이 로그아웃하기 전에 1분 컷 월급 가계부</span><span class="pr">9,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/952171" rel="noopener"><span class="pf">크몽 12호 · 사장님 마진 계산기</span><span class="nm">팔수록 마이너스인지 10초 확인 - 사장님 마진 계산기</span><span class="pr">9,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/951757" rel="noopener"><span class="pf">크몽 9호 · 배당 현금흐름 대시보드</span><span class="nm">배당 현금흐름 대시보드 엑셀 + 가치투자 5년 체크</span><span class="pr">29,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/951833" rel="noopener"><span class="pf">크몽 10호 · 임대사업자 관리 원장</span><span class="nm">오피스텔 상가 다가구 임대사업자 관리 원장 엑셀 5시트</span><span class="pr">39,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://jongkwon2.gumroad.com/l/k-retro-almanac-2027" rel="noopener"><span class="pf">Gumroad · K-레트로 달력 $2.98</span><span class="nm">2027 K-레트로 음력 달력 PDF (런칭 특가 · 정가 $7)</span><span class="pr">$2.98</span><span class="go">결제하고 바로 받기 →</span></a>
+      <a class="item" href="https://kmong.com/gig/951883" rel="noopener"><span class="pf">크몽 11호 · 프리미엄 메뉴판</span><span class="nm">프리미엄 메뉴판 인쇄 디자인 + A3 테이블 플레이트</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 미니멀 달력·플래너 (영문판)</span><span class="pr">$12</span><span class="go">결제하고 바로 받기 →</span></a>
+      </div>
+    </details>
+    <div class="row">
+      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">크몽 @MonoCraftStudio 신상품 보기 →</a>
+      <a class="btn" href="https://jongkwon2.gumroad.com/l/k-retro-almanac-2027" rel="noopener">K-레트로 2027 달력 $2.98 런칭 특가 →</a>
+    </div>
+    <p class="fine">결제 후 즉시 다운로드 또는 맞춤 제작 · 납품 후 7일 무상 A/S</p>
+  </section>
+  <!-- CTA:end -->
+<!-- COUPANG:start -->
+  <style>
+    .rec{margin:32px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+    .rec .rec-title{font:400 21px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
+    .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .rec .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .rec .rec-card{display:flex;flex-direction:column;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:18px 20px}
+    .rec .rec-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#9e4d33);margin:0 0 6px}
+    .rec .rec-card h3{font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.4;margin:0 0 4px;color:var(--ink,#161618)}
+    .rec .rec-meta{margin:0 0 8px;font-size:12px;color:var(--gray,#63625e);line-height:1.5}
+    .rec .rec-desc{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft,#343438);line-height:1.65}
+    .rec .rec-disc{margin:auto 0 8px;padding-top:10px;border-top:1px solid var(--hair,#dad7d0);font-size:11.5px;color:var(--gray,#63625e);line-height:1.55}
+    .rec .rec-disc span{display:block;font-size:11px}
+    .rec a.rec-btn{display:inline-block;align-self:flex-start;text-decoration:none;font-size:13px;font-weight:600;padding:10px 15px;
+      border:1px solid var(--ink,#161618);background:var(--ink,#161618);color:#fff;transition:background .15s ease,border-color .15s ease}
+    .rec a.rec-btn:hover{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .rec a.rec-btn:focus-visible{outline:2px solid var(--accent,#9e4d33);outline-offset:2px}
+    @media (max-width:480px){.rec{padding-top:16px}.rec .rec-card{padding:16px}}
+  </style>
+  <section class="rec" aria-labelledby="rec-h">
+    <div class="rec-head">
+      <h2 class="rec-title" id="rec-h">함께 보면 좋은 추천</h2>
+      <span class="rec-kicker">쿠팡 파트너스 · 추천</span>
+    </div>
+    <div class="rec-grid">
+      <article class="rec-card">
+        <div class="rec-tag">연금 · 절세</div>
+        <h3>연금 절세 공식</h3>
+        <p class="rec-meta">알에이치코리아 · 김규현 · 20,700원</p>
+        <p class="rec-desc">연금저축·IRP·퇴직연금을 세금 관점에서 정리하는 책. 연말정산·연금계좌 세액공제를 계산한 다음에 이어 보기 좋습니다.</p>
+        <p class="rec-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <a class="rec-btn" href="https://link.coupang.com/a/jBkGapJgLA" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+      </article>
+    </div>
+  </section>
+  <!-- COUPANG:end -->
+
+  <footer class="site">
+    <div>© 2026 MonoCraft Studio · 무료로 쓸 수 있습니다 · 출처 표기 불필요</div>
+    <div><a href="/about/">스튜디오 소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/blog/">블로그</a> · <a href="/">전체 도구</a></div>
+    <div><a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="https://jongkwon2.gumroad.com/" rel="noopener">Gumroad 스토어</a></div>
+  </footer>
+</div>
+</body>
+</html>
