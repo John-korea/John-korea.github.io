@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-31T04:04:33Z",
- "updatedAtKst": "2026-12-31 13:04 KST",
+ "updatedAt": "2027-01-01T04:08:29Z",
+ "updatedAtKst": "2027-01-01 13:08 KST",
  "langs": {
   "ko": {
    "ok": true,
@@ -8,21 +8,21 @@
    "top3": [
     {
      "rank": 1,
-     "keyword": "코스피",
-     "score": 7686,
-     "mappedTo": "kmong-923173"
+     "keyword": "반도체",
+     "score": 6574,
+     "mappedTo": "blog-semiconductor-tax-surplus-2026"
     },
     {
      "rank": 2,
      "keyword": "부동산",
-     "score": 5995,
+     "score": 6180,
      "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 3,
-     "keyword": "반도체",
-     "score": 5022,
-     "mappedTo": "blog-semiconductor-tax-surplus-2026"
+     "keyword": "코스피",
+     "score": 6095,
+     "mappedTo": "kmong-923173"
     }
    ]
   },
@@ -32,21 +32,21 @@
    "top3": [
     {
      "rank": 1,
-     "keyword": "KOSPI",
-     "score": 7686,
-     "mappedTo": "kmong-923173"
+     "keyword": "Semiconductors",
+     "score": 6574,
+     "mappedTo": "blog-semiconductor-tax-surplus-2026"
     },
     {
      "rank": 2,
      "keyword": "Real estate",
-     "score": 5995,
+     "score": 6180,
      "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 3,
-     "keyword": "Semiconductors",
-     "score": 5022,
-     "mappedTo": "blog-semiconductor-tax-surplus-2026"
+     "keyword": "KOSPI",
+     "score": 6095,
+     "mappedTo": "kmong-923173"
     }
    ]
   },
@@ -56,21 +56,21 @@
    "top3": [
     {
      "rank": 1,
-     "keyword": "KOSPI 指数",
-     "score": 7686,
-     "mappedTo": "kmong-923173"
+     "keyword": "半导体",
+     "score": 6574,
+     "mappedTo": "blog-semiconductor-tax-surplus-2026"
     },
     {
      "rank": 2,
      "keyword": "房地产",
-     "score": 5995,
+     "score": 6180,
      "mappedTo": "tool-auction-tax"
     },
     {
      "rank": 3,
-     "keyword": "半导体",
-     "score": 5022,
-     "mappedTo": "blog-semiconductor-tax-surplus-2026"
+     "keyword": "KOSPI 指数",
+     "score": 6095,
+     "mappedTo": "kmong-923173"
     }
    ]
   }
