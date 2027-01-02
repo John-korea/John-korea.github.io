@@ -1,6 +1,6 @@
 # MonoCraft Tools — MonoCraft Studio (Full)
 
-> MonoCraft Studio가 운영하는 공개 웹 허브. 무료 한국형 세금·투자·부동산·실무 계산기와 영문 K-뷰티 루틴 체커 19종, 실시간 부동산·주식 실검 TOP 10 보드, 세금·돈 가이드 블로그 28편, 그리고 유료 디지털 상품(2027 달력·플래너 PDF)과 맞춤 제작 서비스. 무료 도구는 회원가입 없이 브라우저에서만 실행되며 입력값을 서버로 보내지 않습니다.
+> MonoCraft Studio가 운영하는 공개 웹 허브. 무료 한국형 세금·투자·부동산·실무 계산기와 영문 K-뷰티 루틴 체커 20종, 실시간 부동산·주식 실검 TOP 10 보드, 세금·돈 가이드 블로그 28편, 그리고 유료 디지털 상품(2027 달력·플래너 PDF)과 맞춤 제작 서비스. 무료 도구는 회원가입 없이 브라우저에서만 실행되며 입력값을 서버로 보내지 않습니다.
 >
 > A public hub by MonoCraft Studio (Korea): 18 free browser-based calculators for money, tax, real estate, office work and K-beauty routines (one English-only), a real-time Korean real-estate & stock trending board, 28 in-depth guides, plus paid digital products (2027 calendars and planners) and custom design/automation services. No sign-up, no upload, no tracking.
 
@@ -26,9 +26,9 @@ How the site is built: each tool is a single self-contained HTML file with its o
 
 ---
 
-## 2. 무료 웹툴 19종 · Free calculators (19)
+## 2. 무료 웹툴 20종 · Free calculators (20)
 
-All 19 tools are free, require no sign-up or login, and run entirely in the browser. Inputs are never sent to a server.
+All 20 tools are free, require no sign-up or login, and run entirely in the browser. Inputs are never sent to a server.
 
 ### 2.1 돈·세금·투자 · Money, tax & investing
 
@@ -99,6 +99,14 @@ All 19 tools are free, require no sign-up or login, and run entirely in the brow
     - Health-insurance dependent & year-end family deduction checker (Korea, 2026). Two verdicts at once from four inputs.
     - Inputs: salary (gross), public pension, interest & dividends (pre-tax), business/rental income with business-registration and rental-income flags, property tax base, relationship (spouse/lineal vs sibling).
     - Outputs: ① health-insurance dependent status — keep / at risk / lose — against combined income ₩20m, property tax base ₩540m (₩10m income limit above ₩540m to ₩900m; lose above ₩900m; sibling ₩180m) and the business-income rules (registered → ₩0; unregistered → up to ₩5m; rental income never excepted); ② year-end basic deduction for a dependent — eligible / not — against income amount ₩1m (gross salary ₩5m when salary only), with the 2,000만 원 separate-taxation interest/dividend exclusion.
+
+### 2.6 부가가치세 2기 확정신고 (Korean UI)
+
+20. **2026년 2기 부가가치세 확정신고 셀프 점검** — https://john-korea.github.io/vat-2026-2/
+    - 2026 VAT 2nd-half (Jul–Dec) self-check for the 2027-01-25 filing deadline (Korea).
+    - Inputs: business type (retail/food, other services, lodging, commercial rent, real-estate dealer, wholesale, professional, housing rent exempt, mixed, independent personal services), individual vs. corporate, prior-year supply value, prior-half supply value (corporate), new/closed status, taxable / zero-rated / exempt sales, simplified value-added rate (15/20/25/30/40%), taxable rental deposit, purchase supply value and non-deductible portion, common purchase for mixed businesses, card/cash-receipt sales, card credit already used, prepaid tax.
+    - Outputs: ① type verdict — general / simplified / exempt (housing rent, personal services) / mixed, with the simplified-VAT threshold (₩104m; ₩48m for real-estate rental) and excluded industries (real-estate dealing, wholesale, professional services); ② filing period and deadline (individual general 2026.7.1–12.31; simplified 2026.1.1–12.31; corporate 2026.10.1–12.31 if a 10月 예정신고 filer, or 7.1–12.31 for small corporations; due 2027-01-25 Mon; exempt → business-status report by 2027-02-10); ③ tax — output tax (supply ÷ 1.1 × 10%) − input tax − deemed rent (deposit × 3.1% × 184 ÷ 365) − common-input apportionment (Enforcement Decree §81) − credit-card tax credit (1.3%, ₩10m annual cap, individuals only) − prepaid tax; simplified: supply × rate × 10% − 0.5% of purchases − card credit; payment exempt under ₩48m (filing still required); ④ 8-step filing checklist, Hometax/NTS links, non-deductible input tax list (7 categories), FAQ.
+    - Statutory basis: VAT Act §5, §26, §29, §39, §46, §49, §59, §61, §62, §63, §67, §69; Enforcement Decree §65, §81, §88, §109, §111; Enforcement Rule §47 (3.1% deposit rate), §71; Framework Act §47-2, §47-4, §48; Income Tax Act §78; NTS Jan 2027 tax calendar.
 
 ---
 
@@ -237,7 +245,7 @@ Tax, investing and real-estate guides (Korean):
 ## 7. 자주 묻는 질문 · FAQ
 
 **Q. 무료 도구는 정말 무료인가요? / Are the tools really free?**
-A. 네. 19종 모두 무료이고 회원가입·로그인이 없습니다. Would-be ads are reserved in two slots per page (empty until enabled) and paid products/services fund the studio.
+A. 네. 20종 모두 무료이고 회원가입·로그인이 없습니다. Would-be ads are reserved in two slots per page (empty until enabled) and paid products/services fund the studio.
 
 **Q. 입력한 숫자나 PDF가 서버로 전송되나요? / Is my input uploaded?**
 A. 아니요. 계산과 PDF 처리는 브라우저 안에서만 실행되고, 새로고침하거나 탭을 닫으면 입력값은 사라집니다. 계정·자체 분석 도구·자체 쿠키가 없습니다. 사이트는 GitHub Pages가 정적 파일로 제공하며, 광고가 켜지면 Google AdSense가 광고 쿠키를 사용할 수 있습니다. 자세한 내용은 [개인정보처리방침](https://john-korea.github.io/privacy/)에 있습니다.

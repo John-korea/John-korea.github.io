@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026년 2기 부가가치세 확정신고 셀프 점검 — 1월 25일 마감 | MonoCraft Tools</title>
+<meta name="description" content="매매사업자·상가임대·주택임대(면세)·간이과세자까지 유형을 먼저 판정하고, 과세·영세·면세 매출과 매입세액을 넣으면 2027년 1월 25일 마감 2026년 2기 부가가치세 납부·환급세액이 바로 나옵니다. 불공제 항목·신고 절차 체크리스트·홈택스 링크 포함.">
+<link rel="canonical" href="https://john-korea.github.io/vat-2026-2/">
+<meta property="og:title" content="2026년 2기 부가가치세 확정신고 셀프 점검 — 1월 25일 마감">
+<meta property="og:description" content="유형 판정(일반·간이·면세·매매사업자·상가임대·주택임대)부터 매출세액·매입세액·납부세액, 불공제 7가지, 신고 절차까지 한 화면에서.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://john-korea.github.io/vat-2026-2/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+  :root{
+    --ink:#161618; --ink-soft:#343438; --gray:#63625e; --faint:#dad7d0;
+    --hair:#dad7d0; --hair-d:#b8b4ac; --accent:#9e4d33; --accent-l:#cc9479;
+    --paper:#fbfaf7; --card:#ffffff; --ok:#3f6b4a; --warn:#8a3b28;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+  .brand{font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  header.site .tag{font-size:11px;letter-spacing:.14em;color:var(--gray)}
+  h1{font:800 38px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 10px;letter-spacing:-.035em}
+  .kicker{font-size:15px;font-weight:700;color:#7d3a26;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);max-width:780px;margin:0 0 20px}
+  .oneline{margin:0 0 24px;padding:14px 18px;border-left:3px solid var(--accent);background:#fffdf9;
+    font-size:15px;line-height:1.65;color:var(--ink-soft)}
+  .oneline strong{color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--hair);padding:24px}
+  .card + .card{margin-top:26px}
+  h2{font:700 22px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    margin:0 0 12px;letter-spacing:-.02em}
+  h2.sect{margin:46px 0 10px}
+  h3{font-size:15px;margin:24px 0 8px;letter-spacing:.02em}
+  .grp{border-top:1px solid var(--hair);padding-top:18px;margin-top:20px}
+  .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .grp .ttl{display:flex;gap:10px;align-items:baseline;margin-bottom:14px;flex-wrap:wrap}
+  .grp .no{font:400 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:.16em;color:var(--accent)}
+  .grp .nm{font-size:15px;font-weight:700}
+  .grp .sm{font-size:11.5px;color:var(--gray)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:860px){.grid,.grid.three{grid-template-columns:repeat(2,1fr)} h1{font-size:27px}}
+  @media (max-width:480px){.grid,.grid.two,.grid.three{grid-template-columns:1fr}}
+  label{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--gray);margin-bottom:6px}
+  select,input[type=number]{
+    width:100%;padding:10px 11px;border:1px solid var(--hair-d);background:#fff;color:var(--ink);
+    font-size:15px;border-radius:0;appearance:none;font-variant-numeric:tabular-nums
+  }
+  input[type=number]{text-align:right}
+  select:focus,input:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+  .hint{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.5}
+  .hintbox{border:1px dashed var(--hair-d);padding:9px 11px;font-size:11.5px;color:var(--gray);line-height:1.55}
+  .checkrow{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--ink-soft);margin-top:12px;line-height:1.5}
+  .checkrow input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent)}
+  .rentnote{margin-top:6px;padding:8px 11px;border-left:3px solid var(--accent);background:var(--card);font-size:12px;line-height:1.55;color:var(--ink-soft)}
+  .judge-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--hair)}
+  button.judge{font:800 17px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    padding:15px 28px;background:var(--accent);color:#fff;border:1px solid var(--accent);cursor:pointer;letter-spacing:-.01em}
+  button.judge:hover{background:#7d3a26}
+  button.judge:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .judge-note{font-size:12px;color:var(--gray);line-height:1.5}
+  .result{margin-top:26px;border-top:2px solid var(--ink);padding-top:22px}
+  .verdicts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:700px){.verdicts{grid-template-columns:1fr}}
+  .vcard{border:1px solid var(--hair);padding:18px 18px 16px;background:#fff}
+  .vcard.ok{border-top:3px solid var(--ok)}
+  .vcard.warn{border-top:3px solid #b58a1a}
+  .vcard.bad{border-top:3px solid var(--warn)}
+  .vcard .vk{font-size:11.5px;letter-spacing:.04em;color:var(--gray);margin-bottom:8px}
+  .vcard .vrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .vcard .vhead{font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.3}
+  .vcard .vdesc{font-size:13.5px;margin:8px 0 0;line-height:1.6;color:var(--ink-soft)}
+  .vreasons{list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;line-height:1.55}
+  .vreasons li{position:relative;padding:3px 0 3px 12px;color:var(--ink-soft)}
+  .vreasons li:before{content:"·";position:absolute;left:0;color:var(--accent)}
+  .badge{display:inline-block;font-size:14px;font-weight:800;padding:5px 12px;border:1px solid var(--faint);
+    letter-spacing:.02em;line-height:1.4}
+  .badge.ok{color:var(--ok);border-color:#9bbf9f;background:#eef5ee}
+  .badge.warn{color:#6e5a00;border-color:#d9c46a;background:#fbf5d9}
+  .badge.bad{color:var(--warn);border-color:var(--accent-l);background:#fdf1ec}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:2px solid var(--accent-l);padding-left:12px}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;color:var(--gray)}
+  .fact .v{font:400 21px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;margin-top:2px}
+  .fact .v small{font-size:12px;color:var(--gray);margin-left:3px}
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  th,td{padding:8px 7px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle}
+  th{font-size:11px;letter-spacing:.02em;color:var(--gray);font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tbody tr.now td{background:#fff8e6;font-weight:600}
+  tbody tr.best td{background:#f1f7f1;font-weight:600}
+  tbody tr.total td{border-top:2px solid var(--ink);font-weight:600}
+  .win{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--ink);line-height:1.6}
+  .win2{margin:10px 0 0;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+  .warnbox{margin-top:16px;padding:12px 14px;border:1px solid var(--accent-l);background:#fdf7f4;
+    color:#7d3a26;font-size:13.5px;line-height:1.6}
+  .deadline{margin:26px 0 0;padding:16px 18px;border-left:3px solid var(--accent);background:#fffdf9;
+    font-size:14px;line-height:1.65;color:var(--ink-soft)}
+  .deadline b{color:var(--ink)}
+  .ad{margin:32px 0;min-height:90px;border:1px dashed var(--faint);display:flex;align-items:center;
+    justify-content:center;color:#b3b0aa;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  p,li{color:var(--ink-soft)}
+  .src{font-size:12px;color:var(--gray);line-height:1.7}
+  ol.check-list{list-style:none;counter-reset:c;padding:0;margin:18px 0 0}
+  ol.check-list li{counter-increment:c;position:relative;padding:12px 0 12px 42px;border-bottom:1px solid var(--hair);font-size:14px}
+  ol.check-list li:before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font:400 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:.12em;color:var(--accent)}
+  ol.check-list b{color:var(--ink);font-weight:600}
+  ol.check-list li>b:first-child{display:block;margin-bottom:4px}
+  details{border-bottom:1px solid var(--hair);padding:12px 0}
+  summary{cursor:pointer;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:640px){footer.site a{display:inline-block;padding:12px 4px;line-height:1.2}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tblwrap{overflow-x:auto}
+  .rel{margin:14px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.7}
+  .rel a{color:var(--accent);text-decoration:underline}
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#f2f0ec;--ink-soft:#c4c1bb;--gray:#95928c;--faint:#3a3a40;--hair:#34343a;--hair-d:#4c4c55;
+      --accent:#dc9273;--accent-l:#9c634d;--paper:#131315;--card:#1b1b1f;--ok:#8fcf9c;--warn:#ee9c85}
+    select,input[type=number]{background:#24242a;color:var(--ink)}
+    .kicker{color:#e0a184}
+    .oneline{background:#1e1c18}
+    .vcard{background:#1b1b1f}
+    .badge.ok{background:#1d2c20;border-color:#3f6b4a;color:#a5d8ad}
+    .badge.warn{background:#2e2a16;border-color:#7a6a2a;color:#e8d68a}
+    .badge.bad{background:#33201a;border-color:#9c634d;color:#f0b39d}
+    tbody tr.now td{background:#2a2617}
+    tbody tr.best td{background:#1c2a1f}
+    .warnbox{background:#2a1c17;border-color:#9c634d;color:#f0b39d}
+    .deadline{background:#1e1c18;border-left-color:var(--accent)}
+    .deadline b{color:var(--ink)}
+  }
+  details.fold{border:1px solid var(--hair);background:var(--paper);padding:0;margin:16px 0 0}
+  details.fold>summary{list-style:none;cursor:pointer;padding:12px 16px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.45}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary::marker{content:""}
+  details.fold>summary .ar{flex:0 0 auto;font-size:11px;color:var(--accent);transition:transform .15s ease}
+  details.fold[open]>summary .ar{transform:rotate(180deg)}
+  details.fold[open]>summary{border-bottom:1px solid var(--hair);background:var(--card)}
+  details.fold>h3{margin:14px 16px 6px;padding:0;font-size:14px}
+  details.fold>.tblwrap{padding:0 16px 12px}
+  details.fold>ol.check,details.fold>ol.check-list{margin:0;padding:6px 16px 8px}
+  details.fold>ol.check li:last-child,details.fold>ol.check-list li:last-child{border-bottom:0}
+  details.fold>p{margin:0;padding:10px 16px 0;font-size:13.5px}
+  details.fold>p:last-child{padding-bottom:14px}
+  details.fold.sect-fold{margin-top:16px}
+  .y4{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);background:var(--card,#fff);margin:0 0 18px}
+  .y4>div{padding:12px 14px;border-right:1px solid var(--hair)}
+  .y4>div:last-child{border-right:0}
+  .y4 .q{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--accent,#9e4d33);margin-bottom:3px}
+  .y4 b{display:block;font-size:15px;line-height:1.35;color:var(--ink);letter-spacing:-.01em}
+  .y4 small{display:block;font-size:11.5px;line-height:1.45;color:var(--gray);margin-top:2px}
+  @media (max-width:760px){.y4{grid-template-columns:1fr 1fr}.y4>div:nth-child(2){border-right:0}.y4>div:nth-child(-n+2){border-bottom:1px solid var(--hair)}.y4 small{display:none}.y4 b{font-size:13.5px}.y4>div{padding:9px 11px}}
+  @media (max-width:480px){.y4{margin-bottom:12px}}
+</style>
+<!-- AdSense 로더는 build_site.py 가 배포 조립 시 <head> 끝에 ca-pub-3310444841301177 로 삽입합니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2026년 2기 부가가치세 확정신고 셀프 점검",
+      "url": "https://john-korea.github.io/vat-2026-2/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "업종·사업자 유형(일반·간이·면세·매매사업자·상가임대·주택임대·겸영)을 판정하고 과세·영세·면세 매출과 매입세액을 넣으면 2027년 1월 25일 마감 2026년 2기 부가가치세 납부·환급세액과 신고 절차를 점검하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "MonoCraft Studio" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "2026년 2기 부가가치세 신고 기한은 언제인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2027년 1월 25일(월)입니다. 일반과세자는 2026년 7월 1일~12월 31일, 간이과세자는 2026년 1월 1일~12월 31일 실적을 신고합니다(부가가치세법 제49조·제67조, 국세청 2027년 1월 세무일정). 2027년 1월 25일은 월요일이라 기한 특례(국세기본법 제5조)는 적용되지 않습니다." } },
+        { "@type": "Question", "name": "주택임대는 부가가치세를 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 주택과 이에 부수되는 토지의 임대용역은 부가가치세 면세입니다(부가가치세법 제26조 제1항 제12호). 면세사업자는 부가세 신고 대신 다음 해 2월 10일까지 사업장현황신고를 합니다(소득세법 제78조). 반면 상가·사무실·토지 임대는 과세입니다." } },
+        { "@type": "Question", "name": "상가 보증금에도 부가가치세가 붙나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 상가·사무실 같은 과세 부동산 임대는 보증금에 정기예금 이자율을 적용한 간주임대료도 공급가액에 들어갑니다. 간주임대료 = 보증금 × 3.1% × 과세기간 일수 ÷ 365입니다(부가가치세법 시행령 제65조, 시행규칙 제47조). 2026년 2기는 184일이고, 간주임대료 부분은 세금계산서 발급이 면제되어 부동산임대공급가액명세서에 적습니다." } },
+        { "@type": "Question", "name": "매매사업자(부동산 매매업)는 어떻게 신고하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "부동산 매매업은 간이과세가 배제되어 일반과세자로 신고합니다(부가가치세법 시행령 제109조 제2항 제4호). 매각할 때 건물분은 과세(10%)이고 토지분은 면세입니다(부가가치세법 제26조 제1항 제14호)." } },
+        { "@type": "Question", "name": "간이과세자는 얼마를 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "공급대가 × 업종별 부가율 × 10%에서 매입 공급대가의 0.5%와 카드·현금영수증 매출의 1.3%(연 1,000만 원 한도)를 뺍니다(부가가치세법 제63조). 부가율은 시행령 제111조로 소매·음식점 15%, 숙박 25%, 건설·운수·정보통신·그 밖의 서비스 30%, 부동산임대 등 40%입니다. 과세기간 공급대가가 4,800만 원 미만이면 납부의무가 면제되지만 신고는 해야 합니다(법 제69조)." } },
+        { "@type": "Question", "name": "매입세액이 공제되지 않는 것은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "사업과 직접 관련 없는 지출, 개별소비세 과세 자동차의 구입·임차·유지, 기업업무추진비(접대비), 면세사업 관련 매입과 대통령령으로 정하는 토지 관련 매입, 세금계산서를 받지 못했거나 필요적 기재사항이 빠진 매입, 매입처별 세금계산서합계표를 내지 않은 매입, 사업자등록 전의 매입 등입니다(부가가치세법 제39조 제1항)." } },
+        { "@type": "Question", "name": "부가세를 늦게 내면 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "무신고가산세는 납부할 세액의 20%(부정행위 40%), 납부지연가산세는 1일 0.022%가 붙습니다(국세기본법 제47조의2·제47조의4). 기한 후 1주일 이내에 신고하면 무신고가산세의 75%, 1개월 이내는 50%를 감면받습니다(국세기본법 제48조 제2항, 2027년 1월 1일 시행)." } },
+        { "@type": "Question", "name": "환급은 언제 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "확정신고기한이 지난 후 30일 이내에 환급합니다. 영세율 수출, 사업 설비의 신설·취득·확장·증축 등 조기환급 사유가 있으면 15일 이내입니다(부가가치세법 제59조)." } },
+        { "@type": "Question", "name": "이 점검 도구의 결과가 실제 신고 세액과 같나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 도구는 참고용 셀프 점검 도구입니다. 의제매입세액, 대손세액공제, 전자세금계산서 발급세액공제, 수정세금계산서, 자산 취득·양도, 재화의 간주공급, 공통매입세액 정산 등은 반영하지 않았습니다. 실제 신고는 홈택스 신고도움서비스와 세무사·세무서 확인을 거치세요. 신고 의무는 세무사·홈택스 또는 국세청 안내를 확인하세요." } }
+      ]
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3310444841301177" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KZ7709KJ2F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KZ7709KJ2F');
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      var host = (a.hostname || "").toLowerCase().replace(/^www\./, "");
+      var ch = null;
+      if (/(^|\.)kmong\.com$/.test(host)) ch = "kmong";
+      else if (/(^|\.)gumroad\.com$/.test(host)) ch = "gumroad";
+      else if (/(^|\.)amazon\.com$/.test(host)) ch = "amazon";
+      else if (/(^|\.)oliveyoung\.com$/.test(host)) ch = "oliveyoung";
+      if (!ch) return;
+      gtag("event", "outbound_cta_click", {cta_channel: ch, link_url: a.href, page_path: location.pathname});
+    }, true);
+  </script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Mono<span>·</span>Craft Tools</div>
+    <div class="tag">무료 · 회원가입 없음 · 입력값은 브라우저 밖으로 나가지 않습니다</div>
+  </header>
+
+  <h1>2026년 2기 부가가치세 확정신고 셀프 점검</h1>
+  <p class="kicker">2027년 1월 25일(월) 마감 — 매매사업자·상가임대·주택임대·간이과세자까지 유형별로</p>
+  <p class="lede">1월 25일(월)까지 내야 하는 부가가치세, <strong>내가 신고 대상인지</strong>부터 유형으로 가립니다. <strong>상가 임대(과세)</strong>, <strong>주택 임대(면세)</strong>, <strong>부동산 매매업(매매사업자)</strong>, <strong>간이과세자</strong>는 신고서도 계산도 모두 다릅니다. 숫자를 넣고 버튼 한 번을 누르면 <strong>과세유형 판정 → 매출세액·매입세액 → 납부(환급)세액</strong>이 순서대로 나옵니다. 아래 숫자는 가상 샘플입니다 — 내 숫자로 바꿔 보세요.</p>
+
+  <p class="oneline"><strong>한 줄 요약</strong> — 2026년 7~12월(간이는 1~12월) 부가가치세 확정신고는 <b>2027년 1월 25일(월)</b> 마감입니다. 일반과세자는 <b>매출세액 − 매입세액</b>, 간이과세자는 <b>공급대가 × 부가율 × 10% − 공제</b>, 주택임대(면세)만 있으면 <b>부가세 신고 없음</b>(2월 10일 사업장현황신고)입니다.</p>
+
+  <main>
+    <section class="y4" aria-label="이 점검 도구 한눈에 — 누가, 언제까지, 무엇을 넣으면, 어떤 숫자가 나오는지">
+      <div><span class="q">누가</span><b>1/25 부가세를 직접 신고하는 사업자</b><small>매매 · 상가임대 · 주택임대 · 간이 · 겸영 · 법인</small></div>
+      <div><span class="q">언제까지</span><b>2027년 1월 25일(월)</b><small>일반은 7~12월 · 간이는 1~12월</small></div>
+      <div><span class="q">무엇을 넣으면</span><b>업종 · 직전 매출 · 매출·매입</b><small>과세·영세·면세 구분, 원 단위</small></div>
+      <div><span class="q">어떤 숫자가 나오는지</span><b>유형 판정 · 납부(환급)세액</b><small>간주임대료·불공제·기납부 차감</small></div>
+    </section>
+
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h" class="sr">입력</h2>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">01</span><span class="nm">사업 형태</span><span class="sm">유형 판정의 출발점 — 업종 · 개인/법인 · 직전 매출</span></div>
+        <label for="bizType">업종 (실제 하는 사업)</label>
+        <select id="bizType">
+          <optgroup label="과세 — 일반·간이">
+            <option value="retail">소매업·음식점업 (간이 부가율 15%)</option>
+            <option value="service">그 밖의 서비스업 — 미용·수리·세탁 등 (30%)</option>
+            <option value="accommodation">숙박업 (25%)</option>
+            <option value="rental_commercial" selected>상가·사무실·토지 임대 — 부동산임대업 (40%)</option>
+            <option value="other_taxable">그 밖의 과세사업 — 제조·건설·운수·정보통신 등</option>
+          </optgroup>
+          <optgroup label="과세 — 간이과세 배제 (일반과세)">
+            <option value="broker">부동산 매매업 — 매매사업자</option>
+            <option value="wholesale">도매업·상품중개업</option>
+            <option value="professional">전문직 — 변호사·세무사·회계사·의사 등</option>
+          </optgroup>
+          <optgroup label="면세 · 겸영">
+            <option value="rental_housing">주택 임대 (면세)</option>
+            <option value="rental_mixed">상가 + 주택 함께 임대 (과세·면세 겸영)</option>
+            <option value="freelance">인적 용역 — 저술·번역·강의 등 (면세)</option>
+          </optgroup>
+        </select>
+        <div class="hint">업종마다 <b>간이과세 기준</b>과 <b>부가율</b>이 다릅니다. 상가 임대는 과세, 주택 임대는 면세입니다(법 제26조 제1항 제12호).</div>
+
+        <div class="grid two" style="margin-top:16px">
+          <div>
+            <label for="entity">사업자 구분</label>
+            <select id="entity">
+              <option value="individual" selected>개인사업자</option>
+              <option value="corp">법인사업자</option>
+            </select>
+            <div class="hint">법인은 간이과세가 없습니다(법 제61조 제1항). 카드 매출 세액공제도 개인만 됩니다.</div>
+          </div>
+          <div>
+            <label for="bizStatus">사업 이력</label>
+            <select id="bizStatus">
+              <option value="continue" selected>계속사업자</option>
+              <option value="new">2026년에 새로 시작 (신규사업자)</option>
+              <option value="closed">2026년에 폐업</option>
+            </select>
+            <div class="hint">신규는 사업 개시일~12.31이 첫 과세기간, 폐업은 폐업일이 속한 달의 다음 달 25일까지입니다.</div>
+          </div>
+        </div>
+
+        <div class="grid two" style="margin-top:16px">
+          <div>
+            <label for="prevSupply">직전 연도(2025년) 공급대가 합계 (원)</label>
+            <input id="prevSupply" type="number" value="60000000" min="0" step="1000000">
+            <div class="hint">부가세 포함 매출. <b>간이과세 기준 1억 400만 원</b>(부동산임대업·과세유흥장소는 4,800만 원)과 비교합니다 — 시행령 제109조 제1항</div>
+          </div>
+          <div>
+            <label for="prevHalfSupply">법인만 — 직전 과세기간(2026년 1~6월) 공급가액 (원)</label>
+            <input id="prevHalfSupply" type="number" value="0" min="0" step="1000000">
+            <div class="hint">1억 5천만 원 미만이면 <b>소규모 법인(예정고지)</b>, 이상이면 예정신고 대상 법인입니다. 개인은 0으로 두세요</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">02</span><span class="nm">매출</span><span class="sm">공급대가 = 부가세 포함 금액 · 원 단위</span></div>
+        <div class="grid two">
+          <div>
+            <label for="salesTaxable">과세 매출 — 공급대가 (원)</label>
+            <input id="salesTaxable" type="number" value="44000000" min="0" step="1000000">
+            <div class="hint">부가세가 포함된 금액. 세금계산서·카드·현금영수증·플랫폼 정산을 모두 포함. 계약서에 <b>'부가세 별도'</b>면 공급가액×1.1을 넣습니다</div>
+          </div>
+          <div>
+            <label for="salesZero">영세율 매출 — 수출 등 (원)</label>
+            <input id="salesZero" type="number" value="0" min="0" step="1000000">
+            <div class="hint">세율 0%. 수출실적명세서 등 첨부서류를 빠뜨린 부분은 신고로 보지 않습니다(시행령 제91조 제3항)</div>
+          </div>
+        </div>
+        <div class="grid two" style="margin-top:16px">
+          <div>
+            <label for="salesExempt">면세 매출 — 주택임대 등 (원)</label>
+            <input id="salesExempt" type="number" value="0" min="0" step="1000000">
+            <div class="hint">과세표준에서 빠집니다. 있으면 <b>공통매입세액 안분</b>(시행령 제81조)과 면세수입금액 신고를 함께 확인하세요</div>
+          </div>
+          <div>
+            <label for="simpleRate">간이과세자 업종 부가율 (간이일 때만)</label>
+            <select id="simpleRate">
+              <option value="0.15">소매업·음식점업 — 15%</option>
+              <option value="0.2">제조업·농림어업·소화물 전문 운송업 — 20%</option>
+              <option value="0.25">숙박업 — 25%</option>
+              <option value="0.3" selected>건설·운수·창고·정보통신·그 밖의 서비스 — 30%</option>
+              <option value="0.4">금융·보험, 전문·과학·기술, 사업시설관리, 부동산 관련 서비스, 부동산임대 — 40%</option>
+            </select>
+            <div class="hint">간이과세자일 때만 씁니다 — 부가가치세법 시행령 제111조</div>
+          </div>
+        </div>
+        <label for="deposit" style="margin-top:16px">과세 임대 보증금 — 상가·사무실 (원)</label>
+        <input id="deposit" type="number" value="100000000" min="0" step="10000000">
+        <div class="hint">2026년 2기(7.1~12.31, 184일) 기준 보증금. <b>간주임대료 = 보증금 × 3.1% × 184 ÷ 365</b>(시행령 제65조, 시행규칙 제47조)를 일반과세 상가·사무실·토지 임대에 자동 반영합니다. 주택임대 보증금은 면세라 넣지 않습니다</div>
+      </div>
+
+      <div class="grp">
+        <div class="ttl"><span class="no">03</span><span class="nm">매입 · 공제 · 기납부</span><span class="sm">공급대가 기준 · 원 단위</span></div>
+        <div class="grid two">
+          <div>
+            <label for="purchase">매입 공급대가 합계 (원)</label>
+            <input id="purchase" type="number" value="11000000" min="0" step="1000000">
+            <div class="hint">세금계산서·사업용 신용카드·현금영수증·의제매입 등. 불공제분까지 합친 금액을 넣고 아래에서 걸러냅니다</div>
+          </div>
+          <div>
+            <label for="purchaseNoDeduct">그중 불공제 대상 공급대가 (원)</label>
+            <input id="purchaseNoDeduct" type="number" value="0" min="0" step="1000000">
+            <div class="hint">승용차 구입·임차·유지, 접대비(기업업무추진비), 사업과 무관한 지출, 면세사업 관련, 토지 관련 매입 — 아래 '공제하지 않는 매입세액' 참고</div>
+          </div>
+        </div>
+        <div class="grid two" style="margin-top:16px">
+          <div>
+            <label for="commonPurchase">공통매입세액 대상 — 과세·면세 공통 (원)</label>
+            <input id="commonPurchase" type="number" value="0" min="0" step="1000000">
+            <div class="hint">상가+주택 겸영 시 실지귀속을 나눌 수 없는 매입. 면세공급가액 비율로 안분합니다(시행령 제81조)</div>
+          </div>
+          <div>
+            <label for="prepaid">기납부세액 — 예정고지·예정부과·예정신고 납부액 (원)</label>
+            <input id="prepaid" type="number" value="0" min="0" step="1000000">
+            <div class="hint">10월 예정고지(개인·소규모 법인), 7월 예정부과(간이), 예정신고로 이미 낸 세액</div>
+          </div>
+        </div>
+        <div class="grid two" style="margin-top:16px">
+          <div>
+            <label for="cardSales">신용카드·현금영수증 매출 — 공급대가 (원)</label>
+            <input id="cardSales" type="number" value="0" min="0" step="1000000">
+            <div class="hint">부가세 포함 발급 금액. <b>개인사업자</b>로서 직전 연도 공급가액 10억 원 이하(법인 제외)만 — 1.3%, 연 1,000만 원 한도(2026.12.31까지) — 법 제46조</div>
+          </div>
+          <div>
+            <label for="cardUsed">1기 신고에서 이미 받은 카드 세액공제 (원)</label>
+            <input id="cardUsed" type="number" value="0" min="0" step="100000">
+            <div class="hint">연 한도 1,000만 원에서 차감합니다. 한도를 넘는 공제액은 환급되지 않습니다(법 제46조 제2항)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="judge-row">
+        <button type="button" id="judgeBtn" class="judge">유형 판정 + 세액 점검하기</button>
+        <span class="judge-note">입력하는 대로 아래 결과도 바로 바뀝니다 · 입력값 저장·전송 없음 · 광고는 Google이 게재합니다</span>
+      </div>
+
+      <div class="result" id="result">
+        <h2 class="sr">결과</h2>
+
+        <div class="verdicts">
+          <div class="vcard" id="typeCard">
+            <div class="vk">① 과세유형 판정</div>
+            <div class="vrow"><span class="badge" id="typeBadge">—</span><span class="vhead" id="typeVerdict">—</span></div>
+            <p class="vdesc" id="typeDesc">—</p>
+            <ul class="vreasons" id="typeReasons"></ul>
+          </div>
+          <div class="vcard" id="dueCard">
+            <div class="vk">② 신고 대상 · 기한</div>
+            <div class="vrow"><span class="badge" id="dueBadge">—</span><span class="vhead" id="dueVerdict">—</span></div>
+            <p class="vdesc" id="dueDesc">—</p>
+            <ul class="vreasons" id="dueReasons"></ul>
+          </div>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">과세표준 (공급가액)</div><div class="v"><span id="outTaxableBase">—</span><small id="outTaxableSub">—</small></div></div>
+          <div class="fact"><div class="k">매출세액</div><div class="v"><span id="outOutputTax">—</span><small id="outOutputSub">—</small></div></div>
+          <div class="fact"><div class="k">공제 합계</div><div class="v"><span id="outDeduct">—</span><small id="outDeductSub">—</small></div></div>
+          <div class="fact"><div class="k">납부(환급)세액</div><div class="v"><span id="outNet">—</span><small id="outNetSub">—</small></div></div>
+        </div>
+
+        <p class="win" id="outWin"></p>
+        <p class="win2" id="outWin2"></p>
+        <div class="warnbox" id="outWarn" hidden></div>
+
+        <details class="fold">
+          <summary>상세 판정·계산표 펼치기 — 유형 판정 근거와 숫자 <span class="ar">▾</span></summary>
+          <h3>① 유형 판정 — 업종·직전 매출·간이과세 기준</h3>
+          <div class="tblwrap">
+          <table>
+            <thead><tr><th>항목</th><th class="n">값 · 판정</th><th>기준 · 근거</th></tr></thead>
+            <tbody id="outTypeTable"></tbody>
+          </table>
+          </div>
+
+          <h3>② 세액 계산 — 매출세액 − 매입세액 − 공제 − 기납부</h3>
+          <div class="tblwrap">
+          <table>
+            <thead><tr><th>항목</th><th class="n">금액 · 판정</th><th>기준 · 계산</th></tr></thead>
+            <tbody id="outCalcTable"></tbody>
+          </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+<!-- CONV:start -->
+  <style>
+    .conv{margin:18px 0 0;border:2px solid var(--accent,#9e4d33);background:#fffdf9;padding:18px 20px}
+    .conv .ck{display:inline-block;margin:0 0 10px;padding:4px 10px;background:var(--accent,#9e4d33);color:#fff;
+      font-size:12.5px;font-weight:800;letter-spacing:.01em;line-height:1.45}
+    .conv h3{margin:0 0 6px;font-size:19px;line-height:1.42;letter-spacing:-.015em;color:var(--ink,#161618);font-weight:800}
+    .conv h3 em{font-style:normal;color:var(--accent,#9e4d33)}
+    .conv .sub{margin:0 0 12px;font-size:13.5px;line-height:1.6;color:var(--ink-soft,#343438)}
+    .conv .sub b{color:var(--ink,#161618)}
+    .conv ol.cmp{list-style:none;margin:0 0 10px;padding:0;border-top:1px solid var(--hair,#dad7d0)}
+    .conv ol.cmp li{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--hair,#dad7d0)}
+    .conv ol.cmp .no{grid-row:1 / span 3;font-size:21px;font-weight:800;line-height:1.25;color:var(--accent,#9e4d33)}
+    .conv ol.cmp .pt{margin:0;font-size:15px;font-weight:700;line-height:1.48;color:var(--ink,#161618);letter-spacing:-.01em}
+    .conv ol.cmp .pt .lab{display:inline-block;margin-right:6px;padding:1px 7px;background:var(--accent,#9e4d33);color:#fff;
+      font-size:10.5px;font-weight:800;letter-spacing:.03em;vertical-align:2px}
+    .conv ol.cmp .fr{margin:2px 0 0;font-size:12.5px;line-height:1.55;color:var(--gray,#63625e)}
+    .conv ol.cmp .fr .lab2{display:inline-block;margin-right:6px;padding:1px 7px;border:1px solid var(--hair-d,#b8b4ac);color:var(--gray,#63625e);
+      font-size:10.5px;font-weight:700;letter-spacing:.03em;vertical-align:1px}
+    .conv ol.cmp .dt{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-soft,#343438)}
+    .conv .plus{margin:0 0 12px;padding:10px 12px;border:1px dashed var(--accent-l,#cc9479);background:#fff;
+      font-size:12.5px;line-height:1.65;color:var(--ink-soft,#343438)}
+    .conv .plus b{color:var(--ink,#161618)}
+    .conv .caution{margin:0 0 12px;font-size:12px;line-height:1.6;color:var(--gray,#63625e)}
+    .conv .cf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+    .conv a.cbtn{display:inline-block;text-decoration:none;background:var(--accent,#9e4d33);color:#fff;
+      font-size:16px;font-weight:800;padding:14px 22px;border:1px solid var(--accent,#9e4d33);line-height:1.3;
+      letter-spacing:-.01em;transition:background .15s ease}
+    .conv a.cbtn:hover{background:#7d3a26}
+    .conv a.cbtn:focus-visible{outline:2px solid var(--ink,#161618);outline-offset:2px}
+    .conv a.cbtn2{display:inline-block;text-decoration:none;background:#fff;color:var(--accent,#9e4d33);
+      font-size:15px;font-weight:800;padding:13px 20px;border:1px solid var(--accent,#9e4d33);line-height:1.3;
+      letter-spacing:-.01em;transition:background .15s ease}
+    .conv a.cbtn2:hover{background:#fdf1ec}
+    .conv a.cbtn2:focus-visible{outline:2px solid var(--ink,#161618);outline-offset:2px}
+    .conv .cn{font-size:12px;color:var(--gray,#63625e);line-height:1.5}
+    .conv .dday{font-weight:800;color:var(--accent,#9e4d33)}
+    .conv .ck .dday{color:#fff}
+    @media (max-width:480px){
+      .conv{margin-top:14px;padding:12px 13px 11px}
+      .conv .ck{margin-bottom:6px;font-size:11.5px;padding:3px 9px}
+      .conv h3{font-size:16px;line-height:1.36}
+      .conv .sub{font-size:12px;line-height:1.45;margin-bottom:6px}
+      .conv ol.cmp li{grid-template-columns:22px 1fr;gap:1px 7px;padding:7px 0}
+      .conv ol.cmp .no{font-size:17px}
+      .conv ol.cmp .pt{font-size:13.5px;line-height:1.4}
+      .conv ol.cmp .fr{font-size:11.5px;line-height:1.42}
+      .conv ol.cmp .dt{display:none}
+      .conv .plus{padding:7px 9px;font-size:11.5px;line-height:1.45;margin-bottom:7px}
+      .conv .caution{font-size:10.5px;line-height:1.4;margin:6px 0 0;order:9}
+      .conv{display:flex;flex-direction:column}
+      .conv .plus{order:5}
+      .conv .cf{gap:6px;order:8}
+      .conv a.cbtn,.conv a.cbtn2{display:block;width:100%;text-align:center;font-size:14px;padding:12px 10px}
+      .conv .cn{display:block;text-align:center;font-size:11px}
+    }
+  </style>
+  <section class="conv" id="paidCompare" aria-labelledby="paidCompare-h">
+    <p class="ck">지금 보신 건 1회성 점검입니다 <span class="dday" id="convDday"></span></p>
+    <h3 id="paidCompare-h">1/25 신고 전, <em>3가지를 더 챙기면</em> 결과가 달라집니다 — 무료 웹 vs 유료 자료</h3>
+    <p class="sub">위 점검은 <b>숫자 한 번 계산</b>이라 새로고침하면 사라지고, 장부·증빙·신고서는 남지 않습니다. 신고 전에 실제로 손이 가는 세 가지는 따로 있습니다.</p>
+    <ol class="cmp" aria-label="무료 웹 점검과 유료 자료의 차이 3가지">
+      <li>
+        <span class="no" aria-hidden="true">1</span>
+        <p class="pt"><span class="lab">상가·매매사업자</span>건물·호실·임대차·월세·부가세를 <b>한 장부로 관리</b> — 임대사업자 관리 원장 엑셀 5시트 (크몽 10호 · 39,000원)</p>
+        <p class="fr"><span class="lab2">무료 웹</span>이 화면은 합계 하나만 계산 — 호실별 장부·월별 원장은 없음</p>
+        <p class="dt">건물·호실·임대차·월세·대출·부가세 점검을 5개 시트로 정리 + 5쪽 가이드. 매매사업자 재고자산도 같은 장부에 붙여 관리합니다.</p>
+      </li>
+      <li>
+        <span class="no" aria-hidden="true">2</span>
+        <p class="pt"><span class="lab">자료 정리</span>홈택스·카드·플랫폼 정산 <b>CSV를 한 파일로 합쳐 자동 정산</b> — 엑셀/CSV 병합 + PDF 영수증 자동 정산 툴 (크몽 1호 · 59,000원~)</p>
+        <p class="fr"><span class="lab2">무료 웹</span>합계를 손으로 넣어야 함 — CSV 병합·영수증 정산은 없음</p>
+        <p class="dt">카드·플랫폼 정산 파일과 영수증 PDF를 한 번에 합쳐 매출·매입 합계표 초안을 만듭니다.</p>
+      </li>
+      <li>
+        <span class="no" aria-hidden="true">3</span>
+        <p class="pt"><span class="lab">출시 준비 중</span><b>2026년 2기 부가가치세 확정신고 점검 키트</b> (엑셀·A4 체크리스트 · 9,000원 예정) — 매출·매입 정리표, 불공제 체크, 홈택스 신고서 옮겨적기</p>
+        <p class="fr"><span class="lab2">무료 웹</span>계산만 — 내 숫자를 저장해 신고서에 옮겨 적는 표는 없음</p>
+        <p class="dt">매출·매입 정리표 → 불공제 7가지 체크 → 납부세액 → 홈택스 신고서 칸별 옮겨적기 → 제출 전 체크리스트를 한 파일로 묶습니다. 나오면 크몽 스튜디오에서 가장 먼저 보입니다.</p>
+      </li>
+    </ol>
+    <p class="plus">그 밖에 유료 자료에만 있는 것 — <b>내 숫자 저장</b> · <b>호실·물건별 장부</b> · <b>제출 전 체크리스트</b> · <b>가이드 PDF</b></p>
+    <p class="caution">※ 크몽 10호는 「오피스텔 상가 다가구 임대사업자 관리 원장 엑셀 5시트」(39,000원), 크몽 1호는 「엑셀/CSV 병합 + PDF 영수증 자동 정산 툴」(59,000원~)입니다. 부가가치세 점검 키트는 출시 준비 중이며, 이 화면에는 아직 결제 링크가 없습니다.</p>
+    <div class="cf">
+      <a class="cbtn" href="https://kmong.com/gig/951833" rel="noopener">상가·매매사업자 임대 원장 바로 받기 (39,000원) →</a>
+      <span class="cn">크몽 10호 · 결제 후 즉시 다운로드 · 엑셀 5시트 + 가이드 PDF 5쪽</span>
+      <a class="cbtn2" href="https://kmong.com/gig/917947" rel="noopener">카드·정산 자료 합치기 — 엑셀 자동 정산 (59,000원~) →</a>
+      <a class="cbtn2" href="https://kmong.com/@MonoCraftStudio" rel="noopener">부가세 점검 키트 출시 알림 — 크몽 스튜디오 보기 →</a>
+    </div>
+  </section>
+  <!-- CONV:end -->
+
+    <div class="deadline" id="deadlineBox">
+      <b>법정 기한 한 줄 정리</b> — ① <b>2027년 1월 25일(월)</b>이 2026년 2기 부가가치세 확정신고·납부 마감입니다(국세청 2027년 1월 세무일정 · 부가가치세법 제49조·제67조). 일반과세자는 <b>2026.7.1~12.31</b>, 간이과세자는 <b>2026.1.1~12.31</b> 실적입니다. ② 면세사업자(주택임대 등)는 부가세 신고가 없고 <b>2027년 2월 10일(수)</b>까지 사업장현황신고입니다(소득세법 제78조). ③ 기한을 넘기면 무신고가산세 20%(부정 40%)·납부지연 1일 0.022%가 붙습니다(국세기본법 제47조의2·제47조의4).<br><b>오늘 기준</b> <span id="ddayText">2027-01-25(월) 마감</span>
+    </div>
+
+    <!-- AdSense 슬롯 1 — build_site.py 가 배포 시 로더를 붙입니다. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+    <details class="fold sect-fold">
+      <summary>유형별 신고 기한 한눈에 — 누가, 어느 기간을, 언제까지 <span class="ar">▾</span></summary>
+      <div class="tblwrap">
+      <table>
+        <thead><tr><th>사업자</th><th>과세기간</th><th>신고·납부</th></tr></thead>
+        <tbody>
+          <tr><td><b>개인 일반과세자</b></td><td>2026.7.1~12.31</td><td><b>2027.1.25(월)</b> — 10월 예정고지 납부액은 기납부세액으로 차감</td></tr>
+          <tr><td><b>법인 — 직전 과세기간 공급가액 1억 5천만 원 이상</b></td><td>2026.10.1~12.31 (7~9월은 10월 예정신고)</td><td><b>2027.1.25(월)</b></td></tr>
+          <tr><td><b>소규모 법인 — 1억 5천만 원 미만</b></td><td>2026.7.1~12.31 (10월 예정고지)</td><td><b>2027.1.25(월)</b> — 예정고지 대상도 확정신고는 따로</td></tr>
+          <tr><td><b>간이과세자</b></td><td>2026.1.1~12.31 (1년)</td><td><b>2027.1.25(월)</b> — 7월 예정부과 납부액 차감</td></tr>
+          <tr><td>2026.7.1 과세유형 전환(간이→일반)·예정부과기간에 세금계산서를 발급한 간이과세자</td><td>2026.1.1~6.30</td><td>2026.7.25까지 (이미 지남)</td></tr>
+          <tr><td><b>폐업</b></td><td>과세기간 개시일~폐업일</td><td>폐업일이 속한 달의 다음 달 25일 (예: 12월 폐업 → 2027.1.25)</td></tr>
+          <tr><td><b>과세·면세 겸영</b> (상가+주택)</td><td>과세분 과세기간</td><td><b>2027.1.25(월)</b> — 면세수입금액을 함께 신고하면 사업장현황신고를 갈음(소득세법 제78조①2호 단서)</td></tr>
+          <tr><td><b>면세사업자</b> (주택임대·인적 용역 등)</td><td>— (부가세 과세기간 없음)</td><td>부가세 신고 없음 · <b>2027.2.10(수)</b> 사업장현황신고(소득세법 제78조)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>근거: 부가가치세법 제5조(과세기간)·제49조(확정신고)·제67조(간이과세자 신고)·제48조(예정신고·예정고지), 국세청 부가가치세 과세기간·신고납부 안내, 국세청 2027년 1월 세무일정(‘2026.2기 부가가치세 확정신고 납부 · 2026.7~12월분’). 2027년 1월 25일은 월요일이라 기한 특례(국세기본법 제5조)가 적용되지 않습니다. 2027년 1월에 임시공휴일 등이 지정되면 기한이 달라질 수 있으니 홈택스 공지를 확인하세요.</p>
+    </details>
+
+    <details class="fold sect-fold">
+      <summary>공제하지 않는 매입세액 — 법에 열거된 7가지 <span class="ar">▾</span></summary>
+      <div class="tblwrap">
+      <table>
+        <thead><tr><th>불공제 항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td><b>① 합계표 미제출·불명</b></td><td>매입처별 세금계산서합계표를 내지 않았거나, 낸 합계표의 거래처별 등록번호·공급가액이 빠지거나 사실과 다른 부분 (법 제39조 제1항 제1호)</td></tr>
+          <tr><td><b>② 세금계산서 하자</b></td><td>세금계산서·수입세금계산서를 받지 못했거나 필요적 기재사항이 빠지거나 사실과 다른 매입 (제2호)</td></tr>
+          <tr><td><b>③ 사업과 무관한 지출</b></td><td>사업과 직접 관련이 없는 지출 (제4호)</td></tr>
+          <tr><td><b>④ 승용자동차</b></td><td>「개별소비세법」 제1조제2항제3호 자동차의 구입·임차·유지 매입세액 — 운수업·자동차판매업 등 직접 영업용은 제외 (제5호)</td></tr>
+          <tr><td><b>⑤ 기업업무추진비</b></td><td>기업업무추진비(접대비) 및 이와 유사한 비용 (제6호)</td></tr>
+          <tr><td><b>⑥ 면세·토지 관련</b></td><td>면세사업 관련 매입세액(면세사업 투자 포함)과 대통령령으로 정하는 토지 관련 매입세액 (제7호)</td></tr>
+          <tr><td><b>⑦ 등록 전 매입</b></td><td>사업자등록 신청 전의 매입세액 — 공급시기가 속하는 과세기간이 끝난 후 20일 이내 등록신청한 경우 등 예외 있음 (제8호)</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </details>
+
+    <details class="fold sect-fold">
+      <summary>이 점검 도구에 넣은 것 · 뺀 것 <span class="ar">▾</span></summary>
+      <p><b>넣은 것</b> — 과세유형 판정: 개인/법인, 업종별 간이과세 배제(시행령 제109조 제2항), 간이과세 기준 직전 연도 공급대가 1억 400만 원·부동산임대업 4,800만 원(법 제61조 제1항), 과세유형 적용기간(법 제62조). 일반과세: 매출세액(공급대가 ÷ 1.1 × 10%), 매입세액(불공제분 제외), 상가·사무실 보증금 간주임대료(3.1%·184일), 공통매입세액 안분(시행령 제81조: 면세공급가액 비율, 5% 미만·5만 원 미만 전액 공제), 신용카드 매출세액공제(1.3%·연 1,000만 원 한도 · 개인 · 직전 공급가액 10억 원 이하), 기납부세액 차감. 간이과세: 과세표준(공급대가)·업종별 부가율(시행령 제111조)·매입 0.5%·카드 1.3%·납부의무 면제(4,800만 원 미만). 면세: 부가세 신고 없음·사업장현황신고 2월 10일.</p>
+      <p><b>뺀 것</b> — 의제매입세액공제(음식점업 등), 대손세액공제, 전자세금계산서 발급세액공제(건당 200원·연 100만 원 한도, 직전 공급가액 3억 원 미만 개인 — 법 제47조), 전자신고 세액공제(5,000원), 고정자산 취득·양도, 수정세금계산서, 재화의 간주공급, 면세사업 수입금액 명세, 예정신고·예정부과 정산, 다중 사업장·주사업장 총괄납부, 간이과세 부동산임대업의 간주임대료, 기한 연장·분납, 가산세 계산, 감가상각·재고자산 평가. 실제 신고 의무와 최종 세액은 세무사·홈택스 또는 국세청 안내(126)로 확인하세요.</p>
+      <p class="src">이 도구는 계산·정리 도구이며 세무 대리·세무 자문이 아닙니다. 근거: 「부가가치세법」 제5조·제26조·제29조·제39조·제46조·제49조·제59조·제61조·제62조·제63조·제67조·제69조, 같은 법 시행령 제65조·제81조·제88조·제91조·제109조·제111조, 시행규칙 제47조·제71조, 「국세기본법」 제47조의2·제47조의4·제48조, 「소득세법」 제78조, 국세청 2027년 1월 세무일정·부가가치세 안내를 2027년 1월 2일에 확인한 값입니다. 법령·국세청 안내가 바뀌면 달라질 수 있습니다.</p>
+      <p class="rel">함께 보기: <a href="/tax/">부가세·종합소득세 간편 예측기 — 일반·간이 부가세와 종소세를 한 번에</a> · <a href="/auction-tax/">경매·부동산 취득세 &amp; 실질 수익률 계산기</a> · <a href="/dependent-health-check/">건보료 피부양자 &amp; 연말정산 부양가족 판독기</a> · <a href="/health-insurance/">2027 건강보험료 &amp; 피부양자 유지·탈락 계산기</a> · <a href="/margin-calc/">10초 배달앱·마진율 계산기</a> · <a href="/blog/freelancer-vat-income-tax-2026/">프리랜서 3.3%는 세금이 아니라 가불입니다 — 2026 부가세·종합소득세 체크리스트 (블로그)</a> · <a href="/blog/">전체 글 목록</a></p>
+    </details>
+
+    <section>
+      <h2 class="sect">1/25 신고 절차 — 이 순서대로 8단계</h2>
+      <ol class="check-list">
+        <li><b>01 · 홈택스 로그인 → 부가가치세 신고</b><a href="https://www.hometax.go.kr" rel="noopener">홈택스(hometax.go.kr)</a> 또는 모바일 손택스에 공동·금융인증서로 로그인해 [신고/납부 → 세금신고 → 부가가치세]로 들어갑니다. 일반과세자·간이과세자 신고서가 따로 있습니다.</li>
+        <li><b>02 · 신고도움 서비스·미리채움 확인</b>최근 2년 신고 내역과 업종 평균, 신용카드·현금영수증 매출 비중, 자주 하는 실수를 먼저 봅니다. 미리채움 자료는 항목마다 채워지는 날이 다르니 비어 있는 칸은 채워진 뒤 다시 맞춥니다.</li>
+        <li><b>03 · 매출 누락·중복 점검</b>세금계산서, 카드·현금영수증, 계좌이체·지역화폐·상품권, 배달앱·오픈마켓·스마트스토어 정산서를 채널별로 합쳐 장부와 대조합니다. 플랫폼 수수료는 세금계산서를 받아 매입세액으로 공제합니다. 취소·환불·수정세금계산서는 마이너스로 반영합니다.</li>
+        <li><b>04 · 매입 점검 — 사업용 카드·불공제</b>사업용 신용카드와 현금영수증은 홈택스에 '사업용 카드'로 등록돼 있어야 매입세액 공제가 됩니다. 승용차·접대비·사업 무관 지출·면세사업 관련 매입은 위 '공제하지 않는 매입세액 7가지'에서 걸러 냅니다.</li>
+        <li><b>05 · 임대업이면 — 부동산임대공급가액명세서</b>월세 공급가액과 <b>보증금 간주임대료</b>(세금계산서 발급 면제)를 적습니다. 임대차계약을 갱신했으면 계약서 사본을 첨부합니다. 상가+주택 겸영이면 면세수입금액도 함께 신고합니다.</li>
+        <li><b>06 · 공제 챙기기</b>신용카드 매출세액공제(카드·현금영수증 매출 1.3%, 연 1,000만 원 한도), 의제매입세액(음식점업 등), 전자세금계산서 발급세액공제, 전자신고 세액공제 5,000원(조특법 시행령 제104조의5 제4항). 영세율 수출은 수출실적명세서 등 첨부서류를 빠뜨리면 신고로 보지 않습니다.</li>
+        <li><b>07 · 기납부세액 빼기</b>10월 예정고지(개인 일반·소규모 법인), 7월 예정부과(간이과세자), 예정신고로 이미 낸 세액을 기납부세액으로 적습니다. 예정고지 대상도 확정신고는 따로 해야 합니다.</li>
+        <li><b>08 · 제출·납부 → 환급 확인</b>2027년 1월 25일(월)까지 제출하고 냅니다. 매입이 더 크면 환급세액이 생기고, 확정신고기한이 지난 후 30일 이내(영세율·사업 설비 신설·취득·확장·증축 등 조기환급 사유는 15일 이내)에 환급합니다(법 제59조).</li>
+      </ol>
+      <p class="rel"><b>공식 링크</b> — <a href="https://www.hometax.go.kr" rel="noopener">홈택스</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7693&amp;mi=2275" rel="noopener">국세청 부가가치세 세율·과세기간 안내</a> · <a href="https://nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&amp;taxMonth=01&amp;taxYear=2027" rel="noopener">국세청 2027년 1월 세무일정</a> · <a href="https://g.nts.go.kr/nts/na/ntt/selectNttList.do?bbsId=30008&amp;mi=2409" rel="noopener">국세청 부가가치세 참고자료실(2026.2기 확정 신고안내 매뉴얼)</a> · 국세상담센터 126</p>
+    </section>
+
+    <section>
+      <h2 class="sect">자주 묻는 질문</h2>
+      <details>
+        <summary>2026년 2기 부가가치세 신고 기한은 언제인가요?</summary>
+        <p>2027년 1월 25일(월)입니다. 일반과세자는 2026년 7월 1일~12월 31일, 간이과세자는 2026년 1월 1일~12월 31일 실적을 신고합니다(부가가치세법 제49조·제67조, 국세청 2027년 1월 세무일정). 2027년 1월 25일은 월요일이라 기한 특례(국세기본법 제5조)는 적용되지 않습니다.</p>
+      </details>
+      <details>
+        <summary>주택임대는 부가가치세를 내나요?</summary>
+        <p>아니요. 주택과 이에 부수되는 토지의 임대용역은 부가가치세 면세입니다(부가가치세법 제26조 제1항 제12호). 면세사업자는 부가세 신고 대신 다음 해 2월 10일까지 사업장현황신고를 합니다(소득세법 제78조). 반면 상가·사무실·토지 임대는 과세입니다.</p>
+      </details>
+      <details>
+        <summary>상가 보증금에도 부가가치세가 붙나요?</summary>
+        <p>네. 상가·사무실 같은 과세 부동산 임대는 보증금에 정기예금 이자율을 적용한 간주임대료도 공급가액에 들어갑니다. 간주임대료 = 보증금 × 3.1% × 과세기간 일수 ÷ 365입니다(부가가치세법 시행령 제65조, 시행규칙 제47조). 2026년 2기는 184일이고, 간주임대료 부분은 세금계산서 발급이 면제되어 부동산임대공급가액명세서에 적습니다.</p>
+      </details>
+      <details>
+        <summary>매매사업자(부동산 매매업)는 어떻게 신고하나요?</summary>
+        <p>부동산 매매업은 간이과세가 배제되어 일반과세자로 신고합니다(부가가치세법 시행령 제109조 제2항 제4호). 매각할 때 건물분은 과세(10%)이고 토지분은 면세입니다(부가가치세법 제26조 제1항 제14호).</p>
+      </details>
+      <details>
+        <summary>간이과세자는 얼마를 내나요?</summary>
+        <p>공급대가 × 업종별 부가율 × 10%에서 매입 공급대가의 0.5%와 카드·현금영수증 매출의 1.3%(연 1,000만 원 한도)를 뺍니다(부가가치세법 제63조). 부가율은 시행령 제111조로 소매·음식점 15%, 숙박 25%, 건설·운수·정보통신·그 밖의 서비스 30%, 부동산임대 등 40%입니다. 과세기간 공급대가가 4,800만 원 미만이면 납부의무가 면제되지만 신고는 해야 합니다(법 제69조).</p>
+      </details>
+      <details>
+        <summary>매입세액이 공제되지 않는 것은 무엇인가요?</summary>
+        <p>사업과 직접 관련 없는 지출, 개별소비세 과세 자동차의 구입·임차·유지, 기업업무추진비(접대비), 면세사업 관련 매입과 대통령령으로 정하는 토지 관련 매입, 세금계산서를 받지 못했거나 필요적 기재사항이 빠진 매입, 매입처별 세금계산서합계표를 내지 않은 매입, 사업자등록 전의 매입 등입니다(부가가치세법 제39조 제1항).</p>
+      </details>
+      <details>
+        <summary>부가세를 늦게 내면 어떻게 되나요?</summary>
+        <p>무신고가산세는 납부할 세액의 20%(부정행위 40%), 납부지연가산세는 1일 0.022%가 붙습니다(국세기본법 제47조의2·제47조의4). 기한 후 1주일 이내에 신고하면 무신고가산세의 75%, 1개월 이내는 50%를 감면받습니다(국세기본법 제48조 제2항, 2027년 1월 1일 시행).</p>
+      </details>
+      <details>
+        <summary>환급은 언제 받나요?</summary>
+        <p>확정신고기한이 지난 후 30일 이내에 환급합니다. 영세율 수출, 사업 설비의 신설·취득·확장·증축 등 조기환급 사유가 있으면 15일 이내입니다(부가가치세법 제59조).</p>
+      </details>
+      <details>
+        <summary>이 점검 도구의 결과가 실제 신고 세액과 같나요?</summary>
+        <p>아니요. 이 도구는 참고용 셀프 점검 도구입니다. 의제매입세액, 대손세액공제, 전자세금계산서 발급세액공제, 수정세금계산서, 자산 취득·양도, 재화의 간주공급, 공통매입세액 정산 등은 반영하지 않았습니다. 실제 신고는 홈택스 신고도움서비스와 세무사·세무서 확인을 거치세요. 신고 의무는 세무사·홈택스 또는 국세청 안내를 확인하세요.</p>
+      </details>
+    </section>
+
+    <!-- AdSense slot 2 — second and last slot on the page. Resist adding a third. -->
+    <div class="ad" aria-hidden="true">Advertisement</div>
+
+  </main>
+
+
+<!-- CTA:start -->
+  <style>
+    .cta{margin:32px 0 0;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:22px 24px}
+    .cta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33);margin-bottom:6px}
+    .cta h2{font:400 21px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0 0 8px;color:var(--ink,#161618);letter-spacing:-.005em}
+    .cta p{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--ink-soft,#343438);max-width:68ch}
+    .cta .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 14px}
+    .cta a.item{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--hair,#dad7d0);
+      background:var(--paper,#fbfaf7);padding:12px 14px;transition:border-color .15s ease,background .15s ease}
+    .cta a.item:hover{border-color:var(--accent,#9e4d33);background:#fff}
+    .cta a.item .pf{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .cta a.item .nm{font-size:14px;font-weight:700;color:var(--ink,#161618);line-height:1.45}
+    .cta a.item .pr{font-size:12.5px;color:var(--ink-soft,#343438)}
+    .cta a.item .go{font-size:12.5px;font-weight:700;color:var(--accent,#9e4d33);margin-top:2px}
+    .cta .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .cta a.btn{display:inline-block;text-decoration:none;font-size:13px;padding:10px 15px;
+      border:1px solid var(--ink,#161618);color:var(--ink,#161618);background:#fff;transition:background .15s ease,color .15s ease}
+    .cta a.btn:hover{background:var(--ink,#161618);color:#fff}
+    .cta .fine{margin:10px 0 0;font-size:12px;color:var(--gray,#63625e);line-height:1.55}
+    .cta .more{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-soft,#343438)}
+    .cta .more a{color:var(--accent,#9e4d33);text-decoration:underline}
+    .cta details.shop-more{margin:0 0 14px;border:0;padding:0}
+    .cta details.shop-more>summary{list-style:none;display:inline-block;cursor:pointer;font-size:13px;font-weight:700;
+      color:var(--accent,#9e4d33);border:1px solid var(--accent,#9e4d33);background:#fff;padding:9px 14px;line-height:1.3}
+    .cta details.shop-more>summary::-webkit-details-marker{display:none}
+    .cta details.shop-more[open]>summary{margin-bottom:10px}
+    .cta details.shop-more .when-open{display:none}
+    .cta details.shop-more[open] .when-open{display:inline}
+    .cta details.shop-more[open] .when-closed{display:none}
+    .cta details.shop-more>.shop{margin:0}
+    .cta a.item.top{border:2px solid var(--accent,#9e4d33);background:#fffdf9;box-shadow:0 0 0 3px rgba(158,77,51,.08)}
+    .cta a.item.top .nm{font-size:16.5px}
+    .cta a.item .badge{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;
+      color:#fff;background:var(--accent,#9e4d33);padding:2px 8px;margin-bottom:2px}
+  </style>
+  <section class="cta" id="shop" aria-label="MonoCraft Studio 바로 결제 가능한 상품">
+    <div class="k">MonoCraft Studio · 사업자·임대인 추천 상품</div>
+    <h2>신고 전에 장부와 증빙을 한 파일로 정리할 차례입니다.</h2>
+    <p>크몽 10호 임대사업자 관리 원장 엑셀 5시트(39,000원)로 건물·호실·임대차·월세·부가세를 한 장부에 정리하고, 엑셀/CSV 자동 정산(59,000원~)으로 카드·플랫폼 정산 파일을 합쳐 보세요. 위 추천 3개와 '다른 서비스 13개 더 보기'에 접어 둔 13개, 총 16개 상품이며, 버튼을 누르면 각 상품의 <strong>결제 페이지로 바로 이동</strong>합니다.</p>
+    <div class="shop">
+      <a class="item top" href="https://kmong.com/gig/951833" rel="noopener"><span class="badge">추천 1순위</span><span class="pf">크몽 10호 · 임대사업자 관리 원장</span><span class="nm">오피스텔 상가 다가구 임대사업자 관리 원장 엑셀 5시트</span><span class="pr">39,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/917947" rel="noopener"><span class="pf">크몽 1호 · 엑셀 자동화</span><span class="nm">엑셀/CSV 병합 + PDF 영수증 자동 정산 툴</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/918018" rel="noopener"><span class="pf">크몽 2호 · 2027 달력·플래너</span><span class="nm">2027 미니멀 달력·플래너 PDF 세트</span><span class="pr">9,000원~</span><span class="go">결제 페이지로 →</span></a>
+    </div>
+    <details class="shop-more">
+      <summary><span class="when-closed">다른 서비스 13개 더 보기 ▾</span><span class="when-open">접기 ▴</span></summary>
+      <div class="shop">
+      <a class="item" href="https://kmong.com/gig/951406" rel="noopener"><span class="pf">크몽 8호 · 연말정산 전자책</span><span class="nm">2026 연말정산 절세 완전판 전자책 + 자동계산 엑셀</span><span class="pr">런칭 특가 10,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/940231" rel="noopener"><span class="pf">크몽 7호 · 연말정산 환급 엑셀</span><span class="nm">2026 연말정산 환급액 자동계산 엑셀+체크리스트</span><span class="pr">10,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/954115" rel="noopener"><span class="pf">크몽 13호 · 1분 컷 월급 가계부</span><span class="nm">월급이 로그아웃하기 전에 1분 컷 월급 가계부</span><span class="pr">9,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/959518" rel="noopener"><span class="pf">크몽 14호 · 미국주식 양도세</span><span class="nm">미국주식 양도세 250만 공제 손익통산 자동 엑셀</span><span class="pr">9,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/952171" rel="noopener"><span class="pf">크몽 12호 · 사장님 마진 계산기</span><span class="nm">팔수록 마이너스인지 10초 확인 - 사장님 마진 계산기</span><span class="pr">9,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/951757" rel="noopener"><span class="pf">크몽 9호 · 배당 현금흐름 대시보드</span><span class="nm">배당 현금흐름 대시보드 엑셀 + 가치투자 5년 체크</span><span class="pr">29,000원</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://jongkwon2.gumroad.com/l/k-retro-almanac-2027" rel="noopener"><span class="pf">Gumroad · K-레트로 달력 $2.98</span><span class="nm">2027 K-레트로 음력 달력 PDF (런칭 특가 · 정가 $7)</span><span class="pr">$2.98</span><span class="go">결제하고 바로 받기 →</span></a>
+      <a class="item" href="https://jongkwon2.gumroad.com/l/2027-calendar-planner" rel="noopener"><span class="pf">Gumroad · 즉시 다운로드</span><span class="nm">2027 미니멀 달력·플래너 (영문판)</span><span class="pr">$12</span><span class="go">결제하고 바로 받기 →</span></a>
+      <a class="item" href="https://kmong.com/gig/923173" rel="noopener"><span class="pf">크몽 5호 · 업무 자동화</span><span class="nm">크롤링 자동화 · B2B 데이터 수집</span><span class="pr">127,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921644" rel="noopener"><span class="pf">크몽 4호 · 회사소개서·IR</span><span class="nm">회사소개서 · IR 피치덱</span><span class="pr">79,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/951883" rel="noopener"><span class="pf">크몽 11호 · 프리미엄 메뉴판</span><span class="nm">프리미엄 메뉴판 인쇄 디자인 + A3 테이블 플레이트</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/921453" rel="noopener"><span class="pf">크몽 3호 · 메뉴판 디자인</span><span class="nm">매장 메뉴판 디자인</span><span class="pr">59,000원~</span><span class="go">결제 페이지로 →</span></a>
+      <a class="item" href="https://kmong.com/gig/936141" rel="noopener"><span class="pf">크몽 6호 · 배달앱</span><span class="nm">배달앱 메뉴사진 보정 · 썸네일</span><span class="pr">19,000원~</span><span class="go">결제 페이지로 →</span></a>
+      </div>
+    </details>
+    <div class="row">
+      <a class="btn" href="https://kmong.com/@MonoCraftStudio" rel="noopener">크몽 @MonoCraftStudio 신상품 보기 →</a>
+      <a class="btn" href="https://jongkwon2.gumroad.com/l/k-retro-almanac-2027" rel="noopener">K-레트로 2027 달력 $2.98 런칭 특가 →</a>
+    </div>
+    <p class="more">같은 스튜디오의 다른 무료 계산기: <a href="/tax/">부가세·종합소득세 간편 예측기 →</a> · <a href="/auction-tax/">경매·부동산 취득세 계산기 →</a> · <a href="/dependent-health-check/">건보료 피부양자·연말정산 부양가족 판독기 →</a></p>
+    <p class="fine">결제 후 즉시 다운로드 또는 맞춤 제작 · 납품 후 7일 무상 A/S</p>
+  </section>
+  <!-- CTA:end -->
+
+<!-- COUPANG:start -->
+  <style>
+    .rec{margin:32px 0 0;border-top:2px solid var(--ink,#161618);padding-top:18px}
+    .rec .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+    .rec .rec-title{font:400 21px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.005em;color:var(--ink,#161618);margin:0}
+    .rec .rec-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#9e4d33)}
+    .rec .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .rec .rec-card{display:flex;flex-direction:column;border:1px solid var(--hair,#dad7d0);background:var(--card,#fff);padding:18px 20px}
+    .rec .rec-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#9e4d33);margin:0 0 6px}
+    .rec .rec-card h3{font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.4;margin:0 0 4px;color:var(--ink,#161618)}
+    .rec .rec-meta{margin:0 0 8px;font-size:12px;color:var(--gray,#63625e);line-height:1.5}
+    .rec .rec-desc{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft,#343438);line-height:1.65}
+    .rec .rec-disc{margin:auto 0 8px;padding-top:10px;border-top:1px solid var(--hair,#dad7d0);font-size:11.5px;color:var(--gray,#63625e);line-height:1.55}
+    .rec .rec-disc span{display:block;font-size:11px}
+    .rec a.rec-btn{display:inline-block;align-self:flex-start;text-decoration:none;font-size:13px;font-weight:600;padding:10px 15px;
+      border:1px solid var(--ink,#161618);background:var(--ink,#161618);color:#fff;transition:background .15s ease,border-color .15s ease}
+    .rec a.rec-btn:hover{background:var(--accent,#9e4d33);border-color:var(--accent,#9e4d33);color:#fff}
+    .rec a.rec-btn:focus-visible{outline:2px solid var(--accent,#9e4d33);outline-offset:2px}
+    @media (max-width:480px){.rec{padding-top:16px}.rec .rec-card{padding:16px}}
+  </style>
+  <section class="rec" aria-labelledby="rec-h">
+    <div class="rec-head">
+      <h2 class="rec-title" id="rec-h">함께 보면 좋은 추천</h2>
+      <span class="rec-kicker">쿠팡 파트너스 · 추천</span>
+    </div>
+    <div class="rec-grid">
+      <article class="rec-card">
+        <div class="rec-tag">연금 · 절세</div>
+        <h3>연금 절세 공식</h3>
+        <p class="rec-meta">알에이치코리아 · 김규현 · 20,700원</p>
+        <p class="rec-desc">연금저축·IRP·퇴직연금을 세금 관점에서 정리하는 책. 연말정산·연금계좌 세액공제를 계산한 다음에 이어 보기 좋습니다.</p>
+        <p class="rec-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <a class="rec-btn" href="https://link.coupang.com/a/jBkGapJgLA" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+      </article>
+    </div>
+  </section>
+  <!-- COUPANG:end -->
+
+
+  <footer class="site">
+    <div>© 2027 MonoCraft Studio · 2026년 2기 부가가치세 확정신고 셀프 점검 v1.0 · <a href="../" style="color:inherit">← 도구 전체 보기</a> · <a href="/blog/" style="color:inherit">블로그</a></div>
+    <div>입력값 저장·전송 없음 · 광고는 Google이 게재합니다</div>
+    <div class="cta-links">이 도구는 무료입니다 · 유료 작업: <a href="https://kmong.com/gig/917947" rel="noopener">크몽 서비스</a> · <a href="/about/">스튜디오 소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/about/#contact">문의</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== CORE START (순수 함수 · Python 검증 대상) =====
+  // 금액 단위: 원. 비율: 소수 (0.1 = 10%).
+  // 근거: 부가가치세법 제5조·제26조·제29조·제39조·제46조·제49조·제59조·제61조·제62조·제63조·제67조·제69조,
+  //       같은 법 시행령 제65조·제81조·제88조·제109조·제111조, 시행규칙 제47조,
+  //       국세기본법 제47조의2·제47조의4·제48조, 소득세법 제78조. 기준일 2027-01-02.
+  var CORE = {
+    DEADLINE: "2027-01-25",
+    SIMPLE_LIMIT: 104000000,        // 간이과세 기준 — 직전 연도 공급대가 (시행령 제109조①)
+    SIMPLE_RENTAL_LIMIT: 48000000,  // 부동산임대업·과세유흥장소 간이 기준 (법 제61조①3호)
+    SIMPLE_FREE_LIMIT: 48000000,    // 간이 납부의무 면제 (법 제69조①)
+    CORP_PREPAY_LIMIT: 150000000,   // 소규모 법인 예정고지 기준 — 직전 과세기간 공급가액 (법 제48조③, 국세청)
+    DEEMED_RATE: 0.031,             // 정기예금 이자율 (시행규칙 제47조)
+    DEEMED_DAYS: 184,               // 2026.7.1~12.31
+    CARD_RATE: 0.013,               // 신용카드 등 매출세액공제 (법 제46조①3)
+    CARD_LIMIT: 10000000,           // 연 한도 1,000만 원 (2026.12.31까지)
+    CARD_ELIG_LIMIT: 1000000000,    // 직전 연도 공급가액 10억 원 (사업장 기준 · 시행령 제88조③)
+    SIMPLE_PURCHASE_RATE: 0.005,    // 간이 매입 공제 0.5% (법 제63조③1)
+    COMMON_SMALL: 50000,            // 공통매입세액 5만 원 미만 → 전액 공제 (시행령 제81조②2)
+    COMMON_5PCT_CAP: 5000000,       // 면세비율 5% 미만 전액 공제 제외 기준 (시행령 제81조②1)
+    BIZ: {
+      retail:           { name: "소매업·음식점업", kind: "taxable", simpleOk: true,      rate: 0.15, rental: false, threshold: 104000000 },
+      service:          { name: "그 밖의 서비스업(미용·수리·세탁 등)", kind: "taxable", simpleOk: true, rate: 0.30, rental: false, threshold: 104000000 },
+      accommodation:    { name: "숙박업", kind: "taxable", simpleOk: true,              rate: 0.25, rental: false, threshold: 104000000 },
+      rental_commercial:{ name: "상가·사무실·토지 임대(부동산임대업)", kind: "taxable", simpleOk: true, rate: 0.40, rental: true, threshold: 48000000 },
+      other_taxable:    { name: "그 밖의 과세사업(제조·건설·운수·정보통신 등)", kind: "taxable", simpleOk: "unknown", rate: 0.30, rental: false, threshold: 104000000 },
+      broker:           { name: "부동산 매매업(매매사업자)", kind: "taxable", simpleOk: false, rate: 0.40, rental: false, threshold: 104000000 },
+      wholesale:        { name: "도매업·상품중개업", kind: "taxable", simpleOk: false,     rate: 0.30, rental: false, threshold: 104000000 },
+      professional:     { name: "전문직(변호사·세무사·회계사·의사 등)", kind: "taxable", simpleOk: false, rate: 0.30, rental: false, threshold: 104000000 },
+      rental_housing:   { name: "주택 임대(면세)", kind: "exempt", simpleOk: false,      rate: 0, rental: false, threshold: 0 },
+      rental_mixed:     { name: "상가 + 주택 함께 임대(과세·면세 겸영)", kind: "mixed", simpleOk: false, rate: 0.40, rental: true, threshold: 104000000 },
+      freelance:        { name: "인적 용역(저술·번역·강의 등)", kind: "exempt", simpleOk: false, rate: 0, rental: false, threshold: 0 }
+    },
+    xround: function(x){ return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); },
+    comma: function(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); },
+    // 간주임대료 = 보증금 × 3.1% × 184일 ÷ 365 (시행령 제65조①, 시행규칙 제47조)
+    deemedRent: function(deposit){
+      var d = Math.max(0, deposit || 0);
+      return CORE.xround(d * CORE.DEEMED_RATE * CORE.DEEMED_DAYS / 365);
+    },
+    rateOf: function(v){ var r = parseFloat(v); return (isFinite(r) && r > 0) ? r : 0; },
+    // ① 과세유형 판정 — 일반과세 / 간이과세 / 면세사업자
+    judge: function(inp){
+      var biz = CORE.BIZ[inp.bizType] || CORE.BIZ.other_taxable;
+      var entity = (inp.entity === "corp") ? "corp" : "individual";
+      var prev = Math.max(0, inp.prevSupply || 0);
+      var prevHalf = Math.max(0, inp.prevHalfSupply || 0);
+      var r = {
+        code: "general", mode: "general", entity: entity, biz: inp.bizType, bizName: biz.name,
+        badge: "일반과세자", cls: "ok", verdict: "", desc: "",
+        period: "2026.7.1~12.31", periodText: "2026년 7월 1일 ~ 12월 31일",
+        due: "2027-01-25", dueBadge: "신고 대상", dueVerdict: "2027년 1월 25일(월)까지",
+        reasons: []
+      };
+
+      // ⓪ 면세만 하는 사업 (주택임대 / 인적 용역)
+      if (biz.kind === "exempt"){
+        r.code = "exempt"; r.mode = "exempt";
+        r.badge = "면세사업자"; r.cls = "warn";
+        r.verdict = "부가가치세 신고 대상 아님";
+        r.period = "—"; r.periodText = "부가가치세 과세기간 없음";
+        r.due = "2027-02-10"; r.dueBadge = "부가세 신고 없음"; r.dueVerdict = "2027년 2월 10일(수) 사업장현황신고";
+        if (inp.bizType === "rental_housing"){
+          r.desc = "주택과 이에 부수되는 토지의 임대는 부가가치세 면세입니다(법 제26조①12호). 부가세 신고·납부는 없고, 2027년 2월 10일(수)까지 사업장현황신고를 합니다(소득세법 제78조).";
+          r.reasons.push("주택임대 — 「부가가치세법」 제26조 제1항 제12호(주택과 이에 부수되는 토지의 임대용역)로 면세.");
+          r.reasons.push("상시주거용이 아닌 사업용 주거용 건물 등은 면세에서 빠집니다(시행령 제41조) — 임대 용도를 확인하세요.");
+        } else {
+          r.desc = "저술·번역·강의 같은 독립 인적 용역은 부가가치세 면세입니다(법 제26조①15호). 부가세 신고 대신 5월 종합소득세와 2월 10일 사업장현황신고로 정리합니다.";
+          r.reasons.push("독립 인적 용역 — 「부가가치세법」 제26조 제1항 제15호·시행령 제42조로 면세.");
+          r.reasons.push("사업자등록을 과세사업자(일반·간이)로 했다면 매출이 0원이어도 1/25 신고 대상입니다 — 사업자등록증의 과세유형을 확인하세요.");
+        }
+        r.reasons.push("사업장현황신고: 2027년 2월 10일(수)까지(소득세법 제78조 제1항). 면세사업자는 부가세 신고로 갈음되지 않습니다.");
+        r.reasons.push("과세(상가·사무실 등) 매출이 조금이라도 섞이면 과세·면세 겸영사업자가 되어 부가세 신고 대상이 됩니다.");
+        return r;
+      }
+
+      // ① 과세·면세 겸영 (상가 + 주택)
+      if (biz.kind === "mixed"){
+        r.code = "general"; r.mode = "mixed";
+        r.badge = "일반과세자"; r.cls = "ok";
+        r.verdict = "과세·면세 겸영 — 일반과세자";
+        r.desc = "상가(과세)와 주택(면세)을 함께 임대하면 겸영사업자입니다. 부가세 신고는 1/25에 하고, 면세수입금액도 함께 신고하면 사업장현황신고를 한 것으로 봅니다(소득세법 제78조①2호 단서).";
+        r.reasons.push("「부가가치세법」 제26조①12호 — 주택 임대는 면세, 상가 임대는 과세.");
+        r.reasons.push("공통매입세액은 면세공급가액 비율로 안분합니다(시행령 제81조).");
+        r.reasons.push("겸영사업자의 과세유형은 등록된 사업자 유형을 따릅니다 — 사업자등록증의 과세유형을 확인하세요.");
+        return r;
+      }
+
+      // ② 법인 — 간이과세 없음, 예정신고 / 예정고지 구분
+      if (entity === "corp"){
+        r.code = "general";
+        r.reasons.push("법인사업자는 간이과세가 없습니다(법 제61조① — 간이과세 대상은 개인사업자).");
+        if (prevHalf >= CORE.CORP_PREPAY_LIMIT){
+          r.mode = "corp_regular";
+          r.period = "2026.10.1~12.31"; r.periodText = "2026년 10월 1일 ~ 12월 31일";
+          r.desc = "법인(예정신고 대상) — 7~9월분은 10월 예정신고로 이미 신고했고, 이번 확정신고는 10~12월분입니다.";
+          r.reasons.push("직전 과세기간(2026년 1~6월) 공급가액 " + CORE.comma(prevHalf) + "원 ≥ 1억 5천만 원 → 예정신고 대상 법인(국세청 부가가치세 과세기간·신고납부 안내).");
+          r.reasons.push("7~9월분은 10월 예정신고(법 제48조)로 신고·납부했으므로 확정신고 대상은 10~12월분입니다.");
+        } else {
+          r.mode = "corp_small";
+          r.period = "2026.7.1~12.31"; r.periodText = "2026년 7월 1일 ~ 12월 31일";
+          r.desc = "소규모 법인(예정고지 대상) — 10월 예정고지 납부액을 기납부세액으로 차감하고, 확정신고는 따로 합니다.";
+          r.reasons.push("직전 과세기간(2026년 1~6월) 공급가액 " + CORE.comma(prevHalf) + "원 < 1억 5천만 원 → 소규모 법인·예정고지 대상(법 제48조③, 국세청).");
+          r.reasons.push("예정고지 대상 법인도 확정신고는 따로 해야 합니다 — 10월 예정고지 납부액은 기납부세액으로 차감.");
+        }
+        r.reasons.push("법인은 신용카드 매출세액공제 대상이 아닙니다(법 제46조①1호 가목).");
+        return r;
+      }
+
+      // ③ 개인 — 간이과세 배제 업종
+      if (biz.simpleOk === false){
+        r.code = "general";
+        r.badge = "일반과세자"; r.cls = "ok";
+        r.verdict = "일반과세자 — 간이과세 배제 업종";
+        r.desc = biz.name + "은 간이과세가 배제되어 매출과 관계없이 일반과세자입니다. 매출세액(10%) − 매입세액으로 계산합니다.";
+        if (inp.bizType === "broker") r.reasons.push("부동산매매업 — 「부가가치세법 시행령」 제109조 제2항 제4호로 간이과세 배제.");
+        else if (inp.bizType === "wholesale") r.reasons.push("도매업·상품중개업 — 같은 조 제2항 제3호로 간이과세 배제.");
+        else r.reasons.push("전문직(변호사·세무사·회계사·의사 등) — 같은 조 제2항 제7호로 간이과세 배제.");
+        r.reasons.push("매출과 관계없이 일반과세자 — 매출세액 10% − 매입세액으로 신고합니다.");
+        return r;
+      }
+
+      // ④ 개인 — 업종 불확실 (제조·건설·운수·정보통신 등)
+      if (biz.simpleOk === "unknown"){
+        r.code = "general"; r.cls = "warn";
+        r.verdict = "일반과세자 — 간이 여부 확인 필요";
+        r.desc = "제조·건설·운수·정보통신 등은 간이과세가 배제되는 업종이 많습니다. 이 도구는 일반과세자로 계산합니다 — 사업자등록증의 과세유형을 확인하세요.";
+        r.reasons.push("「부가가치세법 시행령」 제109조 제2항 — 제조업·건설업·전기·가스·전문과학기술업 등은 간이과세 배제(최종소비자 직접 공급 등 예외 있음).");
+        return r;
+      }
+
+      // ⑤ 개인 — 직전 연도 공급대가로 간이/일반 판정
+      var limit = biz.threshold;
+      var isRental = !!biz.rental;
+      if (prev < limit){
+        r.code = "simple"; r.mode = "simple";
+        r.badge = "간이과세자"; r.cls = "ok";
+        r.verdict = "간이과세자 — 공급대가 × 부가율 × 10%";
+        r.period = "2026.1.1~12.31"; r.periodText = "2026년 1월 1일 ~ 12월 31일(1년)";
+        r.desc = "직전 연도 공급대가가 간이과세 기준(" + CORE.comma(limit) + "원) 미만 — 간이과세자입니다. 2026년 1~12월 실적을 2027년 1월 25일(월)까지 신고합니다.";
+        r.reasons.push("직전 연도(2025년) 공급대가 " + CORE.comma(prev) + "원 < 간이과세 기준 " + CORE.comma(limit) + "원 → 간이과세자" + (isRental ? "(부동산임대업 4,800만 원 기준 · 법 제61조①3호)" : "(시행령 제109조①)") + ".");
+        r.reasons.push("과세유형은 2026년 7월 1일~2027년 6월 30일 적용됩니다(법 제62조①).");
+        if (isRental) r.reasons.push("부동산임대업은 특별시·광역시 등 시 지역에서 국세청장이 고시한 규모 이상 사업장이면 간이과세가 배제됩니다(시행규칙 제71조③) — 사업자등록증 확인.");
+      } else {
+        r.code = "general";
+        r.badge = "일반과세자"; r.cls = "ok";
+        r.verdict = "일반과세자 — 매출세액 − 매입세액";
+        r.desc = "직전 연도 공급대가가 간이과세 기준(" + CORE.comma(limit) + "원) 이상 — 일반과세자입니다. 과세기간 2026년 7월 1일~12월 31일 실적을 2027년 1월 25일(월)까지 신고합니다.";
+        r.reasons.push("직전 연도(2025년) 공급대가 " + CORE.comma(prev) + "원 ≥ 간이과세 기준 " + CORE.comma(limit) + "원 → 일반과세자" + (isRental ? "(부동산임대업 4,800만 원 기준 · 법 제61조①3호)" : "(시행령 제109조①)") + ".");
+        r.reasons.push("과세유형은 2026년 7월 1일~2027년 6월 30일 적용됩니다(법 제62조①).");
+        if (isRental) r.reasons.push("부동산임대업은 직전 연도 공급대가 4,800만 원 이상이면 간이과세 대상이 아닙니다(법 제61조①3호).");
+      }
+      if (prev === 0) r.reasons.push("직전 연도 공급대가가 0원 — 휴업·신규사업자 등은 12개월 환산 등 별도 기준이 있습니다(시행령 제109조③).");
+      return r;
+    },
+    // ② 세액 계산 — 일반과세 / 간이과세 / 면세
+    calc: function(inp){
+      var j = CORE.judge(inp);
+      var biz = CORE.BIZ[inp.bizType] || CORE.BIZ.other_taxable;
+      var o = {
+        judge: j, type: j.code, mode: j.mode,
+        deemed: 0, taxableBase: 0, outputTax: 0, inputTax: 0, commonTax: 0, commonDeduct: 0, commonMode: "none",
+        cardCredit: 0, cardRemain: 0, cardEligible: false, purchaseCredit: 0, prepaid: 0,
+        net: 0, payable: 0, refund: 0, simpleFree: false, supplyForSimple: 0, simpleRate: 0,
+        purchaseBase: 0, exemptRatio: 0, totalSupply: 0
+      };
+      var st = Math.max(0, inp.salesTaxable || 0);
+      var sz = Math.max(0, inp.salesZero || 0);
+      var se = Math.max(0, inp.salesExempt || 0);
+      var purchase = Math.max(0, inp.purchase || 0);
+      var noDeduct = Math.min(purchase, Math.max(0, inp.purchaseNoDeduct || 0));
+      var commonPurchase = Math.max(0, inp.commonPurchase || 0);
+      var cardSales = Math.max(0, inp.cardSales || 0);
+      var cardUsed = Math.max(0, inp.cardUsed || 0);
+      var prepaid = Math.max(0, inp.prepaid || 0);
+      o.prepaid = prepaid;
+      o.purchaseBase = purchase - noDeduct;
+      if (j.code === "exempt"){ return o; }
+
+      if (j.code === "general"){
+        // 간주임대료 — 과세 부동산 임대(상가·사무실·토지) 보증금이 있을 때만
+        if (biz.rental && (inp.deposit || 0) > 0) o.deemed = CORE.deemedRent(inp.deposit);
+        o.taxableBase = Math.floor(st * 100 / 110) + o.deemed;
+        o.outputTax = CORE.xround(o.taxableBase * 0.10);
+        o.inputTax = CORE.xround(o.purchaseBase * 10 / 110);
+        // 공통매입세액 안분 (시행령 제81조)
+        o.commonTax = CORE.xround(commonPurchase * 10 / 110);
+        var taxSupply = o.taxableBase + sz;       // 영세율 포함 과세공급가액
+        o.totalSupply = taxSupply + se;
+        if (o.commonTax > 0){
+          if (se <= 0 || o.totalSupply <= 0){
+            o.commonDeduct = o.commonTax; o.commonMode = "all";
+          } else {
+            o.exemptRatio = se / o.totalSupply;
+            if (o.commonTax < CORE.COMMON_SMALL){
+              o.commonDeduct = o.commonTax; o.commonMode = "small";
+            } else if (o.exemptRatio < 0.05 && o.commonTax < CORE.COMMON_5PCT_CAP){
+              o.commonDeduct = o.commonTax; o.commonMode = "under5";
+            } else {
+              o.commonDeduct = CORE.xround(o.commonTax * taxSupply / o.totalSupply); o.commonMode = "ratio";
+            }
+          }
+        }
+        var beforeCard = o.outputTax - o.inputTax - o.commonDeduct;
+        o.cardEligible = (j.entity !== "corp") && (Math.max(0, inp.prevSupply || 0) <= CORE.CARD_ELIG_LIMIT);
+        o.cardRemain = Math.max(0, CORE.CARD_LIMIT - cardUsed);
+        if (o.cardEligible && cardSales > 0){
+          o.cardCredit = Math.min(CORE.xround(cardSales * CORE.CARD_RATE), o.cardRemain, Math.max(0, beforeCard));
+        }
+        o.net = beforeCard - o.cardCredit - prepaid;
+        if (o.net >= 0){ o.payable = o.net; o.refund = 0; } else { o.payable = 0; o.refund = -o.net; }
+      } else {
+        // 간이과세자 — 공급대가 × 부가율 × 10% − 매입 0.5% − 카드 1.3%
+        o.supplyForSimple = st;
+        o.simpleRate = CORE.rateOf(inp.simpleRate);
+        o.outputTax = CORE.xround(st * o.simpleRate * 0.10);
+        o.purchaseCredit = CORE.xround(o.purchaseBase * CORE.SIMPLE_PURCHASE_RATE);
+        var beforeCardS = o.outputTax - o.purchaseCredit;
+        o.cardRemain = Math.max(0, CORE.CARD_LIMIT - cardUsed);
+        if (cardSales > 0){
+          o.cardCredit = Math.min(CORE.xround(cardSales * CORE.CARD_RATE), o.cardRemain, Math.max(0, beforeCardS));
+        }
+        o.simpleFree = st < CORE.SIMPLE_FREE_LIMIT;
+        // 납부세액 — 공제 합계가 납부세액을 넘으면 초과분은 없는 것으로 본다(법 제63조⑥)
+        o.net = Math.max(0, beforeCardS - o.cardCredit - prepaid);
+        if (o.simpleFree) o.net = 0;              // 납부의무 면제(신고는 해야 함 · 법 제69조①)
+        o.payable = o.net; o.refund = 0;
+      }
+      return o;
+    }
+  };
+  // ===== CORE END =====
+
+  function $(id){ return document.getElementById(id); }
+  function numv(id){ var e = $(id); var v = e ? parseFloat(e.value) : 0; return isFinite(v) ? v : 0; }
+  function selv(id){ var e = $(id); return e ? e.value : ""; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function li(items){
+    var h = "";
+    for (var i = 0; i < items.length; i++){
+      h += "<li>" + String(items[i]).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</li>";
+    }
+    return h;
+  }
+  function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function ddayText(){
+    try {
+      var f = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
+      var p = f.format(new Date()).split("-");
+      var today = Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+      var due = Date.UTC(2027, 0, 25);
+      var d = Math.round((due - today) / 86400000);
+      if (d > 0) return "D-" + d + " · 2027년 1월 25일(월) 마감";
+      if (d === 0) return "오늘 마감 · 2027년 1월 25일(월)";
+      return "마감 " + (-d) + "일 지남 — 기한 후 신고(국세기본법 제45조의3)";
+    } catch (e) {
+      return "2027년 1월 25일(월) 마감";
+    }
+  }
+
+  function render(){
+    var inp = {
+      bizType: selv("bizType"), entity: selv("entity"),
+      prevSupply: Math.max(0, numv("prevSupply")), prevHalfSupply: Math.max(0, numv("prevHalfSupply")),
+      bizStatus: selv("bizStatus"),
+      salesTaxable: Math.max(0, numv("salesTaxable")), salesZero: Math.max(0, numv("salesZero")),
+      salesExempt: Math.max(0, numv("salesExempt")),
+      simpleRate: numv("simpleRate"), deposit: Math.max(0, numv("deposit")),
+      purchase: Math.max(0, numv("purchase")), purchaseNoDeduct: Math.max(0, numv("purchaseNoDeduct")),
+      commonPurchase: Math.max(0, numv("commonPurchase")),
+      cardSales: Math.max(0, numv("cardSales")), cardUsed: Math.max(0, numv("cardUsed")),
+      prepaid: Math.max(0, numv("prepaid"))
+    };
+    var o = CORE.calc(inp), j = o.judge;
+    var biz = CORE.BIZ[inp.bizType] || CORE.BIZ.other_taxable;
+    var isSimpleFree = (o.type === "simple" && o.simpleFree);
+
+    // ── ① 과세유형 판정 카드 ──────────────────────────────────
+    $("typeBadge").textContent = j.badge;
+    $("typeBadge").className = "badge " + (j.cls === "ok" ? "ok" : "warn");
+    $("typeCard").className = "vcard " + (j.cls === "ok" ? "ok" : "warn");
+    $("typeVerdict").textContent = j.verdict;
+    $("typeDesc").textContent = j.desc;
+    $("typeReasons").innerHTML = li(j.reasons);
+
+    // ── ② 신고 대상·기한 카드 ─────────────────────────────────
+    var dueBadge = j.dueBadge;
+    if (isSimpleFree) dueBadge = "신고 대상 · 납부면제";
+    $("dueBadge").textContent = dueBadge;
+    $("dueBadge").className = "badge " + ((j.code === "exempt" || isSimpleFree) ? "warn" : "ok");
+    $("dueCard").className = "vcard " + ((j.code === "exempt" || isSimpleFree) ? "warn" : "ok");
+    $("dueVerdict").textContent = j.dueVerdict;
+    var dd = j.desc;
+    if (inp.bizStatus === "new") dd += " 2026년 신규사업자 — 최초 과세기간은 사업 개시일~2026.12.31이고 신고·납부 기한은 같습니다(법 제5조②).";
+    if (inp.bizStatus === "closed") dd += " 폐업 — 과세기간은 과세기간 개시일~폐업일, 신고·납부는 폐업일이 속한 달의 다음 달 25일까지입니다(법 제49조①). 2026년 12월 폐업이면 2027년 1월 25일(월)입니다.";
+    if (isSimpleFree) dd += " 공급대가 4,800만 원 미만 — 납부의무는 면제되지만 1월 25일까지 신고는 해야 합니다(법 제69조①).";
+    $("dueDesc").textContent = dd;
+    var dr = [];
+    if (j.code === "exempt"){
+      dr.push("「부가가치세법」 제26조 — 면세 사업만 하면 부가가치세 신고·납부 의무가 없습니다.");
+      dr.push("「소득세법」 제78조 제1항 — 사업장현황신고는 2027년 2월 10일(수)까지.");
+    } else if (j.code === "simple"){
+      dr.push("「부가가치세법」 제67조 제1항 — 간이과세자는 과세기간이 끝난 후 25일 이내 확정신고.");
+      dr.push("국세청 2027년 1월 세무일정 — 1월 25일, 2026.2기 부가가치세 확정신고 납부(2026.7~12월분).");
+      dr.push("2027년 1월 25일은 월요일 — 기한 특례(국세기본법 제5조) 없음.");
+      dr.push("7월 예정부과(법 제66조) 납부액은 기납부세액으로 차감합니다(법 제67조②).");
+    } else {
+      dr.push("「부가가치세법」 제49조 제1항 — 각 과세기간이 끝난 후 25일 이내 확정신고.");
+      dr.push("국세청 2027년 1월 세무일정 — 1월 25일, 2026.2기 부가가치세 확정신고 납부(2026.7~12월분).");
+      dr.push("2027년 1월 25일은 월요일 — 기한 특례(국세기본법 제5조) 없음.");
+    }
+    if (j.mode === "corp_regular") dr.push("법인·예정신고 대상 — 확정신고 대상 기간은 2026.10.1~12.31(7~9월은 10월 예정신고로 종결).");
+    if (j.mode === "corp_small") dr.push("소규모 법인 — 10월 예정고지 세액을 기납부세액으로 차감하고, 확정신고는 따로 합니다.");
+    if (j.mode === "general" && j.entity === "individual") dr.push("개인 일반과세자 — 10월 예정고지 세액을 기납부세액으로 차감합니다.");
+    $("dueReasons").innerHTML = li(dr);
+
+    // ── 핵심 숫자 4개 ─────────────────────────────────────────
+    var deductTotal = 0;
+    if (o.type === "general") deductTotal = o.inputTax + o.commonDeduct + o.cardCredit;
+    else if (o.type === "simple") deductTotal = o.purchaseCredit + o.cardCredit;
+
+    if (o.type === "exempt"){
+      $("outTaxableBase").textContent = "—"; $("outTaxableSub").textContent = "면세 — 과세표준 없음";
+      $("outOutputTax").textContent = "—"; $("outOutputSub").textContent = "—";
+      $("outDeduct").textContent = "—"; $("outDeductSub").textContent = "—";
+      $("outNet").textContent = "—"; $("outNetSub").textContent = "부가세 신고 없음 · 사업장현황신고 2/10";
+    } else if (o.type === "simple"){
+      $("outTaxableBase").textContent = fmt(o.supplyForSimple);
+      $("outTaxableSub").textContent = "원 · 간이 과세표준(공급대가)";
+      $("outOutputTax").textContent = fmt(o.outputTax);
+      $("outOutputSub").textContent = "원 · 공급대가 × " + Math.round(o.simpleRate * 100) + "% × 10%";
+      $("outDeduct").textContent = fmt(deductTotal);
+      $("outDeductSub").textContent = "원 · 매입 0.5% + 카드 1.3%";
+      $("outNet").textContent = fmt(o.net);
+      $("outNetSub").textContent = o.simpleFree ? "원 · 납부의무 면제(신고는 해야 함)" : "원 · 납부할 세액";
+    } else {
+      $("outTaxableBase").textContent = fmt(o.taxableBase);
+      $("outTaxableSub").textContent = "원 · 과세표준(공급가액" + (o.deemed > 0 ? " + 간주임대료" : "") + ")";
+      $("outOutputTax").textContent = fmt(o.outputTax);
+      $("outOutputSub").textContent = "원 · 과세표준 × 10%";
+      $("outDeduct").textContent = fmt(deductTotal);
+      $("outDeductSub").textContent = "원 · 매입세액 + 공통 + 카드";
+      if (o.refund > 0){
+        $("outNet").textContent = fmt(o.refund); $("outNetSub").textContent = "원 · 환급세액";
+      } else {
+        $("outNet").textContent = fmt(o.payable); $("outNetSub").textContent = "원 · 납부할 세액";
+      }
+    }
+
+    // ── 결론 한 줄 ────────────────────────────────────────────
+    if (o.type === "exempt"){
+      $("outWin").textContent = "결론: " + j.bizName + " — 부가가치세 신고 대상이 아닙니다. 2027년 2월 10일(수)까지 사업장현황신고를 하고, 5월 종합소득세로 정산합니다.";
+      $("outWin2").textContent = "면세는 부가세를 받지도, 내지도 않습니다. 매입에 붙은 부가세도 돌려받지 못하므로(법 제39조①7호) 사업자등록·사업장현황신고·종합소득세로 관리합니다.";
+    } else if (o.type === "simple"){
+      if (o.simpleFree){
+        $("outWin").textContent = "결론: 간이과세자(공급대가 " + fmt(o.supplyForSimple) + "원 < 4,800만 원) — 납부의무는 면제되지만 2027년 1월 25일(월)까지 신고는 해야 합니다. (계산상 매출세액 상당 " + fmt(o.outputTax) + "원 − 공제 " + fmt(deductTotal) + "원)";
+      } else {
+        $("outWin").textContent = "결론: 간이과세자 · 2027년 1월 25일(월)까지 · 납부할 세액 " + fmt(o.payable) + "원 = 매출세액 상당 " + fmt(o.outputTax) + "원 − 공제 " + fmt(deductTotal) + "원" + (o.prepaid > 0 ? " − 기납부 " + fmt(o.prepaid) + "원" : "") + ".";
+      }
+      $("outWin2").textContent = "간이과세자는 매출(공급대가)에 업종별 부가율을 곱해 10%를 떼고, 매입 공급대가의 0.5%와 카드·현금영수증 매출의 1.3%를 뺍니다(법 제63조). 공제가 세액보다 크면 초과분은 환급되지 않습니다(같은 조 제6항).";
+    } else if (o.refund > 0){
+      $("outWin").textContent = "결론: " + j.badge + " · 2027년 1월 25일(월)까지 · 환급세액 " + fmt(o.refund) + "원 (매출세액 " + fmt(o.outputTax) + " − 매입세액·공제 " + fmt(deductTotal) + " − 기납부 " + fmt(o.prepaid) + ").";
+      $("outWin2").textContent = "매입세액이 매출세액보다 큽니다. 환급은 확정신고기한이 지난 후 30일 이내(영세율·사업 설비 신설·취득·확장·증축 등 조기환급 사유는 15일 이내)입니다(법 제59조).";
+    } else {
+      $("outWin").textContent = "결론: " + j.badge + " · 2027년 1월 25일(월)까지 · 납부할 세액 " + fmt(o.payable) + "원 = 매출세액 " + fmt(o.outputTax) + "원 − 공제 " + fmt(deductTotal) + "원" + (o.prepaid > 0 ? " − 기납부 " + fmt(o.prepaid) + "원" : "") + ".";
+      $("outWin2").textContent = "일반과세자는 받은 부가세(매출세액)에서 낸 부가세(매입세액)를 빼고 냅니다. 과세 공급대가는 ÷1.1로 공급가액을 구해 10%를 곱했고, 영세율 매출은 세율 0%, 면세 매출은 과세표준에서 빠집니다.";
+    }
+
+    // ── 상세표 ① 유형 판정 ────────────────────────────────────
+    var t = "";
+    t += '<tr><td>업종</td><td class="n">' + esc(biz.name) + '</td><td>사업자 구분: ' + (j.entity === "corp" ? "법인" : "개인") + '</td></tr>';
+    var thr = biz.threshold || 0;
+    t += '<tr><td>직전 연도(2025년) 공급대가</td><td class="n">' + fmt(inp.prevSupply) + '원</td><td>간이과세 기준 ' + (thr ? fmt(thr) + '원' : '—') + (biz.rental ? ' (부동산임대업 4,800만 원)' : '') + '</td></tr>';
+    t += '<tr><td>간이과세 배제 업종</td><td class="n">' + (biz.simpleOk === false ? '배제' : (biz.simpleOk === "unknown" ? '확인 필요' : (biz.kind === "exempt" ? '해당 없음' : '아니요'))) + '</td><td>시행령 제109조 제2항</td></tr>';
+    t += '<tr><td>법인 예정고지 기준</td><td class="n">' + (j.entity === "corp" ? (inp.prevHalfSupply >= CORE.CORP_PREPAY_LIMIT ? '예정신고 대상' : '소규모(예정고지)') : '—') + '</td><td>직전 과세기간 공급가액 1억 5천만 원 (법 제48조③)</td></tr>';
+    t += '<tr class="best"><td>과세유형 판정</td><td class="n">' + esc(j.badge) + '</td><td>' + esc(j.verdict) + '</td></tr>';
+    t += '<tr><td>과세기간(이번 신고)</td><td class="n">' + esc(j.period) + '</td><td>' + esc(j.periodText) + '</td></tr>';
+    t += '<tr class="total"><td>신고·납부 기한</td><td class="n">' + (o.type === "exempt" ? "2027-02-10" : "2027-01-25") + '</td><td>' + esc(j.dueVerdict) + '</td></tr>';
+    $("outTypeTable").innerHTML = t;
+
+    // ── 상세표 ② 세액 계산 ────────────────────────────────────
+    var c = "";
+    if (o.type === "exempt"){
+      c += '<tr><td>부가가치세</td><td class="n">신고 없음</td><td>면세사업 — 「부가가치세법」 제26조</td></tr>';
+      c += '<tr class="total"><td>사업장현황신고</td><td class="n">2027-02-10</td><td>「소득세법」 제78조 제1항</td></tr>';
+    } else if (o.type === "simple"){
+      c += '<tr><td>공급대가 — 과세표준</td><td class="n">' + fmt(inp.salesTaxable) + '원</td><td>2026.1.1~12.31 · 법 제63조①</td></tr>';
+      c += '<tr><td>× 업종 부가율 ' + Math.round(o.simpleRate * 100) + '% × 10%</td><td class="n">' + fmt(o.outputTax) + '원</td><td>시행령 제111조</td></tr>';
+      c += '<tr><td>− 매입 공급대가 × 0.5%</td><td class="n">' + fmt(o.purchaseCredit) + '원</td><td>대상 ' + fmt(o.purchaseBase) + '원 · 법 제63조③1</td></tr>';
+      c += '<tr><td>− 신용카드 매출세액공제</td><td class="n">' + fmt(o.cardCredit) + '원</td><td>카드·현금영수증 매출 ' + fmt(inp.cardSales) + '원 × 1.3% (잔여 한도 ' + fmt(o.cardRemain) + '원)</td></tr>';
+      c += '<tr><td>− 기납부세액(예정부과 등)</td><td class="n">' + fmt(o.prepaid) + '원</td><td>법 제67조②</td></tr>';
+      c += '<tr class="' + (o.simpleFree ? 'now' : 'best') + '"><td>납부할 세액</td><td class="n">' + (o.simpleFree ? '납부면제' : fmt(o.payable) + '원') + '</td><td>' + (o.simpleFree ? '공급대가 4,800만 원 미만 — 법 제69조① (신고는 해야 함)' : '공제 초과분은 환급 없음(법 제63조⑥)') + '</td></tr>';
+    } else {
+      c += '<tr><td>과세 매출 공급대가</td><td class="n">' + fmt(inp.salesTaxable) + '원</td><td>÷ 1.1 → 공급가액 ' + fmt(Math.floor(inp.salesTaxable * 100 / 110)) + '원</td></tr>';
+      c += '<tr><td>+ 간주임대료(보증금)</td><td class="n">' + fmt(o.deemed) + '원</td><td>보증금 ' + fmt(inp.deposit) + '원 × 3.1% × 184 ÷ 365 (시행령 제65조·시행규칙 제47조)</td></tr>';
+      c += '<tr class="best"><td>과세표준 합계</td><td class="n">' + fmt(o.taxableBase) + '원</td><td>영세율 매출 ' + fmt(inp.salesZero) + '원(세율 0%) · 면세 매출 ' + fmt(inp.salesExempt) + '원(과세표준 제외)</td></tr>';
+      c += '<tr><td>매출세액 (10%)</td><td class="n">' + fmt(o.outputTax) + '원</td><td>과세표준 × 10%</td></tr>';
+      c += '<tr><td>− 매입세액</td><td class="n">' + fmt(o.inputTax) + '원</td><td>공제대상 공급대가 ' + fmt(o.purchaseBase) + '원 × 10/110 (불공제 ' + fmt(inp.purchase - o.purchaseBase) + '원 제외)</td></tr>';
+      c += '<tr><td>− 공통매입세액 안분</td><td class="n">' + fmt(o.commonDeduct) + '원</td><td>' + (o.commonTax === 0 ? '공통매입 없음' : '공통매입세액 ' + fmt(o.commonTax) + '원 · ' + (o.commonMode === "ratio" ? '면세공급가액 비율 ' + (o.exemptRatio * 100).toFixed(1) + '% 안분' : (o.commonMode === "under5" ? '면세비율 5% 미만·500만 원 미만 → 전액 공제' : (o.commonMode === "small" ? '공통매입세액 5만 원 미만 → 전액 공제' : '면세 없음 → 전액 공제')))) + ' (시행령 제81조)</td></tr>';
+      c += '<tr><td>− 신용카드 매출세액공제</td><td class="n">' + fmt(o.cardCredit) + '원</td><td>' + (o.cardEligible ? '카드·현금영수증 매출 ' + fmt(inp.cardSales) + '원 × 1.3% (잔여 한도 ' + fmt(o.cardRemain) + '원)' : '법인 또는 직전 공급가액 10억 원 초과 — 대상 아님') + '</td></tr>';
+      c += '<tr><td>− 기납부세액</td><td class="n">' + fmt(o.prepaid) + '원</td><td>예정고지·예정신고 납부액</td></tr>';
+      c += '<tr class="' + (o.refund > 0 ? 'best' : 'total') + '"><td>' + (o.refund > 0 ? '환급세액' : '납부할 세액') + '</td><td class="n">' + fmt(o.refund > 0 ? o.refund : o.payable) + '원</td><td>매출세액 − 매입세액 − 공통 − 카드 − 기납부</td></tr>';
+    }
+    $("outCalcTable").innerHTML = c;
+
+    // ── 경고·안내 ─────────────────────────────────────────────
+    var warn = [];
+    if (inp.bizStatus === "closed") warn.push("폐업 사업자 — 폐업일이 속한 달의 다음 달 25일까지 신고·납부합니다(법 제49조①). 2026년 12월 폐업이면 2027년 1월 25일(월)입니다. 폐업 신고서와 다를 수 있으니 홈택스에서 확인하세요.");
+    if (inp.bizStatus === "new") warn.push("2026년 신규사업자 — 최초 과세기간은 사업 개시일부터 2026년 12월 31일까지입니다(법 제5조②). 신고·납부 기한은 계속사업자와 같습니다.");
+    if (o.type === "simple" && inp.deposit > 0) warn.push("간이과세 부동산임대업의 보증금 간주임대료는 이 계산에 넣지 않았습니다 — 간이과세자의 간주임대료 과세표준 반영 방식은 세무서 확인이 필요합니다.");
+    if (isSimpleFree) warn.push("간이과세자 공급대가 4,800만 원 미만 — 납부의무는 면제되지만 1/25까지 신고는 해야 합니다(법 제69조①). 이 경우 무신고가산세도 적용되지 않습니다(국세기본법 제47조의2 제3항 제2호).");
+    if (o.type === "simple" && inp.salesTaxable >= CORE.SIMPLE_LIMIT) warn.push("공급대가가 1억 400만 원을 넘습니다 — 다음 해 7월 1일부터 일반과세자로 전환됩니다(법 제62조①).");
+    if (o.type === "general" && !biz.rental && inp.deposit > 0) warn.push("보증금 간주임대료는 상가·사무실·토지 등 과세 부동산 임대에만 적용합니다. 주택임대 보증금은 면세라 넣지 않습니다.");
+    if (o.type === "general" && biz.rental && inp.deposit > 0) warn.push("간주임대료 " + fmt(o.deemed) + "원은 세금계산서 발급이 면제되는 부분입니다 — 부동산임대공급가액명세서에 적고, 임차인에게 따로 청구할 약정이 없으면 임대인이 부담합니다(시행령 제65조·제71조).");
+    if (o.type === "general" && j.entity === "individual" && inp.prevSupply > CORE.CARD_ELIG_LIMIT && inp.cardSales > 0) warn.push("직전 연도 공급가액이 10억 원을 넘으면 신용카드 매출세액공제 대상이 아닙니다(시행령 제88조③).");
+    if (inp.salesExempt > 0) warn.push("면세 매출이 있습니다 — 과세·면세 겸영사업자는 공통매입세액 안분(시행령 제81조)과 면세수입금액 신고(사업장현황신고 갈음 · 소득세법 제78조①2호 단서)를 확인하세요.");
+    if (o.commonTax > 0) warn.push("공통매입세액 " + fmt(o.commonTax) + "원 중 " + fmt(o.commonDeduct) + "원을 공제했습니다 — 시행령 제81조①(면세공급가액 비율 안분), ②(5만 원 미만·면세비율 5% 미만 전액 공제). 예정신고분 정산은 별도입니다.");
+    if (inp.bizType === "broker") warn.push("부동산 매매업(매매사업자)은 간이과세가 배제되어 일반과세자입니다(시행령 제109조②4호). 매각 시 건물분은 과세, 토지분은 면세(법 제26조①14호)이므로 과세되는 건물분 공급대가만 넣으세요.");
+    if (inp.bizType === "freelance") warn.push("독립 인적 용역(저술·번역·강의 등)은 부가세 면세입니다(법 제26조①15호·시행령 제42조). 사업자등록을 과세사업자(일반·간이)로 했다면 매출이 0원이어도 1/25 신고 대상입니다.");
+    if (inp.bizType === "rental_housing") warn.push("주택임대는 면세이지만, 공급대가가 아닌 면세수입금액을 2월 10일 사업장현황신고에 적고 5월 종합소득세(주택임대소득 분리과세 포함)로 정산합니다.");
+    if (o.type === "general" && j.entity === "corp" && j.mode === "corp_regular") warn.push("법인은 10월 예정신고로 7~9월분을 이미 신고했습니다 — 입력한 매출·매입은 10~12월분 기준이어야 합니다.");
+    if (o.type === "general" && j.entity === "corp" && j.mode === "corp_small") warn.push("소규모 법인(예정고지)은 10월 예정고지 납부액을 기납부세액에 넣으세요. 예정고지 대상도 확정신고는 따로 해야 합니다.");
+    if (biz.simpleOk === "unknown") warn.push("제조·건설·운수·정보통신 등은 간이과세 배제 업종이 많습니다(시행령 제109조②). 사업자등록증의 과세유형을 확인하세요.");
+    warn.push("이 점검 도구는 참고용입니다. 의제매입세액·대손세액공제·전자세금계산서 발급세액공제·고정자산 취득·수정세금계산서 등은 반영하지 않았습니다. 신고 의무와 최종 세액은 세무사·홈택스 또는 국세청 안내(126)로 확인하세요.");
+    warn.push("유형 판정·기한은 국세청 2027년 1월 세무일정과 부가가치세법 원문(2027-01-02 확인) 기준입니다. 2027년 1월에 임시공휴일 등이 지정되면 기한이 달라질 수 있습니다(국세기본법 제5조).");
+    var wEl = $("outWarn");
+    wEl.hidden = false;
+    wEl.innerHTML = warn.join("<br>");
+  }
+
+  var ids = ["bizType", "entity", "bizStatus", "prevSupply", "prevHalfSupply", "salesTaxable", "salesZero",
+    "salesExempt", "simpleRate", "deposit", "purchase", "purchaseNoDeduct", "commonPurchase",
+    "cardSales", "cardUsed", "prepaid"];
+  for (var i = 0; i < ids.length; i++){
+    var el = $(ids[i]);
+    if (el && el.addEventListener){ el.addEventListener("input", render); el.addEventListener("change", render); }
+  }
+  var btn = $("judgeBtn");
+  if (btn && btn.addEventListener){
+    btn.addEventListener("click", function(){
+      render();
+      var res = $("result");
+      if (res && res.scrollIntoView) res.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+  var ddt = $("ddayText");
+  if (ddt) ddt.textContent = ddayText();
+  var cdd = $("convDday");
+  if (cdd) cdd.textContent = ddayText();
+  render();
+})();
+</script>
+</body>
+</html>
